@@ -23,9 +23,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -38,16 +40,21 @@ jobs:
         run: python pipeline/mfpipe.py --history history --out site
 
       - name: Save new NAV history
+        continue-on-error: true     # never let this block publishing the site
         run: |
           git config user.name "mf-analyzer-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add history
           if git diff --cached --quiet; then
             echo "No new NAV files."
-          else
-            git commit -m "NAV history up to $(python -c 'import json;print(json.load(open("site/data/manifest.json"))["asof"])')"
-            git push
+            exit 0
           fi
+          git commit -m "NAV history up to $(python -c 'import json;print(json.load(open("site/data/manifest.json"))["asof"])')"
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
 
       - uses: actions/configure-pages@v5
 
