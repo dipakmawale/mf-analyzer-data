@@ -42,7 +42,7 @@ class History:
         last = None
         for attempt in range(3):
             try:
-                with urllib.request.urlopen(req, timeout=45) as r:
+                with urllib.request.urlopen(req, timeout=30) as r:
                     return r.read().decode("utf-8", errors="replace")
             except urllib.error.HTTPError as e:
                 last = e
@@ -58,11 +58,16 @@ class History:
         if self.has(d) and not refresh: return True
         if d.isoformat() in self.empty and not refresh: return False
         txt = None
-        for url in (AMFI_URL.format(d=d), ARCHIVE_URL.format(d=d)):
+        # Recent days come from AMFI first (the archive may not have them yet);
+        # older days come from the archive first, which is much faster for bulk history.
+        recent = d >= dt.date.today() - dt.timedelta(days=10)
+        urls = (AMFI_URL.format(d=d), ARCHIVE_URL.format(d=d)) if recent else (ARCHIVE_URL.format(d=d), AMFI_URL.format(d=d))
+        for url in urls:
             t = self._get(url)
             if t and t.lstrip().startswith("Scheme Code"):
                 txt = t; break
         self.fetched += 1
+        if self.fetched % 25 == 0: print(f"  fetched {self.fetched} files (now at {d})", flush=True)
         if txt is None:
             if d < dt.date.today() - dt.timedelta(days=7):   # only remember gaps once they are old enough to be final
                 self.empty.add(d.isoformat())
@@ -235,7 +240,7 @@ def build(history_dir, out_dir, today=None):
     today = today or (dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) + dt.timedelta(hours=5, minutes=30)).date()
     hist = History(history_dir)
     T = latest_full_date(hist, today)
-    print("Latest full AMFI date:", T)
+    print("Latest full AMFI date:", T, flush=True)
     anchors, yends, fridays = needed_dates(T)
     for d in list(fridays) + list(anchors.values()) + list(yends.values()):
         hist.ensure_near(d.date())
