@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mutual Fund Analyzer</title>
+<meta name="claude:search" content="Interactive analyzer for Indian mutual funds that updates itself from AMFI data. Pick a fund house, scheme and plan, or search, to see NAV, returns from 1 month to 5 years, category rank, risk and charts, and download the data as an Excel workbook.">
+<style>
+  :root { --navy:#0B1F3A; --amber:#F5A623; --grey:#9AA5B1; --bg:#F5F7FA; --panel:#FFFFFF; --line:#E3E7ED; --fg:#1B2430; --muted:#6B7280; --pos:#1E8E3E; --neg:#C62828; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.4 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  h1 { margin: 0; font-size: 24px; color: var(--navy); letter-spacing: -0.01em; }
+  .asof { color: var(--muted); font-size: 12px; }
+  .bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; background: var(--grey); }
+  .dot.ok { background: var(--pos); } .dot.busy { background: var(--amber); } .dot.off { background: var(--grey); }
+  .btn { font: inherit; font-size: 13px; font-weight: 600; color: #fff; background: var(--navy); border: 0; border-radius: 8px; padding: 9px 14px; cursor: pointer; }
+  .btn:hover { background: #16335C; } .btn:disabled { opacity: .6; cursor: progress; }
+  .note { background: #FFF6E5; border: 1px solid #F3D9A4; color: #6B4E16; border-radius: 8px; padding: 8px 12px; font-size: 13px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+  .pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); min-width: 0; }
+  select, input { font: inherit; color: var(--fg); padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; width: 100%; min-width: 0; }
+  select:focus, input:focus { outline: 2px solid var(--amber); outline-offset: -1px; }
+  .search { position: relative; }
+  .results { position: absolute; left: 0; right: 0; top: 100%; z-index: 5; background: #fff; border: 1px solid var(--line); border-radius: 8px; margin: 4px 0 0; padding: 4px; list-style: none; box-shadow: 0 8px 24px rgba(0,0,0,.08); max-height: 320px; overflow: auto; }
+  .results:empty { display: none; }
+  .results button { all: unset; display: block; width: 100%; box-sizing: border-box; padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+  .results button:hover, .results button.on { background: var(--bg); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+  .tile .k { font-size: 12px; color: var(--muted); }
+  .tile .n { font-size: 24px; font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; margin-top: 4px; overflow-wrap: anywhere; }
+  .tile .t { font-size: 14px; font-weight: 600; color: var(--navy); margin-top: 6px; overflow-wrap: anywhere; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+  h2 { margin: 0 0 10px; font-size: 15px; color: var(--navy); }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 13px; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: #fff; background: var(--navy); font-weight: 600; font-size: 12px; }
+  th:first-child { border-top-left-radius: 6px; } th:last-child { border-top-right-radius: 6px; }
+  td.f { font-weight: 600; }
+  .pos { color: var(--pos); } .neg { color: var(--neg); }
+  .q { display: inline-block; min-width: 30px; text-align: center; border-radius: 4px; padding: 1px 4px; font-weight: 600; }
+  .q1 { background: #D7F0DD; color: var(--pos); } .q4 { background: #FBE0E0; color: var(--neg); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .sw { display: inline-block; width: 12px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; }
+  .chart .tick text { fill: var(--muted); font-size: 11px; }
+  .chart .domain, .chart .tick line { stroke: #C9D0D9; }
+  .chart .grid line { stroke: #EEF1F5; }
+  .chart .grid .domain { display: none; }
+  .tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(0,0,0,.1); border-radius: 6px; padding: 6px 8px; font-size: 12px; white-space: nowrap; z-index: 3; }
+  .foot { color: var(--muted); font-size: 11px; margin: 0; }
+  .empty { color: var(--muted); font-size: 13px; padding: 40px 0; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>Mutual Fund Analyzer</h1><div class="bar"><span class="asof" id="asof"></span><button id="dl" class="btn" type="button">Download Excel</button></div></div>
+  <div class="note" id="note" hidden></div>
+
+  <div class="card">
+    <div class="search"><input id="q" type="search" placeholder="Search fund…" autocomplete="off" aria-label="Search funds"><ul class="results" id="res"></ul></div>
+    <div class="pick">
+      <label>Fund house<select id="house"></select></label>
+      <label>Scheme<select id="scheme"></select></label>
+      <label>Plan<select id="plan"></select></label>
+    </div>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><div class="k">NAV (₹)</div><div class="n" id="t-nav"></div></div>
+    <div class="tile"><div class="k">1Y return</div><div class="n" id="t-1y"></div></div>
+    <div class="tile"><div class="k">3Y CAGR</div><div class="n" id="t-3y"></div></div>
+    <div class="tile"><div class="k">5Y CAGR</div><div class="n" id="t-5y"></div></div>
+    <div class="tile"><div class="k">3Y rank</div><div class="n" id="t-rank"></div></div>
+    <div class="tile"><div class="k">Sharpe</div><div class="n" id="t-sharpe"></div></div>
+    <div class="tile"><div class="k">Category</div><div class="t" id="t-cat"></div></div>
+    <div class="tile"><div class="k">Volatility</div><div class="n" id="t-vol"></div></div>
+    <div class="tile"><div class="k">Max drawdown</div><div class="n" id="t-mdd"></div></div>
+    <div class="tile"><div class="k">Beats category*</div><div class="n" id="t-beat"></div></div>
+    <div class="tile"><div class="k">Direct vs Regular (3Y)</div><div class="n" id="t-gap"></div></div>
+    <div class="tile"><div class="k">Plan</div><div class="t" id="t-plan"></div></div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h2>Returns</h2>
+      <table><thead><tr><th>Period</th><th>Fund</th><th>Category</th><th>Index</th><th>Rank</th><th>Quartile</th></tr></thead><tbody id="ret"></tbody></table>
+    </div>
+    <div class="card">
+      <h2>Trailing returns</h2>
+      <div class="legend"><span><i class="sw" style="background:var(--navy)"></i>Fund</span><span><i class="sw" style="background:var(--amber)"></i>Category</span><span><i class="sw" style="background:var(--grey)"></i>Index</span></div>
+      <div class="chart" id="c-trail"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Growth of ₹10,000</h2>
+    <div class="legend"><span><i class="sw" style="background:var(--navy)"></i>Fund</span><span><i class="sw" style="background:var(--amber)"></i>Category</span><span><i class="sw" style="background:var(--grey)"></i>Index</span></div>
+    <div class="chart" id="c-growth"></div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h2>Calendar-year returns</h2>
+      <div class="legend"><span><i class="sw" style="background:var(--navy)"></i>Fund</span><span><i class="sw" style="background:var(--amber)"></i>Category</span></div>
+      <div class="chart" id="c-cy"></div>
+    </div>
+    <div class="card">
+      <h2>Drawdown from peak</h2>
+      <div class="legend"><span><i class="sw" style="background:var(--navy)"></i>Fund</span><span><i class="sw" style="background:var(--amber)"></i>Category</span></div>
+      <div class="chart" id="c-dd"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 id="lead-title">Category leaders vs this fund</h2>
+    <div class="chart" id="c-lead"></div>
+  </div>
+
+  <p class="foot">* 3Y and 5Y annualised. Category = median of same category and plan type. Index = matching index fund. Beats category = share of rolling 1-year periods above the category median. Source: AMFI NAV data.</p>
+</div>
+
+<script>/*__D3__*/</script>
+<script>
+const EMBED = /*__DATA__*/null;
+const REMOTE = 'https://dipakmawale.github.io/mf-analyzer-data/';
+(function () {
+  const C = { navy: '#0B1F3A', amber: '#F5A623', grey: '#9AA5B1' };
+  const P = ['1M', '3M', '6M', '1Y', '3Y', '5Y'];
+  const PL = ['1 month', '3 months', '6 months', '1 year', '3 years*', '5 years*'];
+  let D = EMBED, CY = D.cy;
+  // columns: 0 code,1 house,2 scheme,3 name,4 plan,5 option,6 cat,7 group,8 nav,9 peer,10 proxy,11 ret[],12 med[],13 px[],14 rank[],15 n[],16 q[],17 cy[],18 cymed[],19 vol,20 mdd,21 sharpe,22 beat,23 gap3
+  let rows, byCode, houses, dates;
+  function index(data) {
+    D = data; CY = D.cy; rows = D.rows;
+    byCode = new Map(rows.map((r) => [r[0], r]));
+    houses = new Map();
+    rows.forEach((r) => {
+      const h = D.dict.house[r[1]];
+      if (!houses.has(h)) houses.set(h, new Map());
+      const sm = houses.get(h);
+      if (!sm.has(r[2])) sm.set(r[2], []);
+      sm.get(r[2]).push(r);
+    });
+    dates = D.months.map((m) => new Date(m + 'T00:00:00Z'));
+  }
+  index(EMBED);
+  const $ = (id) => document.getElementById(id);
+  const fmtP = (v, s = true) => (v === null || v === undefined ? '–' : (s && v > 0 ? '+' : '') + (v * 100).toFixed(1) + '%');
+  const tone = (el, v) => { el.classList.remove('pos', 'neg'); if (v > 0) el.classList.add('pos'); if (v < 0) el.classList.add('neg'); };
+  const isGrowth = (r) => { const o = D.dict.option[r[5]]; return o === 'Growth' || o === 'ETF units'; };
+  const best = (list) => list.slice().sort((a, b) => score(a) - score(b))[0];
+  const score = (r) => { const p = D.dict.plan[r[4]]; return (p === 'Direct' ? 0 : p === 'Regular' ? 2 : 1) + (isGrowth(r) ? 0 : 4); };
+  let cur = byCode.get(118955) || rows[0];
+  const fmtDay = (s) => d3.utcFormat('%d %b %Y')(new Date(s + 'T00:00:00Z'));
+  function status(kind, text) {
+    const el = $('asof'); const dot = document.createElement('i'); dot.className = 'dot ' + kind;
+    el.replaceChildren(dot, document.createTextNode(text));
+  }
+  status('busy', 'NAV data: ' + fmtDay(D.asof) + ' · checking for updates…');
+
+  function path(p) {
+    if (!p) return null;
+    const out = new Array(dates.length).fill(null);
+    for (let i = 1; i < p.length; i++) out[p[0] + i - 1] = p[i];
+    return out;
+  }
+
+  // ---------- pickers
+  const houseSel = $('house'), schemeSel = $('scheme'), planSel = $('plan');
+  function fillHouses() {
+    const houseNames = Array.from(houses.keys()).sort((a, b) => a.localeCompare(b));
+    houseSel.replaceChildren(...houseNames.map((h) => new Option(h, h)));
+  }
+  fillHouses();
+  houseSel.onchange = () => {
+    const sm = houses.get(houseSel.value);
+    const names = Array.from(sm.keys()).sort((a, b) => a.localeCompare(b));
+    const pref = names.find((s) => /flexi ?cap/i.test(s)) || names.find((s) => /large ?cap|bluechip/i.test(s)) || names[0];
+    select(best(sm.get(pref)));
+  };
+  schemeSel.onchange = () => select(best(houses.get(houseSel.value).get(schemeSel.value)));
+  planSel.onchange = () => select(byCode.get(+planSel.value));
+
+  // ---------- search
+  const q = $('q'), res = $('res');
+  let hits = [], hi = 0;
+  q.addEventListener('input', () => {
+    const toks = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    hits = [];
+    if (q.value.trim().length >= 2) {
+      for (const r of rows) {
+        const hay = (r[3] + ' ' + D.dict.house[r[1]]).toLowerCase();
+        if (toks.every((t) => hay.includes(t))) { hits.push(r); if (hits.length >= 12) break; }
+      }
+    }
+    hi = 0; drawHits();
+  });
+  q.addEventListener('keydown', (e) => {
+    if (!hits.length) return;
+    if (e.key === 'ArrowDown') { hi = Math.min(hits.length - 1, hi + 1); drawHits(); e.preventDefault(); }
+    if (e.key === 'ArrowUp') { hi = Math.max(0, hi - 1); drawHits(); e.preventDefault(); }
+    if (e.key === 'Enter') { choose(hits[hi]); }
+    if (e.key === 'Escape') { hits = []; drawHits(); }
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.search')) { hits = []; drawHits(); } });
+  function drawHits() {
+    res.replaceChildren(...hits.map((r, i) => {
+      const li = document.createElement('li'); const b = document.createElement('button');
+      b.type = 'button'; b.textContent = r[3]; if (i === hi) b.className = 'on';
+      b.onclick = () => choose(r); li.appendChild(b); return li;
+    }));
+  }
+  function choose(r) { q.value = ''; hits = []; drawHits(); select(r); }
+
+  // ---------- render
+  function select(r) { cur = r; render(); }
+  function render() {
+    const r = cur, house = D.dict.house[r[1]];
+    houseSel.value = house;
+    const sm = houses.get(house);
+    schemeSel.replaceChildren(...Array.from(sm.keys()).sort((a, b) => a.localeCompare(b)).map((s) => new Option(s, s)));
+    schemeSel.value = r[2];
+    planSel.replaceChildren(...sm.get(r[2]).map((x) => new Option(x[3], x[0])));
+    planSel.value = r[0];
+
+    const set = (id, txt, v) => { const el = $(id); el.textContent = txt; el.classList.remove('pos', 'neg'); if (v !== undefined && v !== null) tone(el, v); };
+    set('t-nav', r[8] === null ? '–' : r[8].toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+    set('t-1y', fmtP(r[11][3]), r[11][3]);
+    set('t-3y', fmtP(r[11][4]), r[11][4]);
+    set('t-5y', fmtP(r[11][5]), r[11][5]);
+    set('t-rank', r[14][4] !== null ? r[14][4] + ' / ' + r[15][4] : (r[14][3] !== null ? r[14][3] + ' / ' + r[15][3] + ' (1Y)' : '–'));
+    set('t-sharpe', r[21] === null ? '–' : r[21].toFixed(2));
+    set('t-cat', D.dict.cat[r[6]]);
+    set('t-vol', fmtP(r[19], false));
+    set('t-mdd', fmtP(r[20]), r[20] < 0 ? -1 : null);
+    set('t-beat', r[22] === null ? '–' : Math.round(r[22] * 100) + '%');
+    set('t-gap', fmtP(r[23] === null ? null : r[23]));
+    set('t-plan', D.dict.plan[r[4]] + ' · ' + D.dict.option[r[5]]);
+
+    $('ret').replaceChildren(...P.map((p, i) => {
+      const tr = document.createElement('tr');
+      const cells = [PL[i], fmtP(r[11][i]), fmtP(r[12][i]), fmtP(r[13][i]), r[14][i] !== null ? r[14][i] + ' / ' + r[15][i] : '–', r[16][i] !== null ? 'Q' + r[16][i] : '–'];
+      cells.forEach((t, k) => {
+        const td = document.createElement('td');
+        if (k === 5 && t !== '–') { const s = document.createElement('span'); s.className = 'q q' + r[16][i]; s.textContent = t; td.appendChild(s); }
+        else td.textContent = t;
+        if (k === 1) { td.className = 'f'; tone(td, r[11][i]); }
+        if (k === 2 || k === 3) tone(td, k === 2 ? r[12][i] : r[13][i]);
+        tr.appendChild(td);
+      });
+      return tr;
+    }));
+    drawAll();
+  }
+
+  // ---------- charts
+  const tipFor = (el) => { let t = el.querySelector('.tip'); if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; el.appendChild(t); } return t; };
+  const place = (el, t, ev) => { const [x, y] = d3.pointer(ev, el); t.style.left = Math.max(0, Math.min(el.clientWidth - 190, x + 12)) + 'px'; t.style.top = Math.max(0, y - 40) + 'px'; };
+  const empty = (el, msg) => { const p = document.createElement('div'); p.className = 'empty'; p.textContent = msg; el.replaceChildren(p); };
+
+  function bars(el, cats, series, h) {
+    el.replaceChildren();
+    const vals = series.flatMap((s) => s.v).filter((v) => v !== null);
+    if (!vals.length) { empty(el, 'No data yet'); return; }
+    const w = Math.max(300, el.clientWidth), m = { t: 10, r: 8, b: 26, l: 44 };
+    const x0 = d3.scaleBand().domain(cats).range([m.l, w - m.r]).padding(0.25);
+    const x1 = d3.scaleBand().domain(series.map((s) => s.n)).range([0, x0.bandwidth()]).padding(0.08);
+    const y = d3.scaleLinear().domain([Math.min(0, d3.min(vals)), Math.max(0, d3.max(vals))]).nice().range([h - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(w - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('.0%'))).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x0).tickSize(0)).call((g) => g.select('.domain').remove()).call((g) => g.selectAll('text').attr('dy', '1em'));
+    svg.append('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', '#9AA5B1');
+    const t = tipFor(el);
+    cats.forEach((c, i) => series.forEach((s) => {
+      const v = s.v[i]; if (v === null) return;
+      svg.append('rect').attr('x', x0(c) + x1(s.n)).attr('width', x1.bandwidth()).attr('y', y(Math.max(0, v))).attr('height', Math.max(1, Math.abs(y(v) - y(0)))).attr('fill', s.c).attr('rx', 2)
+        .on('mousemove', (ev) => { t.textContent = c + ' · ' + s.n + ': ' + fmtP(v); t.hidden = false; place(el, t, ev); })
+        .on('mouseleave', () => { t.hidden = true; });
+    }));
+  }
+
+  function lines(el, series, h, o) {
+    el.replaceChildren();
+    const all = series.flatMap((s) => s.v.filter((v) => v !== null));
+    if (!all.length) { empty(el, 'No NAV history'); return; }
+    const w = Math.max(300, el.clientWidth), m = { t: 10, r: 14, b: 26, l: o.left };
+    const x = d3.scaleUtc().domain(d3.extent(dates)).range([m.l, w - m.r]);
+    const y = d3.scaleLinear().domain([d3.min(all), o.zeroTop ? 0 : d3.max(all)]).nice().range([h - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(w - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(w / 100))).tickFormat(d3.utcFormat('%b %y')));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(o.fy)).call((g) => g.select('.domain').remove());
+    const ln = d3.line().defined((d) => d.v !== null).x((d) => x(d.d)).y((d) => y(d.v));
+    series.forEach((s) => svg.append('path').datum(s.v.map((v, i) => ({ d: dates[i], v }))).attr('fill', 'none').attr('stroke', s.c).attr('stroke-width', s.w).attr('stroke-dasharray', s.dash || null).attr('d', ln));
+    const t = tipFor(el);
+    const guide = svg.append('line').attr('y1', m.t).attr('y2', h - m.b).attr('stroke', '#C9D0D9').attr('visibility', 'hidden');
+    const nums = dates.map(Number);
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', w - m.l - m.r).attr('height', h - m.t - m.b).attr('fill', 'transparent')
+      .on('mousemove touchmove', (ev) => {
+        const i = Math.max(0, Math.min(dates.length - 1, d3.bisectCenter(nums, +x.invert(d3.pointer(ev)[0]))));
+        guide.attr('x1', x(dates[i])).attr('x2', x(dates[i])).attr('visibility', 'visible');
+        const lines_ = [d3.utcFormat('%b %Y')(dates[i])].concat(series.filter((s) => s.v[i] !== null).map((s) => s.n + ': ' + o.ft(s.v[i])));
+        t.replaceChildren(...lines_.map((s, k) => { const d = document.createElement('div'); d.textContent = s; if (!k) d.style.fontWeight = '600'; return d; }));
+        t.hidden = false; place(el, t, ev);
+      })
+      .on('mouseleave touchend', () => { t.hidden = true; guide.attr('visibility', 'hidden'); });
+  }
+
+  function rebase(v, i0) {
+    if (!v || i0 < 0 || v[i0] === null) return null;
+    const b = v[i0];
+    return v.map((x, i) => (i < i0 || x === null ? null : (10000 * x) / b));
+  }
+
+  function drawAll() {
+    const r = cur;
+    bars($('c-trail'), ['1M', '3M', '6M', '1Y', '3Y*', '5Y*'], [{ n: 'Fund', v: r[11], c: C.navy }, { n: 'Category', v: r[12], c: C.amber }, { n: 'Index', v: r[13], c: C.grey }], 250);
+    bars($('c-cy'), CY, [{ n: 'Fund', v: r[17], c: C.navy }, { n: 'Category', v: r[18], c: C.amber }], 250);
+
+    const f = path(D.series[r[0]]);
+    const i0 = f ? f.findIndex((v) => v !== null) : -1;
+    const cat = path(D.catpath[r[7]]);
+    const g = [];
+    if (f) g.push({ n: 'Fund', v: rebase(f, i0), c: C.navy, w: 2.5 });
+    const cr = rebase(cat, i0); if (cr) g.push({ n: 'Category', v: cr, c: C.amber, w: 2 });
+    if (r[10] !== null && D.series[r[10]]) { const pr = rebase(path(D.series[r[10]]), i0); if (pr) g.push({ n: 'Index', v: pr, c: C.grey, w: 1.5, dash: '5 4' }); }
+    if (f) lines($('c-growth'), g, 320, { left: 62, fy: (v) => '₹' + d3.format(',.0f')(v), ft: (v) => '₹' + d3.format(',.0f')(v) });
+    else empty($('c-growth'), 'No NAV history');
+
+    const dd = (v) => { if (!v) return null; let pk = null; return v.map((x, i) => { if (i < i0 || x === null) return null; pk = pk === null ? x : Math.max(pk, x); return x / pk - 1; }); };
+    const ds = [];
+    if (f) ds.push({ n: 'Fund', v: dd(f), c: C.navy, w: 2 });
+    if (cat) ds.push({ n: 'Category', v: dd(cat), c: C.amber, w: 1.5 });
+    if (f) lines($('c-dd'), ds, 250, { left: 44, zeroTop: true, fy: d3.format('.0%'), ft: d3.format('.1%') });
+    else empty($('c-dd'), 'No NAV history');
+
+    // leaders
+    const k = r[11][4] !== null ? 4 : 3;
+    $('lead-title').textContent = 'Category leaders vs this fund · ' + (k === 4 ? '3-year CAGR' : '1-year return');
+    const peers = rows.filter((x) => x[7] === r[7] && x[9] === 1 && x[11][k] !== null).sort((a, b) => b[11][k] - a[11][k]).slice(0, 10);
+    const list = peers.map((x) => ({ n: x[2], v: x[11][k], me: x[0] === r[0] }));
+    if (!list.some((d) => d.me) && r[11][k] !== null) list.push({ n: '► ' + r[2], v: r[11][k], me: true });
+    const el = $('c-lead'); el.replaceChildren();
+    if (!list.length) { empty(el, 'No peers'); return; }
+    const w = Math.max(320, el.clientWidth), lab = Math.min(300, Math.max(130, w * 0.36)), bh = 26, h = list.length * bh + 26;
+    const xs = d3.scaleLinear().domain([Math.min(0, d3.min(list, (d) => d.v)), Math.max(0, d3.max(list, (d) => d.v))]).nice().range([lab, w - 60]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${h - 22})`).call(d3.axisBottom(xs).ticks(Math.max(2, Math.floor((w - lab) / 90))).tickSize(-(h - 22)).tickFormat(''));
+    svg.append('g').attr('transform', `translate(0,${h - 22})`).call(d3.axisBottom(xs).ticks(Math.max(2, Math.floor((w - lab) / 90))).tickFormat(d3.format('.0%')));
+    const max = Math.floor((lab - 12) / 7.2);
+    list.forEach((d, i) => {
+      const yy = i * bh;
+      svg.append('text').attr('x', lab - 8).attr('y', yy + bh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').attr('font-size', 12).attr('fill', d.me ? C.navy : '#4B5563').attr('font-weight', d.me ? 700 : 400)
+        .text(d.n.length > max ? d.n.slice(0, max - 1) + '…' : d.n);
+      svg.append('rect').attr('x', xs(Math.min(0, d.v))).attr('y', yy + 5).attr('height', bh - 10).attr('width', Math.max(1, Math.abs(xs(d.v) - xs(0)))).attr('fill', d.me ? C.amber : C.navy).attr('rx', 2);
+      svg.append('text').attr('x', xs(Math.max(0, d.v)) + 6).attr('y', yy + bh / 2).attr('dy', '0.35em').attr('font-size', 11).attr('fill', '#4B5563').text(fmtP(d.v));
+    });
+  }
+
+  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(drawAll, 150); });
+  render();
+
+  // ---------- self-update: newer data from the published site, cached in this browser
+  function valid(x) { return x && typeof x.asof === 'string' && Array.isArray(x.rows) && x.rows.length > 1000 && Array.isArray(x.months) && x.dict && x.series; }
+  function swap(data, how) {
+    const keep = cur ? cur[0] : 118955;
+    index(data); fillHouses();
+    cur = byCode.get(keep) || byCode.get(118955) || rows[0];
+    render();
+    status('ok', 'NAV data: ' + fmtDay(D.asof) + (how ? ' · ' + how : ''));
+  }
+  const IDB = {
+    open() { return new Promise((res, rej) => { try { const r = indexedDB.open('mf-analyzer', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); },
+    async get(k) { const db = await this.open(); return new Promise((res) => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }); },
+    async set(k, v) { const db = await this.open(); return new Promise((res) => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = () => res(true); tx.onerror = () => res(false); }); }
+  };
+  async function update() {
+    try { const c = await IDB.get('data'); if (valid(c) && c.asof > D.asof) swap(c, 'saved update'); } catch (e) {}
+    let man;
+    try {
+      const r = await fetch(REMOTE + 'data/manifest.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error(r.status);
+      man = await r.json();
+    } catch (e) { status('off', 'NAV data: ' + fmtDay(D.asof) + ' · offline, showing saved data'); return; }
+    if (!man.asof || man.asof <= D.asof) { status('ok', 'NAV data: ' + fmtDay(D.asof) + ' · up to date'); return; }
+    status('busy', 'NAV data: ' + fmtDay(D.asof) + ' · downloading data for ' + fmtDay(man.asof) + '…');
+    try {
+      const r = await fetch(REMOTE + man.data + '?v=' + encodeURIComponent(man.asof), { cache: 'no-store' });
+      const data = await r.json();
+      if (!valid(data)) throw new Error('bad data');
+      swap(data, 'updated just now');
+      try { await IDB.set('data', data); } catch (e) {}
+    } catch (e) { status('off', 'NAV data: ' + fmtDay(D.asof) + ' · update failed, showing saved data'); }
+  }
+  update();
+
+  // ---------- Excel download (latest workbook from the published site)
+  const note = $('note');
+  $('dl').addEventListener('click', async () => {
+    const btn = $('dl'); btn.disabled = true; const label = btn.textContent; btn.textContent = 'Preparing…'; note.hidden = true;
+    try {
+      const m = await (await fetch(REMOTE + 'data/manifest.json?t=' + Date.now(), { cache: 'no-store' })).json();
+      const r = await fetch(REMOTE + m.excel + '?v=' + encodeURIComponent(m.asof), { cache: 'no-store' });
+      if (!r.ok) throw new Error(r.status);
+      const blob = await r.blob();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'India MF Analyzer - Simple (' + m.asof + ').xlsx';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    } catch (e) {
+      note.textContent = 'The Excel file is downloaded from ' + REMOTE + ' and needs an internet connection. Please connect and try again.';
+      note.hidden = false;
+    } finally { btn.disabled = false; btn.textContent = label; }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+"""Nightly pipeline for the Mutual Fund Analyzer.
+
+1. Makes sure the NAV history holds every AMFI daily file the analysis needs
+   (fetched from AMFI, or from the public captn3m0/historical-mf-data archive as a fallback).
+2. Rebuilds the fund universe from the latest files and computes returns, peer ranks,
+   risk and rolling statistics.
+3. Writes the site: data/latest.json, data/manifest.json, the standalone HTML and the Excel workbook.
+
+Run:  python pipeline/mfpipe.py --history history --out site
+"""
+import argparse, collections, datetime as dt, gzip, io, json, math, os, re, sys, time, urllib.request, urllib.error
+import numpy as np, pandas as pd
+
+AMFI_URL = "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt={d:%d-%b-%Y}"
+ARCHIVE_URL = "https://raw.githubusercontent.com/captn3m0/historical-mf-data/main/data/{d:%Y/%m/%d}.csv"
+FULL_DAY_ROWS = 3000          # a market-day file has ~9,000 rows; weekend files only a few hundred
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# ---------------------------------------------------------------- history store
+class History:
+    def __init__(self, root):
+        self.root = root
+        self.empty_file = os.path.join(root, "no_data_dates.txt")
+        self.empty = set(open(self.empty_file).read().split()) if os.path.exists(self.empty_file) else set()
+        self.fetched = 0
+
+    def path(self, d): return os.path.join(self.root, f"{d:%Y}", f"{d:%m}", f"{d:%d}.csv.gz")
+    def has(self, d): return os.path.exists(self.path(d))
+    def read(self, d):
+        with gzip.open(self.path(d), "rt", encoding="utf-8", errors="replace") as f: return f.read()
+    def dates(self):
+        out = []
+        for y in sorted(os.listdir(self.root)):
+            if not y.isdigit(): continue
+            for m in sorted(os.listdir(os.path.join(self.root, y))):
+                for f in sorted(os.listdir(os.path.join(self.root, y, m))):
+                    if f.endswith(".csv.gz"): out.append(dt.date(int(y), int(m), int(f[:2])))
+        return out
+
+    def _get(self, url):
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (mf-analyzer-data)"})
+        last = None
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(req, timeout=45) as r:
+                    return r.read().decode("utf-8", errors="replace")
+            except urllib.error.HTTPError as e:
+                last = e
+                if e.code < 500: break          # 404 etc: the file is simply not there
+            except Exception as e:
+                last = e
+                if "Tunnel" in str(e) or "403" in str(e): break
+            time.sleep(3 * (attempt + 1))
+        print(f"  ! {url}: {last}"); return None
+
+    def fetch(self, d, refresh=False):
+        """Download one day's AMFI file. Returns True if a file is stored for d."""
+        if self.has(d) and not refresh: return True
+        if d.isoformat() in self.empty and not refresh: return False
+        txt = None
+        for url in (AMFI_URL.format(d=d), ARCHIVE_URL.format(d=d)):
+            t = self._get(url)
+            if t and t.lstrip().startswith("Scheme Code"):
+                txt = t; break
+        self.fetched += 1
+        if txt is None:
+            if d < dt.date.today() - dt.timedelta(days=7):   # only remember gaps once they are old enough to be final
+                self.empty.add(d.isoformat())
+            return False
+        os.makedirs(os.path.dirname(self.path(d)), exist_ok=True)
+        with gzip.open(self.path(d), "wt", encoding="utf-8") as f: f.write(txt)
+        return True
+
+    def save_empty(self):
+        with open(self.empty_file, "w") as f: f.write("\n".join(sorted(self.empty)) + "\n")
+
+    def ensure_near(self, target, lookback=6):
+        """Make sure some weekday file in [target-lookback, target] exists."""
+        days = [target - dt.timedelta(days=k) for k in range(lookback + 1)]
+        days = [d for d in days if d.weekday() < 5]
+        if any(self.has(d) for d in days): return
+        for d in days:
+            if self.fetch(d): return
+
+
+def parse_file(txt):
+    """Rows from one AMFI NAV-history file. Column positions are read from the header,
+    because AMFI has used three layouts over the years."""
+    lines = txt.splitlines()
+    if not lines: return []
+    hdr = [h.strip().lower() for h in lines[0].split(";")]
+    def col(*names, default=None):
+        for n in names:
+            for i, h in enumerate(hdr):
+                if h.startswith(n): return i
+        return default
+    iname, iplan, iopt = col("scheme name", "nav name", default=1), col("plan"), col("option")
+    ii1, ii2 = col("isin div payout", default=2), col("isin div reinvest", default=3)
+    inav, idate = col("net asset value", default=4), col("date", default=len(hdr) - 1)
+    struct = cat = mf = None
+    out = []
+    for line in lines[1:]:
+        line = line.rstrip("\r\n")
+        if not line.strip(): continue
+        if ";" not in line:
+            m = re.match(r"\s*(Open Ended|Close Ended|Interval Fund) Schemes\s*\(\s*(.*?)\s*\)\s*$", line)
+            if m: struct, cat = m.group(1), m.group(2)
+            else: mf = line.strip()
+            continue
+        p = [x.strip() for x in line.split(";")]
+        if not p[0].isdigit() or len(p) <= inav: continue
+        try: navf = float(p[inav])
+        except ValueError: continue
+        if navf <= 0: continue
+        g = lambda i: p[i] if i is not None and i < len(p) else ""
+        name, plan, opt = g(iname), g(iplan), g(iopt)
+        if plan and not re.search(r"\b(DIRECT|REGULAR)\b", name.upper()):
+            # newer AMFI files carry the scheme name alone, with plan and option in their own columns
+            name = " - ".join(x for x in (name, plan, opt) if x)
+        out.append(dict(code=int(p[0]), name=name, plan=g(iplan), option=g(iopt), isin1=g(ii1), isin2=g(ii2), nav=navf,
+                        date=g(idate), structure=struct, category=cat, mf=mf))
+    return out
+
+# ---------------------------------------------------------------- classification
+def clean_cat(c): return c.replace("’", "'").replace("  ", " ").strip()
+def asset_class(c):
+    if c.startswith(("Equity Scheme", "Equity Schemes")) or c == "ELSS": return "Equity"
+    if c.startswith(("Debt Scheme", "Income/Debt")) or c == "Income": return "Debt"
+    if c.startswith(("Hybrid Scheme", "Hybrid Schemes")): return "Hybrid"
+    if "Index Fund" in c: return "Index Fund"
+    if "ETF" in c: return "ETF"
+    if "FoF Overseas" in c or "Overseas Fund of Funds" in c: return "Fund of Funds - Overseas"
+    if "FoF Domestic" in c or "Fund of Funds Scheme (Domestic)" in c: return "Fund of Funds - Domestic"
+    if c.startswith("Life Cycle"): return "Life Cycle Fund"
+    if "Solution Oriented" in c or "Children" in c: return "Solution Oriented (legacy)"
+    return "Other"
+def sub_cat(c):
+    c = clean_cat(c); s = c.split(" - ", 1)[1].strip() if " - " in c else c
+    s = {"Children's Fund": "Children's Fund", "Childrens' Fund": "Children's Fund", "Fund of Funds Scheme (Domestic)": "FoF Domestic",
+         "Fund of Funds investing overseas": "FoF Overseas", "Income": "Income (close-ended)", "ELSS": "ELSS (close-ended)"}.get(s, s)
+    return s.replace("ELSS- Tax Saver Fund", "ELSS - Tax Saver Fund")
+
+FREQ = r"(DAILY|WEEKLY|FORTNIGHTLY|MONTHLY|QUARTERLY|HALF[\s-]?YEARLY|SEMI[\s-]?ANNUAL|ANNUAL|YEARLY|PERIODIC|REGULAR)"
+CUT = re.compile(r"""(\s*[-–(,:]?\s*(
+   DIRECT\b|\bDIR\b|REGULAR\s+PLAN|\bREGULAR\b(?!\s+SAVINGS|\s+INCOME)|\bREG\b|RETAIL\b|INSTITUTIONAL\b|\bINST\b|EXISTING\s+PLAN|
+   \bPLAN\s*[-–]?\s*(A|B)\b(?=\s*[-–]?\s*(GROWTH|IDCW|DIV|BONUS|$))|
+   IDCW\b|DIVIDEND(?!\s+YIELD)|\bDIV\b|INCOME\s+DISTRIBUTION|BONUS\b|PAYOUT|REINVEST|
+   GROWTH(?!\s+(OPPORTUNIT|SECTOR|FUND|ADVANTAGE|LEADER|PLUS|&|ENGINE))|CUMULATIVE|
+   """ + FREQ + r"""\s+(IDCW|DIVIDEND|OPTION|PLAN|BONUS)|
+   \bOPTION\b|\bOPT\b|UNCLAIMED|\bREDEMPTION\s+(UP\s*TO|GREATER|ABOVE|BELOW|BEYOND)|DISCONTINUED\s+PF|\bP\s?F\s+(OPT|PLAN)|\d+%\s*IDCW|\bDCW\b|\bIDWC\b
+ ).*$)""", re.X | re.I)
+def base_name(n):
+    u = re.sub(r"\s+", " ", n.replace("–", "-")).strip()
+    b = CUT.sub("", u)
+    b = re.sub(r"[\s\-–(,:]+$", "", b).strip()
+    b = re.sub(r"\s+" + FREQ + r"$", "", b, flags=re.I).strip(" -")
+    b = re.sub(r"\s*\bPLAN$", "", b, flags=re.I).strip(" -") or u
+    if b.count("(") > b.count(")"): b += ")"
+    return b
+def gkey(s):
+    s = s.upper().replace("&", "AND"); s = re.sub(r"\bFUND\b|\bSCHEME\b|\bTHE\b", "", s)
+    return re.sub(r"[^A-Z0-9]", "", s)
+def norm_opt(o, name):
+    t = (o + " " + name).upper()
+    if "UNCLAIM" in t or re.search(r"REDEMPTION (UP ?TO|GREATER|ABOVE|BELOW|BEYOND)", t): return "Unclaimed amounts plan"
+    if re.search(r"DISCONTINUED|DEFINED MATURITY|AUTO REDEMPTION|AUTOMATIC|DONATION", t): return "Special / legacy option"
+    o = re.sub(r"\b(DCW|IDWC)\b", "IDCW", o, flags=re.I)
+    if re.fullmatch(r"(?i)\s*(payout|reinvest\w*|payout(/| and )reinvest\w*|reinvest\w*/payout)\s*", o): o = "IDCW " + o
+    if "BONUS" in t: return "Bonus"
+    if re.search(r"IDCW|DIVIDEND(?! YIELD)|INCOME DISTRIBUTION", o.upper()) or (not o and re.search(r"IDCW|DIVIDEND(?! YIELD)", name.upper())):
+        if re.search(r"REINV", t): return "IDCW Reinvestment"
+        if re.search(r"TRANSFER|SWEEP", t): return "IDCW Transfer"
+        if re.search(r"PAYOUT|PAYMENT", t): return "IDCW Payout"
+        return "IDCW (Payout/Reinvest)"
+    if re.search(r"GROWTH|CUMULATIVE", o.upper()): return "Growth"
+    if not o and re.search(r"ETF|EXCHANGE TRADED|BEES", name.upper()): return "ETF units"
+    if not o and re.search(r"GROWTH|CUMULATIVE", name.upper()): return "Growth"
+    return o.title() if o else "Not specified"
+def norm_plan(p, name):
+    if p: return p.replace(" Plan", "")
+    u = name.upper()
+    if re.search(r"\bDIRECT\b", u): return "Direct"
+    if re.search(r"\bREGULAR\b", u): return "Regular"
+    return "Single plan (ETF / legacy)"
+HMAP = {"ELSS": "ELSS - Tax Saver Fund", "ELSS (close-ended)": "ELSS - Tax Saver Fund (close-ended)", "Sectoral/ Thematic": "Sectoral/Thematic (combined, pre-2026 label)",
+        "Ultra Short Duration Fund": "Ultra Short Term Fund", "Low Duration Fund": "Ultra Short to Short Term Fund", "Short Duration Fund": "Short Term Fund",
+        "Medium Duration Fund": "Medium Term Fund", "Medium to Long Duration Fund": "Medium to Long Term Fund", "Long Duration Fund": "Long Term Fund",
+        "Dynamic Bond": "Dynamic Term Fund", "Floater Fund": "Floating Interest Rates Fund", "Banking and PSU Fund": "Banking and PSU Debt Fund",
+        "Gilt Fund with 10 year constant duration": "10-year Constant Maturity Gilt Fund",
+        "Dynamic Asset Allocation or Balanced Advantage": "Balanced Advantage Fund/ Dynamic Asset Allocation", "Equity Savings": "Equity Savings Fund",
+        "Multi Asset Allocation": "Multi Asset Allocation Fund"}
+DEBTRX = re.compile(r"G-?SEC|GILT|SDL|BOND|CRISIL[- ]IBX|T-?BILL|LIQUID|TREASURY|PSU DEBT|CORPORATE|MONEY MARKET|1D RATE|OVERNIGHT|TARGET MATURITY|\bAAA\b", re.I)
+def harm(sub, ac, n):
+    if ac in ("Index Fund", "ETF"):
+        known = {"Equity Funds": "Equity", "Debt Funds": "Debt", "Hybrid Fund": "Hybrid", "Gold ETF": "Gold", "Silver ETF": "Silver", "Equity ETF": "Equity",
+                 "Debt ETF": "Debt", "Hybrid ETF": "Hybrid", "ETFs investing overseas": "Overseas", "Other ETF": "Other"}
+        if sub in known: m = known[sub]
+        else:
+            u = n.upper()
+            if "GOLD" in u: m = "Gold"
+            elif "SILVER" in u: m = "Silver"
+            elif re.search(r"NASDAQ|S&P 500|HANG SENG|NYSE|FANG|MSCI|GLOBAL|US |JAPAN|TAIWAN|CHINA", u): m = "Overseas"
+            elif DEBTRX.search(u): m = "Debt"
+            elif re.search(r"\d+:\d+|EQUITY.*G-?SEC|PLUS .* G-?SEC", u): m = "Hybrid"
+            else: m = "Equity"
+        return f"{'Index Fund' if ac == 'Index Fund' else 'ETF'} - {m}"
+    return HMAP.get(sub, sub)
+
+PROXY_BASE = {"Large Cap Fund": 120716, "Large & Mid Cap Fund": 149343, "Mid Cap Fund": 147622, "Small Cap Fund": 147623}
+for _h in ["Flexi Cap Fund", "Multi Cap Fund", "Focused Fund", "Value Fund", "Contra Fund", "Dividend Yield Fund", "ELSS - Tax Saver Fund",
+           "ELSS - Tax Saver Fund (close-ended)", "Sectoral/Thematic (combined, pre-2026 label)", "Thematic Fund", "Sectoral Fund"]:
+    PROXY_BASE[_h] = 147625
+
+# ---------------------------------------------------------------- main build
+def latest_full_date(hist, today):
+    """Fetch the last ten days and return the latest date with a full market-day file."""
+    for k in range(10, -1, -1):
+        d = today - dt.timedelta(days=k)
+        if d.weekday() < 5: hist.fetch(d, refresh=(k <= 3))
+    for k in range(0, 15):
+        d = today - dt.timedelta(days=k)
+        if hist.has(d) and len(parse_file(hist.read(d))) >= FULL_DAY_ROWS: return d
+    raise SystemExit("No full AMFI file in the last 15 days")
+
+def needed_dates(T):
+    T = pd.Timestamp(T)
+    anchors = {"1M": T - pd.DateOffset(months=1), "3M": T - pd.DateOffset(months=3), "6M": T - pd.DateOffset(months=6),
+               "1Y": T - pd.DateOffset(years=1), "3Y": T - pd.DateOffset(years=3), "5Y": T - pd.DateOffset(years=5)}
+    years = [T.year - 5 + i for i in range(5)]           # year-ends: Y-5 .. Y-1
+    yends = {y: pd.Timestamp(f"{y}-12-31") for y in years}
+    fridays = pd.date_range(anchors["5Y"] - pd.Timedelta(days=14), T, freq="W-FRI")
+    return anchors, yends, fridays
+
+def build(history_dir, out_dir, today=None):
+    today = today or (dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) + dt.timedelta(hours=5, minutes=30)).date()
+    hist = History(history_dir)
+    T = latest_full_date(hist, today)
+    print("Latest full AMFI date:", T)
+    anchors, yends, fridays = needed_dates(T)
+    for d in list(fridays) + list(anchors.values()) + list(yends.values()):
+        hist.ensure_near(d.date())
+    for k in range(14):
+        d = T - dt.timedelta(days=k)
+        if d.weekday() < 5 and not hist.has(d): hist.fetch(d)
+    hist.save_empty()
+    print("Files fetched this run:", hist.fetched)
+
+    # ---- load history window
+    start = (anchors["5Y"] - pd.Timedelta(days=21)).date()
+    rows, latest = [], {}
+    for d in hist.dates():
+        if d < start or d > T: continue
+        recs = parse_file(hist.read(d))
+        for r in recs: rows.append((d, r["code"], r["nav"]))
+        if d > T - dt.timedelta(days=14):
+            for r in recs: latest[r["code"]] = r            # later files overwrite
+    df = pd.DataFrame(rows, columns=["date", "code", "nav"]).drop_duplicates(["date", "code"], keep="last")
+    df["date"] = pd.to_datetime(df["date"])
+    universe = [r for r in latest.values() if r["structure"] and r["category"]]
+    codes = {r["code"] for r in universe}
+    df = df[df.code.isin(codes)]
+    W = df.pivot(index="date", columns="code", values="nav").sort_index()
+    Tts = pd.Timestamp(T)
+
+    # ---- plans and schemes
+    R = []
+    for r in universe:
+        cat = clean_cat(r["category"])
+        x = dict(r)
+        x.update(category_raw=cat, asset_class=asset_class(cat), sub_category=sub_cat(r["category"]),
+                 plan_n=norm_plan(r["plan"], r["name"]), option_n=norm_opt(r["option"], r["name"]), base=base_name(r["name"]))
+        x["k"] = (r["mf"], r["structure"], gkey(x["base"]))
+        R.append(x)
+    groups = collections.OrderedDict()
+    for x in sorted(R, key=lambda x: (x["mf"].upper(), x["k"])): groups.setdefault(x["k"], []).append(x)
+    order = {"Equity": 1, "Debt": 2, "Hybrid": 3, "Index Fund": 4, "ETF": 5, "Fund of Funds - Domestic": 6, "Fund of Funds - Overseas": 7,
+             "Life Cycle Fund": 8, "Solution Oriented (legacy)": 9, "Other": 10}
+    sorder = {"Open Ended": 0, "Interval Fund": 1, "Close Ended": 2}
+    schemes = []
+    for k, v in groups.items():
+        name = collections.Counter(x["base"] for x in v).most_common(1)[0][0]
+        for pref in [("Direct", "Growth"), ("Regular", "Growth")]:
+            m = [x for x in v if (x["plan_n"], x["option_n"]) == pref]
+            if m: name = m[0]["base"]; break
+        cat = collections.Counter(x["category_raw"] for x in v).most_common(1)[0][0]
+        x0 = [x for x in v if x["category_raw"] == cat][0]
+        ac = x0["asset_class"]
+        schemes.append(dict(mf=v[0]["mf"], name=name, structure=v[0]["structure"], asset_class=ac, sub=x0["sub_category"],
+                            hsub=harm(x0["sub_category"], ac, name), members=v))
+    schemes.sort(key=lambda s: (s["mf"].upper(), sorder.get(s["structure"], 3), order[s["asset_class"]], s["sub"], s["name"].upper()))
+    meta = []
+    for i, s in enumerate(schemes, 1):
+        sid = f"S{i:04d}"
+        for x in s["members"]:
+            pk = "ETF" if s["asset_class"] == "ETF" else x["plan_n"]
+            meta.append(dict(code=x["code"], sid=sid, fund_house=x["mf"], scheme=s["name"], plan_name=x["name"], plan=x["plan_n"], option=x["option_n"],
+                             structure=s["structure"], asset_class=s["asset_class"], hsub=s["hsub"], isin=x["isin1"],
+                             group=f"{s['asset_class']} | {s['hsub']} | {pk}", is_growth=x["option_n"] in ("Growth", "ETF units"),
+                             segregated="SEGREGATED" in x["name"].upper()))
+    M = pd.DataFrame(meta).set_index("code")
+    W = W.reindex(columns=M.index)
+
+    # ---- clean splits and bad prints
+    def clean(s):
+        s = s.dropna()
+        if len(s) < 3: return s
+        v = s.values.copy(); idx = s.index; i = 1
+        while i < len(v):
+            r = v[i] / v[i - 1]
+            if r < 0.4 or r > 2.5:
+                nxt = v[i + 1] / v[i - 1] if i + 1 < len(v) else r
+                if (nxt < 0.4 or nxt > 2.5) and abs(math.log(nxt / r)) < 0.3: v[:i] = v[:i] * r
+                else:
+                    keep = np.ones(len(v), bool); keep[i] = False; v = v[keep]; idx = idx[keep]; continue
+            i += 1
+        return pd.Series(v, index=idx, name=s.name)
+    Wc = pd.concat([clean(W[c]) for c in W.columns], axis=1, sort=True).sort_index().reindex(columns=M.index)
+    def asof(anchor, lookback=7):
+        sub = Wc[(Wc.index <= anchor) & (Wc.index > anchor - pd.Timedelta(days=lookback))]
+        return sub.ffill().iloc[-1] if len(sub) else pd.Series(np.nan, index=Wc.columns)
+    first_obs = Wc.apply(lambda s: s.first_valid_index())
+    last_obs = Wc.apply(lambda s: s.last_valid_index())
+    navT = asof(Tts)
+    yrs = {"1M": 1 / 12, "3M": .25, "6M": .5, "1Y": 1, "3Y": 3, "5Y": 5}
+    for k, a in anchors.items():
+        r = (navT / asof(a)).where(first_obs <= a)
+        M[k] = (r ** (1 / yrs[k]) - 1) if yrs[k] > 1 else (r - 1)
+    START = pd.Timestamp(fridays[0])
+    young = first_obs > START + pd.Timedelta(days=10)
+    fnav = Wc.apply(lambda s: s.dropna().iloc[0] if s.notna().any() else np.nan)
+    age = (Tts - first_obs).dt.days / 365.25
+    sl = navT / fnav
+    M["SL"] = np.where(young, np.where(age >= 1, sl ** (1 / age) - 1, sl - 1), np.nan)
+    M["launch"] = np.where(young, first_obs.dt.strftime("%Y-%m-%d"), None)
+    years = sorted(yends)
+    cy_cols, cy_labels = [], []
+    yev = {y: asof(d) for y, d in yends.items()}
+    for i, y in enumerate(years[1:], 1):
+        col = f"CY{i}"; cy_cols.append(col); cy_labels.append(str(y))
+        M[col] = (yev[y] / yev[y - 1] - 1).where(first_obs <= yends[y - 1])
+    M["YTD"] = (navT / yev[years[-1]] - 1).where(first_obs <= yends[years[-1]])
+    cy_cols.append("YTD"); cy_labels.append(f"{Tts.year} YTD")
+
+    # weekly grid
+    Wk = pd.DataFrame({d: asof(d) for d in fridays}).T.reindex(columns=M.index)
+    lo = last_obs.reindex(Wk.columns).values
+    Wk = Wk.ffill(limit=2).where(Wk.index.values[:, None] <= lo[None, :])
+    wr = Wk.pct_change(fill_method=None)
+    w3 = wr[wr.index > Tts - pd.Timedelta(days=3 * 365 + 3)]
+    nobs = w3.notna().sum()
+    M["vol"] = w3.std() * math.sqrt(52)
+    downdev = np.sqrt((w3.clip(upper=0) ** 2).sum() / nobs) * math.sqrt(52)
+    risk_ret = pd.Series(np.where(nobs >= 150, M["3Y"], ((1 + w3).prod()) ** (52 / nobs.replace(0, np.nan)) - 1), index=M.index)
+    M.loc[nobs < 52, "vol"] = np.nan
+    M["mdd"] = (Wk / Wk.cummax() - 1).min().where(Wk.notna().sum() >= 26)
+    M["nav_T"] = navT
+    M["stale"] = M["nav_T"].isna()
+    on = M[(M.hsub == "Overnight Fund") & (M.plan == "Direct") & M.is_growth]
+    rf3 = float(on["3Y"].median()) if on["3Y"].notna().any() else 0.06
+    M["sharpe"] = (risk_ret - rf3) / M["vol"]
+    M.loc[(M["vol"] < 0.005) | (nobs < 52), "sharpe"] = np.nan
+
+    # peer statistics
+    peer = M[M.is_growth & ~M.stale & ~M.segregated]
+    P = ["1M", "3M", "6M", "1Y", "3Y", "5Y", "SL"] + cy_cols + ["vol", "mdd", "sharpe"]
+    for p in P:
+        for suf in ("_cat_med", "_rank", "_n", "_q"): M[p + suf] = np.nan
+    for g, dg in peer.groupby("group"):
+        gi = M.index[M.group == g]
+        for p in P:
+            v = dg[p].dropna()
+            if not len(v): continue
+            rk = v.rank(ascending=(p == "vol"), method="min"); n = len(v)
+            M.loc[gi, p + "_cat_med"] = v.median(); M.loc[gi, p + "_n"] = n
+            M.loc[rk.index, p + "_rank"] = rk
+            if n >= 4: M.loc[rk.index, p + "_q"] = np.ceil(4 * rk / n)
+    RR = (Wk / Wk.shift(52) - 1); RR = RR[RR.index >= Wk.index[min(52, len(Wk) - 1)]]
+    M["roll_beat"] = np.nan
+    cat_path = {}
+    for g, dg in peer.groupby("group"):
+        cols = list(dg.index)
+        med = RR[cols].median(axis=1, skipna=True); med[RR[cols].notna().sum(axis=1) < 3] = np.nan
+        mr = wr[cols].median(axis=1, skipna=True); mr[wr[cols].notna().sum(axis=1) < 3] = np.nan
+        cat_path[g] = (1 + mr.fillna(0)).cumprod()
+        for c in M.index[M.group == g]:
+            r = RR[c].dropna()
+            if len(r) < 26: continue
+            m = med.reindex(r.index); ok = m.notna()
+            if ok.sum() >= 26: M.at[c, "roll_beat"] = float((r[ok] >= m[ok]).mean())
+    gap = {}
+    for sid, d in M[M.is_growth].groupby("sid"):
+        dd = d[d.plan == "Direct"]; rr = d[d.plan == "Regular"]
+        if len(dd) and len(rr): gap[sid] = dd["3Y"].iloc[0] - rr["3Y"].iloc[0]
+    M["gap3Y"] = M["sid"].map(gap)
+    M["proxy_code"] = [PROXY_BASE.get(h) if ac == "Equity" and PROXY_BASE.get(h) in M.index else np.nan for h, ac in zip(M.hsub, M.asset_class)]
+    for p in ["1M", "3M", "6M", "1Y", "3Y", "5Y"]:
+        M[p + "_proxy"] = M.proxy_code.map(lambda c: M.at[int(c), p] if pd.notna(c) else np.nan)
+    M["proxy_name"] = M.proxy_code.map(lambda c: M.at[int(c), "plan_name"] if pd.notna(c) else None)
+    me = Wk.groupby([Wk.index.year, Wk.index.month]).tail(1).ffill(limit=2)
+    cme = pd.DataFrame(cat_path).reindex(me.index)
+
+    ctx = dict(M=M, me=me, cme=cme, T=Tts, cy_cols=cy_cols, cy_labels=cy_labels, rf3=rf3)
+    write_outputs(ctx, out_dir)
+    return ctx
+
+# ---------------------------------------------------------------- outputs
+def r4(x):
+    try:
+        x = float(x)
+    except (TypeError, ValueError): return None
+    return None if math.isnan(x) or math.isinf(x) else round(x, 4)
+def ii(x):
+    try: return None if pd.isna(x) else int(x)
+    except (TypeError, ValueError): return None
+
+def app_data(ctx):
+    M, me, cme, T = ctx["M"], ctx["me"], ctx["cme"], ctx["T"]
+    M = M.copy(); M["code"] = M.index
+    M = M.sort_values(["fund_house", "scheme", "plan", "option"])
+    dicts = {k: sorted(M[k].dropna().unique().tolist()) for k in ["fund_house", "hsub", "group", "plan", "option"]}
+    idx = {k: {v: i for i, v in enumerate(vs)} for k, vs in dicts.items()}
+    P = ["1M", "3M", "6M", "1Y", "3Y", "5Y"]
+    rows = []
+    for _, r in M.iterrows():
+        rows.append([int(r.code), idx["fund_house"][r.fund_house], r.scheme, r.plan_name, idx["plan"][r.plan], idx["option"][r.option],
+                     idx["hsub"][r.hsub], idx["group"][r.group], r4(r.nav_T), 1 if (r.is_growth and not r.stale and not r.segregated) else 0,
+                     ii(r.proxy_code),
+                     [r4(r[p]) for p in P], [r4(r[p + "_cat_med"]) for p in P], [r4(r[p + "_proxy"]) for p in P],
+                     [ii(r[p + "_rank"]) for p in P], [ii(r[p + "_n"]) for p in P], [ii(r[p + "_q"]) for p in P],
+                     [r4(r[c]) for c in ctx["cy_cols"]], [r4(r[c + "_cat_med"]) for c in ctx["cy_cols"]],
+                     r4(r.vol), r4(r.mdd), (None if pd.isna(r.sharpe) else round(float(r.sharpe), 2)), r4(r.roll_beat), r4(r.gap3Y)])
+    def path(s):
+        s = s.values.astype(float); ok = ~np.isnan(s)
+        if not ok.any(): return None
+        i0 = int(np.argmax(ok)); b = s[i0]
+        return [i0] + [None if np.isnan(v) else int(round(v / b * 10000)) for v in s[i0:]]
+    series = {int(c): path(me[c]) for c in M.code if c in me.columns}
+    cat = [path(cme[g]) if g in cme.columns else None for g in dicts["group"]]
+    return dict(asof=f"{T:%Y-%m-%d}", generated=dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                months=[f"{d:%Y-%m-%d}" for d in me.index], cy=ctx["cy_labels"],
+                dict={"house": dicts["fund_house"], "cat": dicts["hsub"], "group": dicts["group"], "plan": dicts["plan"], "option": dicts["option"]},
+                rows=rows, series=series, catpath=cat)
+
+EXCEL_NAME = "India-MF-Analyzer-Simple.xlsx"
+
+def write_outputs(ctx, out_dir):
+    os.makedirs(os.path.join(out_dir, "data"), exist_ok=True)
+    data = app_data(ctx)
+    js = json.dumps(data, separators=(",", ":"))
+    with open(os.path.join(out_dir, "data", "latest.json"), "w") as f: f.write(js)
+    sys.path.insert(0, HERE)
+    from excel_simple import build_excel
+    xlsx = os.path.join(out_dir, EXCEL_NAME)
+    build_excel(ctx, xlsx)
+    manifest = dict(asof=data["asof"], generated=data["generated"], plans=len(data["rows"]),
+                    data="data/latest.json", excel=EXCEL_NAME, html="Mutual-Fund-Analyzer.html")
+    with open(os.path.join(out_dir, "data", "manifest.json"), "w") as f: json.dump(manifest, f, indent=1)
+    tpl = open(os.path.join(HERE, "app_template.html"), encoding="utf-8").read()
+    d3 = open(os.path.join(HERE, "d3.v7.min.js"), encoding="utf-8").read()
+    html = tpl.replace("/*__D3__*/", d3).replace("/*__DATA__*/null", js)
+    for name in ("index.html", "Mutual-Fund-Analyzer.html"):
+        with open(os.path.join(out_dir, name), "w", encoding="utf-8") as f: f.write(html)
+    print(f"Wrote site for {data['asof']}: {len(data['rows'])} plans")
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--history", default="history"); ap.add_argument("--out", default="site")
+    ap.add_argument("--today", help="YYYY-MM-DD (testing)")
+    a = ap.parse_args()
+    build(a.history, a.out, dt.date.fromisoformat(a.today) if a.today else None)
