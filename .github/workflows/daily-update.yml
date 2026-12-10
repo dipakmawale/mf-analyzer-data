@@ -2,8 +2,8 @@ name: Daily update
 
 on:
   schedule:
-    - cron: "41 17 * * *"   # 23:30 India time, after AMFI publishes the day's NAVs
-    - cron: "11 2 * * *"    # 08:30 India time, catches NAVs AMFI published late
+    - cron: "0 18 * * *"   # 23:30 India time, after AMFI publishes the day's NAVs
+    - cron: "0 3 * * *"    # 08:30 India time, catches NAVs AMFI published late
   workflow_dispatch:         # "Run workflow" button on the Actions tab
 
 permissions:
