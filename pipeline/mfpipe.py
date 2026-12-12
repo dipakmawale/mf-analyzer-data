@@ -72,8 +72,13 @@ class History:
             if d < dt.date.today() - dt.timedelta(days=7):   # only remember gaps once they are old enough to be final
                 self.empty.add(d.isoformat())
             return False
+        if self.has(d) and self.read(d) == txt:
+            return True                         # unchanged: leave the stored file alone
         os.makedirs(os.path.dirname(self.path(d)), exist_ok=True)
-        with gzip.open(self.path(d), "wt", encoding="utf-8") as f: f.write(txt)
+        # mtime=0 keeps the compressed bytes identical for identical content,
+        # so re-downloading an unchanged day never shows up as a new commit
+        with open(self.path(d), "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as gz:
+            gz.write(txt.encode("utf-8"))
         return True
 
     def save_empty(self):
