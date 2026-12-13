@@ -598,12 +598,12 @@
 
   // ---------------------------------------------------------------- wiring
   const msg = (text, kind) => { const m = $('casmsg'); m.textContent = text; m.className = 'note' + (kind ? ' ' + kind : ''); m.hidden = !text; };
-  async function run() {
-    const f = $('casfile').files[0], pw = $('caspw').value;
-    if (!f) { msg('Choose your CAMS statement (PDF) first.'); return; }
-    const btn = $('casgo'); btn.disabled = true; msg('Reading your statement on this device…', 'busy');
+  async function run(sample) {
+    const f = $('casfile').files[0], pw = sample ? 'TEST1234' : $('caspw').value;
+    if (!sample && !f) { msg('Choose your CAMS statement (PDF) first.'); return; }
+    const btn = $('casgo'); btn.disabled = true; msg(sample ? 'Reading the sample statement…' : 'Reading your statement on this device…', 'busy');
     try {
-      const buf = new Uint8Array(await f.arrayBuffer());
+      const buf = sample ? Uint8Array.from(atob(window.SAMPLE_CAS), (c) => c.charCodeAt(0)) : new Uint8Array(await f.arrayBuffer());
       let lines;
       try { lines = await pdfLines(buf, pw); }
       catch (e) {
@@ -628,8 +628,10 @@
     $('casfile').value = ''; $('caspw').value = ''; $('dropText').textContent = 'Choose or drop your CAS PDF'; msg('Statement closed and cleared from this page.');
     ['pf-tiles', 'pf-recon', 'pf-alloc', 'pf-hold', 'pf-health', 'pf-tax', 'pf-bench'].forEach((id) => $(id).replaceChildren());
   }
-  $('casgo').addEventListener('click', run);
-  $('caspw').addEventListener('keydown', (e) => { if (e.key === 'Enter') run(); });
+  $('casgo').addEventListener('click', () => run(false));
+  $('caspw').addEventListener('keydown', (e) => { if (e.key === 'Enter') run(false); });
+  $('cassample').addEventListener('click', () => { $('casfile').value = ''; $('dropText').textContent = 'Sample statement (made-up investor)'; run(true); });
+  if (!window.SAMPLE_CAS) $('cassample').hidden = true;
   $('casclear').addEventListener('click', clear);
   $('casfile').addEventListener('change', () => { const f = $('casfile').files[0]; $('dropText').textContent = f ? f.name : 'Choose or drop your CAS PDF'; });
   const drop = $('drop');
