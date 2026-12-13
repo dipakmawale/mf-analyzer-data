@@ -304,7 +304,7 @@ def build(history_dir, out_dir, today=None):
         for x in s["members"]:
             pk = "ETF" if s["asset_class"] == "ETF" else x["plan_n"]
             meta.append(dict(code=x["code"], sid=sid, fund_house=x["mf"], scheme=s["name"], plan_name=x["name"], plan=x["plan_n"], option=x["option_n"],
-                             structure=s["structure"], asset_class=s["asset_class"], hsub=s["hsub"], isin=x["isin1"],
+                             structure=s["structure"], asset_class=s["asset_class"], hsub=s["hsub"], isin=x["isin1"], isin2=x["isin2"],
                              group=f"{s['asset_class']} | {s['hsub']} | {pk}", is_growth=x["option_n"] in ("Growth", "ETF units"),
                              segregated="SEGREGATED" in x["name"].upper()))
     M = pd.DataFrame(meta).set_index("code")
@@ -423,6 +423,11 @@ def ii(x):
     try: return None if pd.isna(x) else int(x)
     except (TypeError, ValueError): return None
 
+ISIN_RX = re.compile(r"^IN[A-Z0-9]{10}$")
+def isin_ok(x):
+    x = str(x or "").strip().upper()
+    return x if ISIN_RX.match(x) else None
+
 def app_data(ctx):
     M, me, cme, T = ctx["M"], ctx["me"], ctx["cme"], ctx["T"]
     M = M.copy(); M["code"] = M.index
@@ -438,7 +443,8 @@ def app_data(ctx):
                      [r4(r[p]) for p in P], [r4(r[p + "_cat_med"]) for p in P], [r4(r[p + "_proxy"]) for p in P],
                      [ii(r[p + "_rank"]) for p in P], [ii(r[p + "_n"]) for p in P], [ii(r[p + "_q"]) for p in P],
                      [r4(r[c]) for c in ctx["cy_cols"]], [r4(r[c + "_cat_med"]) for c in ctx["cy_cols"]],
-                     r4(r.vol), r4(r.mdd), (None if pd.isna(r.sharpe) else round(float(r.sharpe), 2)), r4(r.roll_beat), r4(r.gap3Y)])
+                     r4(r.vol), r4(r.mdd), (None if pd.isna(r.sharpe) else round(float(r.sharpe), 2)), r4(r.roll_beat), r4(r.gap3Y),
+                     isin_ok(r["isin"]), isin_ok(r.get("isin2"))])
     def path(s):
         s = s.values.astype(float); ok = ~np.isnan(s)
         if not ok.any(): return None
@@ -466,8 +472,16 @@ def write_outputs(ctx, out_dir):
                     data="data/latest.json", excel=EXCEL_NAME, html="Mutual-Fund-Analyzer.html")
     with open(os.path.join(out_dir, "data", "manifest.json"), "w") as f: json.dump(manifest, f, indent=1)
     tpl = open(os.path.join(HERE, "app_template.html"), encoding="utf-8").read()
-    d3 = open(os.path.join(HERE, "d3.v7.min.js"), encoding="utf-8").read()
-    html = tpl.replace("/*__D3__*/", d3).replace("/*__DATA__*/null", js)
+    def lib(name):
+        txt = open(os.path.join(HERE, name), encoding="utf-8").read()
+        return txt.replace("</script", "<\\/script").replace("<!--", "<\\!--")
+    html = (tpl.replace("/*__D3__*/", lib("d3.v7.min.js"))
+               .replace("/*__PDFJS__*/", lib(os.path.join("vendor", "pdf.v3.11.174.min.js")))
+               .replace("/*__XLSX__*/", lib(os.path.join("vendor", "xlsx.mini.v0.18.5.min.js")))
+               .replace("/*__PORTFOLIO__*/", lib("portfolio.js")))
+    worker = json.dumps(open(os.path.join(HERE, "vendor", "pdf.worker.v3.11.174.min.js"), encoding="utf-8").read())
+    worker = worker.replace("</", "<\\/").replace("<!--", "<\\!--")
+    html = html.replace("/*__PDFWORKER__*/null", worker).replace("/*__DATA__*/null", js)
     for name in ("index.html", "Mutual-Fund-Analyzer.html"):
         with open(os.path.join(out_dir, name), "w", encoding="utf-8") as f: f.write(html)
     print(f"Wrote site for {data['asof']}: {len(data['rows'])} plans")

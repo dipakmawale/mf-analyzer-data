@@ -8,13 +8,19 @@ This repository updates itself every night. It needs no daily attention.
 
 ## What runs, and when
 
-`.github/workflows/daily-update.yml` runs at 23:17 and 07:47 India time. Each run:
+`.github/workflows/daily-update.yml` runs every night. cron-job.org starts it at 00:15 and 06:00 India time, and GitHub's own schedule acts as a backup. Each run:
 
 1. Downloads any missing daily NAV files from AMFI. If AMFI can't be reached, it uses the public archive at github.com/captn3m0/historical-mf-data instead. New files are saved in `history/`.
 2. Recalculates returns (1M to 5Y), category medians, ranks and quartiles, index-fund benchmarks, volatility, max drawdown, Sharpe ratio and rolling consistency for every plan (`pipeline/mfpipe.py`).
 3. Publishes the analyzer page, `data/latest.json`, `data/manifest.json` and the Excel workbook to the site above.
 
 Any copy of the HTML file, wherever it was shared, reads `data/manifest.json` when it opens. If the site has newer data, the copy downloads it. Its **Download Excel** button fetches the latest workbook from the site.
+
+## My Portfolio tab
+
+The page has a **My Portfolio** tab that reads a CAMS Consolidated Account Statement (Detailed, CAMS + KFintech) PDF. It shows value, cost, gain and XIRR; allocation; a holdings table linked to the analyzer; a health check; a tax estimate with first-in first-out lots; a comparison with the same money in a Nifty 50 index fund; and an Excel export.
+
+The statement is read entirely inside the browser (`pipeline/portfolio.js`, with pdf.js and SheetJS embedded from `pipeline/vendor/`). Nothing is uploaded or saved, and the page's security policy only allows network requests to this site. **Copy diagnostic report** shows the statement's layout with names, numbers, folios and PAN replaced by `x` and `#`.
 
 ## If something stops
 
