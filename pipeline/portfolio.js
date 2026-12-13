@@ -39,14 +39,21 @@
     if (!lib.GlobalWorkerOptions.workerSrc) {
       lib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([window.PDF_WORKER_SRC || ''], { type: 'text/javascript' }));
     }
-    const task = lib.getDocument({ data: buf, password, isEvalSupported: false, disableFontFace: true, useSystemFonts: false, disableAutoFetch: true, enableXfa: false });
-    const doc = await task.promise;
+    const open = () => lib.getDocument({ data: buf.slice(), password, isEvalSupported: false, disableFontFace: true, useSystemFonts: false, disableAutoFetch: true, enableXfa: false }).promise;
+    let doc;
+    try { doc = await open(); }
+    catch (e) {
+      if (!e || e.name === 'PasswordException' || window.pdfjsWorker) throw e;
+      // Some sandboxed viewers block background workers: run the PDF reader on the page itself instead.
+      await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = URL.createObjectURL(new Blob([window.PDF_WORKER_SRC || ''], { type: 'text/javascript' })); sc.onload = res; sc.onerror = () => rej(e); document.head.appendChild(sc); });
+      doc = await open();
+    }
     const out = [];
     try {
       for (let p = 1; p <= doc.numPages; p++) {
         const page = await doc.getPage(p);
         const tc = await page.getTextContent();
-        const items = tc.items.filter((i) => i.str && i.str.trim()).map((i) => ({ s: i.str, x: i.transform[4], y: i.transform[5], w: i.width || 0 }));
+        const items = tc.items.filter((i) => i.str && i.str.trim() && Math.abs(i.transform[1]) < 0.01 && Math.abs(i.transform[2]) < 0.01).map((i) => ({ s: i.str, x: i.transform[4], y: i.transform[5], w: i.width || 0 }));
         items.sort((a, b) => b.y - a.y || a.x - b.x);
         const rowsY = [];
         for (const it of items) {
@@ -73,9 +80,11 @@
   // ---------------------------------------------------------------- CAMS text parser
   function classify(desc, units, amount) {
     const d = desc.toLowerCase();
-    if (/stamp\s*duty/.test(d)) return 'STAMP';
-    if (/\bstt\b|securities transaction tax/.test(d)) return 'STT';
-    if (/\btds\b|tax deducted/.test(d)) return 'TDS';
+    if (!units) {   // charge rows carry an amount only ("..., less STT" on a redemption is not a charge row)
+      if (/stamp\s*duty/.test(d)) return 'STAMP';
+      if (/\bstt\b|securities transaction tax/.test(d)) return 'STT';
+      if (/\btds\b|tax deducted/.test(d)) return 'TDS';
+    }
     if (/reinvest/.test(d) && units) return 'DIV_REINVEST';
     if (/(idcw|dividend|div\.).*(paid|payout|pay out)|(paid|payout).*(idcw|dividend)/.test(d) && !units) return 'DIV_PAYOUT';
     if (/bonus/.test(d)) return 'BONUS';
@@ -90,7 +99,7 @@
 
   function parseCAS(lines) {
     const res = { investor: null, email: null, period: null, summaryTotal: null, schemes: [], issues: [], unread: [], counts: { lines: lines.length, txns: 0 } };
-    let amc = null, folio = null, cur = null, pendingName = null, lastTxn = null, inSummary = false;
+    let amc = null, folio = null, cur = null, pendingName = null, lastTxn = null, inSummary = false, expectName = false, inHeader = false, wraps = 0;
     const RX = {
       period: /(\d{2}-[A-Za-z]{3}-\d{4})\s+To\s+(\d{2}-[A-Za-z]{3}-\d{4})/,
       email: /Email\s*Id\s*:\s*(\S+@\S+)/i,
@@ -108,7 +117,9 @@
       schemeStart: /^[A-Z0-9]{2,12}\s*-\s*\S/,
     };
     const startScheme = (text) => {
-      const isin = (RX.isin.exec(text) || [])[1] || null;
+      const im = /ISIN\s*:\s*([A-Z0-9 ]{12,24})/.exec(text);
+      const cand = im ? im[1].replace(/\s+/g, '').slice(0, 12) : '';
+      const isin = /^IN[A-Z0-9]{10}$/.test(cand) ? cand : null;   // CAMS sometimes wraps the ISIN onto the next line
       let name = text.replace(/^[A-Z0-9]{2,12}\s*-\s*/, '').split(/\s*-?\s*ISIN\s*:/i)[0];
       name = name.replace(/\(Non[-\s]*Demat\)/i, '').replace(/\s*-\s*$/, '').replace(/\s+/g, ' ').trim();
       cur = { amc, folio, name, isin, advisor: (RX.advisor.exec(text) || [])[1] || null, rta: (RX.rta.exec(text) || [])[1] || null,
@@ -122,9 +133,16 @@
       if (!line) continue;
       let m;
       if (!res.period && (m = RX.period.exec(line))) { res.period = [pDate(m[1]), pDate(m[2])]; continue; }
-      if (!res.email && (m = RX.email.exec(line))) { res.email = m[1]; continue; }
-      if (res.email && !res.investor && /^[A-Z][A-Z .']{2,}$/.test(line)) { res.investor = line; continue; }
+      if (!res.email && (m = RX.email.exec(line))) { res.email = m[1]; expectName = true; continue; }
+      if (expectName) { expectName = false; const nm = raw.split(/\s{3,}/)[0].trim(); if (/^[A-Za-z][A-Za-z .']{2,60}$/.test(nm)) res.investor = nm.replace(/\s+/g, ' ').toUpperCase(); continue; }
       if (/Portfolio\s+Summary/i.test(line)) { inSummary = true; continue; }
+      if (folio && /Consolidated Account Statement/i.test(line)) { inHeader = true; lastTxn = null; continue; }
+      if (inHeader) {
+        if (/^Date\s+Transaction/i.test(line) || /^Page\s+\d+\s+of\s+\d+/i.test(line)) { inHeader = false; continue; }
+        const structural = RX.txn.test(line) || RX.folio.test(line) || RX.isin.test(line) || RX.open.test(line) || RX.close.test(line) || RX.value.test(line) || RX.cost.test(line) || (RX.amc.test(line) && !line.split(' ').some(isNum));
+        if (!structural) continue;
+        inHeader = false;   // the column header was missing: carry on with this line
+      }
       if (inSummary && (RX.folio.test(line) || (RX.amc.test(line) && !line.split(' ').some(isNum)))) inSummary = false;   // summary without a Total line
       if (inSummary) {
         if (/^Total\b/i.test(line)) { const ns = line.split(' ').filter(isNum).map(num); if (ns.length) res.summaryTotal = { cost: ns[0], value: ns[ns.length - 1] }; inSummary = false; }
@@ -159,12 +177,12 @@
         else { if (/\d[\d,]*\.\d/.test(m[2])) res.unread.push(raw); lastTxn = null; continue; }   // text-only rows (address or nominee updates) carry no money
         if (amount !== null && units !== null && Math.sign(amount) !== Math.sign(units) && amount !== 0) amount = Math.sign(units) * Math.abs(amount);
         const t = { date, desc, amount, units, nav, balance, type: classify(desc, units, amount) };
-        cur.txns.push(t); lastTxn = t; res.counts.txns++;
+        cur.txns.push(t); lastTxn = t; wraps = 0; res.counts.txns++;
         if (t.type === 'OTHER' && (units || amount)) res.issues.push({ kind: 'unknown_txn', text: raw });
         continue;
       }
       if (PAGE_FURNITURE.test(line)) { lastTxn = null; continue; }
-      if (lastTxn && !line.split(' ').some(isNum)) { lastTxn.desc += ' ' + line; lastTxn.type = classify(lastTxn.desc, lastTxn.units, lastTxn.amount); continue; }
+      if (lastTxn && wraps < 2 && !line.split(' ').some(isNum)) { wraps++; lastTxn.desc += ' ' + line; lastTxn.type = classify(lastTxn.desc, lastTxn.units, lastTxn.amount); continue; }
       if (/^\d{2}-[A-Za-z]{3}-\d{4}/.test(line)) res.unread.push(raw);
     }
     return res;
@@ -239,6 +257,19 @@
         const start = parsed.period ? parsed.period[0] : (tx[0] ? tx[0].date : asof);
         lots.push({ date: start, units: s.open, cost: null, opening: true });
         issues.push({ kind: 'opening_balance', text: s.name });
+      }
+      if (s.open && s.open > 0.0005) {
+        // Units held before the statement starts: count them as invested at their value on the start date, so XIRR covers the statement period.
+        const start = parsed.period ? parsed.period[0] : null;
+        let nav0 = null;
+        if (row && start && D.series[row[0]]) {
+          const pth = A.path(D.series[row[0]]), months = D.months.map((x) => new Date(x + 'T00:00:00Z'));
+          let j = -1; months.forEach((mm, i) => { if (mm <= start && pth[i] != null) j = i; });
+          const last = pth[pth.length - 1];
+          if (j >= 0 && last) nav0 = row[8] * pth[j] / last;
+        }
+        const v0 = nav0 ? s.open * nav0 : (s.costCas != null && s.close ? s.costCas * s.open / s.close : null);
+        if (v0 && start) flows.push([start, -v0, 'OPENING']);
       }
       let lastLot = null, units = s.open || 0;
       for (const t of tx) {
@@ -396,14 +427,19 @@
       const p = A.path(D.series[h.code]); const last = p[p.length - 1];
       const tx = h.s.txns.slice().sort((a, b) => a.date - b.date);
       let u = h.s.open || 0, k = 0;
+      const from = P.parsed.period ? P.parsed.period[0] : null;
+      let fromIdx = -1; if (from) months.forEach((mm, i) => { if (mm <= from) fromIdx = i; });
       months.forEach((m, i) => {
+        if (i < fromIdx) return;   // nothing is known before the statement starts (same start point as XIRR)
         while (k < tx.length && tx[k].date <= m) { if (tx[k].units) u += tx[k].units; k++; }
         if (u > 0.0005) { if (p[i] == null) cover[i] = false; else port[i] += u * h.row[8] * p[i] / last; }
       });
     }
-    const ext = P.flows.filter((f) => f[3] && f[2] !== 'SWITCH_IN' && f[2] !== 'SWITCH_OUT').sort((a, b) => a[0] - b[0]);
     const i0 = port.findIndex((v) => v > 0);
     if (i0 < 0) return null;
+    // Opening holdings are already inside the starting value, so they count as invested at the start, not as later money in.
+    const ext = P.flows.filter((f) => f[3] && f[2] !== 'SWITCH_IN' && f[2] !== 'SWITCH_OUT').map((f) => f.slice())
+      .map((f) => (f[2] === 'OPENING' && f[0] > months[i0] ? [months[i0], f[1], f[2], f[3]] : f)).sort((a, b) => a[0] - b[0]);
     let bu = 0, inv = 0, k = 0;
     const pre = ext.filter((f) => f[0] <= months[i0]);
     inv = -d3.sum(pre, (f) => f[1]);
@@ -611,6 +647,11 @@
         throw e;
       }
       try { if (buf.byteLength) buf.fill(0); } catch (e) { /* the PDF reader already took the bytes */ }
+      if (lines.join('').replace(/\s/g, '').length < 40) {
+        STATE = { parsed: { schemes: [], issues: [], unread: [], counts: { lines: lines.length, txns: 0 } }, sample: [] };
+        msg('This PDF has pictures of the pages but no text, so it cannot be read. This happens with "Print to PDF", scans and screenshots. Please use the original PDF that CAMS emailed you, and type the password you chose when requesting it.', 'warn');
+        return;
+      }
       const parsed = parseCAS(lines);
       if (!parsed.schemes.length) { STATE = { parsed, sample: layoutSample(lines) }; msg('No mutual fund holdings were found. Is this a CAMS Consolidated Account Statement (Detailed)? You can copy a diagnostic report below to send for checking.', 'warn'); $('pf-diag').hidden = false; return; }
       STATE = { parsed, sample: layoutSample(lines) };
