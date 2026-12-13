@@ -6,7 +6,8 @@
   const $ = (id) => document.getElementById(id);
   const MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
   const DAY = 86400000;
-  let STATE = null;              // the only place statement data lives; cleared on close
+  let STATE = null;
+  const REMOTE_OCR = 'https://dipakmawale.github.io/mf-analyzer-data/ocr/';              // the only place statement data lives; cleared on close
 
   // ---------------------------------------------------------------- small helpers
   const pDate = (s) => { const m = /^(\d{2})-([A-Za-z]{3})-(\d{4})$/.exec(s); return m ? new Date(Date.UTC(+m[3], MON[m[2].toLowerCase()], +m[1])) : null; };
@@ -33,7 +34,7 @@
   const today = () => { const n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())); };
 
   // ---------------------------------------------------------------- PDF to lines (pdf.js, in this browser)
-  async function pdfLines(buf, password) {
+  async function pdfLines(buf, password, progress) {
     const lib = window.pdfjsLib;
     if (!lib) throw new Error('The PDF reader did not load.');
     if (!lib.GlobalWorkerOptions.workerSrc) {
@@ -73,23 +74,128 @@
         }
         page.cleanup();
       }
+      // A statement saved with "Print to PDF" or scanned has pictures of text only: read the page images instead.
+      if (out.join('').replace(/\s/g, '').length < 40) return { lines: await ocrPages(doc, progress), ocr: true };
     } finally { await doc.destroy(); }
-    return out;
+    return { lines: out, ocr: false };
+  }
+
+  // ---------------------------------------------------------------- text recognition for picture-only PDFs (in this browser)
+  // The engine (about 4 MB) and its English data (3 MB) are public files, downloaded only when needed from this
+  // site's ocr/ folder; the statement itself never leaves the page.
+  async function ocrBase() {
+    const tries = [];
+    if (/^https?:$/.test(location.protocol)) tries.push(new URL('ocr/', location.href).href);
+    tries.push(REMOTE_OCR);
+    for (const b of tries) {
+      try {
+        const [c, l] = await Promise.all([fetch(b + 'tesseract-core-simd-lstm.wasm.js', { cache: 'force-cache' }), fetch(b + 'eng-traineddata-gz.wasm', { cache: 'force-cache' })]);
+        if (c.ok && l.ok) return { core: await c.text(), lang: new Uint8Array(await l.arrayBuffer()) };
+      } catch (e) { /* try the next place */ }
+    }
+    throw new Error('OCR_UNAVAILABLE');
+  }
+  // Black text on white, whatever the row's shading: CAMS prints folio and fund rows on coloured bars, some with white text.
+  // Each pixel row's most common shade is its background; anything far from it is ink. Ruled lines and margins are cleared.
+  function cleanForOcr(cx, w, h) {
+    const img = cx.getImageData(0, 0, w, h), px = img.data;
+    const x0 = Math.round(w * 0.05), x1 = Math.round(w * 0.93), hist = new Uint32Array(64);
+    for (let y = 0; y < h; y++) {
+      hist.fill(0);
+      const row = y * w * 4;
+      for (let x = x0; x < x1; x++) { const i = row + x * 4; hist[(0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]) >> 2]++; }
+      let m = 0; for (let k = 1; k < 64; k++) if (hist[k] > hist[m]) m = k;
+      const bg = m * 4 + 2;
+      let inkCount = 0;
+      for (let x = 0; x < w; x++) {
+        const i = row + x * 4;
+        const ink = x >= x0 && x < x1 && Math.abs(0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2] - bg) > 60;
+        if (ink) inkCount++;
+        px[i] = px[i + 1] = px[i + 2] = ink ? 0 : 255; px[i + 3] = 255;
+      }
+      if (inkCount > 0.6 * (x1 - x0)) for (let x = 0; x < w; x++) { const i = row + x * 4; px[i] = px[i + 1] = px[i + 2] = 255; }
+    }
+    cx.putImageData(img, 0, 0);
+  }
+
+  async function ocrPages(doc, progress) {
+    const T = window.Tesseract;
+    if (!T || !window.OCR_WORKER_SRC) throw new Error('OCR_UNAVAILABLE');
+    progress('Downloading the text-recognition engine (about 7 MB, once per visit)…');
+    const { core, lang } = await ocrBase();
+    const urls = [URL.createObjectURL(new Blob([window.OCR_WORKER_SRC], { type: 'text/javascript' })), URL.createObjectURL(new Blob([core], { type: 'text/javascript' }))];
+    let worker;
+    try {
+      worker = await T.createWorker([{ code: 'eng', data: lang }], 1, { workerPath: urls[0], workerBlobURL: false, corePath: urls[1] + '#tesseract-core.wasm.js', cacheMethod: 'none' });
+      await worker.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' });
+      const out = [];
+      for (let p = 1; p <= doc.numPages; p++) {
+        progress(`Reading page ${p} of ${doc.numPages} from its picture…`);
+        const page = await doc.getPage(p);
+        const v1 = page.getViewport({ scale: 1 });
+        const vp = page.getViewport({ scale: Math.min(4, 2400 / v1.width) });
+        const cv = document.createElement('canvas'); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+        const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height);
+        await page.render({ canvasContext: cx, viewport: vp }).promise;
+        cleanForOcr(cx, cv.width, cv.height);
+        const { data } = await worker.recognize(cv);
+        for (const ln of (data.lines || []).slice().sort((a, b) => a.bbox.y0 - b.bbox.y0)) {
+          const ws = (ln.words || []).filter((w) => w.text && w.text.trim()).sort((a, b) => a.bbox.x0 - b.bbox.x0);
+          let str = '', prev = null;
+          for (const w of ws) {
+            if (prev) { const cw = (prev.bbox.x1 - prev.bbox.x0) / Math.max(1, prev.text.length); str += (w.bbox.x0 - prev.bbox.x1) > 2.5 * cw ? '   ' : ' '; }
+            str += w.text; prev = w;
+          }
+          // drop stray marks at the end of a line (bits of the vertical reference code, table borders)
+          let toks = str.split(/(\s+)/);
+          while (toks.length && (/^\s*$/.test(toks[toks.length - 1]) || (/^[^.]{1,3}$/.test(toks[toks.length - 1]) && !/^(OK|CAMS)$/.test(toks[toks.length - 1])))) toks.pop();
+          str = toks.join('');
+          if (str.trim()) out.push(str);
+        }
+        cv.width = cv.height = 0; page.cleanup();
+      }
+      return out;
+    } finally {
+      if (worker) { try { await worker.terminate(); } catch (e) { /* already gone */ } }
+      urls.forEach((u) => URL.revokeObjectURL(u));
+    }
+  }
+
+  // Text recognition can misread a digit: rebuild units from the statement's own running balance where they disagree.
+  function repairFromBalances(parsed) {
+    let fixed = 0;
+    for (const s of parsed.schemes) {
+      let prev = s.open || 0;
+      for (const t of s.txns) {
+        if (t.units == null) continue;
+        if (t.balance != null && Math.abs(prev + t.units - t.balance) > 0.0015) {
+          const u = +(t.balance - prev).toFixed(3);
+          if (u && Math.sign(u) === Math.sign(t.units || u)) { t.units = u; fixed++; }
+        }
+        if (t.nav && t.units && t.amount != null && Math.abs(Math.abs(t.amount) - Math.abs(t.units * t.nav)) > Math.max(2, 0.03 * Math.abs(t.amount))) {
+          t.amount = +(Math.sign(t.units) * Math.abs(t.units * t.nav)).toFixed(2); fixed++;
+        }
+        prev = t.balance != null ? t.balance : prev + t.units;
+      }
+    }
+    return fixed;
   }
 
   // ---------------------------------------------------------------- CAMS text parser
   function classify(desc, units, amount) {
     const d = desc.toLowerCase();
     if (!units) {   // charge rows carry an amount only ("..., less STT" on a redemption is not a charge row)
-      if (/stamp\s*duty/.test(d)) return 'STAMP';
-      if (/\bstt\b|securities transaction tax/.test(d)) return 'STT';
+      if (/stamp\s*du/.test(d)) return 'STAMP';
+      if (/\bstt\b|securities transaction tax|\*\s*(s|5|8)[t7]{2}\s+pa/.test(d)) return 'STT';
       if (/\btds\b|tax deducted/.test(d)) return 'TDS';
+      if (/^\W*\*\*/.test(d) && amount && !/idcw|dividend/.test(d)) return /paid/.test(d) ? 'STT' : 'STAMP';   // a misread *** charge *** row
     }
     if (/reinvest/.test(d) && units) return 'DIV_REINVEST';
     if (/(idcw|dividend|div\.).*(paid|payout|pay out)|(paid|payout).*(idcw|dividend)/.test(d) && !units) return 'DIV_PAYOUT';
     if (/bonus/.test(d)) return 'BONUS';
     if (/switch[\s-]*in|lateral shift in|stp[\s-]*in|transfer[\s-]*in|systematic transfer.*\bin\b/.test(d) && units > 0) return 'SWITCH_IN';
     if (/switch[\s-]*out|lateral shift out|stp[\s-]*out|transfer[\s-]*out|systematic transfer.*\bout\b/.test(d) && units < 0) return 'SWITCH_OUT';
+    if (units < 0 && /revers|reject|bounce|returned/.test(d)) return 'REVERSAL';   // a SIP that bounced: cancels its purchase
     if (/merger|consolidat|segregat|change of scheme|conversion/.test(d)) return units > 0 ? 'MERGE_IN' : units < 0 ? 'MERGE_OUT' : 'OTHER';
     if (units < 0 || /redemption|withdrawal|\bswp\b|repurchase/.test(d)) return units ? 'REDEMPTION' : 'OTHER';
     if (units > 0) return /systematic|\bsip\b|instal/.test(d) ? 'SIP' : 'PURCHASE';
@@ -97,7 +203,15 @@
     return 'OTHER';
   }
 
-  function parseCAS(lines) {
+  function parseCAS(lines, ocr) {
+    // Text recognition sometimes reads a decimal point as a comma ("4,284" for 4.284) or adds a stray mark: amounts,
+    // units and prices always have decimals on a CAMS statement, so the last comma in such a number is its decimal point.
+    const fix = (tok) => {
+      if (!ocr) return tok;
+      let t = tok.replace(/[%'"`*,]+$/, '');
+      if (/^\(?\d{1,3}(,\d+)+\)?$/.test(t)) { const i = t.lastIndexOf(','); t = t.slice(0, i) + '.' + t.slice(i + 1); }
+      return t;
+    };
     const res = { investor: null, email: null, period: null, summaryTotal: null, schemes: [], issues: [], unread: [], counts: { lines: lines.length, txns: 0 } };
     let amc = null, folio = null, cur = null, pendingName = null, lastTxn = null, inSummary = false, expectName = false, inHeader = false, wraps = 0;
     const RX = {
@@ -110,19 +224,20 @@
       open: /Opening\s+Unit\s+Balance\s*:?\s*([\d,.()-]+)/i,
       close: /Closing\s+Unit\s+Balance\s*:?\s*([\d,.()-]+)/i,
       nav: /NAV\s+on\s+(\d{2}-[A-Za-z]{3}-\d{4})\s*:\s*(?:INR|Rs\.?)\s*([\d,.]+)/i,
-      cost: /Total\s+Cost\s+Value\s*:\s*([\d,.]+)/i,
+      cost: /Total\s+Cost\s+Value\s*[:;]\s*([\d,.]+)/i,
       value: /(?:Market\s+Value|Valuation)\s+on\s+(\d{2}-[A-Za-z]{3}-\d{4})\s*:\s*(?:INR|Rs\.?)\s*([\d,.]+)/i,
       txn: /^(\d{2}-[A-Za-z]{3}-\d{4})\s+(.*)$/,
       amc: /^[A-Za-z][A-Za-z0-9&.'()\s-]*Mutual\s+Fund\s*$/i,
       schemeStart: /^[A-Z0-9]{2,12}\s*-\s*\S/,
     };
     const startScheme = (text) => {
-      const im = /ISIN\s*:\s*([A-Z0-9 ]{12,24})/.exec(text);
-      const cand = im ? im[1].replace(/\s+/g, '').slice(0, 12) : '';
+      const after = (text.split(/ISIN\s*[:;]\s*/i)[1] || '').split(/\(|Registrar|Advisor/i)[0];
+      const im = after ? [null, after.replace(/[^A-Za-z0-9]/g, '').toUpperCase()] : null;
+      const cand = im ? im[1].slice(0, 12) : '';
       const isin = /^IN[A-Z0-9]{10}$/.test(cand) ? cand : null;   // CAMS sometimes wraps the ISIN onto the next line
       let name = text.replace(/^[A-Z0-9]{2,12}\s*-\s*/, '').split(/\s*-?\s*ISIN\s*:/i)[0];
       name = name.replace(/\(Non[-\s]*Demat\)/i, '').replace(/\s*-\s*$/, '').replace(/\s+/g, ' ').trim();
-      cur = { amc, folio, name, isin, advisor: (RX.advisor.exec(text) || [])[1] || null, rta: (RX.rta.exec(text) || [])[1] || null,
+      cur = { amc, folio, name, isin, isinRaw: cand ? im[1].replace(/\s+/g, '').slice(0, 14) : null, advisor: (RX.advisor.exec(text) || [])[1] || null, rta: (RX.rta.exec(text) || [])[1] || null,
               open: null, close: null, navCas: null, navDate: null, costCas: null, valueCas: null, valueDate: null, txns: [] };
       res.schemes.push(cur); lastTxn = null;
       if (!isin) res.issues.push({ kind: 'scheme_without_isin', text });
@@ -167,7 +282,7 @@
       if ((m = RX.txn.exec(line))) {
         const date = pDate(m[1]); const toks = m[2].split(' ');
         const nums = [];
-        while (toks.length && isNum(toks[toks.length - 1])) nums.unshift(num(toks.pop()));
+        while (toks.length && isNum(fix(toks[toks.length - 1]))) nums.unshift(num(fix(toks.pop())));
         const desc = toks.join(' ').trim();
         let amount = null, units = null, nav = null, balance = null;
         if (nums.length >= 4) [amount, units, nav, balance] = nums.slice(-4);
@@ -189,6 +304,13 @@
   }
 
   // ---------------------------------------------------------------- analytics
+  function lev(a, b) {
+    const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 9;
+    let prev = Array.from({ length: n + 1 }, (_, j) => j);
+    for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; }
+    return prev[n];
+  }
+
   function xirr(flows) {
     const f = flows.filter((x) => x[1] && isFinite(x[1])).sort((a, b) => a[0] - b[0]);
     if (f.length < 2 || !f.some((x) => x[1] > 0) || !f.some((x) => x[1] < 0)) return null;
@@ -245,12 +367,27 @@
     const D = A.D(), byCode = A.byCode();
     const byIsin = new Map();
     for (const r of D.rows) { if (r[24]) byIsin.set(r[24], r); if (r[25]) byIsin.set(r[25], r); }
+    const findRow = (isin) => {
+      if (!isin || isin.length < 10) return null;
+      if (byIsin.has(isin)) return byIsin.get(isin);
+      if (!parsed.ocr) return null;
+      // text recognition can read 0 as O, 1 as I, or add/drop a character: accept a unique near match
+      const canon = (x) => x.replace(/O/g, '0').replace(/[IL]/g, (c, i) => (i < 3 ? c : '1'));
+      const c = canon(isin); let best = null, bestD = 3, tie = false;
+      for (const [k, r] of byIsin) {
+        if (k.slice(0, 3) !== c.slice(0, 3)) continue;
+        const d = lev(canon(k), c);
+        if (d < bestD) { best = r; bestD = d; tie = false; } else if (d === bestD && best && r[0] !== best[0]) tie = true;
+      }
+      return best && !tie && bestD <= 2 ? best : null;
+    };
     const asof = new Date(D.asof + 'T00:00:00Z'), now = today();
     const fyStart = new Date(Date.UTC(now.getUTCMonth() >= 3 ? now.getUTCFullYear() : now.getUTCFullYear() - 1, 3, 1));
     const holdings = [], allFlows = [], realisedFY = { equityLT: 0, equityST: 0, other: 0 };
     const issues = parsed.issues.slice();
     for (const s of parsed.schemes) {
-      const row = s.isin ? byIsin.get(s.isin) : null;
+      const row = findRow(s.isin) || (parsed.ocr ? findRow(s.isinRaw) || findRow(s.isinRaw && s.isinRaw.slice(0, 13)) : null);
+      if (row) { s.amc = D.dict.house[row[1]]; if (parsed.ocr && s.isin !== row[24] && s.isin !== row[25]) s.isin = row[24] || row[25]; }
       const tx = s.txns.slice().sort((a, b) => a.date - b.date);
       const lots = [], flows = [], realised = [];
       if (s.open && s.open > 0.0005) {
@@ -272,19 +409,30 @@
         if (v0 && start) flows.push([start, -v0, 'OPENING']);
       }
       let lastLot = null, units = s.open || 0;
+      const pendingRev = [];   // reversals listed before the purchase they cancel
       for (const t of tx) {
         const amt = Math.abs(t.amount || 0), u = Math.abs(t.units || 0);
         switch (t.type) {
-          case 'PURCHASE': case 'SIP': case 'SWITCH_IN': case 'MERGE_IN':
+          case 'PURCHASE': case 'SIP': case 'SWITCH_IN': case 'MERGE_IN': {
+            const pr = pendingRev.findIndex((x) => Math.abs(x - u) < 0.002);
+            if (pr >= 0) { pendingRev.splice(pr, 1); lastLot = null; flows.push([t.date, -amt, t.type]); break; }
             lastLot = { date: t.date, units: u, cost: amt }; lots.push(lastLot); units += u;
             if (t.type !== 'MERGE_IN') flows.push([t.date, -amt, t.type]);
             break;
+          }
+          case 'REVERSAL': {
+            let k = -1; for (let j = lots.length - 1; j >= 0; j--) if (Math.abs(lots[j].units - u) < 0.002 && lots[j].date <= t.date) { k = j; break; }
+            if (k >= 0) { lots.splice(k, 1); units -= u; } else pendingRev.push(u);
+            lastLot = null; flows.push([t.date, amt, 'REVERSAL']);
+            break;
+          }
           case 'DIV_REINVEST': lastLot = { date: t.date, units: u, cost: amt }; lots.push(lastLot); units += u; break;
           case 'BONUS': lots.push({ date: t.date, units: u, cost: 0 }); units += u; break;
           case 'STAMP': {
-            const target = [...lots].reverse().find((l) => +l.date === +t.date) || lastLot;
-            if (target && target.cost !== null) target.cost += amt;
-            flows.push([t.date, -amt, 'STAMP']); break;
+            const sv = t.amount || 0;   // negative when the purchase was reversed
+            const target = sv > 0 ? ([...lots].reverse().find((l) => +l.date === +t.date) || lastLot) : null;
+            if (target && target.cost !== null) target.cost += sv;
+            flows.push([t.date, -sv, 'STAMP']); break;
           }
           case 'REDEMPTION': case 'SWITCH_OUT': case 'MERGE_OUT': {
             let rem = u; const proceeds = amt;
@@ -485,7 +633,7 @@
     const ok = !serious.length && !P.parsed.unread.length;
     rc.append(el('div', { class: 'recon ' + (ok ? 'ok' : 'warn') },
       el('b', { text: ok ? 'Statement read and checked' : 'Statement read, with some differences to check' }),
-      el('span', { text: ` · ${P.parsed.schemes.length} schemes, ${P.parsed.counts.txns} transactions. Units × statement NAV ${Math.abs(P.recon.parsedValueAtCasNav - P.casValue) < Math.max(10, 0.002 * P.casValue) ? 'match' : 'do not match'} the statement's value of ${rs(P.casValue)}.` })));
+      el('span', { text: ` · ${P.parsed.schemes.length} schemes, ${P.parsed.counts.txns} transactions. Units × statement NAV ${Math.abs(P.recon.parsedValueAtCasNav - P.casValue) < Math.max(10, 0.002 * P.casValue) ? 'match' : 'do not match'} the statement's value of ${rs(P.casValue)}.` + (P.parsed.ocr ? ` Read from pictures of the pages with text recognition${P.parsed.repaired ? `; ${P.parsed.repaired} figure(s) corrected using the statement's running balances` : ''}.` : '') })));
     if (!ok) { const ul = el('ul', { class: 'issues' }); for (const i of serious.slice(0, 12)) ul.append(el('li', { text: i.text })); if (P.parsed.unread.length) ul.append(el('li', { text: `${P.parsed.unread.length} line(s) looked like transactions but could not be read.` })); rc.append(ul, el('p', { class: 'foot', text: 'Use "Copy diagnostic report" at the bottom to send me the details. It hides your personal information.' })); }
     // allocation
     const al = $('pf-alloc'); al.replaceChildren();
@@ -640,19 +788,22 @@
     const btn = $('casgo'); btn.disabled = true; msg(sample ? 'Reading the sample statement…' : 'Reading your statement on this device…', 'busy');
     try {
       const buf = sample ? Uint8Array.from(atob(window.SAMPLE_CAS), (c) => c.charCodeAt(0)) : new Uint8Array(await f.arrayBuffer());
-      let lines;
-      try { lines = await pdfLines(buf, pw); }
+      let lines, ocr = false;
+      try { ({ lines, ocr } = await pdfLines(buf, pw, (t) => msg(t, 'busy'))); }
       catch (e) {
         if (e && e.name === 'PasswordException') { msg(e.code === 2 ? 'That password did not open the file. It is the password you set when requesting the statement from CAMS.' : 'This statement is password protected. Type its password and try again.'); return; }
+        if (e && e.message === 'OCR_UNAVAILABLE') { msg('This PDF has pictures of the pages instead of text (for example saved with "Print to PDF"). Reading pictures needs a one-time download of the text-recognition engine, which failed. Connect to the internet and try again, or use the original PDF that CAMS emailed you.', 'warn'); return; }
         throw e;
       }
       try { if (buf.byteLength) buf.fill(0); } catch (e) { /* the PDF reader already took the bytes */ }
       if (lines.join('').replace(/\s/g, '').length < 40) {
         STATE = { parsed: { schemes: [], issues: [], unread: [], counts: { lines: lines.length, txns: 0 } }, sample: [] };
-        msg('This PDF has pictures of the pages but no text, so it cannot be read. This happens with "Print to PDF", scans and screenshots. Please use the original PDF that CAMS emailed you, and type the password you chose when requesting it.', 'warn');
+        msg('No text could be found in this PDF, even in its page pictures. Please use the original PDF that CAMS emailed you.', 'warn');
         return;
       }
-      const parsed = parseCAS(lines);
+      const parsed = parseCAS(lines, ocr);
+      parsed.ocr = ocr;
+      if (ocr) parsed.repaired = repairFromBalances(parsed);
       if (!parsed.schemes.length) { STATE = { parsed, sample: layoutSample(lines) }; msg('No mutual fund holdings were found. Is this a CAMS Consolidated Account Statement (Detailed)? You can copy a diagnostic report below to send for checking.', 'warn'); $('pf-diag').hidden = false; return; }
       STATE = { parsed, sample: layoutSample(lines) };
       STATE.P = analyse(parsed);
@@ -685,5 +836,5 @@
     try { await navigator.clipboard.writeText(t); $('pf-diag').textContent = 'Copied. Paste it into the chat'; setTimeout(() => { $('pf-diag').textContent = 'Copy diagnostic report'; }, 3000); } catch (e) { /* the text box stays selected for manual copy */ }
   });
   window.MFPORT = { refresh() { if (STATE && STATE.parsed) { STATE.P = analyse(STATE.parsed); render(STATE.P); } }, redraw() { if (STATE && STATE.P) { const b = STATE.bench; if (b) A.lines($('pf-bench'), [{ n: 'Your portfolio', v: b.portV, c: '#0B1F3A', w: 2.5 }, { n: 'Same money in Nifty 50 index fund', v: b.benchV, c: '#F5A623', w: 2 }, { n: 'Net invested', v: b.invested, c: '#9AA5B1', w: 1.5, dash: '5 4' }], 320, { left: 70, fy: (v) => rsShort(v), ft: (v) => rs(v) }); } },
-                   _test: { parseCAS, analyse, xirr, mask, diagnostic, state: () => STATE } };
+                   _test: { parseCAS, analyse, xirr, mask, diagnostic, pdfLines, state: () => STATE } };
 })();
