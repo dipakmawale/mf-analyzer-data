@@ -481,7 +481,9 @@ def write_outputs(ctx, out_dir):
                .replace("/*__PORTFOLIO__*/", lib("portfolio.js")))
     worker = json.dumps(open(os.path.join(HERE, "vendor", "pdf.worker.v3.11.174.min.js"), encoding="utf-8").read())
     worker = worker.replace("</", "<\\/").replace("<!--", "<\\!--")
-    html = html.replace("/*__PDFWORKER__*/null", worker).replace("/*__DATA__*/null", js)
+    import base64
+    sample = json.dumps(base64.b64encode(open(os.path.join(HERE, "sample_cas.pdf"), "rb").read()).decode("ascii"))
+    html = html.replace("/*__SAMPLE__*/null", sample).replace("/*__PDFWORKER__*/null", worker).replace("/*__DATA__*/null", js)
     for name in ("index.html", "Mutual-Fund-Analyzer.html"):
         with open(os.path.join(out_dir, name), "w", encoding="utf-8") as f: f.write(html)
     print(f"Wrote site for {data['asof']}: {len(data['rows'])} plans")
