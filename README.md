@@ -20,7 +20,7 @@ Any copy of the HTML file, wherever it was shared, reads `data/manifest.json` wh
 
 The page has a **My Portfolio** tab that reads a CAMS Consolidated Account Statement (Detailed, CAMS + KFintech) PDF. It shows value, cost, gain and XIRR; allocation; a holdings table linked to the analyzer; a health check; a tax estimate with first-in first-out lots; a comparison with the same money in a Nifty 50 index fund; and an Excel export.
 
-The statement is read entirely inside the browser (`pipeline/portfolio.js`, with pdf.js and SheetJS embedded from `pipeline/vendor/`). Nothing is uploaded or saved, and the page's security policy only allows network requests to this site. **Copy diagnostic report** shows the statement's layout with names, numbers, folios and PAN replaced by `x` and `#`.
+The statement is read entirely inside the browser (`pipeline/portfolio.js`, with pdf.js and SheetJS embedded from `pipeline/vendor/`). Nothing is uploaded or saved, and the page's security policy only allows network requests to this site. If a statement has pictures of its pages instead of text (saved with Print to PDF, or scanned), the page downloads a text-recognition engine (tesseract.js, about 7 MB, from `ocr/` on this site) and reads the pictures in the browser, then checks every figure against the statement's running balances. **Copy diagnostic report** shows the statement's layout with names, numbers, folios and PAN replaced by `x` and `#`.
 
 ## If something stops
 
