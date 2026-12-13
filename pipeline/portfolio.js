@@ -123,10 +123,12 @@
     if (!T || !window.OCR_WORKER_SRC) throw new Error('OCR_UNAVAILABLE');
     progress('Downloading the text-recognition engine (about 7 MB, once per visit)…');
     const { core, lang } = await ocrBase();
-    const urls = [URL.createObjectURL(new Blob([window.OCR_WORKER_SRC], { type: 'text/javascript' })), URL.createObjectURL(new Blob([core], { type: 'text/javascript' }))];
+    // One worker script holding the engine and the worker code, so nothing is loaded by URL inside the worker
+    // (a page opened straight from disk cannot load a second blob script there).
+    const urls = [URL.createObjectURL(new Blob([core, '\n;\n', window.OCR_WORKER_SRC], { type: 'text/javascript' }))];
     let worker;
     try {
-      worker = await T.createWorker([{ code: 'eng', data: lang }], 1, { workerPath: urls[0], workerBlobURL: false, corePath: urls[1] + '#tesseract-core.wasm.js', cacheMethod: 'none' });
+      worker = await T.createWorker([{ code: 'eng', data: lang }], 1, { workerPath: urls[0], workerBlobURL: false, corePath: 'bundled.js', cacheMethod: 'none' });
       await worker.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' });
       const out = [];
       for (let p = 1; p <= doc.numPages; p++) {
