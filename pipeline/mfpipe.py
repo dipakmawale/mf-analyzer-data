@@ -12,6 +12,8 @@ import argparse, collections, shutil, datetime as dt, gzip, io, json, math, os, 
 import numpy as np, pandas as pd
 
 AMFI_URL = "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt={d:%d-%b-%Y}"
+AMFI_RANGE_URL = "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt={d:%d-%b-%Y}&todt={d:%d-%b-%Y}"
+AMFI_LATEST_URL = "https://www.amfiindia.com/spages/NAVAll.txt"   # today's NAVs only; same columns, read by header
 ARCHIVE_URL = "https://raw.githubusercontent.com/captn3m0/historical-mf-data/main/data/{d:%Y/%m/%d}.csv"
 FULL_DAY_ROWS = 3000          # a market-day file has ~9,000 rows; weekend files only a few hundred
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -61,11 +63,20 @@ class History:
         # Recent days come from AMFI first (the archive may not have them yet);
         # older days come from the archive first, which is much faster for bulk history.
         recent = d >= dt.date.today() - dt.timedelta(days=10)
-        urls = (AMFI_URL.format(d=d), ARCHIVE_URL.format(d=d)) if recent else (ARCHIVE_URL.format(d=d), AMFI_URL.format(d=d))
+        amfi = (AMFI_URL.format(d=d), AMFI_RANGE_URL.format(d=d))
+        urls = (*amfi, ARCHIVE_URL.format(d=d)) if recent else (ARCHIVE_URL.format(d=d), *amfi)
+        if d >= dt.date.today() - dt.timedelta(days=4):
+            urls = (*urls, AMFI_LATEST_URL)
         for url in urls:
             t = self._get(url)
-            if t and t.lstrip().startswith("Scheme Code"):
-                txt = t; break
+            if not t: continue
+            if not t.lstrip().startswith("Scheme Code"):
+                # a page that is not a NAV file (an error or a block page): say so, briefly, so it shows in the run log
+                print(f"  ! {url}: not a NAV file: {' '.join(t.split())[:120]!r}")
+                continue
+            if url == AMFI_LATEST_URL and t.count(f";{d:%d-%b-%Y}") < 1000:
+                continue                        # the latest file is for another day
+            txt = t; break
         self.fetched += 1
         if self.fetched % 25 == 0: print(f"  fetched {self.fetched} files (now at {d})", flush=True)
         if txt is None:
