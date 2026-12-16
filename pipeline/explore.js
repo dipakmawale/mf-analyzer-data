@@ -311,12 +311,14 @@
     }
     return el('div', { class: 'scroll' }, el('table', { class: 'ptable extable' }, el('thead', null, tr), tb));
   }
+  const nfoType = (t) => (/close/i.test(t || '') ? 'Close-ended' : /interval/i.test(t || '') ? 'Interval' : /open/i.test(t || '') ? 'Open-ended' : t || '–');
+  const nfoMin = (m) => { const x = /(?:rs\.?|inr|₹)\s*([\d,]+)/i.exec(m || ''); return x ? '₹' + Number(x[1].replace(/,/g, '')).toLocaleString('en-IN') : m || '–'; };
   function nfoTable(L) {
     const tr = el('tr', null, ...['Fund', 'Closes', 'Opened', 'Fund house', 'Category', 'Type', 'Minimum'].map((h, i) => el('th', { class: i >= 3 ? 'txt' : null, text: h })));
     const tb = el('tbody');
     for (const f of L) tb.append(el('tr', null, el('td', { class: 'fn' }, el('span', { class: 'fname', text: f.name }), f.plans > 1 ? el('div', { class: 'hs', text: `${f.plans} plans` }) : null),
       el('td', { class: 'nb', text: fDay(f.close) }), el('td', { text: fDay(f.open) }), el('td', { class: 'txt', text: String(f.house).replace(/\s+mutual fund$/i, '') }),
-      el('td', { class: 'txt', text: f.cat || '–' }), el('td', { class: 'txt', text: f.type || '–' }), el('td', { class: 'txt', text: f.min || '–' })));
+      el('td', { class: 'txt', text: f.cat || '–' }), el('td', { class: 'txt', text: nfoType(f.type) }), el('td', { class: 'txt', text: nfoMin(f.min), title: f.min || null })));
     return el('div', { class: 'scroll' }, el('table', { class: 'ptable extable' }, el('thead', null, tr), tb));
   }
 
@@ -405,7 +407,7 @@
       } else {
         ttl = `New funds · launched in the last ${last.win}`; sub = `NAV data ${asof}${last.nfo ? ` · NFO list ${fDay(T.D.nfo_day)}` : ''}`;
         cols = [['List', 'text', 16], ['Fund', 'btext', 46], ['Fund house', 'text', 22], ['Category', 'text', 26], ['Type', 'text', 13], ['Launched / closes', 'date', 14], ['Opened', 'date', 12], ['Since launch', 'pct', 12], ['NAV', 'num', 11], ['Minimum', 'text', 22], ['AMFI code', 'int', 10]];
-        rows = [...(last.nfo || []).map((f) => ['Open NFO', f.name, String(f.house).replace(/\s+mutual fund$/i, ''), f.cat, f.type, serial(f.close), serial(f.open), null, null, f.min, null]),
+        rows = [...(last.nfo || []).map((f) => ['Open NFO', f.name, String(f.house).replace(/\s+mutual fund$/i, ''), f.cat, nfoType(f.type), serial(f.close), serial(f.open), null, null, f.min, null]),
           ...last.launches.map(({ r }) => ['Launched', r[2], T.houses[r[1]].short, catOf(r).cat, typeOf(r), serial(r[27]), null, r[28], r[8], null, r[0]])];
       }
       const note = S.mode === 'top' ? 'Ranked within the category on the chosen measure. Past returns do not reliably repeat. Not investment advice.' : 'Launched = first day the price appears in AMFI data. NFO dates from AMFI\'s scheme list.';
