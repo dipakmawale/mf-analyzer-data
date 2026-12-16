@@ -486,22 +486,9 @@ def write_outputs(ctx, out_dir):
     def lib(name):
         txt = open(os.path.join(HERE, name), encoding="utf-8").read()
         return txt.replace("</script", "<\\/script").replace("<!--", "<\\!--")
-    html = (tpl.replace("/*__D3__*/", lib("d3.v7.min.js"))
-               .replace("/*__PDFJS__*/", lib(os.path.join("vendor", "pdf.v3.11.174.min.js")))
-               .replace("/*__JSZIP__*/", lib(os.path.join("vendor", "jszip.v3.10.1.min.js")))
-               .replace("/*__TESSERACT__*/", lib(os.path.join("vendor", "ocr", "tesseract.v5.1.1.min.js")))
-               .replace("/*__PORTFOLIO__*/", lib("portfolio.js")))
-    worker = json.dumps(open(os.path.join(HERE, "vendor", "pdf.worker.v3.11.174.min.js"), encoding="utf-8").read())
-    worker = worker.replace("</", "<\\/").replace("<!--", "<\\!--")
-    import base64
-    sys.path.insert(0, HERE)
-    from excel_portfolio import build_template
-    pfx = json.dumps(base64.b64encode(build_template()).decode("ascii"))
-    ocrw_src = open(os.path.join(HERE, "vendor", "ocr", "tesseract-worker.v5.1.1.min.js"), encoding="utf-8").read()
-    BUG = 'return"string"==typeof t?t:t.data}))'   # tesseract.js 5.1.1 initialises with a language object's data instead of its code
-    assert ocrw_src.count(BUG) == 1, "tesseract worker changed: recheck the language-code patch"
-    ocrw = json.dumps(ocrw_src.replace(BUG, 'return"string"==typeof t?t:t.code}))')).replace("</", "<\\/").replace("<!--", "<\\!--")
-    html = html.replace("/*__OCRWORKER__*/null", ocrw).replace("/*__PFXLSX__*/null", pfx).replace("/*__PDFWORKER__*/null", worker).replace("/*__DATA__*/null", js)
+    html = tpl.replace("/*__D3__*/", lib("d3.v7.min.js")).replace("/*__DATA__*/null", js)
+    # Kept for a while for copies of the page that still have the My Portfolio tab (removed 16 Dec 2026):
+    # they fetch the text-recognition engine from ocr/ and match holdings by the ISINs in the data.
     os.makedirs(os.path.join(out_dir, "ocr"), exist_ok=True)   # text-recognition files, fetched only for picture-only statements
     for name, dest in (("tesseract-core-simd-lstm.wasm.js", "tesseract-core-simd-lstm.wasm.js"), ("eng.traineddata.gz", "eng-traineddata-gz.wasm")):
         shutil.copyfile(os.path.join(HERE, "vendor", "ocr", name), os.path.join(out_dir, "ocr", dest))

@@ -16,11 +16,9 @@ This repository updates itself every night. It needs no daily attention.
 
 Any copy of the HTML file, wherever it was shared, reads `data/manifest.json` when it opens. If the site has newer data, the copy downloads it. Its **Download Excel** button fetches the latest workbook from the site.
 
-## My Portfolio tab
+## Earlier My Portfolio tab
 
-The page has a **My Portfolio** tab that reads a CAMS Consolidated Account Statement (Detailed, CAMS + KFintech) PDF. It shows value, cost, gain and XIRR; allocation; a holdings table linked to the analyzer; a health check; a tax estimate with first-in first-out lots; a comparison with the same money in a Nifty 50 index fund; and an Excel export.
-
-The statement is read entirely inside the browser (`pipeline/portfolio.js`, with pdf.js and SheetJS embedded from `pipeline/vendor/`). Nothing is uploaded or saved, and the page's security policy only allows network requests to this site. If a statement has pictures of its pages instead of text (saved with Print to PDF, or scanned), the page downloads a text-recognition engine (tesseract.js, about 7 MB, from `ocr/` on this site) and reads the pictures in the browser, then checks every figure against the statement's running balances. **Copy diagnostic report** shows the statement's layout with names, numbers, folios and PAN replaced by `x` and `#`.
+A My Portfolio tab (reading a CAMS statement in the browser) was removed on 16 Dec 2026. Its code is kept on the branch `archive/my-portfolio-v1`. For a while the site still publishes `ocr/` and the ISIN columns in the data, which copies of the page shared before that date use.
 
 ## If something stops
 
