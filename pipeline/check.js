@@ -948,6 +948,7 @@
     $('pc-verdict').replaceChildren(bad.length ? el('div', { class: 'verdict warn', text: `${bad.length === 1 ? '1 thing' : bad.length + ' things'} worth fixing${worth ? `, worth about ${rsShort(worth)} a year` : ''}.` })
       : el('div', { class: 'verdict good', text: 'In good shape: no Regular plans, weak or overlapping funds.' }));
     $('pc-top').replaceChildren(flagList(H.filter((h) => h.level !== 'info'), 3));
+    $('pc-glance').replaceChildren(el('section', { class: 'card' }, el('h2', { text: 'Returns' }), returnsTable(T), el('h3', { class: 'sub3', text: 'Each fund' }), fundTable(C, 'growth')));
     // cards
     const five = T.mix[5].r != null ? T.mix[5] : T.mix[4];
     const head = {
@@ -978,8 +979,7 @@
   function soonPanel(C, id) { return panel(id, CARDS.find((c) => c[0] === id)[1], el('p', { class: 'foot', text: 'This section arrives in the next preview.' })); }
 
   // Growth: returns over 1M to 5Y for the mix, then for each fund
-  function growthPanel(C, id) {
-    const T = STATE.T;
+  function returnsTable(T) {
     const t = el('table', { class: 'ptable' }, el('thead', null, el('tr', null, el('th', { text: '' }), ...PERIODS.map((p) => el('th', { text: p + (p === '3Y' || p === '5Y' ? '*' : '') })))));
     const tb = el('tbody');
     tb.append(el('tr', null, el('td', { class: 'f', text: "Today's mix" }), ...T.mix.map((x) => retCell(x.r, true))));
@@ -988,7 +988,10 @@
     t.append(tb);
     const short = T.mix.filter((x) => x.r != null && x.cover < 0.995);
     const note = `* a year. "Today's mix" is what your current holdings would have returned over each period.${short.length ? ' Funds younger than a period are left out of it.' : ''}`;
-    return panel(id, 'Growth', el('div', { class: 'scroll' }, t), el('p', { class: 'foot', text: note }), el('h3', { class: 'sub3', text: 'Each fund' }), fundTable(C, 'growth'));
+    return el('div', null, el('div', { class: 'scroll' }, t), el('p', { class: 'foot', text: note }));
+  }
+  function growthPanel(C, id) {
+    return panel(id, 'Growth in detail', el('p', { class: 'foot', text: 'Growth of ₹10 lakh in today\'s mix against Nifty 50 and the categories, calendar-year returns and how consistently each fund beat its category arrive in the next preview.' }));
   }
 
   // Holdings: the full list, then the allocation
@@ -1012,12 +1015,12 @@
     const key = 'sort_' + view, sort = STATE[key] || { i: view === 'growth' ? 0 : 1, dir: view === 'growth' ? 1 : -1 };
     const data = C.live.slice().sort((a, b) => { const va = cols[sort.i][1](a), vb = cols[sort.i][1](b); if (va == null) return 1; if (vb == null) return -1; return (va > vb ? 1 : va < vb ? -1 : 0) * sort.dir; });
     const wrap = el('div', { class: 'scroll' }), table = el('table', { class: 'ptable sortable' }), hr = el('tr');
-    cols.forEach(([hd], i) => hr.append(el('th', { text: hd + (sort.i === i ? (sort.dir > 0 ? ' ▲' : ' ▼') : ''), onclick: () => { STATE[key] = { i, dir: sort.i === i ? -sort.dir : (i === 0 ? 1 : -1) }; renderPanels(C); } })));
+    cols.forEach(([hd], i) => hr.append(el('th', { text: hd + (sort.i === i ? (sort.dir > 0 ? ' ▲' : ' ▼') : ''), onclick: () => { STATE[key] = { i, dir: sort.i === i ? -sort.dir : (i === 0 ? 1 : -1) }; render(C); } })));
     table.append(el('thead', null, hr));
     const tb = el('tbody');
     for (const h of data) {
       const fk = view + ':' + (h.code || h.s.name), open = STATE.fundOpen.has(fk);
-      const name = el('td', { class: 'fn' }, el('button', { class: 'fbtn', type: 'button', 'aria-expanded': String(open), text: (open ? '▾ ' : '▸ ') + h.s.name, onclick: () => { if (open) STATE.fundOpen.delete(fk); else STATE.fundOpen.add(fk); renderPanels(C); } }));
+      const name = el('td', { class: 'fn' }, el('button', { class: 'fbtn', type: 'button', 'aria-expanded': String(open), text: (open ? '▾ ' : '▸ ') + h.s.name, onclick: () => { if (open) STATE.fundOpen.delete(fk); else STATE.fundOpen.add(fk); render(C); } }));
       if (h.plan === 'Regular') name.append(el('span', { class: 'tag red', text: 'Regular' }));
       const tr = el('tr', open ? { class: 'open' } : null, name);
       cols.slice(1).forEach(([, f, kind]) => {
@@ -1092,7 +1095,7 @@
   function clear() {
     STATE = null; $('pc').hidden = true; $('pcclear').hidden = true; $('pcup').classList.remove('done');
     $('pcfile').value = ''; $('pcpw').value = ''; $('pcdrop-t').textContent = 'Choose or drop your CAS PDF'; msg('Statement closed and cleared from this page.');
-    ['pc-head', 'pc-recon', 'pc-tiles', 'pc-verdict', 'pc-top', 'pc-cards', 'pc-panels'].forEach((id) => $(id).replaceChildren());
+    ['pc-head', 'pc-recon', 'pc-tiles', 'pc-verdict', 'pc-top', 'pc-glance', 'pc-cards', 'pc-panels'].forEach((id) => $(id).replaceChildren());
   }
   $('pcgo').addEventListener('click', run);
   $('pcpw').addEventListener('keydown', (e) => { if (e.key === 'Enter') run(); });
