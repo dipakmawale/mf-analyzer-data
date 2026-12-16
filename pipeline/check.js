@@ -948,8 +948,8 @@
     const worth = d3.sum(acts, (a) => a.worth || 0);
     $('pc-verdict').replaceChildren(fix.length ? el('div', { class: 'verdict warn', text: `${fix.length === 1 ? '1 thing' : fix.length + ' things'} worth fixing${worth ? `, worth about ${rsShort(worth)} a year` : ''}.` })
       : el('div', { class: 'verdict good', text: 'In good shape: no Regular plans, weak or overlapping funds.' }));
-    const top = el('ul', { class: 'flags' });
-    fix.slice(0, 3).forEach((a) => top.append(el('li', { class: 'flag ' + a.level }, el('button', { class: 'topbtn', type: 'button', title: 'See this in Actions', onclick: () => jump('pc-act-' + acts.indexOf(a)) },
+    const top = el('ul', { class: 'flags num' });
+    fix.slice(0, 3).forEach((a) => top.append(el('li', { class: 'flag ' + a.level }, el('span', { class: 'no', text: String(acts.indexOf(a) + 1) }), el('button', { class: 'topbtn', type: 'button', title: 'See this in Actions', onclick: () => jump('pc-act-' + acts.indexOf(a)) },
       el('span', { class: 'tt', text: a.title }), a.impact ? el('span', { class: 'ti', text: a.impact }) : null))));
     if (fix.length > 3) top.append(el('li', { class: 'flag more' }, el('button', { class: 'topbtn', type: 'button', onclick: () => jump('pc-p-actions') }, el('span', { class: 'ti', text: `and ${fix.length - 3} more in Actions ↓` }))));
     $('pc-top').replaceChildren(fix.length ? top : '');
@@ -1329,7 +1329,7 @@
       svg.append('rect').attr('x', x(o.p50) - 1.5).attr('y', y - 9).attr('width', 3).attr('height', 18).attr('fill', CLR.navy);
     });
     svg.append('line').attr('x1', x(now)).attr('x2', x(now)).attr('y1', 16).attr('y2', axisY).attr('stroke', CLR.amber).attr('stroke-dasharray', '4 3');
-    svg.append('text').attr('x', x(now)).attr('y', 11).attr('text-anchor', 'middle').attr('font-size', 10.5).attr('fill', '#7A5300').text('today');
+    svg.append('text').attr('x', x(now)).attr('y', 11).attr('text-anchor', 'middle').attr('font-size', 10.5).attr('fill', '#6B4E16').text('today');
     return el('div', { class: 'chart' }, svg.node(), el('p', { class: 'foot', text: 'Bar = weak to strong outcome, dark mark = middle. Figures in the table above.' }));
   }
   function actionsDeep(C, id) {

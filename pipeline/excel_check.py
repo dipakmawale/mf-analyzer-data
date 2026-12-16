@@ -14,7 +14,7 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.chart import BarChart, LineChart, Reference
 from openpyxl.formatting.rule import CellIsRule
 
-NAVY, AMBER, GREY, LINE, MUTED, GREEN, RED, BLUE = '0B1F3A', 'F5A623', 'F4F6F9', 'D9DEE7', '6B7280', '1E8E3E', 'C62828', '2F6FDE'
+NAVY, AMBER, GREY, LINE, MUTED, RUST, Q2, Q3 = '0B1F3A', 'F5A623', 'F4F6F9', 'D9DEE7', '6B7280', 'A8432A', '5B6E8C', 'DCE2EA'
 F = lambda **k: Font(name='Arial', **k)
 RUPEE = '[>=10000000]"₹"##\\,##\\,##\\,##0;[>=100000]"₹"##\\,##\\,##0;"₹"#,##0'
 RUPEE2 = '"₹"#,##0.00;-"₹"#,##0.00'
@@ -46,13 +46,13 @@ def _proto(ws, row, fmts, bold=False, fill=None, wrap=False):
 
 
 def _signs(ws, rng):
-    ws.conditional_formatting.add(rng, CellIsRule(operator='lessThan', formula=['0'], font=Font(name='Arial', size=9, color=RED)))
-    ws.conditional_formatting.add(rng, CellIsRule(operator='greaterThan', formula=['0'], font=Font(name='Arial', size=9, color=GREEN)))
+    ws.conditional_formatting.add(rng, CellIsRule(operator='lessThan', formula=['0'], font=Font(name='Arial', size=9, color=RUST)))
 
 
 def _quartile(ws, rng):
-    ws.conditional_formatting.add(rng, CellIsRule(operator='equal', formula=['"Q1"'], fill=PatternFill('solid', fgColor='D7F0DD'), font=Font(name='Arial', size=9, bold=True, color=GREEN)))
-    ws.conditional_formatting.add(rng, CellIsRule(operator='equal', formula=['"Q4"'], fill=PatternFill('solid', fgColor='FBE0E0'), font=Font(name='Arial', size=9, bold=True, color=RED)))
+    for q, fill, col in (('Q1', NAVY, 'FFFFFF'), ('Q2', Q2, 'FFFFFF'), ('Q3', Q3, NAVY)):
+        ws.conditional_formatting.add(rng, CellIsRule(operator='equal', formula=[f'"{q}"'], fill=PatternFill('solid', fgColor=fill), font=Font(name='Arial', size=9, bold=True, color=col)))
+    ws.conditional_formatting.add(rng, CellIsRule(operator='equal', formula=['"Q4"'], font=Font(name='Arial', size=9, bold=True, color=RUST), border=Border(left=Side(style='thin', color=RUST), right=Side(style='thin', color=RUST), top=Side(style='thin', color=RUST), bottom=Side(style='thin', color=RUST))))
 
 
 def _table(wb, name, cols, widths, fmts, freeze='A2', wrap=False, signs=None):
@@ -97,7 +97,7 @@ def build_template():
     h['E2'].alignment = Alignment(horizontal='center')
     h.freeze_panes = 'B2'; h.auto_filter.ref = 'A1:P2'
     _signs(h, 'N2:O5000')
-    h.conditional_formatting.add('E2:E5000', CellIsRule(operator='equal', formula=['"Regular"'], font=Font(name='Arial', size=9, bold=True, color=RED)))
+    h.conditional_formatting.add('E2:E5000', CellIsRule(operator='equal', formula=['"Regular"'], font=Font(name='Arial', size=9, bold=True, color=RUST)))
 
     # ---------- Funds: risk, consistency and outlook of each fund
     _table(wb, 'Funds', ['Fund', 'Volatility', 'Worst fall', 'Beta vs Nifty 50', "Share of Nifty's falls", 'Sharpe', 'Beat category (rolling 1Y)', 'In 3 years: weak (₹)', 'Middle (₹)', 'Strong (₹)', 'Chance of a loss after 1 year'],
@@ -132,17 +132,16 @@ def build_template():
             for rr in (5, 6): p[f'{c}{rr}'].fill = TILE
     p.row_dimensions[5].height = 20; p.row_dimensions[6].height = 34
     for cell in ('F6', 'H6', 'J6'):
-        p.conditional_formatting.add(cell, CellIsRule(operator='lessThan', formula=['0'], font=Font(name='Arial', bold=True, size=16, color=RED)))
-        p.conditional_formatting.add(cell, CellIsRule(operator='greaterThan', formula=['0'], font=Font(name='Arial', bold=True, size=16, color=GREEN)))
-    p.conditional_formatting.add('L6', CellIsRule(operator='greaterThan', formula=['0'], font=Font(name='Arial', bold=True, size=16, color=RED)))
-    p.merge_cells('B8:M8'); p['B8'].font = F(size=11, bold=True, color='7A5300'); p['B8'].fill = PatternFill('solid', fgColor='FFF4DE'); p.row_dimensions[8].height = 24
+        p.conditional_formatting.add(cell, CellIsRule(operator='lessThan', formula=['0'], font=Font(name='Arial', bold=True, size=16, color=RUST)))
+    p.conditional_formatting.add('L6', CellIsRule(operator='greaterThan', formula=['0'], font=Font(name='Arial', bold=True, size=16, color=RUST)))
+    p.merge_cells('B8:M8'); p['B8'].font = F(size=11, bold=True, color=NAVY); p['B8'].border = Border(left=Side(style='thick', color=AMBER), top=Side(style='thin', color=LINE), bottom=Side(style='thin', color=LINE)); p.row_dimensions[8].height = 24
     p['B8'].alignment = Alignment(vertical='center', indent=1)
     for rr in range(10, 22):
         p.merge_cells(f'C{rr}:M{rr}')
         p[f'B{rr}'].font = F(size=8, bold=True, color='FFFFFF'); p[f'B{rr}'].alignment = Alignment(horizontal='center', vertical='center')
         p[f'C{rr}'].font = F(size=10, color='1B2430'); p[f'C{rr}'].alignment = Alignment(vertical='center', wrap_text=True)
         p.row_dimensions[rr].height = 30
-    for word, col in (('Good', GREEN), ('Act', RED), ('Watch', 'B7791F'), ('Note', BLUE)):
+    for word, col in (('Good', NAVY), ('Act', RUST), ('Watch', NAVY), ('Note', MUTED)):
         p.conditional_formatting.add('B10:B21', CellIsRule(operator='equal', formula=[f'"{word}"'], fill=PatternFill('solid', fgColor=col), font=Font(name='Arial', size=8, bold=True, color='FFFFFF')))
 
     ch = BarChart(); ch.type = 'col'; ch.grouping = 'clustered'

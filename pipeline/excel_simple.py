@@ -13,7 +13,7 @@ from openpyxl.formatting.rule import CellIsRule
 def build_excel(ctx, out):
     M = ctx["M"].copy(); me = ctx["me"]; cme = ctx["cme"]; T = ctx["T"]
     CYC = ctx["cy_cols"]; CYL = ctx["cy_labels"]
-    NAVY='0B1F3A'; AMBER='F5A623'; GREY='F4F6F9'; LINE='D9DEE7'; MUTED='6B7280'; GREEN='1E8E3E'; RED='C62828'
+    NAVY='0B1F3A'; AMBER='F5A623'; GREY='F4F6F9'; LINE='D9DEE7'; MUTED='6B7280'; RUST='A8432A'; Q2='5B6E8C'; Q3='DCE2EA'
     F=lambda **k: Font(name='Arial',**k)
     def nz(v):
         if v is None or v is pd.NaT: return None
@@ -141,7 +141,7 @@ def build_excel(ctx, out):
     a['B2']='Mutual Fund Analyzer'; a['B2'].font=F(bold=True,size=20,color=NAVY)
     a['K2']=f'NAV data: {T:%d-%b-%Y}'; a['K2'].font=F(size=9,color=MUTED); a['K2'].alignment=Alignment(horizontal='right'); a.merge_cells('K2:M2')
     thin=Side(style='thin',color=LINE)
-    inp=PatternFill('solid',fgColor='FFF4D6')
+    inp=PatternFill('solid',fgColor='EEF1F5')
     dflt=(M[M.code==118955] if (M.code==118955).any() else M).iloc[0]; dsch=sch[sch.sid==dflt.sid].iloc[0]
     for r,lab,val in [(4,'Fund house',dflt.fund_house),(5,'Scheme',dsch.disp),(6,'Plan',dflt.plan_disp)]:
         a[f'B{r}']=lab; a[f'B{r}'].font=F(size=10,color=MUTED); a[f'B{r}'].alignment=Alignment(vertical='center')
@@ -174,9 +174,7 @@ def build_excel(ctx, out):
         for c in 'BCDEFGHIJKLM': a[f'{c}{lr+2}'].fill=PatternFill(fill_type=None)
     # colour returns tiles
     for cell in ['D9','F9','H9','F12']:
-        a.conditional_formatting.add(cell,CellIsRule(operator='lessThan',formula=['0'],font=Font(name='Arial',bold=True,size=16,color=RED)))
-    for cell in ['D9','F9','H9']:
-        a.conditional_formatting.add(cell,CellIsRule(operator='greaterThan',formula=['0'],font=Font(name='Arial',bold=True,size=16,color=GREEN)))
+        a.conditional_formatting.add(cell,CellIsRule(operator='lessThan',formula=['0'],font=Font(name='Arial',bold=True,size=16,color=RUST)))
     # returns table
     hdr=PatternFill('solid',fgColor=NAVY)
     r0=15
@@ -194,10 +192,12 @@ def build_excel(ctx, out):
             if c!='B': a[f'{c}{r}'].alignment=Alignment(horizontal='center')
         for c in 'CDE': a[f'{c}{r}'].number_format='0.0%;-0.0%'
     rng=f'C{r0+1}:E{r0+6}'
-    a.conditional_formatting.add(rng,CellIsRule(operator='lessThan',formula=['0'],font=Font(name='Arial',color=RED)))
+    a.conditional_formatting.add(rng,CellIsRule(operator='lessThan',formula=['0'],font=Font(name='Arial',color=RUST)))
     qr=f'G{r0+1}:G{r0+6}'
-    a.conditional_formatting.add(qr,CellIsRule(operator='equal',formula=['"Q1"'],fill=PatternFill('solid',fgColor='D7F0DD'),font=Font(name='Arial',bold=True,color=GREEN)))
-    a.conditional_formatting.add(qr,CellIsRule(operator='equal',formula=['"Q4"'],fill=PatternFill('solid',fgColor='FBE0E0'),font=Font(name='Arial',bold=True,color=RED)))
+    for q,fl,cl in (('Q1',NAVY,'FFFFFF'),('Q2',Q2,'FFFFFF'),('Q3',Q3,NAVY)):
+        a.conditional_formatting.add(qr,CellIsRule(operator='equal',formula=[f'"{q}"'],fill=PatternFill('solid',fgColor=fl),font=Font(name='Arial',bold=True,color=cl)))
+    rs_=Side(style='thin',color=RUST)
+    a.conditional_formatting.add(qr,CellIsRule(operator='equal',formula=['"Q4"'],font=Font(name='Arial',bold=True,color=RUST),border=Border(left=rs_,right=rs_,top=rs_,bottom=rs_)))
     a[f'B{r0+7}']='* annualised   Index = matching index fund   Beats category = share of rolling 1Y periods above category median'; a[f'B{r0+7}'].font=F(size=8,color=MUTED)
     # charts
     def style_line(ch):
