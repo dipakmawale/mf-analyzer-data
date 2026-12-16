@@ -13,7 +13,8 @@
   .wrap { max-width: 1200px; margin: 0 auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
   .top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
   h1 { margin: 0; font-size: 24px; color: var(--navy); letter-spacing: -0.01em; }
-  .asof { color: var(--muted); font-size: 12px; }
+  .asof { color: var(--muted); font-size: 12px; } .ver { font-size: 11.5px; font-weight: 600; color: var(--navy); border: 1px solid var(--line); border-radius: 10px; padding: 1px 8px; background: var(--panel); }
+  .appfoot { text-align: center; margin-top: 8px; } #newver a { color: var(--navy); font-weight: 600; }
   .bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; background: var(--grey); }
   .dot.ok { background: var(--navy); } .dot.busy { background: var(--amber); } .dot.off { background: var(--grey); }
@@ -189,8 +190,9 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><h1>Mutual Fund Analyzer</h1><div class="bar"><span class="asof" id="asof"></span><button id="dl" class="btn" type="button">Download Excel</button></div></div>
+  <div class="top"><h1>Mutual Fund Analyzer</h1><div class="bar"><span class="ver" id="ver"></span><span class="asof" id="asof"></span><button id="dl" class="btn" type="button">Download Excel</button></div></div>
   <div class="note" id="note" hidden></div>
+  <div class="note" id="newver" hidden></div>
   <div class="switch" role="tablist">
     <button class="sw-b" role="tab" id="sw-an" aria-selected="true" aria-controls="view-an" type="button">Fund Analyzer</button>
     <button class="sw-b" role="tab" id="sw-ex" aria-selected="false" aria-controls="view-ex" type="button">Explore funds</button>
@@ -284,12 +286,14 @@
     <div class="view" id="pc-panels"></div>
   </div>
 </div>
+  <p class="foot appfoot" id="appfoot"></p>
 </div>
 
 <script>/*__D3__*/</script>
 <script>
 const EMBED = /*__DATA__*/null;
 const REMOTE = 'https://dipakmawale.github.io/mf-analyzer-data/';
+const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's version, set when the page is built
 (function () {
   const C = { navy: '#0B1F3A', amber: '#F5A623', grey: '#9AA5B1' };
   const P = ['1M', '3M', '6M', '1Y', '3Y', '5Y'];
@@ -558,6 +562,17 @@ const REMOTE = 'https://dipakmawale.github.io/mf-analyzer-data/';
     async get(k) { const db = await this.open(); return new Promise((res) => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }); },
     async set(k, v) { const db = await this.open(); return new Promise((res) => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = () => res(true); tx.onerror = () => res(false); }); }
   };
+  // a shared copy updates its data by itself, but not its own code: say when the site has a newer version of the page
+  const vnum = (v) => String(v || '').split('.').map((x) => parseInt(x, 10) || 0);
+  function newer(man) {
+    if (!man.version || APP.v === 'dev') return;
+    const a = vnum(man.version), b = vnum(APP.v);
+    let d = 0; for (let i = 0; i < Math.max(a.length, b.length) && !d; i++) d = (a[i] || 0) - (b[i] || 0);
+    if (d <= 0) return;   // the site has the same or an older version
+    const n = $('newver'); n.replaceChildren(document.createTextNode(`Version ${man.version} of this page is available (this copy is version ${APP.v}). `),
+      Object.assign(document.createElement('a'), { href: REMOTE, target: '_blank', rel: 'noopener', textContent: 'Open the latest version' }));
+    n.hidden = false;
+  }
   async function update() {
     try { const c = await IDB.get('data'); if (valid(c) && c.asof > D.asof) swap(c, 'saved update'); } catch (e) {}
     let man;
@@ -566,6 +581,7 @@ const REMOTE = 'https://dipakmawale.github.io/mf-analyzer-data/';
       if (!r.ok) throw new Error(r.status);
       man = await r.json();
     } catch (e) { status('off', 'NAV data: ' + fmtDay(D.asof) + ' · offline, showing saved data'); return; }
+    newer(man);
     if (!man.asof || man.asof <= D.asof) { status('ok', 'NAV data: ' + fmtDay(D.asof) + ' · up to date'); return; }
     status('busy', 'NAV data: ' + fmtDay(D.asof) + ' · downloading data for ' + fmtDay(man.asof) + '…');
     try {
@@ -576,6 +592,8 @@ const REMOTE = 'https://dipakmawale.github.io/mf-analyzer-data/';
       try { await IDB.set('data', data); } catch (e) {}
     } catch (e) { status('off', 'NAV data: ' + fmtDay(D.asof) + ' · update failed, showing saved data'); }
   }
+  $('ver').textContent = 'Version ' + APP.v;
+  $('appfoot').textContent = `Mutual Fund Analyzer · version ${APP.v}${APP.date ? ' (' + fmtDay(APP.date) + ')' : ''} · Data: AMFI daily NAV reports · Past performance does not guarantee future returns; nothing here is investment advice.`;
   update();
 
   // ---------- Excel download (latest workbook from the published site)

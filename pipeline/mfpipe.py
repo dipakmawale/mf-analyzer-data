@@ -582,6 +582,14 @@ def app_data(ctx):
 
 EXCEL_NAME = "India-MF-Analyzer-Simple.xlsx"
 
+def app_version():
+    """The page's version and release date, from pipeline/VERSION (two lines)."""
+    try:
+        v, d = (open(os.path.join(HERE, "VERSION")).read().split() + ["", ""])[:2]
+        return dict(v=v, date=d)
+    except OSError:
+        return dict(v="dev", date="")
+
 def render_page(tpl, lib, js):
     """The single page: Fund Analyzer, Explore funds and Portfolio Check, with every library and the data inside."""
     html = (tpl.replace("/*__D3__*/", lib("d3.v7.min.js"))
@@ -609,7 +617,8 @@ def render_page(tpl, lib, js):
     from excel_explore import build_template as explore_template
     exl = json.dumps(base64.b64encode(explore_template()).decode("ascii"))
     return (html.replace("/*__PDFWORKER__*/null", worker).replace("/*__OCRWORKER__*/null", ocrw)
-                .replace("/*__PCXLSX__*/null", xlsx).replace("/*__EXXLSX__*/null", exl).replace("/*__DATA__*/null", js))
+                .replace("/*__PCXLSX__*/null", xlsx).replace("/*__EXXLSX__*/null", exl)
+                .replace("/*__VERSION__*/null", json.dumps(app_version())).replace("/*__DATA__*/null", js))
 
 
 def write_outputs(ctx, out_dir):
@@ -621,7 +630,7 @@ def write_outputs(ctx, out_dir):
     from excel_simple import build_excel
     xlsx = os.path.join(out_dir, EXCEL_NAME)
     build_excel(ctx, xlsx)
-    manifest = dict(asof=data["asof"], generated=data["generated"], plans=len(data["rows"]),
+    manifest = dict(asof=data["asof"], generated=data["generated"], plans=len(data["rows"]), version=app_version()["v"],
                     data="data/latest.json", excel=EXCEL_NAME, html="Mutual-Fund-Analyzer.html")
     with open(os.path.join(out_dir, "data", "manifest.json"), "w") as f: json.dump(manifest, f, indent=1)
     tpl = open(os.path.join(HERE, "app_template.html"), encoding="utf-8").read()
