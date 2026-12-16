@@ -80,7 +80,7 @@
   .issues { margin: 8px 0 0; padding-left: 20px; font-size: 13px; color: #374151; }
   .pchead { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
   .pchead h2 { margin: 0; font-size: 17px; color: var(--navy); }
-  .pchead .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pchead .hacts { display: flex; gap: 8px; flex-wrap: wrap; }
   .okmark { color: var(--pos); font-size: 13px; font-weight: 600; }
   .verdict { border-radius: 8px; padding: 10px 14px; font-weight: 600; font-size: 14px; }
   .verdict.warn { background: #FFF4DE; color: #7A5300; } .verdict.good { background: #EAF6EE; color: #1B5E2E; }
@@ -92,9 +92,20 @@
   .pcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
   .pcard { all: unset; box-sizing: border-box; cursor: pointer; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
   .pcard:hover { border-color: #B9C2CE; } .pcard:focus-visible { outline: 2px solid var(--amber); }
-  .pcard.on { border: 2px solid var(--navy); padding: 11px 13px; }
   .pcard .k { font-size: 12px; color: var(--muted); } .pcard .n { font-size: 18px; font-weight: 600; color: var(--navy); } .pcard .m { font-size: 12px; color: var(--muted); }
-  .ppanel .phead { display: flex; justify-content: space-between; align-items: baseline; }
+  .topbtn { all: unset; cursor: pointer; display: inline; } .topbtn:hover .tt { text-decoration: underline; } .topbtn:focus-visible { outline: 2px solid var(--amber); }
+  .topbtn .tt { color: #1F2937; font-weight: 600; } .topbtn .ti { color: var(--muted); font-size: 12.5px; } .topbtn .tt + .ti::before { content: ' · '; }
+  .flag.more::before { background: transparent; } .flag.more .ti { margin-left: 0; color: var(--navy); text-decoration: underline; }
+  .rephead { display: flex; align-items: center; gap: 12px; margin-top: 12px; color: var(--navy); font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  .rephead::before, .rephead::after { content: ''; flex: 1; height: 2px; background: #C9D0D9; }
+  .rsec { scroll-margin-top: 8px; }
+  .secbar { position: sticky; top: 0; z-index: 4; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 16px; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 10px 10px 0 0; }
+  .secbar .st { margin: 0; color: #fff; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; } .secbar .sh { font-size: 13px; color: #D9E1EC; }
+  .rsec > .card { border-top: 0; border-radius: 0 0 10px 10px; }
+  @media (max-width: 720px) { .secbar { padding: 8px 12px; } .secbar .st { font-size: 13px; } .secbar .sh { font-size: 12px; } }
+  .act { scroll-margin-top: 56px; } .act:target, .act.hl { background: #FFF9EE; }
+  .totop { align-self: center; }
+  .ptable td.txt { text-align: left; white-space: normal; min-width: 120px; color: #374151; } .fname { font-weight: 600; color: var(--navy); }
   .linkbtn { all: unset; cursor: pointer; color: var(--navy); font-size: 13px; text-decoration: underline; }
   .linkbtn:focus-visible { outline: 2px solid var(--amber); }
   .sub3 { font-size: 14px; color: var(--navy); margin: 18px 0 8px; }
@@ -227,7 +238,7 @@
     <div class="note" id="pcmsg" hidden></div>
   </div>
   <div class="view" id="pc" hidden>
-    <div class="pchead"><h2 id="pc-head"></h2><div class="acts"><button class="btn light" id="pc-all" type="button">Show full report</button><button class="btn" id="pc-xlsx" type="button" hidden>Download Excel</button></div></div>
+    <div class="pchead"><h2 id="pc-head"></h2><div class="hacts"><button class="btn" id="pc-xlsx" type="button" hidden>Download Excel</button></div></div>
     <div id="pc-recon"></div>
     <div class="tiles" id="pc-tiles"></div>
     <div id="pc-verdict"></div>

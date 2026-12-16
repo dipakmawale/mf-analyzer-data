@@ -898,7 +898,7 @@
   }
 
   // ---------------------------------------------------------------- page: first screen, cards, panels, fund drill-down
-  const CARDS = [['growth', 'Growth'], ['risk', 'Risk'], ['outlook', 'Outlook'], ['actions', 'Actions'], ['holdings', 'Holdings']];
+  const CARDS = [['actions', 'Actions'], ['growth', 'Growth'], ['risk', 'Risk'], ['outlook', 'Outlook'], ['holdings', 'Holdings']];
   const CLR = { navy: '#0B1F3A', amber: '#F5A623', grey: '#9AA5B1' };
   function tile(k, v, sub, cls) { const n = el('div', { class: 'n', text: v }); if (cls) n.classList.add(cls); return el('div', { class: 'tile' }, el('div', { class: 'k', text: k }), n, sub ? el('div', { class: 'sub', text: sub }) : null); }
   function flagList(items, max) {
@@ -924,7 +924,7 @@
     const D = C.D;
     $('pc').hidden = false;
     const T = periodTable(C), H = checks(C);
-    Object.assign(STATE, { T, H, open: STATE.open || new Set(), fundOpen: STATE.fundOpen || new Set() });
+    Object.assign(STATE, { T, H, fundOpen: STATE.fundOpen || new Set() });
     // heading
     const who = C.parsed.investor ? C.parsed.investor.split(' ')[0] : '';
     const serious = C.issues.filter((i) => /mismatch|unknown_txn|scheme_without_isin|no_total/.test(i.kind));
@@ -942,42 +942,51 @@
       tile('Gain', rsShort(C.gain), null, C.gain >= 0 ? 'pos' : 'neg'), tile('Gain on cost', C.cost ? pct(C.gain / C.cost) : '–', null, C.gain >= 0 ? 'pos' : 'neg')];
     if (C.detailed && C.detailed.xirr != null) tl.push(tile('Your return (XIRR)', pct(C.detailed.xirr), 'a year', C.detailed.xirr >= 0 ? 'pos' : 'neg'));
     $('pc-tiles').replaceChildren(...tl);
-    // verdict and the top three points
-    const bad = H.filter((h) => h.level === 'red' || h.level === 'amber');
-    const worth = d3.sum(H, (h) => h.worth || 0);
-    $('pc-verdict').replaceChildren(bad.length ? el('div', { class: 'verdict warn', text: `${bad.length === 1 ? '1 thing' : bad.length + ' things'} worth fixing${worth ? `, worth about ${rsShort(worth)} a year` : ''}.` })
+    // verdict and the top three points: the same list as the Actions section, so the counts always agree
+    const X = STATE.X || (STATE.X = deep(C)), R = X.risk, NR = X.nRisk, O = X.outlook;
+    const acts = actions(C, X, STATE.profile || 'Moderate'), fix = acts.filter((a) => a.level === 'red' || a.level === 'amber');
+    const worth = d3.sum(acts, (a) => a.worth || 0);
+    $('pc-verdict').replaceChildren(fix.length ? el('div', { class: 'verdict warn', text: `${fix.length === 1 ? '1 thing' : fix.length + ' things'} worth fixing${worth ? `, worth about ${rsShort(worth)} a year` : ''}.` })
       : el('div', { class: 'verdict good', text: 'In good shape: no Regular plans, weak or overlapping funds.' }));
-    $('pc-top').replaceChildren(flagList(H.filter((h) => h.level !== 'info'), 3));
+    const top = el('ul', { class: 'flags' });
+    fix.slice(0, 3).forEach((a) => top.append(el('li', { class: 'flag ' + a.level }, el('button', { class: 'topbtn', type: 'button', title: 'See this in Actions', onclick: () => jump('pc-act-' + acts.indexOf(a)) },
+      el('span', { class: 'tt', text: a.title }), a.impact ? el('span', { class: 'ti', text: a.impact }) : null))));
+    if (fix.length > 3) top.append(el('li', { class: 'flag more' }, el('button', { class: 'topbtn', type: 'button', onclick: () => jump('pc-p-actions') }, el('span', { class: 'ti', text: `and ${fix.length - 3} more in Actions ↓` }))));
+    $('pc-top').replaceChildren(fix.length ? top : '');
     $('pc-glance').replaceChildren(el('section', { class: 'card' }, el('h2', { text: 'Returns' }), returnsTable(T), el('h3', { class: 'sub3', text: 'Each fund' }), fundTable(C, 'growth')));
-    // cards
-    const five = T.mix[5].r != null ? T.mix[5] : T.mix[4];
-    const X = STATE.X || (STATE.X = deep(C)), R = X.risk, NR = X.nRisk, O = X.outlook, nAct = actions(C, X, STATE.profile || 'Moderate').filter((a) => a.level !== 'info' && a.level !== 'green').length;
-    const head = {
-      growth: [five.r != null ? pct(five.r) + ' a year' : '–', `today's mix, last ${T.mix[5].r != null ? 5 : 3} years`],
+    // cards: a menu of the report below, each with its headline figure
+    const g = X.mix && X.mix[X.mix.length - 1] != null ? X.mix[X.mix.length - 1] : null;
+    const houses = new Set(C.live.map((h) => h.s.amc)).size;
+    STATE.head = {
+      actions: [`${fix.length} to consider`, `${STATE.profile || 'Moderate'} profile`],
+      growth: g != null ? [`${rsShort(1e6 * g)} from ₹10 L`, `since ${monthYear(X.start)}${X.roll ? ` · beat Nifty 50 ${Math.round(X.roll.beatNifty * 100)}% of the time` : ''}`] : ['–', ''],
       risk: R && NR ? [riskLabel(R.vol, NR.vol), `worst fall ${pct(R.mdd)} · Nifty ${pct(NR.mdd)}`] : ['–', ''],
       outlook: O ? [`${rsShort(O[36].p10)} – ${rsShort(O[36].p90)}`, 'likely range in 3 years'] : ['–', ''],
-      actions: [`${nAct} to consider`, `${STATE.profile || 'Moderate'} profile`],
-      holdings: [`${C.live.length} fund${C.live.length > 1 ? 's' : ''}`, `${new Set(C.live.map((h) => h.s.amc)).size} fund house${new Set(C.live.map((h) => h.s.amc)).size > 1 ? 's' : ''}`],
+      holdings: [`${C.live.length} fund${C.live.length > 1 ? 's' : ''}`, `${houses} fund house${houses > 1 ? 's' : ''}`],
     };
-    $('pc-cards').replaceChildren(...CARDS.map(([id, label]) => {
-      const b = el('button', { class: 'pcard' + (STATE.open.has(id) ? ' on' : ''), type: 'button', 'aria-expanded': String(STATE.open.has(id)), 'aria-controls': 'pc-p-' + id, onclick: () => toggle(id) },
-        el('span', { class: 'k', text: label }), el('span', { class: 'n', text: head[id][0] }), el('span', { class: 'm', text: head[id][1] }));
-      return b;
-    }));
-    $('pc-all').textContent = STATE.open.size === CARDS.length ? 'Close full report' : 'Show full report';
+    STATE.bar = {
+      actions: STATE.head.actions[0],
+      growth: X.roll ? `beat Nifty 50 in ${Math.round(X.roll.beatNifty * 100)}% of 1-year periods` : '',
+      risk: R && NR ? `${riskLabel(R.vol, NR.vol)} risk` : '',
+      outlook: 'a range of outcomes, not a forecast',
+      holdings: STATE.head.holdings.join(' · '),
+    };
+    $('pc-cards').replaceChildren(...CARDS.map(([id, label]) => el('button', { class: 'pcard', type: 'button', title: `Go to ${label} in the report`, onclick: () => jump('pc-p-' + id) },
+      el('span', { class: 'k', text: label + ' ↓' }), el('span', { class: 'n', text: STATE.head[id][0] }), el('span', { class: 'm', text: STATE.head[id][1] }))));
     renderPanels(C);
   }
-  function toggle(id) {
-    if (STATE.open.has(id)) STATE.open.delete(id); else STATE.open.add(id);
-    render(STATE.C);
-    if (STATE.open.has(id)) { const p = $('pc-p-' + id); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
-  }
+  function jump(id) { const n = $(id); if (!n) return; n.scrollIntoView({ behavior: 'smooth', block: 'start' }); if (n.classList.contains('act')) { n.classList.add('hl'); setTimeout(() => n.classList.remove('hl'), 1800); } }
+  // The report: every section always shown, each behind a bar with its name and headline figure
   function panel(id, title, ...kids) {
-    return el('section', { class: 'card ppanel', id: 'pc-p-' + id }, el('div', { class: 'phead' }, el('h2', { text: title }), el('button', { class: 'linkbtn', type: 'button', text: 'Close', onclick: () => toggle(id) })), ...kids);
+    const h = STATE.bar && STATE.bar[id];
+    return el('section', { class: 'rsec', id: 'pc-p-' + id }, el('div', { class: 'secbar' }, el('h2', { class: 'st', text: title }), h ? el('span', { class: 'sh', text: h }) : null),
+      el('div', { class: 'card' }, ...kids));
   }
   function renderPanels(C) {
-    const box = $('pc-panels'); box.replaceChildren();
-    for (const [id] of CARDS) if (STATE.open.has(id)) box.append(({ growth: growthDeep, risk: riskDeep, outlook: outlookDeep, actions: actionsDeep, holdings: holdingsPanel })[id](C, id));
+    const box = $('pc-panels');
+    box.replaceChildren(el('div', { class: 'rephead', role: 'separator' }, el('span', { text: 'Full report' })));
+    for (const [id] of CARDS) box.append(({ growth: growthDeep, risk: riskDeep, outlook: outlookDeep, actions: actionsDeep, holdings: holdingsPanel })[id](C, id));
+    box.append(el('button', { class: 'btn light totop', type: 'button', text: 'Back to summary ↑', onclick: () => jump('pc') }));
   }
 
   // Growth: returns over 1M to 5Y for the mix, then for each fund
@@ -997,9 +1006,9 @@
   function holdingsPanel(C, id) {
     const D = C.D, roll = (f, hs = C.live) => d3.rollups(hs, (v) => d3.sum(v, (h) => h.value), f).sort((a, b) => b[1] - a[1]);
     const eqHs = C.live.filter((h) => !['Not equity', 'Unknown'].includes(capBucket(h.row, D)));
-    return panel(id, 'Holdings', fundTable(C, 'holdings'), el('h3', { class: 'sub3', text: 'Allocation' }), el('div', { class: 'allocs' },
-      barList('Asset class', roll((h) => (h.row ? D.dict.group[h.row[7]].split(' | ')[0] : 'Other')), C.total),
-      barList('Equity by market cap', roll((h) => capBucket(h.row, D), eqHs), d3.sum(eqHs, (h) => h.value)),
+    return panel(id, 'Holdings', fundTable(C, 'holdings'), el('p', { class: 'foot', text: 'Extra cost = what the Regular plan costs you each year over the Direct plan of the same fund. The equity / debt / gold split is in Actions, next to your target.' }),
+      el('h3', { class: 'sub3', text: 'Allocation' }), el('div', { class: 'allocs' },
+      eqHs.length ? barList('Equity by market cap', roll((h) => capBucket(h.row, D), eqHs), d3.sum(eqHs, (h) => h.value)) : null,
       barList('Fund house', roll((h) => h.s.amc || 'Unknown'), C.total),
       barList('Category', roll((h) => (h.row ? D.dict.cat[h.row[6]] : 'Other')).slice(0, 10), C.total)));
   }
@@ -1010,7 +1019,8 @@
     const cols = view === 'growth'
       ? [['Fund', (h) => h.s.name], ...PERIODS.map((p, k) => [p, (h) => (rOf(h) ? rOf(h)[k] : null), 'ret']), ['3Y quartile', (h) => (h.ref ? h.ref[16][4] : null), 'q']]
       : [['Fund', (h) => h.s.name], ['Value', (h) => h.value, 'rs'], ['Weight', (h) => h.weight, 'w'], ['Invested', (h) => h.cost, 'rs'], ['Gain', (h) => h.value - h.cost, 'rsg'], ['Gain %', (h) => (h.cost ? (h.value - h.cost) / h.cost : null), 'ret'],
-         ['1Y', (h) => (rOf(h) ? rOf(h)[3] : null), 'ret'], ['3Y*', (h) => (rOf(h) ? rOf(h)[4] : null), 'ret'], ['5Y*', (h) => (rOf(h) ? rOf(h)[5] : null), 'ret'], ['Quartile', (h) => (h.ref ? h.ref[16][4] : null), 'q']];
+         ['Extra cost a year', (h) => (h.plan === 'Regular' && h.commission ? h.commission : null), 'cost'], ['Category', (h) => (h.row ? D.dict.cat[h.row[6]].replace(/\s*\(close-ended\)/, '') : '–'), 'txt']];
+    const drill = view === 'growth';
     const key = 'sort_' + view, sort = STATE[key] || { i: view === 'growth' ? 0 : 1, dir: view === 'growth' ? 1 : -1 };
     const data = C.live.slice().sort((a, b) => { const va = cols[sort.i][1](a), vb = cols[sort.i][1](b); if (va == null) return 1; if (vb == null) return -1; return (va > vb ? 1 : va < vb ? -1 : 0) * sort.dir; });
     const wrap = el('div', { class: 'scroll' }), table = el('table', { class: 'ptable sortable' }), hr = el('tr');
@@ -1019,19 +1029,21 @@
     const tb = el('tbody');
     for (const h of data) {
       const fk = view + ':' + (h.code || h.s.name), open = STATE.fundOpen.has(fk);
-      const name = el('td', { class: 'fn' }, el('button', { class: 'fbtn', type: 'button', 'aria-expanded': String(open), text: (open ? '▾ ' : '▸ ') + h.s.name, onclick: () => { if (open) STATE.fundOpen.delete(fk); else STATE.fundOpen.add(fk); render(C); } }));
-      if (h.plan === 'Regular') name.append(el('span', { class: 'tag red', text: 'Regular' }));
-      const tr = el('tr', open ? { class: 'open' } : null, name);
+      const name = el('td', { class: 'fn' }, drill ? el('button', { class: 'fbtn', type: 'button', 'aria-expanded': String(open), text: (open ? '▾ ' : '▸ ') + h.s.name, onclick: () => { if (open) STATE.fundOpen.delete(fk); else STATE.fundOpen.add(fk); render(C); } }) : el('span', { class: 'fname', text: h.s.name }));
+      if (drill && h.plan === 'Regular') name.append(el('span', { class: 'tag red', text: 'Regular' }));
+      const tr = el('tr', open && drill ? { class: 'open' } : null, name);
       cols.slice(1).forEach(([, f, kind]) => {
         const v = f(h);
         if (kind === 'q') { const td = el('td'); if (v) td.append(el('span', { class: 'q q' + v, text: 'Q' + v })); else td.textContent = '–'; tr.append(td); }
+        else if (kind === 'txt') tr.append(el('td', { class: 'txt', text: v }));
+        else if (kind === 'cost') tr.append(el('td', { class: v ? 'neg' : '', text: v ? rs(Math.round(v)) : '–' }));
         else if (kind === 'rs') tr.append(el('td', { text: rs(v) }));
         else if (kind === 'rsg') tr.append(tone(el('td', { text: rs(v) }), v));
         else if (kind === 'w') tr.append(el('td', { text: (v * 100).toFixed(1) + '%' }));
         else tr.append(retCell(v));
       });
       tb.append(tr);
-      if (open) tb.append(el('tr', { class: 'fpanel' }, el('td', { colspan: String(cols.length) }, fundPanel(C, h))));
+      if (open && drill) tb.append(el('tr', { class: 'fpanel' }, el('td', { colspan: String(cols.length) }, fundPanel(C, h))));
     }
     table.append(tb); wrap.append(table);
     return wrap;
@@ -1196,7 +1208,7 @@
     if (reg.length) {
       const yr = d3.sum(reg, (h) => h.commission), R = 0.10;
       const ten = d3.sum(reg, (h) => h.value * (Math.pow(1 + R + h.gap, 10) - Math.pow(1 + R, 10)));
-      out.push({ level: 'red', title: 'Move Regular plans to the Direct plan of the same fund', impact: `about ${rsShort(yr)} a year · ${rsShort(ten)} over 10 years`, rank: yr * 10,
+      out.push({ level: 'red', title: 'Move Regular plans to the Direct plan of the same fund', impact: `about ${rsShort(yr)} a year · ${rsShort(ten)} over 10 years`, rank: yr * 10, worth: yr,
         text: 'Same fund, same manager, lower cost: the Direct plan skips the distributor commission. Switching counts as selling, so check exit loads and capital-gains tax first, and spread switches across financial years to use the ₹1.25 lakh yearly tax-free limit on long-term equity gains.',
         items: reg.sort((a, b) => b.commission - a.commission).map((h) => `${h.s.name}: ${rsShort(h.commission)} a year`) });
     }
@@ -1221,6 +1233,9 @@
     const big = C.live.filter((h) => C.live.length > 2 && h.weight > 0.2);
     if (big.length) out.push({ level: 'amber', title: 'Cap any one fund at about 20%', impact: big.map((h) => `${h.s.name} ${Math.round(h.weight * 100)}%`).join(', '), rank: 600,
       text: 'A single fund carries its manager\'s and fund house\'s risks. Direct new money elsewhere until it is closer to a fifth of the portfolio.' });
+    const byHouse = d3.rollups(C.live, (v) => d3.sum(v, (h) => h.value), (h) => h.s.amc || 'Unknown').sort((a, b) => b[1] - a[1]);
+    if (byHouse.length > 1 && byHouse[0][1] / T > 0.4) out.push({ level: 'amber', title: 'Spread money across fund houses', impact: `${Math.round(byHouse[0][1] / T * 100)}% with ${byHouse[0][0]}`, rank: 550,
+      text: 'One fund house running a large share of your money concentrates its process and operational risk. Send new money to funds from other houses.' });
     const now = currentSplit(C), tgt = PROFILES[profile];
     const moves = Object.keys(tgt).map((k) => [k, (tgt[k] - now[k]) * T]).filter(([, v]) => Math.abs(v) > Math.max(10000, 0.05 * T));
     if (moves.length) {
@@ -1257,19 +1272,19 @@
       el('div', { class: 'legend' }, el('span', null, el('i', { class: 'sw', style: 'background:#0B1F3A' }), "Today's mix"), el('span', null, el('i', { class: 'sw', style: 'background:#9AA5B1' }), 'Category averages'), el('span', null, el('i', { class: 'sw', style: 'background:#F5A623' }), 'Nifty 50')), box];
     const last = X.mix.length - 1;
     const end = (s) => (s && s[last] != null ? 1e6 * s[last] : null);
-    kids.push(el('div', { class: 'tiles' }, tile("Today's mix", rsShort(end(X.mix))), tile('Category averages', rsShort(end(X.cat))), tile('Nifty 50', rsShort(end(X.nifty))),
-      X.roll ? tile('Beat Nifty 50', Math.round(X.roll.beatNifty * 100) + '%', 'of rolling 1-year periods') : null));
+    kids.push(el('div', { class: 'tiles' }, tile("Today's mix", rsShort(end(X.mix))), tile('Category averages', rsShort(end(X.cat))), tile('Nifty 50', rsShort(end(X.nifty)))));
     kids.push(el('h3', { class: 'sub3', text: 'Calendar-year returns' }), miniTable(['', ...X.cy.map((c) => c.lab)], [
       [el('td', { class: 'f', text: "Today's mix" }), ...X.cy.map((c) => retCell(c.mix, true))], [el('td', { text: 'Category averages' }), ...X.cy.map((c) => retCell(c.cat))], [el('td', { text: 'Nifty 50' }), ...X.cy.map((c) => retCell(c.nifty))]]));
     if (C.detailed) {
       const B = benchmark(C.detailed, C.detailed.holdings, true);
-      if (C.detailed.xirr != null) kids.push(el('p', { class: 'foot', text: `Your own return on the money you actually put in, with its dates (XIRR): ${pct(C.detailed.xirr)} a year.${B && B.benchXirr != null ? ` The same amounts on the same dates in a Nifty 50 index fund: ${pct(B.benchXirr)} a year${B.cut ? ' (since ' + monthYear(B.start) + ')' : ''}.` : ''}` }));
+      if (C.detailed.xirr != null && B && B.benchXirr != null) kids.push(el('p', { class: 'foot', text: `The same amounts on the same dates in a Nifty 50 index fund would have earned ${pct(B.benchXirr)} a year${B.cut ? ' (since ' + monthYear(B.start) + ')' : ''}, against your own return (XIRR) shown at the top.` }));
     }
-    kids.push(el('h3', { class: 'sub3', text: 'Each fund' }), miniTable(['Fund', '3Y*', 'Category 3Y*', '5Y*', 'Category 5Y*', 'Beat category', ...X.cy.map((c) => c.lab)], C.live.slice().sort((a, b) => b.value - a.value).map((h) => {
+    const gapCell = (a, b) => { const v = a != null && b != null ? a - b : null; return tone(el('td', { text: v == null ? '–' : `${v > 0 ? '+' : v < 0 ? '-' : ''}${Math.abs(v * 100).toFixed(1)} pts` }), v); };
+    kids.push(el('h3', { class: 'sub3', text: 'Each fund against its category' }), miniTable(['Fund', '3Y vs category*', '5Y vs category*', 'Beat category', ...X.cy.map((c) => c.lab)], C.live.slice().sort((a, b) => b.value - a.value).map((h) => {
       const o = h.ref || h.row; if (!o) return [h.s.name];
-      return [h.s.name, retCell(o[11][4]), retCell(o[12][4]), retCell(o[11][5]), retCell(o[12][5]), el('td', { text: o[22] != null ? Math.round(o[22] * 100) + '%' : '–', title: 'Share of rolling 1-year periods above the category median' }), ...X.cy.map((c, i) => retCell(o[17][i]))];
-    })), el('p', { class: 'foot', text: '* a year. Beat category = share of rolling 1-year periods in which the fund beat its category median.' }));
-    const p = panel(id, 'Growth in detail', ...kids);
+      return [h.s.name, gapCell(o[11][4], o[12][4]), gapCell(o[11][5], o[12][5]), el('td', { text: o[22] != null ? Math.round(o[22] * 100) + '%' : '–', title: 'Share of rolling 1-year periods above the category median' }), ...X.cy.map((c, i) => retCell(o[17][i]))];
+    })), el('p', { class: 'foot', text: '* yearly return above (+) or below (-) the category average, in percentage points. Beat category = share of rolling 1-year periods in which the fund beat its category average. The years are each fund\'s own calendar-year returns.' }));
+    const p = panel(id, 'Growth', ...kids);
     requestAnimationFrame(() => { const b = $('pc-g-chart'); if (b) A.lines(b, [{ n: "Today's mix", v: X.mix.map((v) => (v == null ? null : 1e6 * v)), c: CLR.navy, w: 2.5 }, X.cat ? { n: 'Category averages', v: X.cat.map((v) => (v == null ? null : 1e6 * v)), c: CLR.grey, w: 1.8 } : null, { n: 'Nifty 50', v: X.nifty.map((v) => (v == null ? null : 1e6 * v)), c: CLR.amber, w: 2 }].filter(Boolean), 280, { left: 64, fy: (v) => rsShort(v), ft: (v) => rs(v) }); });
     return p;
   }
@@ -1295,7 +1310,7 @@
     const X = STATE.X, O = X.outlook, NO = X.nOutlook;
     if (!O) return panel(id, 'Outlook', el('p', { class: 'foot', text: 'Not enough price history for a range of outcomes.' }));
     const rows = [12, 36, 60].map((m) => [`In ${m / 12} year${m > 12 ? 's' : ''}`, rs(O[m].p10), rs(O[m].p50), rs(O[m].p90), Math.round(O[m].loss * 100) + '%', NO ? rs(NO[m].p50) : '–']);
-    const kids = [el('p', { class: 'foot sub', text: `What ${rsShort(C.total)} could become if the coming years resemble the last ${Math.round(X.risk ? X.risk.years : 5)}: the funds' month-by-month returns replayed in random order, 2,000 times. A range, not a forecast.` }),
+    const kids = [el('p', { class: 'foot sub', text: `What ${rsShort(C.total)} could become if the coming years resemble the last ${Math.round(X.risk ? X.risk.years : 5)}: the funds' month-by-month returns replayed in random order, 2,000 times.` }),
       miniTable(['', 'Weak (1 in 10 worse)', 'Middle', 'Strong (1 in 10 better)', 'Chance of being below today', 'Nifty 50, middle'], rows),
       rangeChart(O, C.total),
       el('h3', { class: 'sub3', text: 'Each fund, in 3 years' }), miniTable(['Fund', 'Today', 'Weak', 'Middle', 'Strong', 'Chance of a loss after 1 year'], X.funds.slice().sort((a, b) => b.h.value - a.h.value).map((f) =>
@@ -1304,18 +1319,18 @@
     return panel(id, 'Outlook', ...kids);
   }
   function rangeChart(O, now) {
-    const w = 640, h = 150, pad = 92, svg = d3.create('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('width', '100%').attr('style', 'max-width:720px;display:block');
-    const max = O[60].p90, x = d3.scaleLinear().domain([Math.min(now, O[12].p10) * 0.9, max * 1.02]).range([pad, w - 150]);
+    const w = 640, h = 168, pad = 72, axisY = 140, svg = d3.create('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('width', '100%').attr('style', 'max-width:720px;display:block');
+    const max = O[60].p90, x = d3.scaleLinear().domain([Math.min(now, O[12].p10) * 0.9, max * 1.02]).range([pad, w - 24]).nice(5);
+    svg.append('g').attr('transform', `translate(0,${axisY})`).call(d3.axisBottom(x).ticks(5).tickSizeOuter(0).tickFormat((v) => rsShort(v)));
     [12, 36, 60].forEach((m, i) => {
-      const y = 22 + i * 40, o = O[m];
+      const y = 34 + i * 36, o = O[m];
       svg.append('text').attr('x', pad - 10).attr('y', y + 4).attr('text-anchor', 'end').attr('font-size', 12).attr('fill', '#374151').text(`${m / 12} year${m > 12 ? 's' : ''}`);
       svg.append('rect').attr('x', x(o.p10)).attr('y', y - 7).attr('width', Math.max(2, x(o.p90) - x(o.p10))).attr('height', 14).attr('rx', 3).attr('fill', '#D9E1EC');
       svg.append('rect').attr('x', x(o.p50) - 1.5).attr('y', y - 9).attr('width', 3).attr('height', 18).attr('fill', CLR.navy);
-      svg.append('text').attr('x', x(o.p90) + 6).attr('y', y + 4).attr('font-size', 11).attr('fill', '#4B5563').text(`${rsShort(o.p10)} – ${rsShort(o.p90)}`);
     });
-    svg.append('line').attr('x1', x(now)).attr('x2', x(now)).attr('y1', 8).attr('y2', h - 8).attr('stroke', CLR.amber).attr('stroke-dasharray', '4 3');
-    svg.append('text').attr('x', x(now) + 4).attr('y', h - 4).attr('font-size', 10.5).attr('fill', '#7A5300').text('today');
-    return el('div', { class: 'chart' }, svg.node());
+    svg.append('line').attr('x1', x(now)).attr('x2', x(now)).attr('y1', 16).attr('y2', axisY).attr('stroke', CLR.amber).attr('stroke-dasharray', '4 3');
+    svg.append('text').attr('x', x(now)).attr('y', 11).attr('text-anchor', 'middle').attr('font-size', 10.5).attr('fill', '#7A5300').text('today');
+    return el('div', { class: 'chart' }, svg.node(), el('p', { class: 'foot', text: 'Bar = weak to strong outcome, dark mark = middle. Figures in the table above.' }));
   }
   function actionsDeep(C, id) {
     const prof = STATE.profile || 'Moderate', list = actions(C, STATE.X, prof), now = currentSplit(C), tgt = PROFILES[prof];
@@ -1323,9 +1338,9 @@
     const mixBars = el('div', { class: 'mixbars' }, ...['equity', 'debt', 'gold'].map((k) => el('div', { class: 'mb' }, el('span', { class: 'ml', text: k[0].toUpperCase() + k.slice(1) }),
       el('span', { class: 'mt' }, el('i', { class: 'cur', style: `width:${(now[k] * 100).toFixed(1)}%` }), el('i', { class: 'tg', style: `left:${(tgt[k] * 100).toFixed(1)}%` })), el('span', { class: 'mv', text: `${Math.round(now[k] * 100)}% now · ${Math.round(tgt[k] * 100)}% ${prof.toLowerCase()}` }))));
     const ul = el('ol', { class: 'acts' });
-    list.forEach((a) => ul.append(el('li', { class: 'act ' + a.level }, el('div', { class: 'at' }, el('b', { text: a.title }), a.impact ? el('span', { class: 'imp', text: a.impact }) : null), el('div', { class: 'ax', text: a.text }),
+    list.forEach((a, i) => ul.append(el('li', { class: 'act ' + a.level, id: 'pc-act-' + i }, el('div', { class: 'at' }, el('b', { text: a.title }), a.impact ? el('span', { class: 'imp', text: a.impact }) : null), el('div', { class: 'ax', text: a.text }),
       a.items && a.items.length ? el('div', { class: 'fi', text: a.items.join(' · ') }) : null)));
-    return panel(id, 'Actions to consider', el('div', { class: 'profrow' }, el('span', { class: 'foot', text: 'Your risk profile' }), seg), mixBars, ul,
+    return panel(id, 'Actions', el('div', { class: 'profrow' }, el('span', { class: 'foot', text: 'Your risk profile' }), seg), mixBars, ul,
       el('p', { class: 'foot', text: 'Rule-based checks with their estimated impact, for information. Not investment advice: consider your goals, tax and exit loads, or speak to a SEBI-registered adviser, before acting.' }));
   }
 
@@ -1333,7 +1348,7 @@
   async function exportXlsx() {
     const S = STATE, C = S && S.C; if (!C) return;
     if (!window.JSZip || !window.PC_XLSX_TEMPLATE) throw new Error('the Excel template did not load');
-    const D = C.D, X = S.X, T = S.T, H = S.H, prof = S.profile || 'Moderate';
+    const D = C.D, X = S.X, T = S.T, prof = S.profile || 'Moderate';
     const zip = await JSZip.loadAsync(window.PC_XLSX_TEMPLATE, { base64: true });
     const wbx = await zip.file('xl/workbook.xml').async('string'), rels = await zip.file('xl/_rels/workbook.xml.rels').async('string');
     const path = (name) => { const id = new RegExp(`<sheet [^>]*name="${name}"[^>]*r:id="([^"]+)"`).exec(wbx)[1]; const rel = new RegExp(`<Relationship [^>]*Id="${id}"[^>]*>`).exec(rels)[0]; return 'xl/' + /Target="\/?(?:xl\/)?([^"]+)"/.exec(rel)[1]; };
@@ -1379,14 +1394,13 @@
       if (C.detailed) for (const h of C.holdings) for (const t of h.s.txns || []) rows.push([serial(t.date), h.s.name, h.s.folio || '', t.type, t.desc, t.amount, t.units, t.nav, t.balance]);
       rows.sort((a, b) => a[0] - b[0]);
       return fillRows(x, 2, rows.length ? rows : [['', 'A CAS Summary has no transactions; a Detailed statement lists them here.']]).xml; });
-    const bad = H.filter((h) => h.level === 'red' || h.level === 'amber'), worth = d3.sum(H, (h) => h.worth || 0);
+    const bad = acts.filter((a) => a.level === 'red' || a.level === 'amber'), worth = d3.sum(acts, (a) => a.worth || 0);
     const word = { green: 'Good', red: 'Act', amber: 'Watch', info: 'Note' };
     const five = T.mix[5].r != null ? T.mix[5].r : T.mix[4].r;
     const cells = { B3: `${C.kind === 'summary' ? 'CAS Summary' : 'Detailed statement'} as on ${fDate(C.asOn)} · valued at NAV of ${fDate(C.asof)} · risk profile: ${prof}`,
       B6: Math.round(C.total), D6: Math.round(C.cost), F6: Math.round(C.gain), H6: C.cost ? C.gain / C.cost : null, J6: five, L6: Math.round(worth) || 0,
       B8: bad.length ? `${bad.length === 1 ? '1 thing' : bad.length + ' things'} worth fixing${worth ? `, worth about ${rsShort(worth)} a year` : ''}.` : 'In good shape: no Regular plans, weak or overlapping funds.' };
-    const ins = H.filter((h) => h.level !== 'green' || !bad.length).slice(0, 12);
-    ins.forEach((f, i) => { cells['B' + (10 + i)] = word[f.level]; cells['C' + (10 + i)] = f.text + (f.items && f.items.length && !(f.items.length === 1 && f.text.includes(f.items[0])) ? ' (' + f.items.join(', ') + ')' : ''); });
+    acts.slice(0, 12).forEach((a, i) => { cells['B' + (10 + i)] = word[a.level]; cells['C' + (10 + i)] = `${a.title}${a.impact ? ': ' + a.impact : ''}`; });
     await edit('Portfolio', (x) => {
       x = setCells(x, cells);
       for (let r = 10; r <= 21; r++) {
@@ -1426,7 +1440,7 @@
       if (kind === 'summary') parsed = parseSummary(lines, ocr);
       else { parsed = parseCAS(lines, ocr); parsed.kind = 'detailed'; parsed.ocr = ocr; if (ocr) parsed.repaired = repairFromBalances(parsed); }
       if (!parsed.schemes.length) { msg('No mutual fund holdings were found. Please use a CAMS or KFintech Consolidated Account Summary or Statement PDF.', 'warn'); return; }
-      STATE = { parsed, open: new Set(), fundOpen: new Set() };
+      STATE = { parsed, fundOpen: new Set() };
       STATE.C = build(parsed);
       STATE.X = deep(STATE.C);
       render(STATE.C);
@@ -1455,7 +1469,6 @@
     const btn = $('pc-xlsx'), label = btn.textContent; btn.disabled = true; btn.textContent = 'Preparing…';
     try { await exportXlsx(); } catch (e) { msg('Could not build the Excel file: ' + e.message, 'warn'); } finally { btn.disabled = false; btn.textContent = label; }
   });
-  $('pc-all').addEventListener('click', () => { if (!STATE || !STATE.C) return; STATE.open = STATE.open.size === CARDS.length ? new Set() : new Set(CARDS.map((c) => c[0])); render(STATE.C); });
   window.MFCHECK = {
     refresh() { if (STATE && STATE.parsed) { STATE.C = build(STATE.parsed); STATE.X = deep(STATE.C); render(STATE.C); } },
     redraw() { if (STATE && STATE.C) renderPanels(STATE.C); },
