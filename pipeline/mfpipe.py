@@ -209,14 +209,27 @@ def scheme_master(hist):
             print(f"  ! saved offers unreadable: {e}")
     return None, None
 
-def open_nfos(rows, today, priced):
-    """Schemes whose new fund offer is open today and that have no price yet, one entry per scheme."""
+def open_nfos(rows, today, priced, houses=None):
+    """Schemes whose new fund offer is open today and that have no price yet, one entry per scheme.
+    houses maps a code to its fund house name in the NAV data, so the scheme list's company names
+    ("... Asset Management Company Limited") can be shown as the fund house people know."""
+    name_of = collections.defaultdict(collections.Counter)
+    for r in rows:
+        if houses and r["code"] in houses: name_of[r["amc"]][houses[r["code"]]] += 1
+    known = sorted({h for h in (houses or {}).values()}, key=len, reverse=True)
+    def by_name(amc):   # "Abakkus Investment Managers Pvt Ltd" -> "Abakkus Mutual Fund"
+        a = amc.upper()
+        for h in known:
+            short = re.sub(r"\s+MUTUAL FUND$", "", h.upper()).strip()
+            if len(short) >= 2 and (a == short or a.startswith(short + " ")): return h
+        return amc
+    house = lambda amc: name_of[amc].most_common(1)[0][0] if name_of.get(amc) else by_name(amc)
     seen = {}
     for r in rows:
         if not (r["launch"] and r["close"] and r["launch"] <= today <= r["close"]): continue
         if r["code"] in priced: continue
         k = (r["amc"], r["name"])
-        e = seen.setdefault(k, dict(house=r["amc"], name=r["name"], type=r["type"], cat=re.sub(r"^.*?Scheme\s*-\s*", "", r["cat"]).strip() or r["cat"],
+        e = seen.setdefault(k, dict(house=house(r["amc"]), name=r["name"], type=r["type"], cat=re.sub(r"^.*?(Schemes?|\(ETFs\))\s*-\s*", "", r["cat"]).strip() or r["cat"],
                                     open=r["launch"].isoformat(), close=r["close"].isoformat(), min=r["minamt"], plans=0))
         e["plans"] += 1
     return sorted(seen.values(), key=lambda e: (e["close"], e["house"], e["name"]))
@@ -512,7 +525,7 @@ def build(history_dir, out_dir, today=None):
 
     # ---- open new fund offers, from AMFI's scheme list
     master, master_day = scheme_master(hist)
-    nfo = open_nfos(master, today, set(int(c) for c in M.index)) if master else None
+    nfo = open_nfos(master, today, set(int(c) for c in M.index), {int(c): h for c, h in M["fund_house"].items()}) if master else None
     if nfo is not None: print(f"Open NFOs: {len(nfo)}")
 
     ctx = dict(M=M, me=me, cme=cme, T=Tts, cy_cols=cy_cols, cy_labels=cy_labels, rf3=rf3, nfo=nfo,
