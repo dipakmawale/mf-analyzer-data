@@ -951,9 +951,12 @@
     $('pc-glance').replaceChildren(el('section', { class: 'card' }, el('h2', { text: 'Returns' }), returnsTable(T), el('h3', { class: 'sub3', text: 'Each fund' }), fundTable(C, 'growth')));
     // cards
     const five = T.mix[5].r != null ? T.mix[5] : T.mix[4];
+    const X = STATE.X || (STATE.X = deep(C)), R = X.risk, NR = X.nRisk, O = X.outlook, nAct = actions(C, X, STATE.profile || 'Moderate').filter((a) => a.level !== 'info' && a.level !== 'green').length;
     const head = {
       growth: [five.r != null ? pct(five.r) + ' a year' : '–', `today's mix, last ${T.mix[5].r != null ? 5 : 3} years`],
-      risk: ['In the next preview', ''], outlook: ['In the next preview', ''], actions: ['In the next preview', ''],
+      risk: R && NR ? [riskLabel(R.vol, NR.vol), `worst fall ${pct(R.mdd)} · Nifty ${pct(NR.mdd)}`] : ['–', ''],
+      outlook: O ? [`${rsShort(O[36].p10)} – ${rsShort(O[36].p90)}`, 'likely range in 3 years'] : ['–', ''],
+      actions: [`${nAct} to consider`, `${STATE.profile || 'Moderate'} profile`],
       holdings: [`${C.live.length} fund${C.live.length > 1 ? 's' : ''}`, `${new Set(C.live.map((h) => h.s.amc)).size} fund house${new Set(C.live.map((h) => h.s.amc)).size > 1 ? 's' : ''}`],
     };
     $('pc-cards').replaceChildren(...CARDS.map(([id, label]) => {
@@ -974,9 +977,8 @@
   }
   function renderPanels(C) {
     const box = $('pc-panels'); box.replaceChildren();
-    for (const [id] of CARDS) if (STATE.open.has(id)) box.append(({ growth: growthPanel, risk: soonPanel, outlook: soonPanel, actions: soonPanel, holdings: holdingsPanel })[id](C, id));
+    for (const [id] of CARDS) if (STATE.open.has(id)) box.append(({ growth: growthDeep, risk: riskDeep, outlook: outlookDeep, actions: actionsDeep, holdings: holdingsPanel })[id](C, id));
   }
-  function soonPanel(C, id) { return panel(id, CARDS.find((c) => c[0] === id)[1], el('p', { class: 'foot', text: 'This section arrives in the next preview.' })); }
 
   // Growth: returns over 1M to 5Y for the mix, then for each fund
   function returnsTable(T) {
@@ -989,9 +991,6 @@
     const short = T.mix.filter((x) => x.r != null && x.cover < 0.995);
     const note = `* a year. "Today's mix" is what your current holdings would have returned over each period.${short.length ? ' Funds younger than a period are left out of it.' : ''}`;
     return el('div', null, el('div', { class: 'scroll' }, t), el('p', { class: 'foot', text: note }));
-  }
-  function growthPanel(C, id) {
-    return panel(id, 'Growth in detail', el('p', { class: 'foot', text: 'Growth of ₹10 lakh in today\'s mix against Nifty 50 and the categories, calendar-year returns and how consistently each fund beat its category arrive in the next preview.' }));
   }
 
   // Holdings: the full list, then the allocation
@@ -1051,6 +1050,8 @@
     const facts = el('div', { class: 'facts' },
       ...[['Category', D.dict.cat[own[6]]], ['Plan', [h.plan || D.dict.plan[(h.row || own)[4]], D.dict.option[(h.row || own)[5]]].filter(Boolean).join(' · ')],
         ['3Y rank', own[14][4] ? `${own[14][4]} of ${own[15][4]}` : '–'], ['Volatility', pct(own[19], false)], ['Worst fall', pct(own[20])], ['Sharpe', own[21] != null ? own[21].toFixed(2) : '–'],
+        ['Beta vs Nifty 50', (() => { const f = STATE.X && STATE.X.funds.find((x) => x.h === h); return f && f.risk ? f.risk.beta.toFixed(2) : '–'; })()],
+        ['Likely in 3 years', (() => { const f = STATE.X && STATE.X.funds.find((x) => x.h === h); return f && f.outlook ? `${rsShort(f.outlook[36].p10)} – ${rsShort(f.outlook[36].p90)}` : '–'; })()],
         ['NAV', `₹${h.navNow.toLocaleString('en-IN', { maximumFractionDigits: 4 })}`], ['Units', h.units.toLocaleString('en-IN', { maximumFractionDigits: 3 })], ['Folio', h.s.folio || '–']]
         .map(([k, v]) => el('div', null, el('span', { class: 'k', text: k }), el('span', { class: 'v', text: v }))));
     const mine = STATE.H.filter((f) => f.items && f.items.includes(h.s.name) || f.text.includes(h.s.name)).filter((f) => f.level !== 'green' && f.id !== 'regular');
@@ -1058,6 +1059,349 @@
     box.append(el('div', { class: 'scroll' }, t), facts, mine.length ? flagList(mine.map((f) => ({ level: f.level, text: f.text })), 0) : el('p', { class: 'foot', text: 'No flags for this fund.' }),
       h.row ? el('button', { class: 'btn light', type: 'button', text: 'Open in Fund Analyzer', onclick: () => A.openFund(h.code) }) : null);
     return box;
+  }
+
+
+  // ================================================================ Growth, Risk, Outlook, Actions
+  // Month-end prices (the data's monthly grid) for each fund; Growth options stand in for IDCW holdings.
+  const DAYS_GRID = () => A.D().months.map((m) => new Date(m + 'T00:00:00Z'));
+  function pathOf(h) {
+    const D = A.D(), own = h.ref || h.row;
+    if (!own) return null;
+    return A.path(D.series[own[0]]) || (h.row ? A.path(D.series[h.row[0]]) : null);
+  }
+  const niftyPath = () => A.path(A.D().series[NIFTY]);
+  // Value of today's holdings back through time, chain-linked month by month over the funds that existed then.
+  function mixIndex(hs, getPath) {
+    const n = A.D().months.length, idx = new Array(n).fill(null);
+    const P = hs.map((h) => ({ h, p: getPath(h) })).filter((x) => x.p);
+    const total = d3.sum(hs, (h) => h.value);
+    let started = false;
+    for (let t = 0; t < n; t++) {
+      if (!started) {
+        const cov = d3.sum(P.filter((x) => x.p[t] != null), (x) => x.h.value);
+        if (cov / total >= 0.6) { started = true; idx[t] = 1; }
+        continue;
+      }
+      let num = 0, den = 0;
+      for (const x of P) {
+        const a = x.p[t - 1], b = x.p[t];
+        if (a == null || b == null) continue;
+        const w = x.h.value * a / x.p[n - 1];     // the holding's value at t-1, in today's units
+        num += w * (b / a - 1); den += w;
+      }
+      idx[t] = den ? idx[t - 1] * (1 + num / den) : idx[t - 1];
+    }
+    return idx;
+  }
+  const rets = (idx) => { const r = []; for (let t = 1; t < idx.length; t++) r.push(idx[t - 1] != null && idx[t] != null ? idx[t] / idx[t - 1] - 1 : null); return r; };
+  const sd = (a) => { const m = d3.mean(a); return Math.sqrt(d3.sum(a, (x) => (x - m) ** 2) / Math.max(1, a.length - 1)); };
+  function riskFree() {
+    const D = A.D();
+    const v = D.rows.filter((r) => /^Overnight/.test(D.dict.cat[r[6]]) && D.dict.plan[r[4]] === 'Direct' && r[9] === 1 && r[11][4] != null).map((r) => r[11][4]);
+    return v.length ? d3.median(v) : 0.065;
+  }
+  // Risk figures from a monthly value path, against Nifty 50 over the same months.
+  function riskOf(idx, nIdx) {
+    const months = DAYS_GRID();
+    const r = rets(idx), nr = rets(nIdx);
+    const pairs = r.map((x, i) => [x, nr[i]]).filter(([a, b]) => a != null && b != null);
+    if (pairs.length < 12) return null;
+    const a = pairs.map((p) => p[0]), b = pairs.map((p) => p[1]);
+    const ma = d3.mean(a), mb = d3.mean(b);
+    const beta = d3.sum(pairs, ([x, y]) => (x - ma) * (y - mb)) / d3.sum(b, (y) => (y - mb) ** 2);
+    const down = pairs.filter(([, y]) => y < 0), up = pairs.filter(([, y]) => y > 0);
+    const first = idx.findIndex((v) => v != null), last = idx.length - 1;
+    const yrs = (months[last] - months[first]) / (365.25 * DAY);
+    const cagr = Math.pow(idx[last] / idx[first], 1 / yrs) - 1;
+    let peak = -Infinity, mdd = 0; const dd = idx.map((v) => { if (v == null) return null; peak = Math.max(peak, v); const d = v / peak - 1; mdd = Math.min(mdd, d); return d; });
+    const vol = sd(a) * Math.sqrt(12), rf = riskFree();
+    const dsd = Math.sqrt(d3.mean(a, (x) => Math.min(0, x - rf / 12) ** 2)) * Math.sqrt(12);
+    let worst6 = Infinity; for (let t = first + 6; t <= last; t++) if (idx[t - 6] != null) worst6 = Math.min(worst6, idx[t] / idx[t - 6] - 1);
+    return { vol, beta, cagr, mdd, dd, years: yrs, sharpe: vol ? (cagr - rf) / vol : null, sortino: dsd ? (cagr - rf) / dsd : null,
+      downCap: down.length ? d3.mean(down, (p) => p[0]) / d3.mean(down, (p) => p[1]) : null, upCap: up.length ? d3.mean(up, (p) => p[0]) / d3.mean(up, (p) => p[1]) : null,
+      worstMonth: d3.min(a), worst6: isFinite(worst6) ? worst6 : null, n: a.length };
+  }
+  function riskLabel(vol, niftyVol) {
+    const x = vol / niftyVol;
+    return x < 0.35 ? 'Low' : x < 0.75 ? 'Moderate' : x < 1.15 ? 'Market-level' : 'Above market';
+  }
+  // Range of outcomes: replay the last few years' monthly returns in random 3-month blocks, 2,000 times (fixed seed, so it repeats).
+  function outlookOf(monthly, value) {
+    const r = monthly.filter((x) => x != null);
+    if (r.length < 24) return null;
+    let seed = 20261216; const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    const H = [12, 36, 60], N = 2000, out = {}, sims = H.map(() => []);
+    for (let s = 0; s < N; s++) {
+      let g = 1, m = 0, k = 0;
+      while (m < 60) {
+        const st = Math.floor(rnd() * (r.length - 2));
+        for (let j = 0; j < 3 && m < 60; j++, m++) { g *= 1 + r[st + j]; if (m + 1 === H[k]) { sims[k].push(g); k++; } }
+      }
+    }
+    H.forEach((h, k) => { const v = sims[k].sort((a, b) => a - b); const q = (p) => v[Math.floor(p * (v.length - 1))];
+      out[h] = { p10: value * q(0.1), p50: value * q(0.5), p90: value * q(0.9), loss: v.filter((x) => x < 1).length / v.length }; });
+    return out;
+  }
+  // Everything the deeper sections show, worked out once per statement (and again when the NAV data updates).
+  function deep(C) {
+    const D = C.D, months = DAYS_GRID(), N = niftyPath();
+    const matched = C.live.filter((h) => pathOf(h));
+    const mix = mixIndex(matched, pathOf);
+    const cat = mixIndex(matched, (h) => { const g = (h.ref || h.row)[7]; return D.catpath && D.catpath[g] ? A.path(D.catpath[g]) : null; });
+    const nIdx = N ? N.map((v, i) => (mix[i] != null && v != null ? v : null)) : null;
+    const nifty = nIdx ? (() => { const f = nIdx.findIndex((v) => v != null); return nIdx.map((v) => (v == null ? null : v / nIdx[f])); })() : null;
+    const catN = (() => { const f = cat.findIndex((v) => v != null), m0 = mix.findIndex((v) => v != null); if (f < 0) return null; const base = cat[Math.max(f, m0)]; return cat.map((v, i) => (v == null || i < m0 ? null : v / base)); })();
+    const risk = nifty ? riskOf(mix, nifty) : null, nRisk = nifty ? riskOf(nifty, nifty) : null;
+    // calendar years from the month-end grid
+    const cy = D.cy.map((lab) => {
+      const y = +lab.slice(0, 4), endI = d3.max(months.map((m, i) => (m.getUTCFullYear() <= y ? i : -1))), startI = d3.max(months.map((m, i) => (m.getUTCFullYear() < y ? i : -1)));
+      const f = (idx) => (idx && startI >= 0 && idx[startI] != null && idx[endI] != null ? idx[endI] / idx[startI] - 1 : null);
+      return { lab, mix: f(mix), cat: f(catN), nifty: f(nifty) };
+    });
+    // rolling 12-month windows where the mix beat Nifty 50 and the category mix
+    let w = 0, bN = 0, bC = 0;
+    for (let t = 12; t < months.length; t++) {
+      if (mix[t - 12] == null || !nifty || nifty[t - 12] == null) continue;
+      const m1 = mix[t] / mix[t - 12]; w++; if (m1 >= nifty[t] / nifty[t - 12]) bN++; if (catN && catN[t - 12] != null && m1 >= catN[t] / catN[t - 12]) bC++;
+    }
+    const value = C.total, out = outlookOf(rets(mix), value), nOut = nifty ? outlookOf(rets(nifty), value) : null;
+    const funds = C.live.map((h) => {
+      const p = pathOf(h); if (!p || !nifty) return { h };
+      const f = p.findIndex((v) => v != null), idx = p.map((v) => (v == null ? null : v / p[f]));
+      const nn = N.map((v, i) => (idx[i] != null ? v : null));
+      const rk = riskOf(idx, nn);
+      return { h, risk: rk, outlook: outlookOf(rets(idx), h.value) };
+    });
+    return { months, mix, cat: catN, nifty, risk, nRisk, cy, roll: w ? { n: w, beatNifty: bN / w, beatCat: catN ? bC / w : null } : null, outlook: out, nOutlook: nOut, funds,
+             start: months[mix.findIndex((v) => v != null)] };
+  }
+
+  // ---------------------------------------------------------------- actions and the risk-profile mix
+  const PROFILES = { Conservative: { equity: 0.35, debt: 0.55, gold: 0.10 }, Moderate: { equity: 0.60, debt: 0.30, gold: 0.10 }, Aggressive: { equity: 0.80, debt: 0.12, gold: 0.08 } };
+  const RISKY_CAP = { Conservative: 0.15, Moderate: 0.30, Aggressive: 0.45 };
+  function currentSplit(C) {
+    const s = { equity: 0, debt: 0, gold: 0 };
+    for (const h of C.live) for (const k of Object.keys(s)) s[k] += h.value * h.split[k];
+    for (const k of Object.keys(s)) s[k] /= C.total || 1;
+    return s;
+  }
+  function categoryLeaders(row, D) {
+    const cat = row[6];
+    return D.rows.filter((r) => r[6] === cat && D.dict.plan[r[4]] === 'Direct' && r[9] === 1 && r[16][4] === 1 && r[11][4] != null).sort((a, b) => b[11][4] - a[11][4]).slice(0, 3);
+  }
+  function actions(C, X, profile) {
+    const D = C.D, out = [], T = C.total;
+    const reg = C.live.filter((h) => h.plan === 'Regular' && h.commission);
+    if (reg.length) {
+      const yr = d3.sum(reg, (h) => h.commission), R = 0.10;
+      const ten = d3.sum(reg, (h) => h.value * (Math.pow(1 + R + h.gap, 10) - Math.pow(1 + R, 10)));
+      out.push({ level: 'red', title: 'Move Regular plans to the Direct plan of the same fund', impact: `about ${rsShort(yr)} a year · ${rsShort(ten)} over 10 years`, rank: yr * 10,
+        text: 'Same fund, same manager, lower cost: the Direct plan skips the distributor commission. Switching counts as selling, so check exit loads and capital-gains tax first, and spread switches across financial years to use the ₹1.25 lakh yearly tax-free limit on long-term equity gains.',
+        items: reg.sort((a, b) => b.commission - a.commission).map((h) => `${h.s.name}: ${rsShort(h.commission)} a year`) });
+    }
+    const byCat = d3.group(C.live.filter((h) => h.row), (h) => D.dict.cat[h.row[6]].replace(/\s*\(close-ended\)/, ''));
+    for (const [c, hs] of byCat) {
+      const uniq = [...new Map(hs.map((h) => [h.code, h])).values()];
+      if (uniq.length < 2 || /Liquid|Overnight|Money Market/.test(c)) continue;
+      const best = uniq.slice().sort((a, b) => ((a.ref && a.ref[16][4]) || 5) - ((b.ref && b.ref[16][4]) || 5) || ((b.ref && b.ref[11][5]) || 0) - ((a.ref && a.ref[11][5]) || 0))[0];
+      const keep = uniq.length >= 4 ? 2 : 1;
+      out.push({ level: uniq.length >= 3 ? 'red' : 'amber', title: `Merge your ${uniq.length} ${c.replace(/ Fund$/, '').replace(/ - /g, ' ')} funds into ${keep}`, impact: `${Math.round(d3.sum(uniq, (h) => h.value) / T * 100)}% of your money`, rank: d3.sum(uniq, (h) => h.value) / T * 5000,
+        text: `Funds in one category hold many of the same stocks, so more of them adds paperwork, not diversification. Of yours, ${best.s.name} has the best category rank.${/ELSS/.test(c) ? ' ELSS units can only be sold 3 years after each purchase, so merge as units unlock, and send new tax-saving money to one fund.' : ''}`,
+        items: uniq.map((h) => `${h.s.name}: ${h.ref && h.ref[16][4] ? 'Q' + h.ref[16][4] + ' over 3 years' : 'no rank'}`) });
+    }
+    const lag = C.live.filter((h) => h.ref && (h.ref[16][4] === 4 || h.ref[16][5] === 4)).sort((a, b) => b.value - a.value);
+    if (lag.length) {
+      const seen = new Set(), leads = [];
+      for (const h of lag) { const c = h.ref[6]; if (seen.has(c)) continue; seen.add(c); const l = categoryLeaders(h.ref, D); if (l.length) leads.push(`${D.dict.cat[c].replace(/\s*\(close-ended\)/, '')}: ${l.map((r) => `${r[2]} (${pct(r[11][4])} a year)`).join(', ')}`); }
+      out.push({ level: 'red', title: `Review ${lag.length === 1 ? lag[0].s.name : `${lag.length} funds that trail their category`}`, impact: `${Math.round(d3.sum(lag, (h) => h.value) / T * 100)}% of your money`, rank: d3.sum(lag, (h) => h.value) / T * 4000,
+        text: `${lag.length === 1 ? 'It has' : 'They have'} been in the bottom quarter of ${lag.length === 1 ? 'its' : 'their'} category over 3 or 5 years.${leads.length ? ' For comparison, the top funds over 3 years: ' + leads.join('; ') + '. Shown as information, not recommendations; past returns do not repeat reliably.' : ''}`,
+        items: lag.length > 1 ? lag.map((h) => `${h.s.name}: bottom quarter over ${h.ref[16][5] === 4 ? '5' : '3'} years`) : null });
+    }
+    const big = C.live.filter((h) => C.live.length > 2 && h.weight > 0.2);
+    if (big.length) out.push({ level: 'amber', title: 'Cap any one fund at about 20%', impact: big.map((h) => `${h.s.name} ${Math.round(h.weight * 100)}%`).join(', '), rank: 600,
+      text: 'A single fund carries its manager\'s and fund house\'s risks. Direct new money elsewhere until it is closer to a fifth of the portfolio.' });
+    const now = currentSplit(C), tgt = PROFILES[profile];
+    const moves = Object.keys(tgt).map((k) => [k, (tgt[k] - now[k]) * T]).filter(([, v]) => Math.abs(v) > Math.max(10000, 0.05 * T));
+    if (moves.length) {
+      const from = moves.filter(([, v]) => v < 0).map(([k, v]) => `${rsShort(-v)} out of ${k}`), to = moves.filter(([, v]) => v > 0).map(([k, v]) => `${rsShort(v)} into ${k}`);
+      out.push({ level: 'amber', title: `Rebalance towards ${profile === 'Aggressive' ? 'an' : 'a'} ${profile.toLowerCase()} mix`, impact: [...from, ...to].join(' · '), rank: 800,
+        text: `Your mix is ${Math.round(now.equity * 100)}% equity, ${Math.round(now.debt * 100)}% debt and ${Math.round(now.gold * 100)}% gold; a ${profile.toLowerCase()} mix is about ${Math.round(tgt.equity * 100)} / ${Math.round(tgt.debt * 100)} / ${Math.round(tgt.gold * 100)}. The cheapest way there is to point new SIPs at what is short, rather than selling.` });
+    }
+    const eqV = d3.sum(C.live, (h) => h.value * h.split.equity);
+    const risky = d3.sum(C.live.filter((h) => /Small cap|Sectoral/.test(capBucket(h.row, D))), (h) => h.value);
+    if (eqV && risky / eqV > RISKY_CAP[profile]) out.push({ level: 'amber', title: 'Trim small-cap and sectoral funds', impact: `${Math.round(risky / eqV * 100)}% of equity`, rank: 500,
+      text: `For a ${profile.toLowerCase()} profile, keep them under about ${Math.round(RISKY_CAP[profile] * 100)}% of equity; they can fall much further than the market.` });
+    const idcw = C.live.filter((h) => h.row && /IDCW/.test(D.dict.option[h.row[5]]));
+    if (idcw.length) out.push({ level: 'amber', title: 'Switch IDCW (dividend) options to Growth', impact: `${idcw.length} fund${idcw.length > 1 ? 's' : ''}`, rank: 300,
+      text: 'Payouts are taxed at your slab rate every year and stop compounding. The Growth option of the same fund is taxed only when you sell.', items: idcw.map((h) => h.s.name) });
+    if (C.detailed) {
+      const tv = taxView(C.detailed);
+      if (tv.exemptLeft > 0 && tv.eqLT > 0) out.push({ level: 'green', title: 'Book tax-free long-term gains this year', impact: `up to ${rsShort(Math.min(tv.exemptLeft, tv.eqLT))}`, rank: 200,
+        text: 'Selling and buying back units resets their cost upward using the ₹1.25 lakh yearly exemption on long-term equity gains; it lowers tax when you finally sell. Watch exit loads.' });
+    } else out.push({ level: 'info', title: 'Before acting, check tax and lock-in', impact: '', rank: 1,
+      text: 'A Summary has no purchase dates, so this page cannot tell which units are long-term or still in ELSS lock-in. A Detailed statement adds that.' });
+    return out.sort((a, b) => b.rank - a.rank);
+  }
+
+  // ---------------------------------------------------------------- the deeper panels
+  const lakhs = (v) => rsShort(v);
+  function miniTable(head, rows, cls) {
+    const t = el('table', { class: 'ptable ' + (cls || '') }, el('thead', null, el('tr', null, ...head.map((h) => el('th', { text: h })))));
+    const tb = el('tbody'); rows.forEach((r) => tb.append(el('tr', null, ...r.map((c, i) => (c instanceof Node ? c : el('td', { class: i === 0 ? 'f' : '', text: c == null ? '–' : c })))))); t.append(tb);
+    return el('div', { class: 'scroll' }, t);
+  }
+  function growthDeep(C, id) {
+    const X = STATE.X; const box = el('div', { class: 'chart', id: 'pc-g-chart' });
+    const kids = [el('p', { class: 'foot sub', text: `₹10 lakh put into today's mix of funds on ${fDate(X.start)}, next to the same amount in the same mix of category averages and in a Nifty 50 index fund.` }),
+      el('div', { class: 'legend' }, el('span', null, el('i', { class: 'sw', style: 'background:#0B1F3A' }), "Today's mix"), el('span', null, el('i', { class: 'sw', style: 'background:#9AA5B1' }), 'Category averages'), el('span', null, el('i', { class: 'sw', style: 'background:#F5A623' }), 'Nifty 50')), box];
+    const last = X.mix.length - 1;
+    const end = (s) => (s && s[last] != null ? 1e6 * s[last] : null);
+    kids.push(el('div', { class: 'tiles' }, tile("Today's mix", rsShort(end(X.mix))), tile('Category averages', rsShort(end(X.cat))), tile('Nifty 50', rsShort(end(X.nifty))),
+      X.roll ? tile('Beat Nifty 50', Math.round(X.roll.beatNifty * 100) + '%', 'of rolling 1-year periods') : null));
+    kids.push(el('h3', { class: 'sub3', text: 'Calendar-year returns' }), miniTable(['', ...X.cy.map((c) => c.lab)], [
+      [el('td', { class: 'f', text: "Today's mix" }), ...X.cy.map((c) => retCell(c.mix, true))], [el('td', { text: 'Category averages' }), ...X.cy.map((c) => retCell(c.cat))], [el('td', { text: 'Nifty 50' }), ...X.cy.map((c) => retCell(c.nifty))]]));
+    if (C.detailed) {
+      const B = benchmark(C.detailed, C.detailed.holdings, true);
+      if (C.detailed.xirr != null) kids.push(el('p', { class: 'foot', text: `Your own return on the money you actually put in, with its dates (XIRR): ${pct(C.detailed.xirr)} a year.${B && B.benchXirr != null ? ` The same amounts on the same dates in a Nifty 50 index fund: ${pct(B.benchXirr)} a year${B.cut ? ' (since ' + monthYear(B.start) + ')' : ''}.` : ''}` }));
+    }
+    kids.push(el('h3', { class: 'sub3', text: 'Each fund' }), miniTable(['Fund', '3Y*', 'Category 3Y*', '5Y*', 'Category 5Y*', 'Beat category', ...X.cy.map((c) => c.lab)], C.live.slice().sort((a, b) => b.value - a.value).map((h) => {
+      const o = h.ref || h.row; if (!o) return [h.s.name];
+      return [h.s.name, retCell(o[11][4]), retCell(o[12][4]), retCell(o[11][5]), retCell(o[12][5]), el('td', { text: o[22] != null ? Math.round(o[22] * 100) + '%' : '–', title: 'Share of rolling 1-year periods above the category median' }), ...X.cy.map((c, i) => retCell(o[17][i]))];
+    })), el('p', { class: 'foot', text: '* a year. Beat category = share of rolling 1-year periods in which the fund beat its category median.' }));
+    const p = panel(id, 'Growth in detail', ...kids);
+    requestAnimationFrame(() => { const b = $('pc-g-chart'); if (b) A.lines(b, [{ n: "Today's mix", v: X.mix.map((v) => (v == null ? null : 1e6 * v)), c: CLR.navy, w: 2.5 }, X.cat ? { n: 'Category averages', v: X.cat.map((v) => (v == null ? null : 1e6 * v)), c: CLR.grey, w: 1.8 } : null, { n: 'Nifty 50', v: X.nifty.map((v) => (v == null ? null : 1e6 * v)), c: CLR.amber, w: 2 }].filter(Boolean), 280, { left: 64, fy: (v) => rsShort(v), ft: (v) => rs(v) }); });
+    return p;
+  }
+  function riskDeep(C, id) {
+    const X = STATE.X, R = X.risk, NR = X.nRisk;
+    if (!R) return panel(id, 'Risk', el('p', { class: 'foot', text: 'Not enough price history to measure risk.' }));
+    const box = el('div', { class: 'chart', id: 'pc-r-chart' });
+    const kids = [el('div', { class: 'tiles' }, tile('Ups and downs (volatility)', pct(R.vol, false), `Nifty 50: ${pct(NR.vol, false)}`), tile('Worst fall from a peak', pct(R.mdd), `Nifty 50: ${pct(NR.mdd)}`),
+      tile('Moves with Nifty (beta)', R.beta.toFixed(2), '1.00 = same as the market'), tile('Share of Nifty\'s falls taken', R.downCap != null ? Math.round(R.downCap * 100) + '%' : '–', `of its rises: ${R.upCap != null ? Math.round(R.upCap * 100) + '%' : '–'}`),
+      tile('Return per unit of risk (Sharpe)', R.sharpe != null ? R.sharpe.toFixed(2) : '–', `Nifty 50: ${NR.sharpe != null ? NR.sharpe.toFixed(2) : '–'}`), tile('Worst month · worst 6 months', `${pct(R.worstMonth)} · ${pct(R.worst6)}`)),
+      el('h3', { class: 'sub3', text: 'If Nifty 50 fell' }), miniTable(['Nifty 50 falls', 'Your portfolio, roughly', 'In rupees'], [-0.1, -0.2, -0.3].map((f) => [pct(f), pct(f * R.beta), rs(C.total * f * R.beta)])),
+      el('p', { class: 'foot', text: 'Based on how today\'s mix moved with Nifty 50 over the last ' + Math.round(R.years) + ' years (beta). Real falls can be larger.' }),
+      el('h3', { class: 'sub3', text: 'Fall from the previous peak' }), el('div', { class: 'legend' }, el('span', null, el('i', { class: 'sw', style: 'background:#0B1F3A' }), "Today's mix"), el('span', null, el('i', { class: 'sw', style: 'background:#F5A623' }), 'Nifty 50')), box,
+      el('h3', { class: 'sub3', text: 'Each fund' }), miniTable(['Fund', 'Volatility', 'Worst fall', 'Beta', 'Share of Nifty\'s falls', 'Sharpe'], X.funds.slice().sort((a, b) => b.h.value - a.h.value).map((f) => {
+        const o = f.h.ref || f.h.row;
+        return [f.h.s.name, o && o[19] != null ? pct(o[19], false) : '–', o && o[20] != null ? pct(o[20]) : '–', f.risk ? f.risk.beta.toFixed(2) : '–', f.risk && f.risk.downCap != null ? Math.round(f.risk.downCap * 100) + '%' : '–', o && o[21] != null ? o[21].toFixed(2) : '–'];
+      }))];
+    const nDD = (() => { let pk = -Infinity; return X.nifty.map((v) => { if (v == null) return null; pk = Math.max(pk, v); return v / pk - 1; }); })();
+    requestAnimationFrame(() => { const b = $('pc-r-chart'); if (b) A.lines(b, [{ n: "Today's mix", v: R.dd, c: CLR.navy, w: 2.2 }, { n: 'Nifty 50', v: nDD, c: CLR.amber, w: 1.8 }], 220, { left: 52, zeroTop: true, fy: (v) => pct(v), ft: (v) => pct(v) }); });
+    return panel(id, 'Risk', ...kids);
+  }
+  function outlookDeep(C, id) {
+    const X = STATE.X, O = X.outlook, NO = X.nOutlook;
+    if (!O) return panel(id, 'Outlook', el('p', { class: 'foot', text: 'Not enough price history for a range of outcomes.' }));
+    const rows = [12, 36, 60].map((m) => [`In ${m / 12} year${m > 12 ? 's' : ''}`, rs(O[m].p10), rs(O[m].p50), rs(O[m].p90), Math.round(O[m].loss * 100) + '%', NO ? rs(NO[m].p50) : '–']);
+    const kids = [el('p', { class: 'foot sub', text: `What ${rsShort(C.total)} could become if the coming years resemble the last ${Math.round(X.risk ? X.risk.years : 5)}: the funds' month-by-month returns replayed in random order, 2,000 times. A range, not a forecast.` }),
+      miniTable(['', 'Weak (1 in 10 worse)', 'Middle', 'Strong (1 in 10 better)', 'Chance of being below today', 'Nifty 50, middle'], rows),
+      rangeChart(O, C.total),
+      el('h3', { class: 'sub3', text: 'Each fund, in 3 years' }), miniTable(['Fund', 'Today', 'Weak', 'Middle', 'Strong', 'Chance of a loss after 1 year'], X.funds.slice().sort((a, b) => b.h.value - a.h.value).map((f) =>
+        [f.h.s.name, rs(f.h.value), f.outlook ? rs(f.outlook[36].p10) : '–', f.outlook ? rs(f.outlook[36].p50) : '–', f.outlook ? rs(f.outlook[36].p90) : '–', f.outlook ? Math.round(f.outlook[12].loss * 100) + '%' : '–'])),
+      el('p', { class: 'foot', text: 'The last few years include strong markets; ranges built on them can be optimistic. Nothing here is a promise of returns.' })];
+    return panel(id, 'Outlook', ...kids);
+  }
+  function rangeChart(O, now) {
+    const w = 640, h = 150, pad = 92, svg = d3.create('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('width', '100%').attr('style', 'max-width:720px;display:block');
+    const max = O[60].p90, x = d3.scaleLinear().domain([Math.min(now, O[12].p10) * 0.9, max * 1.02]).range([pad, w - 150]);
+    [12, 36, 60].forEach((m, i) => {
+      const y = 22 + i * 40, o = O[m];
+      svg.append('text').attr('x', pad - 10).attr('y', y + 4).attr('text-anchor', 'end').attr('font-size', 12).attr('fill', '#374151').text(`${m / 12} year${m > 12 ? 's' : ''}`);
+      svg.append('rect').attr('x', x(o.p10)).attr('y', y - 7).attr('width', Math.max(2, x(o.p90) - x(o.p10))).attr('height', 14).attr('rx', 3).attr('fill', '#D9E1EC');
+      svg.append('rect').attr('x', x(o.p50) - 1.5).attr('y', y - 9).attr('width', 3).attr('height', 18).attr('fill', CLR.navy);
+      svg.append('text').attr('x', x(o.p90) + 6).attr('y', y + 4).attr('font-size', 11).attr('fill', '#4B5563').text(`${rsShort(o.p10)} – ${rsShort(o.p90)}`);
+    });
+    svg.append('line').attr('x1', x(now)).attr('x2', x(now)).attr('y1', 8).attr('y2', h - 8).attr('stroke', CLR.amber).attr('stroke-dasharray', '4 3');
+    svg.append('text').attr('x', x(now) + 4).attr('y', h - 4).attr('font-size', 10.5).attr('fill', '#7A5300').text('today');
+    return el('div', { class: 'chart' }, svg.node());
+  }
+  function actionsDeep(C, id) {
+    const prof = STATE.profile || 'Moderate', list = actions(C, STATE.X, prof), now = currentSplit(C), tgt = PROFILES[prof];
+    const seg = el('div', { class: 'seg', role: 'radiogroup', 'aria-label': 'Risk profile' }, ...Object.keys(PROFILES).map((p) => el('button', { type: 'button', role: 'radio', 'aria-checked': String(p === prof), class: p === prof ? 'on' : '', text: p, onclick: () => { STATE.profile = p; render(C); } })));
+    const mixBars = el('div', { class: 'mixbars' }, ...['equity', 'debt', 'gold'].map((k) => el('div', { class: 'mb' }, el('span', { class: 'ml', text: k[0].toUpperCase() + k.slice(1) }),
+      el('span', { class: 'mt' }, el('i', { class: 'cur', style: `width:${(now[k] * 100).toFixed(1)}%` }), el('i', { class: 'tg', style: `left:${(tgt[k] * 100).toFixed(1)}%` })), el('span', { class: 'mv', text: `${Math.round(now[k] * 100)}% now · ${Math.round(tgt[k] * 100)}% ${prof.toLowerCase()}` }))));
+    const ul = el('ol', { class: 'acts' });
+    list.forEach((a) => ul.append(el('li', { class: 'act ' + a.level }, el('div', { class: 'at' }, el('b', { text: a.title }), a.impact ? el('span', { class: 'imp', text: a.impact }) : null), el('div', { class: 'ax', text: a.text }),
+      a.items && a.items.length ? el('div', { class: 'fi', text: a.items.join(' · ') }) : null)));
+    return panel(id, 'Actions to consider', el('div', { class: 'profrow' }, el('span', { class: 'foot', text: 'Your risk profile' }), seg), mixBars, ul,
+      el('p', { class: 'foot', text: 'Rule-based checks with their estimated impact, for information. Not investment advice: consider your goals, tax and exit loads, or speak to a SEBI-registered adviser, before acting.' }));
+  }
+
+  // ---------------------------------------------------------------- Excel download: fills the styled template in this browser
+  async function exportXlsx() {
+    const S = STATE, C = S && S.C; if (!C) return;
+    if (!window.JSZip || !window.PC_XLSX_TEMPLATE) throw new Error('the Excel template did not load');
+    const D = C.D, X = S.X, T = S.T, H = S.H, prof = S.profile || 'Moderate';
+    const zip = await JSZip.loadAsync(window.PC_XLSX_TEMPLATE, { base64: true });
+    const wbx = await zip.file('xl/workbook.xml').async('string'), rels = await zip.file('xl/_rels/workbook.xml.rels').async('string');
+    const path = (name) => { const id = new RegExp(`<sheet [^>]*name="${name}"[^>]*r:id="([^"]+)"`).exec(wbx)[1]; const rel = new RegExp(`<Relationship [^>]*Id="${id}"[^>]*>`).exec(rels)[0]; return 'xl/' + /Target="\/?(?:xl\/)?([^"]+)"/.exec(rel)[1]; };
+    const edit = async (name, fn) => { const p = path(name); zip.file(p, fn(await zip.file(p).async('string'))); };
+    const live = C.live.slice().sort((a, b) => b.value - a.value), last = {};
+    const fx = (f) => X.funds.find((x) => x.h === f) || {};
+    await edit('Returns', (x) => {
+      const cells = {}; 'BCDEFG'.split('').forEach((c, k) => { cells[c + 2] = T.mix[k].r; cells[c + 3] = T.cat[k].r; cells[c + 4] = T.nifty[k]; });
+      const r = fillRows(setCells(x, cells), 7, live.map((h) => { const o = h.ref || h.row; return [h.s.name, ...PERIODS.map((_, k) => (o ? o[11][k] : null)), o ? o[12][4] : null, o ? o[12][5] : null, h.ref && h.ref[16][4] ? 'Q' + h.ref[16][4] : '']; }));
+      last.r = r.last; return r.xml;
+    });
+    await edit('Holdings', (x) => fillRows(x, 2, live.map((h) => [h.s.name, h.s.nameStmt || '', h.s.amc || '', h.row ? D.dict.cat[h.row[6]] : '', h.plan || '', h.row ? D.dict.option[h.row[5]] : '', h.s.folio || '', h.s.isin || '',
+      +h.units.toFixed(3), h.navNow, +h.value.toFixed(2), h.weight, +h.cost.toFixed(2), +(h.value - h.cost).toFixed(2), h.cost ? (h.value - h.cost) / h.cost : null, h.commission ? Math.round(h.commission) : null]),
+      (a, b) => ['Total', '', '', '', '', '', '', '', null, null, { f: `SUM(K${a}:K${b})` }, { f: `SUM(L${a}:L${b})` }, { f: `SUM(M${a}:M${b})` }, { f: `SUM(N${a}:N${b})` }, { f: `IF(M${b + 1}=0,"",N${b + 1}/M${b + 1})` }, { f: `SUM(P${a}:P${b})` }]).xml);
+    await edit('Funds', (x) => fillRows(x, 2, live.map((h) => { const f = fx(h), o = h.ref || h.row;
+      return [h.s.name, o ? o[19] : null, o ? o[20] : null, f.risk ? +f.risk.beta.toFixed(2) : null, f.risk ? f.risk.downCap : null, o ? o[21] : null, o ? o[22] : null,
+        f.outlook ? Math.round(f.outlook[36].p10) : null, f.outlook ? Math.round(f.outlook[36].p50) : null, f.outlook ? Math.round(f.outlook[36].p90) : null, f.outlook ? f.outlook[12].loss : null]; })).xml);
+    await edit('Growth', (x) => { const rows = []; X.months.forEach((m, i) => { if (X.mix[i] != null) rows.push([serial(m), Math.round(1e6 * X.mix[i]), X.cat && X.cat[i] != null ? Math.round(1e6 * X.cat[i]) : null, X.nifty && X.nifty[i] != null ? Math.round(1e6 * X.nifty[i]) : null]); });
+      const r = fillRows(x, 2, rows); last.g = r.last; return r.xml; });
+    await edit('Calendar years', (x) => fillRows(x, 2, X.cy.map((c) => [c.lab, c.mix, c.cat, c.nifty])).xml);
+    await edit('Risk', (x) => { const R = X.risk, N = X.nRisk; if (!R) return x;
+      const f2 = (v) => (v == null ? '–' : v.toFixed(2)), p1 = (v) => pct(v, false), ps = (v) => pct(v);
+      return fillRows(x, 2, [
+        ['Level', riskLabel(R.vol, N.vol), '', 'Compared with how much Nifty 50 moves.'],
+        ['Volatility (ups and downs, a year)', p1(R.vol), p1(N.vol), 'How widely returns swing around their average.'],
+        ['Worst fall from a peak', ps(R.mdd), ps(N.mdd), `Largest drop from a high point in the last ${Math.round(R.years)} years.`],
+        ['Beta vs Nifty 50', f2(R.beta), '1.00', 'Above 1 moves more than the market, below 1 less.'],
+        ["Share of Nifty's falls taken", R.downCap != null ? Math.round(R.downCap * 100) + '%' : '–', '100%', 'In months Nifty fell, how much of the fall the mix took.'],
+        ["Share of Nifty's rises captured", R.upCap != null ? Math.round(R.upCap * 100) + '%' : '–', '100%', 'In months Nifty rose, how much of the rise the mix caught.'],
+        ['Sharpe ratio', f2(R.sharpe), f2(N.sharpe), 'Return above an overnight fund for each unit of volatility. Higher is better.'],
+        ['Sortino ratio', f2(R.sortino), f2(N.sortino), 'Like Sharpe, counting only downside swings.'],
+        ['Worst month', ps(R.worstMonth), ps(N.worstMonth), ''], ['Worst 6 months', ps(R.worst6), ps(N.worst6), ''],
+        ...[-0.1, -0.2, -0.3].map((f) => [`If Nifty 50 fell ${Math.round(-f * 100)}%`, ps(f * R.beta), ps(f), `Roughly ${rs(C.total * f * R.beta)} on today's value.`])]).xml; });
+    await edit('Outlook', (x) => { const O = X.outlook, NO = X.nOutlook; if (!O) return x;
+      return fillRows(x, 2, [12, 36, 60].map((m) => [`In ${m / 12} year${m > 12 ? 's' : ''}`, Math.round(O[m].p10), Math.round(O[m].p50), Math.round(O[m].p90), O[m].loss, NO ? Math.round(NO[m].p50) : null])).xml; });
+    const acts = actions(C, X, prof);
+    await edit('Actions', (x) => fillRows(x, 2, acts.map((a, i) => [i + 1, a.title, a.impact || '', a.text, (a.items || []).join('; ')])).xml);
+    await edit('Allocation', (x) => { const rows = []; let nAsset = 0;
+      const add = (g, f) => d3.rollups(live, (v) => d3.sum(v, (h) => h.value), f).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => { rows.push([g, k, +v.toFixed(2), v / C.total]); if (g === 'Asset class') nAsset++; });
+      add('Asset class', (h) => (h.row ? D.dict.group[h.row[7]].split(' | ')[0] : 'Other')); add('Market cap', (h) => capBucket(h.row, D)); add('Fund house', (h) => h.s.amc || ''); add('Category', (h) => (h.row ? D.dict.cat[h.row[6]] : 'Other'));
+      const r = fillRows(x, 2, rows); last.a = 1 + nAsset; return r.xml; });
+    await edit('Transactions', (x) => { const rows = [];
+      if (C.detailed) for (const h of C.holdings) for (const t of h.s.txns || []) rows.push([serial(t.date), h.s.name, h.s.folio || '', t.type, t.desc, t.amount, t.units, t.nav, t.balance]);
+      rows.sort((a, b) => a[0] - b[0]);
+      return fillRows(x, 2, rows.length ? rows : [['', 'A CAS Summary has no transactions; a Detailed statement lists them here.']]).xml; });
+    const bad = H.filter((h) => h.level === 'red' || h.level === 'amber'), worth = d3.sum(H, (h) => h.worth || 0);
+    const word = { green: 'Good', red: 'Act', amber: 'Watch', info: 'Note' };
+    const five = T.mix[5].r != null ? T.mix[5].r : T.mix[4].r;
+    const cells = { B3: `${C.kind === 'summary' ? 'CAS Summary' : 'Detailed statement'} as on ${fDate(C.asOn)} · valued at NAV of ${fDate(C.asof)} · risk profile: ${prof}`,
+      B6: Math.round(C.total), D6: Math.round(C.cost), F6: Math.round(C.gain), H6: C.cost ? C.gain / C.cost : null, J6: five, L6: Math.round(worth) || 0,
+      B8: bad.length ? `${bad.length === 1 ? '1 thing' : bad.length + ' things'} worth fixing${worth ? `, worth about ${rsShort(worth)} a year` : ''}.` : 'In good shape: no Regular plans, weak or overlapping funds.' };
+    const ins = H.filter((h) => h.level !== 'green' || !bad.length).slice(0, 12);
+    ins.forEach((f, i) => { cells['B' + (10 + i)] = word[f.level]; cells['C' + (10 + i)] = f.text + (f.items && f.items.length && !(f.items.length === 1 && f.text.includes(f.items[0])) ? ' (' + f.items.join(', ') + ')' : ''); });
+    await edit('Portfolio', (x) => {
+      x = setCells(x, cells);
+      for (let r = 10; r <= 21; r++) {
+        const txt = cells['C' + r], ht = txt ? Math.max(22, Math.ceil(String(txt).length / 125) * 13 + 8) : 4;
+        x = x.replace(new RegExp(`<row r="${r}"([^>]*)>`), (m0, at) => `<row r="${r}"${at.replace(/\s(ht|customHeight)="[^"]*"/g, '')} ht="${ht}" customHeight="1">`);
+      }
+      return x;
+    });
+    for (const f of Object.keys(zip.files).filter((n) => /^xl\/charts\/chart\d+\.xml$/.test(n))) {
+      const s = await zip.file(f).async('string');
+      zip.file(f, s.replace(/\$9991\b/g, '$' + Math.max(7, last.r)).replace(/\$9992\b/g, '$' + Math.max(2, last.g || 2)).replace(/\$9993\b/g, '$' + Math.max(2, last.a || 2)));
+    }
+    const blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', compression: 'DEFLATE' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `MF Portfolio Check (${fDate(C.asOn).replace(/ /g, '-')}).xlsx`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
 
   // ---------------------------------------------------------------- wiring
@@ -1084,6 +1428,7 @@
       if (!parsed.schemes.length) { msg('No mutual fund holdings were found. Please use a CAMS or KFintech Consolidated Account Summary or Statement PDF.', 'warn'); return; }
       STATE = { parsed, open: new Set(), fundOpen: new Set() };
       STATE.C = build(parsed);
+      STATE.X = deep(STATE.C);
       render(STATE.C);
       $('pcclear').hidden = false; $('pcup').classList.add('done');
       $('pcfileline').textContent = `${f.name} · ${parsed.kind === 'summary' ? 'Summary' : 'Detailed statement'}${parsed.ocr ? ' · read from page pictures' : ''}`;
@@ -1105,10 +1450,15 @@
   ['dragover', 'dragenter'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
   ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove('over')));
   drop.addEventListener('drop', (e) => { e.preventDefault(); if (e.dataTransfer.files[0]) { $('pcfile').files = e.dataTransfer.files; $('pcdrop-t').textContent = e.dataTransfer.files[0].name; } });
+  if (window.JSZip && window.PC_XLSX_TEMPLATE) $('pc-xlsx').hidden = false;
+  $('pc-xlsx').addEventListener('click', async () => {
+    const btn = $('pc-xlsx'), label = btn.textContent; btn.disabled = true; btn.textContent = 'Preparing…';
+    try { await exportXlsx(); } catch (e) { msg('Could not build the Excel file: ' + e.message, 'warn'); } finally { btn.disabled = false; btn.textContent = label; }
+  });
   $('pc-all').addEventListener('click', () => { if (!STATE || !STATE.C) return; STATE.open = STATE.open.size === CARDS.length ? new Set() : new Set(CARDS.map((c) => c[0])); render(STATE.C); });
   window.MFCHECK = {
-    refresh() { if (STATE && STATE.parsed) { STATE.C = build(STATE.parsed); render(STATE.C); } },
+    refresh() { if (STATE && STATE.parsed) { STATE.C = build(STATE.parsed); STATE.X = deep(STATE.C); render(STATE.C); } },
     redraw() { if (STATE && STATE.C) renderPanels(STATE.C); },
-    _test: { parseSummary, parseCAS, kindOf, build, pdfLines, xirr, state: () => STATE },
+    _test: { parseSummary, parseCAS, kindOf, build, deep, actions, exportXlsx, pdfLines, xirr, state: () => STATE },
   };
 })();

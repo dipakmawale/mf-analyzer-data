@@ -100,6 +100,7 @@
   .sub3 { font-size: 14px; color: var(--navy); margin: 18px 0 8px; }
   .scroll { overflow-x: auto; }
   .ptable td.fn { white-space: normal; min-width: 230px; text-align: left; }
+  .ptable td.f { text-align: left; } @media (max-width: 720px) { .ptable td.f { white-space: normal; min-width: 150px; } }
   .fbtn { all: unset; cursor: pointer; color: var(--navy); font-weight: 600; } .fbtn:hover { text-decoration: underline; } .fbtn:focus-visible { outline: 2px solid var(--amber); }
   .sortable th { cursor: pointer; user-select: none; }
   tr.open td { background: #F7F9FC; } tr.fpanel > td { background: #F7F9FC; padding: 4px 12px 14px; text-align: left; white-space: normal; }
@@ -121,6 +122,23 @@
   #pcup .fileline { display: none; font-size: 13px; color: var(--muted); } #pcup.done .fileline { display: block; }
   .tile .n.pos { color: var(--pos); } .tile .n.neg { color: var(--neg); }
   #pc-recon:empty { display: none; }
+  .profrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 2px 0 12px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { all: unset; cursor: pointer; padding: 7px 14px; font-size: 13px; color: var(--muted); border-right: 1px solid var(--line); }
+  .seg button:last-child { border-right: 0; } .seg button.on { background: var(--navy); color: #fff; font-weight: 600; } .seg button:focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
+  .mixbars { display: grid; gap: 8px; margin: 0 0 14px; max-width: 760px; }
+  .mb { display: grid; grid-template-columns: 70px 1fr 190px; gap: 10px; align-items: center; font-size: 12.5px; }
+  .mt { position: relative; height: 12px; background: #EEF1F5; border-radius: 3px; }
+  .mt .cur { position: absolute; left: 0; top: 0; bottom: 0; background: var(--navy); border-radius: 3px; }
+  .mt .tg { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1px; background: var(--amber); }
+  .mv { color: var(--muted); }
+  @media (max-width: 720px) { .mb { grid-template-columns: 60px 1fr; } .mv { grid-column: 2; } }
+  .acts { margin: 0; padding-left: 22px; display: grid; gap: 12px; }
+  .act { padding-left: 4px; } .act::marker { font-weight: 700; color: var(--navy); }
+  .act .at { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; } .act .at b { color: var(--navy); font-size: 14px; }
+  .act .imp { font-size: 12px; font-weight: 600; border-radius: 4px; padding: 1px 7px; background: #EEF1F5; color: #374151; }
+  .act.red .imp { background: #FBE0E0; color: var(--neg); } .act.amber .imp { background: #FFF4DE; color: #7A5300; } .act.green .imp { background: #EAF6EE; color: #1B5E2E; }
+  .act .ax { font-size: 13px; color: #374151; margin-top: 3px; line-height: 1.45; } .act .fi { font-size: 12px; color: var(--muted); margin-top: 3px; }
   @media (max-width: 720px) { .ptable td.fn { min-width: 160px; } .fpanel > td > .fbox { position: sticky; left: 0; width: calc(100vw - 100px); } }
 </style>
 </head>
