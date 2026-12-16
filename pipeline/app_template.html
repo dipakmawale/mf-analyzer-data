@@ -163,6 +163,28 @@
   .act .imp { font-size: 12.5px; font-weight: 500; color: var(--muted); }
   .act .ax { font-size: 13px; color: #374151; margin-top: 3px; line-height: 1.45; } .act .fi { font-size: 12px; color: var(--muted); margin-top: 3px; }
   @media (max-width: 720px) { .ptable td.fn { min-width: 160px; } .fpanel > td > .fbox { position: sticky; left: 0; width: calc(100vw - 100px); } }
+  /* Explore funds */
+  .askrow { display: flex; gap: 8px; } .askrow input { flex: 1; font-size: 15px; padding: 10px 12px; }
+  .exchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .exchip { all: unset; cursor: pointer; font-size: 12.5px; color: var(--navy); border: 1px solid #C9D0D9; border-radius: 14px; padding: 4px 11px; background: var(--panel); }
+  .exchip:hover { border-color: var(--navy); } .exchip:focus-visible { outline: 2px solid var(--amber); }
+  #ex-msg { margin-top: 10px; }
+  .exbar { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; } .exbar #ex-xlsx { margin-left: auto; }
+  .under { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; } .under .ul { font-size: 12px; color: var(--muted); }
+  .uchip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 2px 4px 2px 8px; color: var(--navy); }
+  .uchip button { all: unset; cursor: pointer; color: var(--muted); padding: 0 4px; font-size: 14px; line-height: 1; } .uchip button:hover { color: var(--rust); }
+  .exf { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 14px; align-items: end; }
+  .exf .lab { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); } .exf .lab .seg { align-self: flex-start; }
+  .exf .dim { opacity: .55; } .chk { flex-direction: row; align-items: center; gap: 8px; font-size: 13px; color: var(--fg); } .chk input { width: auto; }
+  .exhead { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap; margin-bottom: 10px; } .exhead h2 { margin: 0; }
+  .exhead .cnt { font-size: 12.5px; color: var(--muted); }
+  .exblock + .exblock { margin-top: 22px; } .exblock .empty, #ex-result .empty { padding: 14px 0; text-align: left; }
+  .extable td.fn .hs { font-size: 11.5px; color: var(--muted); font-weight: 400; margin-top: 1px; }
+  .extable td.fn.hasrk { padding-left: 38px; } .extable td.fn .rk { position: absolute; left: 8px; top: 7px; width: 26px; text-align: right; color: var(--muted); font-weight: 600; }
+  .extable th.click { cursor: pointer; } .extable th.click:hover { text-decoration: underline; } .extable th.cur { color: var(--amber); }
+  @media (max-width: 720px) { .askrow { flex-direction: column; } .exbar #ex-xlsx { margin-left: 0; }
+    .switch { overflow-x: auto; scrollbar-width: none; } .sw-b { white-space: nowrap; padding: 9px 10px; font-size: 13.5px; }
+    .exf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .exf .chk { grid-column: 1 / -1; } .exf .seg button { padding: 7px 10px; } }
 </style>
 </head>
 <body>
@@ -171,6 +193,7 @@
   <div class="note" id="note" hidden></div>
   <div class="switch" role="tablist">
     <button class="sw-b" role="tab" id="sw-an" aria-selected="true" aria-controls="view-an" type="button">Fund Analyzer</button>
+    <button class="sw-b" role="tab" id="sw-ex" aria-selected="false" aria-controls="view-ex" type="button">Explore funds</button>
     <button class="sw-b" role="tab" id="sw-pc" aria-selected="false" aria-controls="view-pc" type="button">Portfolio Check</button>
   </div>
 <div class="view" id="view-an" role="tabpanel" aria-labelledby="sw-an">
@@ -237,6 +260,7 @@
 
   <p class="foot">* 3Y and 5Y annualised. Category = median of same category and plan type. Index = matching index fund. Beats category = share of rolling 1-year periods above the category median. Source: AMFI NAV data.</p>
 </div>
+<div class="view" id="view-ex" role="tabpanel" aria-labelledby="sw-ex" hidden></div>
 <div class="view" id="view-pc" role="tabpanel" aria-labelledby="sw-pc" hidden>
   <div class="card" id="pcup">
     <div class="up">
@@ -502,19 +526,21 @@ const REMOTE = 'https://dipakmawale.github.io/mf-analyzer-data/';
   }
 
   // ---------- top switch: Fund Analyzer | Portfolio Check
-  const views = { an: [$('sw-an'), $('view-an')], pc: [$('sw-pc'), $('view-pc')] };
+  const views = { an: [$('sw-an'), $('view-an')], ex: [$('sw-ex'), $('view-ex')], pc: [$('sw-pc'), $('view-pc')] };
+  const HASH = { pc: '#check', ex: '#explore' };
   function show(k, push) {
     for (const [key, [b, v]] of Object.entries(views)) { b.setAttribute('aria-selected', key === k ? 'true' : 'false'); v.hidden = key !== k; }
     $('dl').hidden = k !== 'an';
-    if (k === 'an') drawAll(); else if (window.MFCHECK) window.MFCHECK.redraw();
-    if (push !== false) history.replaceState(null, '', k === 'pc' ? '#check' : location.pathname + location.search);
+    if (k === 'an') drawAll(); else if (k === 'pc' && window.MFCHECK) window.MFCHECK.redraw();
+    if (push !== false) history.replaceState(null, '', HASH[k] || location.pathname + location.search);
   }
-  views.an[0].onclick = () => show('an'); views.pc[0].onclick = () => show('pc');
+  views.an[0].onclick = () => show('an'); views.pc[0].onclick = () => show('pc'); views.ex[0].onclick = () => show('ex');
   window.MFAPP = { D: () => D, byCode: () => byCode, path, lines, openFund(code) { const r = byCode.get(code); if (!r) return; show('an'); select(r); window.scrollTo({ top: 0, behavior: 'smooth' }); } };
 
   let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!views.an[1].hidden) drawAll(); else if (window.MFCHECK) window.MFCHECK.redraw(); }, 150); });
   render();
   if (location.hash === '#check') setTimeout(() => show('pc', false), 0);
+  if (location.hash === '#explore') setTimeout(() => show('ex', false), 0);
 
   // ---------- self-update: newer data from the published site, cached in this browser
   function valid(x) { return x && typeof x.asof === 'string' && Array.isArray(x.rows) && x.rows.length > 1000 && Array.isArray(x.months) && x.dict && x.series; }
@@ -524,6 +550,7 @@ const REMOTE = 'https://dipakmawale.github.io/mf-analyzer-data/';
     cur = byCode.get(keep) || byCode.get(118955) || rows[0];
     render();
     if (window.MFCHECK) window.MFCHECK.refresh();
+    if (window.MFEX) window.MFEX.refresh();
     status('ok', 'NAV data: ' + fmtDay(D.asof) + (how ? ' · ' + how : ''));
   }
   const IDB = {
@@ -575,7 +602,8 @@ const REMOTE = 'https://dipakmawale.github.io/mf-analyzer-data/';
 <script>/*__PDFJS__*/</script>
 <script>/*__JSZIP__*/</script>
 <script>/*__TESSERACT__*/</script>
-<script>window.PDF_WORKER_SRC = /*__PDFWORKER__*/null; window.OCR_WORKER_SRC = /*__OCRWORKER__*/null; window.PC_XLSX_TEMPLATE = /*__PCXLSX__*/null;</script>
+<script>window.PDF_WORKER_SRC = /*__PDFWORKER__*/null; window.OCR_WORKER_SRC = /*__OCRWORKER__*/null; window.PC_XLSX_TEMPLATE = /*__PCXLSX__*/null; window.EX_XLSX_TEMPLATE = /*__EXXLSX__*/null;</script>
 <script>/*__CHECK__*/</script>
+<script>/*__EXPLORE__*/</script>
 </body>
 </html>

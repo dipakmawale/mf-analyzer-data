@@ -15,6 +15,10 @@ AMFI_URL = "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=
 AMFI_RANGE_URL = "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt={d:%d-%b-%Y}&todt={d:%d-%b-%Y}"
 AMFI_LATEST_URL = "https://www.amfiindia.com/spages/NAVAll.txt"   # today's NAVs only; same columns, read by header
 ARCHIVE_URL = "https://raw.githubusercontent.com/captn3m0/historical-mf-data/main/data/{d:%Y/%m/%d}.csv"
+# AMFI's scheme list (all schemes, with NFO launch and closing dates). Used only for the "open for investment now" list;
+# if it can't be read, the run carries on and the page says the list is unavailable.
+SCHEME_MASTER_URLS = ("https://portal.amfiindia.com/DownloadSchemeData_Po.aspx?mf=0",
+                      "https://www.amfiindia.com/spages/DownloadSchemeData_Po.aspx?mf=0")
 FULL_DAY_ROWS = 3000          # a market-day file has ~9,000 rows; weekend files only a few hundred
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -141,6 +145,81 @@ def parse_file(txt):
         out.append(dict(code=int(p[0]), name=name, plan=g(iplan), option=g(iopt), isin1=g(ii1), isin2=g(ii2), nav=navf,
                         date=g(idate), structure=struct, category=cat, mf=mf))
     return out
+
+# ---------------------------------------------------------------- AMFI scheme list (NFO dates)
+DATE_FMTS = ("%d-%b-%Y", "%d-%B-%Y", "%d-%m-%Y", "%d/%m/%Y", "%Y-%m-%d", "%d %b %Y", "%d-%b-%y", "%d/%m/%y")
+def parse_day(x):
+    x = (x or "").strip()
+    for f in DATE_FMTS:
+        try: return dt.datetime.strptime(x, f).date()
+        except ValueError: pass
+    return None
+
+def parse_master(txt):
+    """Rows of AMFI's scheme list. Columns are found by their header names, not positions.
+    Returns (rows, note): rows is None when the text is not a scheme list."""
+    import csv
+    lines = [l for l in txt.splitlines() if l.strip()]
+    hi = next((i for i, l in enumerate(lines[:20]) if "launch" in l.lower() and "closure" in l.lower()), None)
+    if hi is None: return None, "no header with Launch and Closure"
+    hdr = [h.strip().lower() for h in next(csv.reader([lines[hi]]))]
+    def col(*keys):
+        for k in keys:
+            for i, h in enumerate(hdr):
+                if k in h: return i
+        return None
+    c = dict(amc=col("amc", "mutual fund"), code=col("code"), name=col("scheme name"), type=col("scheme type", "type"),
+             cat=col("scheme category", "category"), navname=col("nav name"), minamt=col("minimum"), launch=col("launch"), close=col("closure"))
+    if c["launch"] is None or c["close"] is None or c["name"] is None: return None, f"missing columns in {hdr}"
+    out, bad = [], 0
+    for row in csv.reader(lines[hi + 1:]):
+        if len(row) < len(hdr) - 1: bad += 1; continue
+        g = lambda k: row[c[k]].strip() if c[k] is not None and c[k] < len(row) else ""
+        code = g("code")
+        out.append(dict(amc=g("amc"), code=int(code) if code.isdigit() else None, name=g("name"), type=g("type"), cat=g("cat"),
+                        navname=g("navname"), minamt=g("minamt"), launch=parse_day(g("launch")), close=parse_day(g("close"))))
+    return out, f"{len(out)} rows, {bad} skipped, columns {hdr}"
+
+def scheme_master(hist):
+    """Today's AMFI scheme list. Only the few schemes with a recent or open offer are saved in history/,
+    so a later run can fall back to them if AMFI is down. Returns (rows, date) or (None, None)."""
+    keep = os.path.join(hist.root, "nfo_schemes.json")
+    today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=30)).date()
+    for url in SCHEME_MASTER_URLS:
+        txt = hist._get(url)
+        if not txt: continue
+        rows, note = parse_master(txt)
+        print(f"  scheme list from {url}: {note}", flush=True)
+        if rows and sum(1 for r in rows if r["launch"]) > 500:
+            recent = [dict(r, launch=r["launch"].isoformat(), close=r["close"].isoformat()) for r in rows
+                      if r["launch"] and r["close"] and r["close"] >= today - dt.timedelta(days=30)]
+            blob = json.dumps(dict(day=today.isoformat(), rows=recent), indent=0, sort_keys=True)
+            old = open(keep).read() if os.path.exists(keep) else None
+            if old is None or json.loads(old).get("rows") != json.loads(blob)["rows"]:
+                with open(keep, "w") as f: f.write(blob)
+            return rows, today
+        print(f"  ! scheme list not usable; first 160 characters: {' '.join(txt.split())[:160]!r}")
+    if os.path.exists(keep):
+        try:
+            saved = json.load(open(keep))
+            rows = [dict(r, launch=dt.date.fromisoformat(r["launch"]), close=dt.date.fromisoformat(r["close"])) for r in saved["rows"]]
+            print(f"  using the saved list of recent offers from {saved['day']}")
+            return rows, dt.date.fromisoformat(saved["day"])
+        except Exception as e:
+            print(f"  ! saved offers unreadable: {e}")
+    return None, None
+
+def open_nfos(rows, today, priced):
+    """Schemes whose new fund offer is open today and that have no price yet, one entry per scheme."""
+    seen = {}
+    for r in rows:
+        if not (r["launch"] and r["close"] and r["launch"] <= today <= r["close"]): continue
+        if r["code"] in priced: continue
+        k = (r["amc"], r["name"])
+        e = seen.setdefault(k, dict(house=r["amc"], name=r["name"], type=r["type"], cat=re.sub(r"^.*?Scheme\s*-\s*", "", r["cat"]).strip() or r["cat"],
+                                    open=r["launch"].isoformat(), close=r["close"].isoformat(), min=r["minamt"], plans=0))
+        e["plans"] += 1
+    return sorted(seen.values(), key=lambda e: (e["close"], e["house"], e["name"]))
 
 # ---------------------------------------------------------------- classification
 def clean_cat(c): return c.replace("’", "'").replace("  ", " ").strip()
@@ -361,6 +440,9 @@ def build(history_dir, out_dir, today=None):
     sl = navT / fnav
     M["SL"] = np.where(young, np.where(age >= 1, sl ** (1 / age) - 1, sl - 1), np.nan)
     M["launch"] = np.where(young, first_obs.dt.strftime("%Y-%m-%d"), None)
+    # a scheme's launch is its earliest plan's first price, so a new plan or option of an old scheme is not "new"
+    s_first = first_obs.groupby(M["sid"]).transform("min")
+    M["slaunch"] = np.where(s_first > START + pd.Timedelta(days=10), s_first.dt.strftime("%Y-%m-%d"), None)
     years = sorted(yends)
     cy_cols, cy_labels = [], []
     yev = {y: asof(d) for y, d in yends.items()}
@@ -428,7 +510,13 @@ def build(history_dir, out_dir, today=None):
     me = Wk.groupby([Wk.index.year, Wk.index.month]).tail(1).ffill(limit=2)
     cme = pd.DataFrame(cat_path).reindex(me.index)
 
-    ctx = dict(M=M, me=me, cme=cme, T=Tts, cy_cols=cy_cols, cy_labels=cy_labels, rf3=rf3)
+    # ---- open new fund offers, from AMFI's scheme list
+    master, master_day = scheme_master(hist)
+    nfo = open_nfos(master, today, set(int(c) for c in M.index)) if master else None
+    if nfo is not None: print(f"Open NFOs: {len(nfo)}")
+
+    ctx = dict(M=M, me=me, cme=cme, T=Tts, cy_cols=cy_cols, cy_labels=cy_labels, rf3=rf3, nfo=nfo,
+               nfo_day=master_day.isoformat() if master_day else None)
     write_outputs(ctx, out_dir)
     return ctx
 
@@ -442,6 +530,7 @@ def ii(x):
     try: return None if pd.isna(x) else int(x)
     except (TypeError, ValueError): return None
 
+STRUCT = {"Open Ended": 0, "Interval Fund": 1, "Close Ended": 2}
 ISIN_RX = re.compile(r"^IN[A-Z0-9]{10}$")
 def isin_ok(x):
     x = str(x or "").strip().upper()
@@ -463,7 +552,9 @@ def app_data(ctx):
                      [ii(r[p + "_rank"]) for p in P], [ii(r[p + "_n"]) for p in P], [ii(r[p + "_q"]) for p in P],
                      [r4(r[c]) for c in ctx["cy_cols"]], [r4(r[c + "_cat_med"]) for c in ctx["cy_cols"]],
                      r4(r.vol), r4(r.mdd), (None if pd.isna(r.sharpe) else round(float(r.sharpe), 2)), r4(r.roll_beat), r4(r.gap3Y),
-                     isin_ok(r["isin"]), isin_ok(r.get("isin2"))])
+                     isin_ok(r["isin"]), isin_ok(r.get("isin2")),
+                     int(r.sid[1:]), r.slaunch if isinstance(r.slaunch, str) else None,
+                     r4(r.SL) if isinstance(r.slaunch, str) else None, STRUCT.get(r.structure, 0)])
     def path(s):
         s = s.values.astype(float); ok = ~np.isnan(s)
         if not ok.any(): return None
@@ -474,17 +565,18 @@ def app_data(ctx):
     return dict(asof=f"{T:%Y-%m-%d}", generated=dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 months=[f"{d:%Y-%m-%d}" for d in me.index], cy=ctx["cy_labels"],
                 dict={"house": dicts["fund_house"], "cat": dicts["hsub"], "group": dicts["group"], "plan": dicts["plan"], "option": dicts["option"]},
-                rows=rows, series=series, catpath=cat)
+                rows=rows, series=series, catpath=cat, nfo=ctx.get("nfo"), nfo_day=ctx.get("nfo_day"))
 
 EXCEL_NAME = "India-MF-Analyzer-Simple.xlsx"
 
 def render_page(tpl, lib, js):
-    """The single page: Fund Analyzer and Portfolio Check, with every library and the data inside."""
+    """The single page: Fund Analyzer, Explore funds and Portfolio Check, with every library and the data inside."""
     html = (tpl.replace("/*__D3__*/", lib("d3.v7.min.js"))
                .replace("/*__PDFJS__*/", lib(os.path.join("vendor", "pdf.v3.11.174.min.js")))
                .replace("/*__JSZIP__*/", lib(os.path.join("vendor", "jszip.v3.10.1.min.js")))
                .replace("/*__TESSERACT__*/", lib(os.path.join("vendor", "ocr", "tesseract.v5.1.1.min.js")))
-               .replace("/*__CHECK__*/", lib("check.js")))
+               .replace("/*__CHECK__*/", lib("check.js"))
+               .replace("/*__EXPLORE__*/", lib("explore.js")))
     def as_js_string(path):
         return json.dumps(open(os.path.join(HERE, path), encoding="utf-8").read()).replace("</", "<\\/").replace("<!--", "<\\!--")
     worker = as_js_string(os.path.join("vendor", "pdf.worker.v3.11.174.min.js"))
@@ -499,8 +591,12 @@ def render_page(tpl, lib, js):
         sys.path.insert(0, HERE)
         from excel_check import build_template
         xlsx = json.dumps(base64.b64encode(build_template()).decode("ascii"))
+    import base64
+    sys.path.insert(0, HERE)
+    from excel_explore import build_template as explore_template
+    exl = json.dumps(base64.b64encode(explore_template()).decode("ascii"))
     return (html.replace("/*__PDFWORKER__*/null", worker).replace("/*__OCRWORKER__*/null", ocrw)
-                .replace("/*__PCXLSX__*/null", xlsx).replace("/*__DATA__*/null", js))
+                .replace("/*__PCXLSX__*/null", xlsx).replace("/*__EXXLSX__*/null", exl).replace("/*__DATA__*/null", js))
 
 
 def write_outputs(ctx, out_dir):
