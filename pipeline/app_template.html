@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' https://dipakmawale.github.io blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://dipakmawale.github.io; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>Mutual Fund Analyzer</title>
 <meta name="claude:search" content="Interactive analyzer for Indian mutual funds that updates itself from AMFI data. Pick a fund house, scheme and plan, or search, to see NAV, returns from 1 month to 5 years, category rank, risk and charts, and download the data as an Excel workbook.">
 <style>
@@ -57,66 +57,12 @@
   .tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(0,0,0,.1); border-radius: 6px; padding: 6px 8px; font-size: 12px; white-space: nowrap; z-index: 3; }
   .foot { color: var(--muted); font-size: 11px; margin: 0; }
   .empty { color: var(--muted); font-size: 13px; padding: 40px 0; text-align: center; }
-  .tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--line); }
-  .tab { all: unset; cursor: pointer; padding: 9px 16px; font-weight: 600; font-size: 14px; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -2px; }
-  .tab[aria-selected="true"] { color: var(--navy); border-bottom-color: var(--amber); }
-  .tab:focus-visible { outline: 2px solid var(--amber); }
-  .view { display: flex; flex-direction: column; gap: 16px; }
-  .view[hidden] { display: none; }
-  .up { display: grid; grid-template-columns: minmax(240px, 2fr) minmax(180px, 1fr) auto auto; gap: 12px; align-items: end; }
-  @media (max-width: 720px) { .up { grid-template-columns: 1fr; } }
-  .drop { border: 2px dashed #C9D0D9; border-radius: 10px; padding: 14px; text-align: center; cursor: pointer; color: var(--muted); font-size: 13px; display: block; }
-  .drop.over { border-color: var(--amber); background: #FFF9EE; }
-  .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-  .btn.light { background: #fff; color: var(--navy); border: 1px solid var(--line); }
-  .btn.light:hover { background: var(--bg); }
-  .priv { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
-  .priv b { color: var(--pos); }
-  .note.busy { background: #EEF4FF; border-color: #C9DAF8; color: #1F3B73; }
-  .note.warn { background: #FFF1F1; border-color: #F2C6C6; color: #7A1F1F; }
-  .tile .sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
-  .recon { font-size: 13px; padding: 10px 12px; border-radius: 8px; }
-  .recon.ok { background: #EAF6EE; color: #1B5E2E; } .recon.warn { background: #FFF6E5; color: #6B4E16; }
-  .issues { margin: 8px 0 0; padding-left: 20px; font-size: 13px; color: #374151; }
-  .issues li { margin: 3px 0; }
-  .allocs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-  .alloc h3 { font-size: 13px; color: var(--navy); margin: 0 0 8px; }
-  .arow { display: grid; grid-template-columns: minmax(90px, 44%) 1fr 48px; gap: 8px; align-items: center; font-size: 12px; margin: 4px 0; }
-  .al { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ab { background: #EEF1F5; border-radius: 3px; height: 10px; overflow: hidden; }
-  .ab i { display: block; height: 100%; background: var(--navy); border-radius: 3px; }
-  .av { text-align: right; font-variant-numeric: tabular-nums; color: #374151; }
-  .scroll { overflow-x: auto; }
-  .ptable td.fn { white-space: normal; min-width: 220px; }
-  .ptable td.fn a { color: var(--navy); font-weight: 600; text-decoration: none; }
-  .ptable td.fn a:hover { text-decoration: underline; }
-  .sortable th { cursor: pointer; user-select: none; }
-  .tag { display: inline-block; font-size: 10px; font-weight: 700; border-radius: 4px; padding: 1px 5px; margin-left: 6px; vertical-align: 1px; }
-  .tag.red { background: #FBE0E0; color: var(--neg); }
-  .insights { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px 28px; }
-  .flags { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .flag { position: relative; padding: 2px 0 2px 18px; font-size: 13px; line-height: 1.45; color: #1F2937; }
-  .flag::before { content: ''; position: absolute; left: 2px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: #5B8DEF; }
-  .flag.red::before { background: var(--neg); } .flag.amber::before { background: var(--amber); } .flag.green::before { background: var(--pos); }
-  .flag .fi { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
-  .okmark { color: var(--pos); font-size: 13px; font-weight: 600; }
-  .foot.sub { margin: -4px 0 8px; }
-  .growhead { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: end; margin: 18px 0 6px; }
-  .growhead label { flex-direction: row; align-items: center; gap: 8px; font-size: 13px; color: var(--fg); font-weight: 600; }
-  .growhead select { width: auto; max-width: 420px; }
-  .pfbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-  .pfbar h2 { margin: 0; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top"><h1>Mutual Fund Analyzer</h1><div class="bar"><span class="asof" id="asof"></span><button id="dl" class="btn" type="button">Download Excel</button></div></div>
   <div class="note" id="note" hidden></div>
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" id="tab-an" aria-selected="true" aria-controls="view-an" type="button">Fund Analyzer</button>
-    <button class="tab" role="tab" id="tab-pf" aria-selected="false" aria-controls="view-pf" type="button">My Portfolio</button>
-  </div>
-<div class="view" id="view-an" role="tabpanel" aria-labelledby="tab-an">
 
   <div class="card">
     <div class="search"><input id="q" type="search" placeholder="Search fund…" autocomplete="off" aria-label="Search funds"><ul class="results" id="res"></ul></div>
@@ -180,43 +126,8 @@
 
   <p class="foot">* 3Y and 5Y annualised. Category = median of same category and plan type. Index = matching index fund. Beats category = share of rolling 1-year periods above the category median. Source: AMFI NAV data.</p>
 </div>
-<div class="view" id="view-pf" role="tabpanel" aria-labelledby="tab-pf" hidden>
-  <div class="card">
-    <h2>Read your CAMS statement</h2>
-    <div class="up">
-      <label class="drop" id="drop"><input id="casfile" type="file" accept="application/pdf,.pdf"><span id="dropText">Choose or drop your CAS PDF</span></label>
-      <label>PDF password<input id="caspw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Leave empty if none"></label>
-      <button class="btn" id="casgo" type="button">Read statement</button>
-      <button class="btn light" id="casclear" type="button" hidden>Close statement</button>
-    </div>
-    <p class="priv">The statement is read inside this browser. Nothing is uploaded, saved or sent anywhere, and closing or refreshing the page erases it.</p>
-    <div class="note" id="casmsg" hidden></div>
-  </div>
-  <div class="view" id="pf" hidden>
-    <div class="pfbar"><h2 id="pf-head"></h2><button class="btn" id="pf-xlsx" type="button">Download my portfolio (Excel)</button></div>
-    <div id="pf-recon"></div>
-    <div class="tiles" id="pf-tiles"></div>
-    <div class="card"><div class="insights"><div><h2>Summary</h2><div id="pf-sum"></div></div><div><h2>Health check</h2><div id="pf-health"></div></div></div></div>
-    <div class="card"><h2>Holdings</h2><div id="pf-hold"></div></div>
-    <div class="card"><h2>Your funds vs Nifty 50</h2>
-      <p class="foot sub">Each fund's return a year, next to what the same amounts on the same dates would have made in a Nifty 50 index fund.</p>
-      <div class="legend"><span><i class="sw" style="background:#0B1F3A"></i>Your return</span><span><i class="sw" style="background:#F5A623"></i>Nifty 50, same money</span></div>
-      <div class="chart" id="pf-fundbars"></div>
-      <p class="foot" id="pf-young"></p>
-      <div class="growhead"><label>Growth of<select id="pf-pick"></select></label><span class="foot" id="pf-bench-note"></span></div>
-      <div class="legend"><span><i class="sw" style="background:#0B1F3A"></i>Value</span><span><i class="sw" style="background:#F5A623"></i>Same money in Nifty 50</span><span><i class="sw" style="background:#9AA5B1"></i>Net invested</span></div>
-      <div class="chart" id="pf-bench"></div></div>
-    <div class="card"><h2>Allocation</h2><div class="allocs" id="pf-alloc"></div></div>
-    <div class="card"><h2>Tax if you sold everything today</h2><p class="foot sub">Estimate under FY 2026-27 rules, oldest units sold first. Not tax advice.</p><div id="pf-tax"></div></div>
-  </div>
-</div>
-</div>
 
 <script>/*__D3__*/</script>
-<script>/*__PDFJS__*/</script>
-<script>/*__JSZIP__*/</script>
-<script>/*__TESSERACT__*/</script>
-<script>window.PDF_WORKER_SRC = /*__PDFWORKER__*/null; window.OCR_WORKER_SRC = /*__OCRWORKER__*/null; window.PF_XLSX_TEMPLATE = /*__PFXLSX__*/null;</script>
 <script>
 const EMBED = /*__DATA__*/null;
 const REMOTE = 'https://dipakmawale.github.io/mf-analyzer-data/';
@@ -455,16 +366,7 @@ const REMOTE = 'https://dipakmawale.github.io/mf-analyzer-data/';
     });
   }
 
-  // ---------- shared with the My Portfolio tab
-  const tabs = { an: [$('tab-an'), $('view-an')], pf: [$('tab-pf'), $('view-pf')] };
-  function show(k) {
-    for (const [key, [t, v]] of Object.entries(tabs)) { t.setAttribute('aria-selected', key === k ? 'true' : 'false'); v.hidden = key !== k; }
-    if (k === 'an') drawAll(); else if (window.MFPORT) window.MFPORT.redraw();
-  }
-  tabs.an[0].onclick = () => show('an'); tabs.pf[0].onclick = () => show('pf');
-  window.MFAPP = { D: () => D, byCode: () => byCode, path, lines, openFund(code) { const r = byCode.get(code); if (!r) return; show('an'); select(r); window.scrollTo({ top: 0, behavior: 'smooth' }); } };
-
-  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!tabs.an[1].hidden) drawAll(); else if (window.MFPORT) window.MFPORT.redraw(); }, 150); });
+  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(drawAll, 150); });
   render();
 
   // ---------- self-update: newer data from the published site, cached in this browser
@@ -474,7 +376,6 @@ const REMOTE = 'https://dipakmawale.github.io/mf-analyzer-data/';
     index(data); fillHouses();
     cur = byCode.get(keep) || byCode.get(118955) || rows[0];
     render();
-    if (window.MFPORT) window.MFPORT.refresh();
     status('ok', 'NAV data: ' + fmtDay(D.asof) + (how ? ' · ' + how : ''));
   }
   const IDB = {
@@ -523,6 +424,5 @@ const REMOTE = 'https://dipakmawale.github.io/mf-analyzer-data/';
   });
 })();
 </script>
-<script>/*__PORTFOLIO__*/</script>
 </body>
 </html>
