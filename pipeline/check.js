@@ -918,7 +918,7 @@
     }
     return box;
   }
-  const retCell = (v, strong) => { const td = tone(el('td', { text: pct(v) }), v); if (strong) td.classList.add('f'); return td; };
+  const retCell = (v, strong) => { const td = tone(el('td', { text: pct(v) }), v); if (strong) td.classList.add('nb'); return td; };
 
   function render(C) {
     const D = C.D;
