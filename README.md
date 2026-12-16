@@ -16,9 +16,13 @@ This repository updates itself every night. It needs no daily attention.
 
 Any copy of the HTML file, wherever it was shared, reads `data/manifest.json` when it opens. If the site has newer data, the copy downloads it. Its **Download Excel** button fetches the latest workbook from the site.
 
-## Earlier My Portfolio tab
+## Portfolio Check
 
-A My Portfolio tab (reading a CAMS statement in the browser) was removed on 16 Dec 2026. Its code is kept on the branch `archive/my-portfolio-v1`. For a while the site still publishes `ocr/` and the ISIN columns in the data, which copies of the page shared before that date use.
+The page has two views, switched at the top: **Fund Analyzer** and **Portfolio Check**. Portfolio Check reads a CAMS or KFintech CAS PDF (Summary or Detailed, with or without a password, including Microsoft "Print to PDF" copies) and shows returns from 1M to 5Y for the whole mix and each fund, growth, risk, a range of outcomes, rule-based actions for a chosen risk profile, and the holdings. It can download the result as an Excel file.
+
+The statement is read only inside the browser. Nothing is uploaded, saved or sent anywhere. Statements that contain only pictures of the pages are read with text recognition, whose files the page fetches from `ocr/` on this site. The ISIN columns in the data match holdings to funds. Code: `pipeline/check.js` (the view) and `pipeline/excel_check.py` (the Excel template).
+
+An earlier My Portfolio tab, removed on 16 Dec 2026, is kept on the branch `archive/my-portfolio-v1`.
 
 ## If something stops
 
