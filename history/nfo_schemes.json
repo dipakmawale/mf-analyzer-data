@@ -396,6 +396,17 @@
 "name": "Invesco India Nifty IT ETF",
 "navname": "Invesco India Nifty IT ETF",
 "type": "Open Ended"
+},
+{
+"amc": "HDFC Asset Management Company Limited",
+"cat": "Exchange Traded Funds (ETFs) - Equity ETF",
+"close": "2027-01-04",
+"code": 155058,
+"launch": "2026-12-24",
+"minamt": "During NFO Period  Rs. 500 per application",
+"name": "HDFC BSE CAPITAL MARKETS ETF",
+"navname": "HDFC BSE CAPITAL MARKETS ETF-GROWTH OPTION",
+"type": "Open Ended"
 }
 ]
 }
