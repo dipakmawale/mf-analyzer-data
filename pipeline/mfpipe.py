@@ -158,7 +158,7 @@ def asset_class(c):
 def sub_cat(c):
     c = clean_cat(c); s = c.split(" - ", 1)[1].strip() if " - " in c else c
     s = {"Children's Fund": "Children's Fund", "Childrens' Fund": "Children's Fund", "Fund of Funds Scheme (Domestic)": "FoF Domestic",
-         "Fund of Funds investing overseas": "FoF Overseas", "Income": "Income (close-ended)", "ELSS": "ELSS (close-ended)"}.get(s, s)
+         "Fund of Funds investing overseas": "FoF Overseas", "Income": "Income (close-ended)"}.get(s, s)   # bare "ELSS" is open-ended; see harm_s
     return s.replace("ELSS- Tax Saver Fund", "ELSS - Tax Saver Fund")
 
 FREQ = r"(DAILY|WEEKLY|FORTNIGHTLY|MONTHLY|QUARTERLY|HALF[\s-]?YEARLY|SEMI[\s-]?ANNUAL|ANNUAL|YEARLY|PERIODIC|REGULAR)"
@@ -226,6 +226,14 @@ def harm(sub, ac, n):
             else: m = "Equity"
         return f"{'Index Fund' if ac == 'Index Fund' else 'ETF'} - {m}"
     return HMAP.get(sub, sub)
+
+def harm_s(sub, ac, n, structure):
+    """harm(), plus: an ELSS fund is close-ended only when AMFI lists it under close-ended schemes
+    (older files call open-ended ELSS funds just "ELSS", which used to put them in the close-ended group)."""
+    h = harm(sub, ac, n)
+    if h in ("ELSS - Tax Saver Fund", "ELSS (close-ended)") or sub == "ELSS":
+        h = "ELSS - Tax Saver Fund" + (" (close-ended)" if structure == "Close Ended" else "")
+    return h
 
 PROXY_BASE = {"Large Cap Fund": 120716, "Large & Mid Cap Fund": 149343, "Mid Cap Fund": 147622, "Small Cap Fund": 147623}
 for _h in ["Flexi Cap Fund", "Multi Cap Fund", "Focused Fund", "Value Fund", "Contra Fund", "Dividend Yield Fund", "ELSS - Tax Saver Fund",
@@ -307,7 +315,7 @@ def build(history_dir, out_dir, today=None):
         x0 = [x for x in v if x["category_raw"] == cat][0]
         ac = x0["asset_class"]
         schemes.append(dict(mf=v[0]["mf"], name=name, structure=v[0]["structure"], asset_class=ac, sub=x0["sub_category"],
-                            hsub=harm(x0["sub_category"], ac, name), members=v))
+                            hsub=harm_s(x0["sub_category"], ac, name, v[0]["structure"]), members=v))
     schemes.sort(key=lambda s: (s["mf"].upper(), sorder.get(s["structure"], 3), order[s["asset_class"]], s["sub"], s["name"].upper()))
     meta = []
     for i, s in enumerate(schemes, 1):
@@ -470,6 +478,31 @@ def app_data(ctx):
 
 EXCEL_NAME = "India-MF-Analyzer-Simple.xlsx"
 
+def render_page(tpl, lib, js):
+    """The single page: Fund Analyzer and Portfolio Check, with every library and the data inside."""
+    html = (tpl.replace("/*__D3__*/", lib("d3.v7.min.js"))
+               .replace("/*__PDFJS__*/", lib(os.path.join("vendor", "pdf.v3.11.174.min.js")))
+               .replace("/*__JSZIP__*/", lib(os.path.join("vendor", "jszip.v3.10.1.min.js")))
+               .replace("/*__TESSERACT__*/", lib(os.path.join("vendor", "ocr", "tesseract.v5.1.1.min.js")))
+               .replace("/*__CHECK__*/", lib("check.js")))
+    def as_js_string(path):
+        return json.dumps(open(os.path.join(HERE, path), encoding="utf-8").read()).replace("</", "<\\/").replace("<!--", "<\\!--")
+    worker = as_js_string(os.path.join("vendor", "pdf.worker.v3.11.174.min.js"))
+    ocrw_src = open(os.path.join(HERE, "vendor", "ocr", "tesseract-worker.v5.1.1.min.js"), encoding="utf-8").read()
+    BUG = 'return"string"==typeof t?t:t.data}))'   # tesseract.js 5.1.1 initialises with a language object's data instead of its code
+    assert ocrw_src.count(BUG) == 1, "tesseract worker changed: recheck the language-code patch"
+    ocrw = json.dumps(ocrw_src.replace(BUG, 'return"string"==typeof t?t:t.code}))')).replace("</", "<\\/").replace("<!--", "<\\!--")
+    xlsx = "null"
+    tpl_py = os.path.join(HERE, "excel_check.py")
+    if os.path.exists(tpl_py):
+        import base64
+        sys.path.insert(0, HERE)
+        from excel_check import build_template
+        xlsx = json.dumps(base64.b64encode(build_template()).decode("ascii"))
+    return (html.replace("/*__PDFWORKER__*/null", worker).replace("/*__OCRWORKER__*/null", ocrw)
+                .replace("/*__PCXLSX__*/null", xlsx).replace("/*__DATA__*/null", js))
+
+
 def write_outputs(ctx, out_dir):
     os.makedirs(os.path.join(out_dir, "data"), exist_ok=True)
     data = app_data(ctx)
@@ -486,9 +519,9 @@ def write_outputs(ctx, out_dir):
     def lib(name):
         txt = open(os.path.join(HERE, name), encoding="utf-8").read()
         return txt.replace("</script", "<\\/script").replace("<!--", "<\\!--")
-    html = tpl.replace("/*__D3__*/", lib("d3.v7.min.js")).replace("/*__DATA__*/null", js)
-    # Kept for a while for copies of the page that still have the My Portfolio tab (removed 16 Dec 2026):
-    # they fetch the text-recognition engine from ocr/ and match holdings by the ISINs in the data.
+    html = render_page(tpl, lib, js)
+    # Portfolio Check fetches the text-recognition engine from ocr/ (only for picture-only statements)
+    # and matches holdings by the ISINs in the data. Older shared copies with the My Portfolio tab use them too.
     os.makedirs(os.path.join(out_dir, "ocr"), exist_ok=True)   # text-recognition files, fetched only for picture-only statements
     for name, dest in (("tesseract-core-simd-lstm.wasm.js", "tesseract-core-simd-lstm.wasm.js"), ("eng.traineddata.gz", "eng-traineddata-gz.wasm")):
         shutil.copyfile(os.path.join(HERE, "vendor", "ocr", name), os.path.join(out_dir, "ocr", dest))
