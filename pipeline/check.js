@@ -953,7 +953,9 @@
       el('span', { class: 'tt', text: a.title }), a.impact ? el('span', { class: 'ti', text: a.impact }) : null))));
     if (fix.length > 3) top.append(el('li', { class: 'flag more' }, el('button', { class: 'topbtn', type: 'button', onclick: () => jump('pc-p-actions') }, el('span', { class: 'ti', text: `and ${fix.length - 3} more in Actions ↓` }))));
     $('pc-top').replaceChildren(fix.length ? top : '');
-    $('pc-glance').replaceChildren(el('section', { class: 'card' }, el('h2', { text: 'Returns' }), returnsTable(T), el('h3', { class: 'sub3', text: 'Each fund' }), fundTable(C, 'growth')));
+    const short = T.mix.filter((x) => x.r != null && x.cover < 0.995);
+    $('pc-glance').replaceChildren(el('section', { class: 'card' }, el('h2', { text: 'Returns' }), fundTable(C, 'growth', T),
+      el('p', { class: 'foot', text: `* a year. "Today's mix" is what your current holdings would have returned over each period.${short.length ? ' Funds younger than a period are left out of it.' : ''} Click a fund for its details.` })));
     // cards: a menu of the report below, each with its headline figure
     const g = X.mix && X.mix[X.mix.length - 1] != null ? X.mix[X.mix.length - 1] : null;
     const houses = new Set(C.live.map((h) => h.s.amc)).size;
@@ -989,19 +991,6 @@
     box.append(el('button', { class: 'btn light totop', type: 'button', text: 'Back to summary ↑', onclick: () => jump('pc') }));
   }
 
-  // Growth: returns over 1M to 5Y for the mix, then for each fund
-  function returnsTable(T) {
-    const t = el('table', { class: 'ptable' }, el('thead', null, el('tr', null, el('th', { text: '' }), ...PERIODS.map((p) => el('th', { text: p + (p === '3Y' || p === '5Y' ? '*' : '') })))));
-    const tb = el('tbody');
-    tb.append(el('tr', null, el('td', { class: 'f', text: "Today's mix" }), ...T.mix.map((x) => retCell(x.r, true))));
-    tb.append(el('tr', null, el('td', { text: 'Same mix of category averages' }), ...T.cat.map((x) => retCell(x.r))));
-    tb.append(el('tr', null, el('td', { text: 'Nifty 50 index fund' }), ...T.nifty.map((v) => retCell(v))));
-    t.append(tb);
-    const short = T.mix.filter((x) => x.r != null && x.cover < 0.995);
-    const note = `* a year. "Today's mix" is what your current holdings would have returned over each period.${short.length ? ' Funds younger than a period are left out of it.' : ''}`;
-    return el('div', null, el('div', { class: 'scroll' }, t), el('p', { class: 'foot', text: note }));
-  }
-
   // Holdings: the full list, then the allocation
   function holdingsPanel(C, id) {
     const D = C.D, roll = (f, hs = C.live) => d3.rollups(hs, (v) => d3.sum(v, (h) => h.value), f).sort((a, b) => b[1] - a[1]);
@@ -1014,19 +1003,26 @@
   }
 
   // One table per section; clicking a fund opens its own panel under the row.
-  function fundTable(C, view) {
+  function fundTable(C, view, T) {
     const D = C.D;
     const cols = view === 'growth'
-      ? [['Fund', (h) => h.s.name], ...PERIODS.map((p, k) => [p, (h) => (rOf(h) ? rOf(h)[k] : null), 'ret']), ['3Y quartile', (h) => (h.ref ? h.ref[16][4] : null), 'q']]
+      ? [['Fund', (h) => h.s.name], ...PERIODS.map((p, k) => [p + (k >= 4 ? '*' : ''), (h) => (rOf(h) ? rOf(h)[k] : null), 'ret']), ['3Y quartile', (h) => (h.ref ? h.ref[16][4] : null), 'q']]
       : [['Fund', (h) => h.s.name], ['Value', (h) => h.value, 'rs'], ['Weight', (h) => h.weight, 'w'], ['Invested', (h) => h.cost, 'rs'], ['Gain', (h) => h.value - h.cost, 'rsg'], ['Gain %', (h) => (h.cost ? (h.value - h.cost) / h.cost : null), 'ret'],
          ['Extra cost a year', (h) => (h.plan === 'Regular' && h.commission ? h.commission : null), 'cost'], ['Category', (h) => (h.row ? D.dict.cat[h.row[6]].replace(/\s*\(close-ended\)/, '') : '–'), 'txt']];
     const drill = view === 'growth';
     const key = 'sort_' + view, sort = STATE[key] || { i: view === 'growth' ? 0 : 1, dir: view === 'growth' ? 1 : -1 };
     const data = C.live.slice().sort((a, b) => { const va = cols[sort.i][1](a), vb = cols[sort.i][1](b); if (va == null) return 1; if (vb == null) return -1; return (va > vb ? 1 : va < vb ? -1 : 0) * sort.dir; });
     const wrap = el('div', { class: 'scroll' }), table = el('table', { class: 'ptable sortable' }), hr = el('tr');
-    cols.forEach(([hd], i) => hr.append(el('th', { text: hd + (sort.i === i ? (sort.dir > 0 ? ' ▲' : ' ▼') : ''), onclick: () => { STATE[key] = { i, dir: sort.i === i ? -sort.dir : (i === 0 ? 1 : -1) }; render(C); } })));
+    cols.forEach(([hd, , kind], i) => hr.append(el('th', { class: kind === 'txt' ? 'txt' : '', text: hd + (sort.i === i ? (sort.dir > 0 ? ' ▲' : ' ▼') : ''), title: 'Sort', onclick: () => { STATE[key] = { i, dir: sort.i === i ? -sort.dir : (i === 0 ? 1 : -1) }; render(C); } })));
     table.append(el('thead', null, hr));
+    if (T) {   // the whole mix on top, kept there whatever the sort; then the funds, under the same columns
+      const mix = el('tbody', { class: 'mixgrp' });
+      [["Today's mix", T.mix.map((x) => x.r), true], ['Same mix of category averages', T.cat.map((x) => x.r)], ['Nifty 50 index fund', T.nifty]].forEach(([lab, vs, b]) =>
+        mix.append(el('tr', null, el('td', { class: b ? 'f' : '', text: lab }), ...vs.map((v) => retCell(v, b)), el('td'))));
+      table.append(mix);
+    }
     const tb = el('tbody');
+    if (T) tb.append(el('tr', { class: 'grp' }, el('td', { colspan: String(cols.length) }, el('span', { text: 'Each fund' }))));
     for (const h of data) {
       const fk = view + ':' + (h.code || h.s.name), open = STATE.fundOpen.has(fk);
       const name = el('td', { class: 'fn' }, drill ? el('button', { class: 'fbtn', type: 'button', 'aria-expanded': String(open), text: (open ? '▾ ' : '▸ ') + h.s.name, onclick: () => { if (open) STATE.fundOpen.delete(fk); else STATE.fundOpen.add(fk); render(C); } }) : el('span', { class: 'fname', text: h.s.name }));
@@ -1309,12 +1305,15 @@
   function outlookDeep(C, id) {
     const X = STATE.X, O = X.outlook, NO = X.nOutlook;
     if (!O) return panel(id, 'Outlook', el('p', { class: 'foot', text: 'Not enough price history for a range of outcomes.' }));
-    const rows = [12, 36, 60].map((m) => [`In ${m / 12} year${m > 12 ? 's' : ''}`, rs(O[m].p10), rs(O[m].p50), rs(O[m].p90), Math.round(O[m].loss * 100) + '%', NO ? rs(NO[m].p50) : '–']);
+    const rows = [12, 36, 60].map((m) => [`In ${m / 12} year${m > 12 ? 's' : ''}`, rs(O[m].p10), rs(O[m].p50), rs(O[m].p90), Math.round(O[m].loss * 100) + '%']);
+    const OH = ['Weak (1 in 10 worse)', 'Middle', 'Strong (1 in 10 better)', 'Chance of being below today'];
     const kids = [el('p', { class: 'foot sub', text: `What ${rsShort(C.total)} could become if the coming years resemble the last ${Math.round(X.risk ? X.risk.years : 5)}: the funds' month-by-month returns replayed in random order, 2,000 times.` }),
-      miniTable(['', 'Weak (1 in 10 worse)', 'Middle', 'Strong (1 in 10 better)', 'Chance of being below today', 'Nifty 50, middle'], rows),
+      miniTable(['', ...OH], rows),
+      NO ? el('p', { class: 'foot', text: `Middle outcome for the same money in a Nifty 50 index fund: ${[12, 36, 60].map((m) => `${rsShort(NO[m].p50)} in ${m / 12} year${m > 12 ? 's' : ''}`).join(', ')}.` }) : null,
       rangeChart(O, C.total),
-      el('h3', { class: 'sub3', text: 'Each fund, in 3 years' }), miniTable(['Fund', 'Today', 'Weak', 'Middle', 'Strong', 'Chance of a loss after 1 year'], X.funds.slice().sort((a, b) => b.h.value - a.h.value).map((f) =>
-        [f.h.s.name, rs(f.h.value), f.outlook ? rs(f.outlook[36].p10) : '–', f.outlook ? rs(f.outlook[36].p50) : '–', f.outlook ? rs(f.outlook[36].p90) : '–', f.outlook ? Math.round(f.outlook[12].loss * 100) + '%' : '–'])),
+      el('h3', { class: 'sub3', text: 'Each fund, in 3 years' }), miniTable(['Fund', ...OH], X.funds.slice().sort((a, b) => b.h.value - a.h.value).map((f) =>
+        [f.h.s.name, f.outlook ? rs(f.outlook[36].p10) : '–', f.outlook ? rs(f.outlook[36].p50) : '–', f.outlook ? rs(f.outlook[36].p90) : '–', f.outlook ? Math.round(f.outlook[36].loss * 100) + '%' : '–'])),
+      el('p', { class: 'foot', text: "Each fund's value today is in Holdings." }),
       el('p', { class: 'foot', text: 'The last few years include strong markets; ranges built on them can be optimistic. Nothing here is a promise of returns.' })];
     return panel(id, 'Outlook', ...kids);
   }
