@@ -1,5 +1,5 @@
 {
-"day": "2026-12-16",
+"day": "2026-12-18",
 "rows": [
 {
 "amc": "Abakkus Investment Managers Private Limited",
@@ -121,28 +121,6 @@
 "name": "Invesco India Nifty Metal Index Fund",
 "navname": "Invesco India Nifty Metal Index Fund - Direct Plan - IDCW",
 "type": "Open Ended"
-},
-{
-"amc": "DSP Asset Managers Private Limited",
-"cat": "Income/Debt Oriented Schemes - Fixed Term Plan",
-"close": "2026-11-17",
-"code": 154901,
-"launch": "2026-11-13",
-"minamt": "Rs 5000",
-"name": "DSP Fixed Maturity Plan (FMP) - Series 280 - 90 Days",
-"navname": "DSP Fixed Maturity Plan (FMP) - Series 280 - 90 Days Direct Growth",
-"type": "Close Ended"
-},
-{
-"amc": "DSP Asset Managers Private Limited",
-"cat": "Income/Debt Oriented Schemes - Fixed Term Plan",
-"close": "2026-11-17",
-"code": 154902,
-"launch": "2026-11-13",
-"minamt": "Rs 5000",
-"name": "DSP Fixed Maturity Plan (FMP) - Series 280 - 90 Days",
-"navname": "DSP Fixed Maturity Plan (FMP) - Series 280 - 90 Days",
-"type": "Close Ended"
 },
 {
 "amc": "WhiteOak Capital Asset Management Limited",
