@@ -22,9 +22,9 @@ Ranks funds within a category by any period's return (1M to 5Y), steadiness, vol
 
 ## Portfolio Check
 
-The page has three views, switched at the top: **Fund Analyzer**, **Explore funds** and **Portfolio Check**. Portfolio Check reads a CAMS or KFintech CAS PDF (Summary or Detailed, with or without a password, including Microsoft "Print to PDF" copies) and shows returns from 1M to 5Y for the whole mix and each fund, growth, risk, a range of outcomes, rule-based actions for a chosen risk profile, and the holdings. It can download the result as an Excel file.
+The page has three views, switched at the top: **Fund Analyzer**, **Explore funds** and **Portfolio Check**. Portfolio Check reads a CAMS or KFintech CAS PDF (Summary or Detailed, with or without a password, including Microsoft "Print to PDF" copies). It shows value, invested and gain, a short summary, and a Returns table from 1 month to 5 years for today's mix, the same mix of category averages, the Nifty 50 and each fund, all as CAGR. Clicking a fund opens a comparison with the top 5 funds of its category (ranked by 1 year by default, or any other period), with the fund's rank in every period. It can download the same view as a one-sheet Excel file.
 
-The statement is read only inside the browser. Nothing is uploaded, saved or sent anywhere. Statements that contain only pictures of the pages are read with text recognition, whose files the page fetches from `ocr/` on this site. The ISIN columns in the data match holdings to funds. Code: `pipeline/check.js` (the view) and `pipeline/excel_check.py` (the Excel template).
+The statement is read only inside the browser. Nothing is uploaded, saved or sent anywhere. Statements that contain only pictures of the pages are read with text recognition, whose files the page fetches from `ocr/` on this site. The ISIN columns in the data match holdings to funds. Code: `pipeline/check.js`; the Excel layout uses the small template in `pipeline/excel_explore.py`.
 
 An earlier My Portfolio tab, removed on 16 Dec 2026, is kept on the branch `archive/my-portfolio-v1`.
 
