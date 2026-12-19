@@ -748,29 +748,83 @@
     return out;
   }
 
-  function blockTable(b, k, C) {
-    const D = C.D, mineCodes = new Set(b.mine.map((m) => m.r && m.r[0]));
-    const ai = k - 3;
-    const head = el('tr', null, ...['Fund', 'Your value', '1Y', '3Y*', '5Y*', `Rank (${PLAB[k].replace('*', '')})`].map((t, i) => el('th', { class: [i === 2 + ai ? 'cur' : '', i === 1 ? 'val' : ''].join(' ').trim() || null, text: t })));
+  // ---------------------------------------------------------------- the page: summary, then your funds; click one to compare it
+  const keyOf = (h) => (h.s.isin || '') + '|' + h.s.name;
+  const catShort = (c) => c.replace(/\s*\(combined, pre-2026 label\)/, '').replace(/\s*-\s*Tax Saver Fund/, '').replace(/ Fund(?=$| \()/, '');
+  function status(m, b, k) {
+    const N = b.L.length, v = m.r ? m.r[11][k] : null;
+    if (!m.rk || v == null) return null;
+    if (m.rk.rank <= 5) return { t: 'Top 5', c: 'top' };
+    if (N >= 8 && m.rk.rank > 0.75 * N) return { t: 'Bottom quarter', c: 'low' };
+    return v > b.avg[k - 3] ? { t: 'Above average', c: '' } : { t: 'Below average', c: '' };
+  }
+  function summaryLines(C, cmp, k, P) {
+    const all = cmp.blocks.flatMap((b) => b.mine.filter((m) => m.rk).map((m) => ({ ...m, b, pos: (m.rk.rank - 1) / Math.max(1, m.rk.of - 1) })));
+    const out = [];
+    if (all.length) {
+      const top = all.filter((m) => m.rk.rank <= m.rk.of / 2).length;
+      out.push(`${top} of your ${all.length} fund${all.length === 1 ? '' : 's'} ${top === 1 ? 'is' : 'are'} in the top half of ${all.length === 1 ? 'its' : 'their'} category over ${P}.`);
+      if (all.length > 1) {
+        const s = all.slice().sort((a, b) => a.pos - b.pos), best = s[0], worst = s[s.length - 1];
+        out.push(`Strongest: ${best.h.s.name} (${best.rk.rank} of ${best.rk.of}). Weakest: ${worst.h.s.name} (${worst.rk.rank} of ${worst.rk.of}).`);
+      }
+    }
+    const reg = C.live.filter((h) => h.plan === 'Regular'), yearly = d3.sum(reg, (h) => h.commission || 0);
+    if (reg.length && yearly) out.push(`${reg.length === C.live.length ? (reg.length === 1 ? 'Your fund is a Regular plan' : `All ${reg.length} funds are Regular plans`) : `${reg.length} of your funds are Regular plans`}, costing about ${rsShort(yearly)} a year more than the Direct plan${reg.length === 1 ? '' : 's'} of the same fund${reg.length === 1 ? '' : 's'}.`);
+    return out;
+  }
+  // what opens under a fund: the fund, its category average and the category's top 5, with one or two plain lines
+  function panel(m, b, k, P) {
+    const ai = k - 3, mineCodes = new Map(b.mine.map((x) => [x.r && x.r[0], x]));
+    const cells = (r) => [3, 4, 5].map((p) => { const td = el('td', { text: pct(r ? r[11][p] : null) }); if (r && r[11][p] < 0) td.classList.add('neg'); if (p === k) td.classList.add('nb'); return td; });
+    const nm = (r, label, tag) => el('td', { class: 'fn' }, r ? el('button', { class: 'fbtn', type: 'button', title: 'Open in Fund Analyzer', text: label, onclick: (e) => { e.stopPropagation(); A.openFund(r[0]); } }) : el('span', { class: 'fname', text: label }), tag ? el('span', { class: 'tag', text: tag }) : null);
+    const tb = el('tbody', null,
+      el('tr', { class: 'mine' }, nm(m.r, m.h.s.name, 'this fund'), ...cells(m.r), el('td', { class: m.rk && status(m, b, k) && status(m, b, k).c === 'low' ? 'neg' : '', text: m.rk ? `${m.rk.rank} of ${m.rk.of}` : '–' })),
+      el('tr', { class: 'avg' }, el('td', { class: 'fn', text: `Category average (${b.counts[ai]} funds)` }), ...[0, 1, 2].map((i) => { const td = el('td', { text: pct(b.avg[i]) }); if (b.avg[i] < 0) td.classList.add('neg'); if (i === ai) td.classList.add('nb'); return td; }), el('td')),
+      el('tr', { class: 'grp' }, el('td', { colspan: '5' }, el('span', { text: `Top ${b.top.length} in ${catShort(b.g.cat)}` }))));
+    b.top.forEach((r, i) => { const yours = mineCodes.get(r[0]); tb.append(el('tr', null, nm(r, r[2], yours ? (yours === m ? 'this fund' : 'yours') : null), ...cells(r), el('td', { text: `${i + 1} of ${b.L.length}` }))); });
+    const lines = [];
+    if (m.rk && m.r[11][k] != null) {
+      if (m.rk.rank === 1) lines.push(`This is the top fund in its category over ${P}.`);
+      else if (m.rk.rank <= 5) lines.push(`This fund is in the top 5 of its category (${m.rk.rank} of ${m.rk.of}).`);
+      else lines.push(`The leader, ${b.L[0][2]}, returned ${pts(b.L[0][11][k] - m.r[11][k])}${k >= 4 ? ' a year' : ''} more over ${P}.`);
+    }
+    const others = b.mine.filter((x) => x !== m && x.rk);
+    if (others.length) lines.push(`You hold ${others.length} other ${catShort(b.g.cat)} fund${others.length === 1 ? '' : 's'}, ranked ${others.map((x) => x.rk.rank).join(', ').replace(/, (\d+)$/, ' and $1')}.`);
+    return el('div', { class: 'pcpanel' },
+      el('div', { class: 'scroll' }, el('table', { class: 'ptable cmp' }, el('thead', null, el('tr', null, ...['Fund', '1Y', '3Y*', '5Y*', 'Rank'].map((t, i) => el('th', { class: i === 1 + ai ? 'cur' : null, text: t })))), tb)),
+      lines.length ? el('p', { class: 'pcl', text: lines.join(' ') }) : null);
+  }
+  function fundList(C, cmp, k, P) {
+    const head = el('tr', null, el('th', { text: 'Fund' }), el('th', { class: 'val', text: 'Value' }), el('th', { class: 'cur', text: `${PLAB[k].replace('*', '')} return${k >= 4 ? '*' : ''}` }), el('th', { text: 'Rank' }), el('th', { class: 'txt st', text: 'Standing' }));
     const tb = el('tbody');
-    const rowCells = (r, cur) => [3, 4, 5].map((p) => { const td = el('td', { text: pct(r ? r[11][p] : null) }); if (r && r[11][p] < 0) td.classList.add('neg'); if (p === k) td.classList.add('nb'); return td; });
-    const rankCell = (rk, N) => { const td = el('td', { text: rk ? `${rk.rank} of ${rk.of}` : '–' }); if (rk && N >= 8 && rk.rank > 0.75 * N) td.classList.add('neg'); return td; };
-    const name = (r, label, tag) => el('td', { class: 'fn' }, r ? el('button', { class: 'fbtn', type: 'button', title: 'Open in Fund Analyzer', text: label, onclick: () => A.openFund(r[0]) }) : el('span', { class: 'fname', text: label }), tag ? el('span', { class: 'tag', text: tag }) : null);
-    tb.append(el('tr', { class: 'grp' }, el('td', { colspan: '6' }, el('span', { text: b.mine.length === 1 ? 'Your fund' : 'Your funds' }))));
-    for (const m of b.mine) {
-      const idcw = m.h.row && /IDCW/.test(D.dict.option[m.h.row[5]]) ? 'IDCW: compared on Growth' : null;
-      tb.append(el('tr', { class: 'mine' }, name(m.r, m.h.s.name, idcw), el('td', { class: 'val', text: rsShort(m.h.value) }), ...rowCells(m.r), rankCell(m.rk, b.L.length)));
+    for (const b of cmp.blocks) {
+      tb.append(el('tr', { class: 'grp cat' }, el('td', { colspan: '5' }, el('span', { text: `${catShort(b.g.cat)} · ${b.mine.length} fund${b.mine.length === 1 ? '' : 's'} · ${Math.round(b.value / C.total * 100)}% of your money${b.plan ? ' · ' + b.plan : ''}` }))));
+      for (const m of b.mine) {
+        const key = keyOf(m.h), open = STATE.open === key, st = status(m, b, k);
+        const toggle = () => { STATE.open = open ? null : key; renderList(); if (!open) { const p = document.querySelector('#pc-cats tr.pp'); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } };
+        tb.append(el('tr', { class: 'fr' + (open ? ' open' : ''), onclick: toggle },
+          el('td', { class: 'fn' }, el('button', { class: 'fbtn', type: 'button', 'aria-expanded': String(open), text: (open ? '▾ ' : '▸ ') + m.h.s.name, onclick: (e) => { e.stopPropagation(); toggle(); } }), el('div', { class: 'mv', text: rsShort(m.h.value) })),
+          el('td', { class: 'val', text: rsShort(m.h.value) }),
+          (() => { const v = m.r ? m.r[11][k] : null, td = el('td', { class: 'nb', text: pct(v) }); if (v < 0) td.classList.add('neg'); return td; })(),
+          el('td', { class: st && st.c === 'low' ? 'neg' : '', text: m.rk ? `${m.rk.rank} of ${m.rk.of}` : '–' }),
+          el('td', { class: 'txt st' + (st ? ' ' + st.c : ''), text: st ? st.t : (m.r && m.r[11][k] == null ? `Under ${P.replace(/s$/, '')} old` : '–') })));
+        if (open) tb.append(el('tr', { class: 'pp' }, el('td', { colspan: '5' }, panel(m, b, k, P))));
+      }
     }
-    tb.append(el('tr', { class: 'avg' }, el('td', { class: 'fn', text: `Category average (${b.counts[ai]} funds)` }), el('td', { class: 'val' }), ...[0, 1, 2].map((i) => { const td = el('td', { text: pct(b.avg[i]) }); if (b.avg[i] < 0) td.classList.add('neg'); if (i === ai) td.classList.add('nb'); return td; }), el('td')));
-    if (b.top.length) {
-      tb.append(el('tr', { class: 'grp' }, el('td', { colspan: '6' }, el('span', { text: `Top ${b.top.length} in this category` }))));
-      b.top.forEach((r, i) => tb.append(el('tr', null, name(r, r[2], mineCodes.has(r[0]) ? 'yours' : null), el('td', { class: 'val' }), ...rowCells(r), el('td', { text: `${i + 1} of ${b.L.length}` }))));
+    if (cmp.unmatched.length) {
+      tb.append(el('tr', { class: 'grp cat' }, el('td', { colspan: '5' }, el('span', { text: 'Not found in AMFI data (often merged or closed), so not compared' }))));
+      for (const h of cmp.unmatched) tb.append(el('tr', null, el('td', { class: 'fn' }, el('span', { class: 'fname', text: h.s.name }), el('div', { class: 'mv', text: rsShort(h.value) })), el('td', { class: 'val', text: rsShort(h.value) }), el('td', { text: '–' }), el('td', { text: '–' }), el('td', { class: 'txt st', text: '–' })));
     }
-    return el('div', { class: 'scroll' }, el('table', { class: 'ptable cmp' }, el('thead', null, head), tb));
+    return el('div', { class: 'scroll' }, el('table', { class: 'ptable flist' }, el('thead', null, head), tb));
+  }
+  function renderList() {
+    const C = STATE.C, k = STATE.period || 4, P = PER.find((p) => p[0] === k)[1];
+    $('pc-cats').replaceChildren(el('section', { class: 'card' }, fundList(C, STATE.cmp, k, P)));
   }
 
   function render(C) {
-    const D = C.D, k = STATE.period || 4, P = PER.find((p) => p[0] === k)[1];
+    const k = STATE.period || 4, P = PER.find((p) => p[0] === k)[1];
     $('pc').hidden = false;
     // heading and the statement check
     const who = C.parsed.investor ? C.parsed.investor.split(' ')[0] : '';
@@ -784,37 +838,18 @@
       if (C.parsed.unread.length) ul.append(el('li', { text: `${C.parsed.unread.length} line(s) looked like holdings or transactions but could not be read.` }));
       rc.append(el('div', { class: 'recon warn' }, el('b', { text: 'Some figures differ from the statement. ' }), el('span', { text: 'Please compare the totals below with your statement.' }), ul));
     }
-    // summary
     const tl = [tile('Current value', rsShort(C.total), +C.asof > +C.asOn ? `at NAV of ${fDate(C.asof)}` : null), tile('Invested', rsShort(C.cost)),
       tile('Gain', rsShort(C.gain), C.cost ? `${pct(C.gain / C.cost)} on what you invested` : null, C.gain < 0 ? 'neg' : null)];
     if (C.detailed && C.detailed.xirr != null) tl.push(tile('Your return a year (XIRR)', pct(C.detailed.xirr), null, C.detailed.xirr < 0 ? 'neg' : null));
     $('pc-tiles').replaceChildren(...tl);
-    const cmp = compare(C, k);
-    STATE.cmp = cmp; STATE.period = k;
-    const ranked = cmp.blocks.flatMap((b) => b.mine.filter((m) => m.rk));
-    const topHalf = ranked.filter((m) => m.rk.rank <= m.rk.of / 2).length;
-    const lines = [];
-    if (ranked.length) lines.push(`${topHalf} of your ${ranked.length} fund${ranked.length === 1 ? '' : 's'} ${topHalf === 1 ? 'is' : 'are'} in the top half of ${ranked.length === 1 ? 'its' : 'their'} category over ${P}.`);
-    const reg = C.live.filter((h) => h.plan === 'Regular'), yearly = d3.sum(reg, (h) => h.commission || 0);
-    if (reg.length && yearly) lines.push(`${reg.length === C.live.length ? (reg.length === 1 ? 'Your fund is a' : `All ${reg.length} funds are`) : (reg.length === 1 ? '1 fund is a' : `${reg.length} funds are`)} Regular plan${reg.length === 1 ? '' : 's'}: the Direct plan of the same fund${reg.length === 1 ? '' : 's'} would cost about ${rsShort(yearly)} a year less.`);
-    $('pc-line').replaceChildren(...lines.map((t) => el('p', { text: t })));
-    // period switch
+    STATE.cmp = compare(C, k); STATE.period = k;
+    $('pc-line').replaceChildren(el('ul', { class: 'ins' }, ...summaryLines(C, STATE.cmp, k, P).map((t) => el('li', { text: t }))));
     $('pc-period').replaceChildren(el('span', { class: 'pl', text: 'Compare over' }),
-      el('div', { class: 'seg', role: 'radiogroup', 'aria-label': 'Compare over' }, ...PER.map(([p, t]) => el('button', { type: 'button', role: 'radio', 'aria-checked': String(p === k), class: p === k ? 'on' : '', text: t, onclick: () => { STATE.period = p; render(C); } }))));
-    // one block per category
-    $('pc-cats').replaceChildren(...cmp.blocks.map((b) => {
-      const n = b.mine.length;
-      const meta = [`${n} fund${n === 1 ? '' : 's'}`, rsShort(b.value), `${Math.round(b.value / C.total * 100)}% of your money`, b.plan ? `${b.plan} plans` : null].filter(Boolean).join(' · ');
-      const ins = insights(b, k);
-      return el('section', { class: 'card catblk' },
-        el('div', { class: 'exhead' }, el('h2', { text: b.g.cat.replace(/\s*\(combined, pre-2026 label\)/, '') }), el('span', { class: 'cnt', text: meta })),
-        b.L.length ? blockTable(b, k, C) : el('p', { class: 'empty', text: `No fund in this category has ${P} of history yet.` }),
-        ins.length ? el('ul', { class: 'ins' }, ...ins.map((t) => el('li', { text: t }))) : null);
-    }));
-    $('pc-unmatched').replaceChildren(...(cmp.unmatched.length ? [el('section', { class: 'card' }, el('h2', { text: 'Not found in AMFI data' }),
-      el('p', { class: 'foot', text: 'These could not be matched to a fund in AMFI\'s list (often merged or closed schemes), so they are shown at the statement\'s value without a comparison.' }),
-      el('ul', { class: 'ins' }, ...cmp.unmatched.map((h) => el('li', { text: `${h.s.name}: ${rsShort(h.value)}` }))))] : []));
-    $('pc-note').textContent = `* a year. Returns are each fund's own returns (3 and 5 years as CAGR), not your return on it, which depends on when you invested. Each fund is compared with funds in the same category and plan, on the Growth option, one row per fund; the average is the plain average of those funds. Switching funds can mean capital-gains tax and exit loads, and ELSS units are locked in for 3 years. Not investment advice.`;
+      el('div', { class: 'seg', role: 'radiogroup', 'aria-label': 'Compare over' }, ...PER.map(([p, t]) => el('button', { type: 'button', role: 'radio', 'aria-checked': String(p === k), class: p === k ? 'on' : '', text: t, onclick: () => { STATE.period = p; render(C); } }))),
+      el('span', { class: 'hint', text: 'Click a fund to compare it with the best in its category' }));
+    renderList();
+    $('pc-unmatched').replaceChildren();
+    $('pc-note').textContent = "* a year (CAGR). These are each fund's own returns, not your return on it, compared with funds in the same category and plan (Growth option). Switching funds can mean tax, exit loads or the ELSS lock-in; this is not investment advice.";
   }
 
   // ---------------------------------------------------------------- Excel: the same page in one sheet
@@ -842,7 +877,7 @@
     row([['', S.text], ['Invested', S.btext], [Math.round(C.cost), S.rs]]);
     row([['', S.text], ['Gain', S.btext], [Math.round(C.gain), S.rs], [C.cost ? C.gain / C.cost : null, S.pct]]);
     if (C.detailed && C.detailed.xirr != null) row([['', S.text], ['Your return a year (XIRR)', S.btext], [C.detailed.xirr, S.pct]]);
-    for (const t of [...$('pc-line').children].map((n) => n.textContent)) row([['', S.text], [t, S.text]]);
+    for (const t of [...$('pc-line').querySelectorAll('li')].map((n) => n.textContent)) row([['', S.text], [t, S.text]]);
     for (const b of cmp.blocks) {
       r++;
       row([[b.g.cat, S.title]], 20);
@@ -889,7 +924,7 @@
       if (kind === 'summary') parsed = parseSummary(lines, ocr);
       else { parsed = parseCAS(lines, ocr); parsed.kind = 'detailed'; parsed.ocr = ocr; if (ocr) parsed.repaired = repairFromBalances(parsed); }
       if (!parsed.schemes.length) { msg('No mutual fund holdings were found. Please use a CAMS or KFintech Consolidated Account Summary or Statement PDF.', 'warn'); return; }
-      STATE = { parsed, period: 4 };
+      STATE = { parsed, period: 4, open: null };
       STATE.C = build(parsed);
       render(STATE.C);
       $('pcclear').hidden = false; $('pcup').classList.add('done');

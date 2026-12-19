@@ -22,7 +22,7 @@ Ranks funds within a category by any period's return (1M to 5Y), steadiness, vol
 
 ## Portfolio Check
 
-The page has three views, switched at the top: **Fund Analyzer**, **Explore funds** and **Portfolio Check**. Portfolio Check reads a CAMS or KFintech CAS PDF (Summary or Detailed, with or without a password, including Microsoft "Print to PDF" copies). It shows a short summary (value, invested, gain, and XIRR for a Detailed statement), then one table for each category you hold: your funds, the category average and the category's top 5, with 1, 3 and 5-year returns and ranks, compared in the plan you hold. It can download the same view as a one-sheet Excel file.
+The page has three views, switched at the top: **Fund Analyzer**, **Explore funds** and **Portfolio Check**. Portfolio Check reads a CAMS or KFintech CAS PDF (Summary or Detailed, with or without a password, including Microsoft "Print to PDF" copies). It shows a short summary (value, invested, gain, XIRR for a Detailed statement, and up to three plain insights), then your funds grouped by category with their return, rank and standing. Clicking a fund opens its comparison: the fund, the category average and the category's top 5 over 1, 3 and 5 years, in the plan you hold. It can download the same view as a one-sheet Excel file.
 
 The statement is read only inside the browser. Nothing is uploaded, saved or sent anywhere. Statements that contain only pictures of the pages are read with text recognition, whose files the page fetches from `ocr/` on this site. The ISIN columns in the data match holdings to funds. Code: `pipeline/check.js`; the Excel layout uses the small template in `pipeline/excel_explore.py`.
 
