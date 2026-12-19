@@ -1,5 +1,5 @@
-/* MF Portfolio Check: reads a CAMS / KFintech CAS (Summary or Detailed) entirely in the browser, then compares each fund
-   with its category: your funds, the category average and the top 5, in the plan you hold.
+/* MF Portfolio Check: reads a CAMS / KFintech CAS (Summary or Detailed) entirely in the browser, then shows a short summary,
+   the Returns table (mix, category averages, Nifty 50, each fund; all CAGR) and, under any fund, its category's top 5.
    Nothing is uploaded or stored: the PDF, password and results live only in this page's memory.
    The reading, OCR and Detailed-statement parts come from the earlier My Portfolio tab (branch archive/my-portfolio-v1). */
 (function () {
@@ -660,15 +660,20 @@
     return { kind: parsed.kind, parsed, D, asof, asOn: base.asOn, holdings: base.holdings, live, total, cost, gain: total - cost, casValue: base.casValue, issues: base.issues, detailed: base.P || null };
   }
 
-  // ================================================================ results: a summary, then one table per category you hold
-  // Each table: your funds, the category average, then the category's top 5 - all in the plan you hold, compared on the Growth option.
-  const PER = [[3, '1 year'], [4, '3 years'], [5, '5 years']];
-  const PLAB = { 3: '1Y', 4: '3Y*', 5: '5Y*' };
+  // ================================================================ results: summary, the Returns table, and a top-5 comparison under any fund
+  // Every return on this tab is shown as CAGR (a yearly rate). AMFI-based 1M-1Y figures are plain returns, so they are annualised here;
+  // 3Y and 5Y already are. Annualising keeps the order within a period, so ranks are the same either way.
+  const PLONG = ['1 month', '3 months', '6 months', '1 year', '3 years', '5 years'];
+  const YRS = [1 / 12, 0.25, 0.5, 1, 3, 5];
+  const NIFTY = 120716;   // UTI Nifty 50 Index Fund - Direct - Growth
+  const cagr = (v, k) => (v == null || isNaN(v) ? null : k >= 4 ? v : Math.pow(1 + v, 1 / YRS[k]) - 1);
   const groupOf = (r, D) => { const [ac, cat] = D.dict.group[r[7]].split(' | '); return { ac, cat, key: ac + '|' + cat }; };
   const isGrowth = (r, D) => { const o = D.dict.option[r[5]]; return o === 'Growth' || o === 'ETF units'; };
   const cmpRow = (h) => h.ref || h.row;          // an IDCW holding is compared on its Growth twin (IDCW prices drop at each payout)
-  const pts = (v) => `${Math.abs(v * 100).toFixed(1)} pts`;
+  const keyOf = (h) => (h.s.isin || '') + '|' + h.s.name;
+  const catShort = (c) => c.replace(/\s*\(combined, pre-2026 label\)/, '').replace(/\s*-\s*Tax Saver Fund/, '').replace(/ Fund(?=$| \()/, '');
   function tile(k, v, sub, cls) { return el('div', { class: 'tile' }, el('div', { class: 'k', text: k }), el('div', { class: 'n' + (cls ? ' ' + cls : ''), text: v }), sub ? el('div', { class: 's', text: sub }) : null); }
+  const median = (xs) => { if (!xs.length) return null; const s = xs.slice().sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
   // funds in one category and plan, Growth option, one row per fund
   function peers(key, plan, D) {
@@ -687,146 +692,100 @@
   function rankList(list, k) {
     return list.filter((r) => r[11][k] != null).sort((a, b) => (b[11][k] - a[11][k]) || ((a[14] && a[14][k] != null ? a[14][k] : 1e9) - (b[14] && b[14][k] != null ? b[14][k] : 1e9)) || a[0] - b[0]);
   }
-  function rankOf(L, r, k) {
-    if (!r || r[11][k] == null) return null;
-    const i = L.findIndex((x) => x[0] === r[0]);
-    if (i >= 0) return { rank: i + 1, of: L.length };
-    return { rank: L.filter((x) => x[11][k] > r[11][k]).length + 1, of: L.length + 1 };   // a plan outside the list (rare)
+  // one holding against its category: the fund list, its rank in each period, and the category's middle fund (median) in each period
+  function fundCmp(C, h) {
+    const D = C.D, r = cmpRow(h);
+    if (!r) return null;
+    const g = groupOf(r, D);
+    let plan = h.plan || D.dict.plan[r[4]];
+    plan = g.ac === 'ETF' || !/^(Direct|Regular)$/.test(plan || '') ? null : plan;
+    const all = peers(g.key, plan, D);
+    if (!all.some((x) => x[0] === r[0] || (r[26] != null && x[26] === r[26]))) all.push(r);   // AMFI doesn't always label the plan
+    const lists = PERIODS.map((_, k) => rankList(all, k));
+    const rank = lists.map((L, k) => { const i = L.findIndex((x) => x[0] === r[0]); return i >= 0 ? { rank: i + 1, of: L.length } : null; });
+    const med = PERIODS.map((_, k) => median(all.filter((x) => x[11][k] != null).map((x) => x[11][k])));
+    return { r, g, plan, all, lists, rank, med };
   }
-  const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
-
-  // the whole comparison, for the period chosen
-  function compare(C, k) {
-    const D = C.D, blocks = new Map(), unmatched = [];
-    for (const h of C.live) {
-      const r = cmpRow(h);
-      if (!r) { unmatched.push(h); continue; }
-      const g = groupOf(r, D);
-      let plan = h.plan || D.dict.plan[r[4]];
-      if (g.ac === 'ETF' || !/^(Direct|Regular)$/.test(plan)) plan = g.ac === 'ETF' ? null : plan === 'Direct' || plan === 'Regular' ? plan : null;
-      const id = g.key + '|' + (plan || '');
-      if (!blocks.has(id)) blocks.set(id, { g, plan, mine: [] });
-      blocks.get(id).mine.push(h);
-    }
-    const out = [];
-    for (const b of blocks.values()) {
-      const all = peers(b.g.key, b.plan, D);
-      // a held fund that the plan filter left out (AMFI doesn't always label the plan) joins its own list, so rank, average and count agree
-      for (const h of b.mine) { const r = cmpRow(h); if (r && !all.some((x) => x[0] === r[0] || (r[26] != null && x[26] === r[26]))) all.push(r); }
-      const L = rankList(all, k);
-      const avg = [3, 4, 5].map((p) => mean(all.filter((r) => r[11][p] != null).map((r) => r[11][p])));
-      const counts = [3, 4, 5].map((p) => all.filter((r) => r[11][p] != null).length);
-      const mine = b.mine.map((h) => ({ h, r: cmpRow(h), rk: rankOf(L, cmpRow(h), k) }))
-        .sort((x, y) => (x.rk ? x.rk.rank : 1e9) - (y.rk ? y.rk.rank : 1e9) || y.h.value - x.h.value);
-      const value = d3.sum(b.mine, (h) => h.value);
-      out.push({ ...b, L, avg, counts, mine, value, top: L.slice(0, 5) });
-    }
-    out.sort((a, b) => b.value - a.value);
-    return { blocks: out, unmatched };
-  }
-
-  // a few plain sentences per category
-  function insights(b, k) {
-    const P = PER.find((p) => p[0] === k)[1], out = [], ai = k - 3, avg = b.avg[ai], N = b.L.length;
-    const have = b.mine.filter((m) => m.r && m.r[11][k] != null);
-    if (!N || !have.length) return out;
-    if (have.length === 1) {
-      const d = have[0].r[11][k] - avg;
-      out.push(`${have[0].h.s.name} is ${pts(d)}${k >= 4 ? ' a year' : ''} ${d >= 0 ? 'above' : 'below'} the category average over ${P}.`);
-    } else {
-      const up = have.filter((m) => m.r[11][k] > avg).length, n = have.length;
-      out.push(up === 0 ? `${n === 2 ? 'Neither of your 2 funds here is' : `None of your ${n} funds here is`} above the category average over ${P}.`
-        : up === n ? `${n === 2 ? 'Both' : `All ${n}`} of your funds here are above the category average over ${P}.`
-        : `${up} of your ${n} funds here ${up === 1 ? 'is' : 'are'} above the category average over ${P}.`);
-    }
-    const low = have.filter((m) => m.rk && N >= 8 && m.rk.rank > 0.75 * N);
-    if (low.length) out.push(`${low.map((m) => `${m.h.s.name} (${m.rk.rank} of ${N})`).join(', ')} ${low.length === 1 ? 'is' : 'are'} in the bottom quarter of the category.`);
-    const best = have.slice().sort((x, y) => x.rk.rank - y.rk.rank)[0];
-    if (best.rk.rank === 1) out.push(`${best.h.s.name} is the top fund in this category over ${P}.`);
-    else if (best.rk.rank <= 5) out.push(`${best.h.s.name} is in the top 5 of this category (${best.rk.rank} of ${N}).`);
-    else out.push(`The top fund, ${b.L[0][2]}, returned ${pts(b.L[0][11][k] - best.r[11][k])}${k >= 4 ? ' a year' : ''} more than your best fund here (${best.h.s.name}) over ${P}.`);
-    return out;
-  }
-
-  // ---------------------------------------------------------------- the page: summary, then your funds; click one to compare it
-  const keyOf = (h) => (h.s.isin || '') + '|' + h.s.name;
-  const catShort = (c) => c.replace(/\s*\(combined, pre-2026 label\)/, '').replace(/\s*-\s*Tax Saver Fund/, '').replace(/ Fund(?=$| \()/, '');
-  function status(m, b, k) {
-    const N = b.L.length, v = m.r ? m.r[11][k] : null;
-    if (!m.rk || v == null) return null;
-    if (m.rk.rank <= 5) return { t: 'Top 5', c: 'top' };
-    if (N >= 8 && m.rk.rank > 0.75 * N) return { t: 'Bottom quarter', c: 'low' };
-    return v > b.avg[k - 3] ? { t: 'Above average', c: '' } : { t: 'Below average', c: '' };
-  }
-  function summaryLines(C, cmp, k, P) {
-    const all = cmp.blocks.flatMap((b) => b.mine.filter((m) => m.rk).map((m) => ({ ...m, b, pos: (m.rk.rank - 1) / Math.max(1, m.rk.of - 1) })));
-    const out = [];
-    if (all.length) {
-      const top = all.filter((m) => m.rk.rank <= m.rk.of / 2).length;
-      out.push(`${top} of your ${all.length} fund${all.length === 1 ? '' : 's'} ${top === 1 ? 'is' : 'are'} in the top half of ${all.length === 1 ? 'its' : 'their'} category over ${P}.`);
-      if (all.length > 1) {
-        const s = all.slice().sort((a, b) => a.pos - b.pos), best = s[0], worst = s[s.length - 1];
-        out.push(`Strongest: ${best.h.s.name} (${best.rk.rank} of ${best.rk.of}). Weakest: ${worst.h.s.name} (${worst.rk.rank} of ${worst.rk.of}).`);
+  // what today's holdings would have returned over each period (plain for 1M-1Y, CAGR for 3Y-5Y, like AMFI's own figures)
+  function mixReturns(hs, get) {
+    return PERIODS.map((_, k) => {
+      let now = 0, then = 0, cov = 0, all = 0;
+      for (const h of hs) {
+        all += h.value; const v = get(h, k);
+        if (v == null) continue;
+        now += h.value; then += h.value / (k >= 4 ? Math.pow(1 + v, YRS[k]) : 1 + v); cov += h.value;
       }
-    }
-    const reg = C.live.filter((h) => h.plan === 'Regular'), yearly = d3.sum(reg, (h) => h.commission || 0);
-    if (reg.length && yearly) out.push(`${reg.length === C.live.length ? (reg.length === 1 ? 'Your fund is a Regular plan' : `All ${reg.length} funds are Regular plans`) : `${reg.length} of your funds are Regular plans`}, costing about ${rsShort(yearly)} a year more than the Direct plan${reg.length === 1 ? '' : 's'} of the same fund${reg.length === 1 ? '' : 's'}.`);
-    return out;
+      if (!then || cov / all < 0.6) return null;
+      const x = now / then;
+      return k >= 4 ? Math.pow(x, 1 / YRS[k]) - 1 : x - 1;
+    });
   }
-  // what opens under a fund: the fund, its category average and the category's top 5, with one or two plain lines
-  function panel(m, b, k, P) {
-    const ai = k - 3, mineCodes = new Map(b.mine.map((x) => [x.r && x.r[0], x]));
-    const cells = (r) => [3, 4, 5].map((p) => { const td = el('td', { text: pct(r ? r[11][p] : null) }); if (r && r[11][p] < 0) td.classList.add('neg'); if (p === k) td.classList.add('nb'); return td; });
-    const nm = (r, label, tag) => el('td', { class: 'fn' }, r ? el('button', { class: 'fbtn', type: 'button', title: 'Open in Fund Analyzer', text: label, onclick: (e) => { e.stopPropagation(); A.openFund(r[0]); } }) : el('span', { class: 'fname', text: label }), tag ? el('span', { class: 'tag', text: tag }) : null);
+
+  function summary(C, X) {
+    const D = C.D, out = [], T = C.total || 1, live = C.live;
+    const k = X.mix[4] != null ? 4 : X.mix[3] != null ? 3 : null;
+    if (k != null) out.push(`Your current mix returned ${pct(cagr(X.mix[k], k))} a year over ${PLONG[k]}, against ${pct(cagr(X.cat[k], k))} for the same categories' average${X.nifty[k] != null ? ` and ${pct(cagr(X.nifty[k], k))} for the Nifty 50` : ''}.`);
+    const reg = live.filter((h) => h.plan === 'Regular'), yearly = d3.sum(reg, (h) => h.commission || 0);
+    if (reg.length && yearly) out.push(`${reg.length === live.length ? (reg.length === 1 ? 'Your fund is a Regular plan' : `All ${reg.length} funds are Regular plans`) : `${reg.length} of your funds are Regular plans`}, costing about ${rsShort(yearly)} a year more than Direct.`);
+    const byCat = d3.rollups(live.filter((h) => h.row), (hs) => ({ n: new Set(hs.map((h) => h.code)).size, v: d3.sum(hs, (h) => h.value) }), (h) => catShort(D.dict.cat[h.row[6]]).replace(/\s*\(close-ended\)/, ''))
+      .filter(([c, x]) => x.n >= 2 && !/Liquid|Overnight|Money Market/.test(c)).sort((a, b) => b[1].v - a[1].v);
+    if (byCat.length) out.push(`You hold ${byCat.map(([c, x], i) => `${x.n} ${c} funds (${Math.round(x.v / T * 100)}%${i === 0 ? ' of your money' : ''})`).join(' and ')}; funds in one category tend to hold much the same shares.`);
+    const lag = live.filter((h) => { const f = X.cmp.get(keyOf(h)); return f && [4, 5].some((p) => f.rank[p] && f.rank[p].of >= 8 && f.rank[p].rank > 0.75 * f.rank[p].of); });
+    const short = (n) => n.replace(/\s*-?\s*Tax Saver Fund$/i, '').replace(/ Fund$/, '');
+    if (lag.length) out.push(`In the bottom quarter of their category over 3 or 5 years: ${lag.map((h) => short(h.s.name)).join(', ').replace(/, ([^,]+)$/, ' and $1')}.`);
+    const big = live.filter((h) => live.length > 2 && h.value / T > 0.2).sort((a, b) => b.value - a.value);
+    if (big.length) out.push(`${big.map((h) => `${h.s.name} is ${Math.round(h.value / T * 100)}%`).join(' and ')} of your portfolio.`);
+    return out.slice(0, 5);
+  }
+
+  const cagrCell = (v, k, strong) => { const x = cagr(v, k), td = el('td', { text: pct(x) }); if (x < 0) td.classList.add('neg'); if (strong) td.classList.add('nb'); return td; };
+  // the comparison that opens under a fund
+  function panel(C, h, f) {
+    const kk = STATE.rankBy, L = f.lists[kk], mine = new Map(C.live.map((x) => [cmpRow(x) && cmpRow(x)[0], x]));
+    const nm = (r, label, tag) => el('td', { class: 'fn' }, el('button', { class: 'fbtn', type: 'button', title: 'Open in Fund Analyzer', text: label, onclick: (e) => { e.stopPropagation(); A.openFund(r[0]); } }), tag ? el('span', { class: 'tag', text: tag }) : null);
+    const head = el('tr', null, el('th', { text: 'Fund' }), ...PERIODS.map((p, k) => el('th', { class: k === kk ? 'cur' : null, text: p })));
     const tb = el('tbody', null,
-      el('tr', { class: 'mine' }, nm(m.r, m.h.s.name, 'this fund'), ...cells(m.r), el('td', { class: m.rk && status(m, b, k) && status(m, b, k).c === 'low' ? 'neg' : '', text: m.rk ? `${m.rk.rank} of ${m.rk.of}` : '–' })),
-      el('tr', { class: 'avg' }, el('td', { class: 'fn', text: `Category average (${b.counts[ai]} funds)` }), ...[0, 1, 2].map((i) => { const td = el('td', { text: pct(b.avg[i]) }); if (b.avg[i] < 0) td.classList.add('neg'); if (i === ai) td.classList.add('nb'); return td; }), el('td')),
-      el('tr', { class: 'grp' }, el('td', { colspan: '5' }, el('span', { text: `Top ${b.top.length} in ${catShort(b.g.cat)}` }))));
-    b.top.forEach((r, i) => { const yours = mineCodes.get(r[0]); tb.append(el('tr', null, nm(r, r[2], yours ? (yours === m ? 'this fund' : 'yours') : null), ...cells(r), el('td', { text: `${i + 1} of ${b.L.length}` }))); });
-    const lines = [];
-    if (m.rk && m.r[11][k] != null) {
-      if (m.rk.rank === 1) lines.push(`This is the top fund in its category over ${P}.`);
-      else if (m.rk.rank <= 5) lines.push(`This fund is in the top 5 of its category (${m.rk.rank} of ${m.rk.of}).`);
-      else lines.push(`The leader, ${b.L[0][2]}, returned ${pts(b.L[0][11][k] - m.r[11][k])}${k >= 4 ? ' a year' : ''} more over ${P}.`);
-    }
-    const others = b.mine.filter((x) => x !== m && x.rk);
-    if (others.length) lines.push(`You hold ${others.length} other ${catShort(b.g.cat)} fund${others.length === 1 ? '' : 's'}, ranked ${others.map((x) => x.rk.rank).join(', ').replace(/, (\d+)$/, ' and $1')}.`);
+      el('tr', { class: 'mine' }, nm(f.r, h.s.name, 'this fund'), ...PERIODS.map((_, k) => cagrCell(f.r[11][k], k, k === kk))),
+      el('tr', { class: 'rk' }, el('td', { class: 'fn', text: 'Its rank' }), ...f.rank.map((x, k) => { const td = el('td', { text: x ? `${x.rank} of ${x.of}` : '–' }); if (x && x.of >= 8 && x.rank > 0.75 * x.of) td.classList.add('neg'); if (k === kk) td.classList.add('nb'); return td; })),
+      el('tr', { class: 'avg' }, el('td', { class: 'fn', text: 'Category average' }), ...f.med.map((v, k) => cagrCell(v, k, k === kk))),
+      el('tr', { class: 'grp' }, el('td', { colspan: '7' }, el('span', { text: `Top 5 in ${catShort(f.g.cat)} by ${PLONG[kk]}` }))));
+    L.slice(0, 5).forEach((r, i) => { const y = mine.get(r[0]); tb.append(el('tr', null, nm(r, `${i + 1}. ${r[2]}`, y ? (y === h ? 'this fund' : 'yours') : null), ...PERIODS.map((_, k) => cagrCell(r[11][k], k, k === kk)))); });
+    const x = f.rank[kk];
+    const line = !L.length ? `No fund in this category has ${PLONG[kk]} of history yet.` : !x ? `This fund is not ${PLONG[kk]} old yet.`
+      : x.rank === 1 ? `This is the top fund in its category over ${PLONG[kk]}.` : x.rank <= 5 ? `This fund is in the top 5 of its category over ${PLONG[kk]}.`
+      : `The leader, ${L[0][2]}, returned ${Math.abs((cagr(L[0][11][kk], kk) - cagr(f.r[11][kk], kk)) * 100).toFixed(1)} pts a year more over ${PLONG[kk]}.`;
     return el('div', { class: 'pcpanel' },
-      el('div', { class: 'scroll' }, el('table', { class: 'ptable cmp' }, el('thead', null, el('tr', null, ...['Fund', '1Y', '3Y*', '5Y*', 'Rank'].map((t, i) => el('th', { class: i === 1 + ai ? 'cur' : null, text: t })))), tb)),
-      lines.length ? el('p', { class: 'pcl', text: lines.join(' ') }) : null);
+      el('div', { class: 'pchd' }, el('span', { class: 'pl', text: `Compared with ${f.all.length} ${catShort(f.g.cat)} funds${f.plan ? ` (${f.plan} plans)` : ''} · top 5 by` }),
+        el('div', { class: 'seg small', role: 'radiogroup', 'aria-label': 'Rank the top 5 by' }, ...PERIODS.map((p, k) => el('button', { type: 'button', role: 'radio', 'aria-checked': String(k === kk), class: k === kk ? 'on' : '', text: p, onclick: (e) => { e.stopPropagation(); STATE.rankBy = k; renderTable(); } })))),
+      el('div', { class: 'scroll' }, el('table', { class: 'ptable cmp' }, el('thead', null, head), tb)),
+      el('p', { class: 'pcl', text: line }));
   }
-  function fundList(C, cmp, k, P) {
-    const head = el('tr', null, el('th', { text: 'Fund' }), el('th', { class: 'val', text: 'Value' }), el('th', { class: 'cur', text: `${PLAB[k].replace('*', '')} return${k >= 4 ? '*' : ''}` }), el('th', { text: 'Rank' }), el('th', { class: 'txt st', text: 'Standing' }));
-    const tb = el('tbody');
-    for (const b of cmp.blocks) {
-      tb.append(el('tr', { class: 'grp cat' }, el('td', { colspan: '5' }, el('span', { text: `${catShort(b.g.cat)} · ${b.mine.length} fund${b.mine.length === 1 ? '' : 's'} · ${Math.round(b.value / C.total * 100)}% of your money${b.plan ? ' · ' + b.plan : ''}` }))));
-      for (const m of b.mine) {
-        const key = keyOf(m.h), open = STATE.open === key, st = status(m, b, k);
-        const toggle = () => { STATE.open = open ? null : key; renderList(); if (!open) { const p = document.querySelector('#pc-cats tr.pp'); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } };
-        tb.append(el('tr', { class: 'fr' + (open ? ' open' : ''), onclick: toggle },
-          el('td', { class: 'fn' }, el('button', { class: 'fbtn', type: 'button', 'aria-expanded': String(open), text: (open ? '▾ ' : '▸ ') + m.h.s.name, onclick: (e) => { e.stopPropagation(); toggle(); } }), el('div', { class: 'mv', text: rsShort(m.h.value) })),
-          el('td', { class: 'val', text: rsShort(m.h.value) }),
-          (() => { const v = m.r ? m.r[11][k] : null, td = el('td', { class: 'nb', text: pct(v) }); if (v < 0) td.classList.add('neg'); return td; })(),
-          el('td', { class: st && st.c === 'low' ? 'neg' : '', text: m.rk ? `${m.rk.rank} of ${m.rk.of}` : '–' }),
-          el('td', { class: 'txt st' + (st ? ' ' + st.c : ''), text: st ? st.t : (m.r && m.r[11][k] == null ? `Under ${P.replace(/s$/, '')} old` : '–') })));
-        if (open) tb.append(el('tr', { class: 'pp' }, el('td', { colspan: '5' }, panel(m, b, k, P))));
-      }
+  function renderTable() {
+    const C = STATE.C, X = STATE.X;
+    const head = el('tr', null, el('th', { text: 'Fund' }), ...PERIODS.map((p) => el('th', { text: p })), el('th', { text: '3Y quartile' }));
+    const mix = el('tbody', { class: 'mixgrp' }, ...[["Today's mix", X.mix, true], ['Same mix of category averages', X.cat], ['Nifty 50 index fund', X.nifty]].map(([lab, vs, b]) =>
+      el('tr', null, el('td', { class: b ? 'f' : '', text: lab }), ...vs.map((v, k) => cagrCell(v, k, b)), el('td'))));
+    const tb = el('tbody', null, el('tr', { class: 'grp' }, el('td', { colspan: '8' }, el('span', { text: 'Each fund · click one to compare it with the top 5 in its category' }))));
+    const mixed = new Set(C.live.map((h) => h.plan)).size > 1;
+    for (const h of C.live.slice().sort((a, b) => b.value - a.value)) {
+      const f = X.cmp.get(keyOf(h)), key = keyOf(h), open = STATE.open === key;
+      if (!f) { tb.append(el('tr', null, el('td', { class: 'fn' }, el('span', { class: 'fname', text: h.s.name }), el('div', { class: 'hs', text: 'Not in AMFI data (merged or closed), so not compared' })), ...PERIODS.map(() => el('td', { text: '–' })), el('td', { text: '–' }))); continue; }
+      const toggle = () => { STATE.open = open ? null : key; renderTable(); if (!open) { const p = document.querySelector('#pc-glance tr.pp'); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } };
+      const q = f.rank[4] ? Math.min(4, Math.ceil(f.rank[4].rank / f.rank[4].of * 4)) : null;
+      tb.append(el('tr', { class: 'fr' + (open ? ' open' : ''), onclick: toggle },
+        el('td', { class: 'fn' }, el('button', { class: 'fbtn', type: 'button', 'aria-expanded': String(open), text: (open ? '▾ ' : '▸ ') + h.s.name, onclick: (e) => { e.stopPropagation(); toggle(); } }), mixed && h.plan === 'Regular' ? el('span', { class: 'tag red', text: 'Regular' }) : null,
+          el('div', { class: 'hs', text: `${rsShort(h.value)} · ${catShort(f.g.cat)}` })),
+        ...PERIODS.map((_, k) => cagrCell(f.r[11][k], k)),
+        (() => { const td = el('td'); if (q) td.append(el('span', { class: 'q q' + q, text: 'Q' + q })); else td.textContent = '–'; return td; })()));
+      if (open) tb.append(el('tr', { class: 'pp' }, el('td', { colspan: '8' }, panel(C, h, f))));
     }
-    if (cmp.unmatched.length) {
-      tb.append(el('tr', { class: 'grp cat' }, el('td', { colspan: '5' }, el('span', { text: 'Not found in AMFI data (often merged or closed), so not compared' }))));
-      for (const h of cmp.unmatched) tb.append(el('tr', null, el('td', { class: 'fn' }, el('span', { class: 'fname', text: h.s.name }), el('div', { class: 'mv', text: rsShort(h.value) })), el('td', { class: 'val', text: rsShort(h.value) }), el('td', { text: '–' }), el('td', { text: '–' }), el('td', { class: 'txt st', text: '–' })));
-    }
-    return el('div', { class: 'scroll' }, el('table', { class: 'ptable flist' }, el('thead', null, head), tb));
-  }
-  function renderList() {
-    const C = STATE.C, k = STATE.period || 4, P = PER.find((p) => p[0] === k)[1];
-    $('pc-cats').replaceChildren(el('section', { class: 'card' }, fundList(C, STATE.cmp, k, P)));
+    $('pc-glance').replaceChildren(el('section', { class: 'card' }, el('h2', { text: 'Returns (CAGR, % a year)' }),
+      el('div', { class: 'scroll' }, el('table', { class: 'ptable flist v3' }, el('thead', null, head), mix, tb)),
+      el('p', { class: 'foot', text: "All figures are CAGR, the yearly rate, including 1M to 6M, which swing widely over short periods. They are the funds' own returns, not your return on them. Each fund is compared with funds in the same category and plan (Growth option); category average = the middle fund. 3Y quartile: Q1 is the top quarter of the category. Not investment advice." })));
   }
 
   function render(C) {
-    const k = STATE.period || 4, P = PER.find((p) => p[0] === k)[1];
     $('pc').hidden = false;
-    // heading and the statement check
     const who = C.parsed.investor ? C.parsed.investor.split(' ')[0] : '';
     const serious = C.issues.filter((i) => /mismatch|unknown_txn|scheme_without_isin|no_total/.test(i.kind));
     const ok = !serious.length && !C.parsed.unread.length;
@@ -838,21 +797,21 @@
       if (C.parsed.unread.length) ul.append(el('li', { text: `${C.parsed.unread.length} line(s) looked like holdings or transactions but could not be read.` }));
       rc.append(el('div', { class: 'recon warn' }, el('b', { text: 'Some figures differ from the statement. ' }), el('span', { text: 'Please compare the totals below with your statement.' }), ul));
     }
-    const tl = [tile('Current value', rsShort(C.total), +C.asof > +C.asOn ? `at NAV of ${fDate(C.asof)}` : null), tile('Invested', rsShort(C.cost)),
-      tile('Gain', rsShort(C.gain), C.cost ? `${pct(C.gain / C.cost)} on what you invested` : null, C.gain < 0 ? 'neg' : null)];
-    if (C.detailed && C.detailed.xirr != null) tl.push(tile('Your return a year (XIRR)', pct(C.detailed.xirr), null, C.detailed.xirr < 0 ? 'neg' : null));
+    const tl = [tile('Value', rsShort(C.total), +C.asof > +C.asOn ? `at NAV of ${fDate(C.asof)}` : null), tile('Invested', rsShort(C.cost)),
+      tile('Gain', rsShort(C.gain), null, C.gain < 0 ? 'neg' : null), tile('Gain on cost', C.cost ? pct(C.gain / C.cost) : '–', null, C.gain < 0 ? 'neg' : null)];
+    if (C.detailed && C.detailed.xirr != null) tl.push(tile('Your return (XIRR)', pct(C.detailed.xirr), 'a year', C.detailed.xirr < 0 ? 'neg' : null));
     $('pc-tiles').replaceChildren(...tl);
-    STATE.cmp = compare(C, k); STATE.period = k;
-    $('pc-line').replaceChildren(el('ul', { class: 'ins' }, ...summaryLines(C, STATE.cmp, k, P).map((t) => el('li', { text: t }))));
-    $('pc-period').replaceChildren(el('span', { class: 'pl', text: 'Compare over' }),
-      el('div', { class: 'seg', role: 'radiogroup', 'aria-label': 'Compare over' }, ...PER.map(([p, t]) => el('button', { type: 'button', role: 'radio', 'aria-checked': String(p === k), class: p === k ? 'on' : '', text: t, onclick: () => { STATE.period = p; render(C); } }))),
-      el('span', { class: 'hint', text: 'Click a fund to compare it with the best in its category' }));
-    renderList();
-    $('pc-unmatched').replaceChildren();
-    $('pc-note').textContent = "* a year (CAGR). These are each fund's own returns, not your return on it, compared with funds in the same category and plan (Growth option). Switching funds can mean tax, exit loads or the ELSS lock-in; this is not investment advice.";
+    // everything the page needs, worked out once per statement
+    const cmp = new Map(); for (const h of C.live) { const f = fundCmp(C, h); if (f) cmp.set(keyOf(h), f); }
+    const N = A.byCode().get(NIFTY);
+    STATE.X = { cmp, mix: mixReturns(C.live, (h, k) => { const f = cmp.get(keyOf(h)); return f ? f.r[11][k] : null; }),
+      cat: mixReturns(C.live, (h, k) => { const f = cmp.get(keyOf(h)); return f ? f.med[k] : null; }), nifty: PERIODS.map((_, k) => (N ? N[11][k] : null)) };
+    $('pc-line').replaceChildren(el('ul', { class: 'ins' }, ...summary(C, STATE.X).map((t) => el('li', { text: t }))));
+    renderTable();
+    $('pc-note').textContent = '';
   }
 
-  // ---------------------------------------------------------------- Excel: the same page in one sheet
+  // ---------------------------------------------------------------- Excel: the same view in one sheet
   const xesc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
   const colL = (n) => { let s = ''; while (n) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = (n - m - 1) / 26; } return s; };
   function cellXml(ref, s, v) {
@@ -862,7 +821,7 @@
     return `<c r="${ref}"${st} t="inlineStr"><is><t xml:space="preserve">${xesc(v)}</t></is></c>`;
   }
   async function exportXlsx() {
-    const C = STATE.C, k = STATE.period || 4, cmp = STATE.cmp, P = PER.find((p) => p[0] === k)[1];
+    const C = STATE.C, X = STATE.X, kk = STATE.rankBy;
     const zip = await JSZip.loadAsync(window.EX_XLSX_TEMPLATE, { base64: true });
     const p = Object.keys(zip.files).find((n) => /^xl\/worksheets\/sheet\d+\.xml$/.test(n));
     let x = await zip.file(p).async('string');
@@ -870,29 +829,34 @@
     const S = { title: st.A1, sub: st.A2, note: st.A3, head: st.A5, headN: st.B5, text: st.A6, pct: st.B6, int: st.E6, btext: st.F6, bpct: st.G6, rs: st.H6 };
     const out = []; let r = 0;
     const row = (cells, ht) => { r++; out.push(`<row r="${r}"${ht ? ` ht="${ht}" customHeight="1"` : ''}>${cells.map(([v, s], j) => cellXml(colL(j + 1) + r, s, v)).join('')}</row>`); };
+    const rets = (vs, bold) => vs.map((v, k) => [cagr(v, k), bold ? S.bpct : S.pct]);
     row([[`Portfolio Check · as on ${fDate(C.asOn)}`, S.title]], 22);
-    row([[`NAV data ${fDate(C.asof)} · compared over ${P}`, S.sub]]);
+    row([[`NAV data ${fDate(C.asof)} · all returns are CAGR (% a year)`, S.sub]]);
     r++;
-    row([['', S.text], ['Current value', S.btext], [Math.round(C.total), S.rs]]);
-    row([['', S.text], ['Invested', S.btext], [Math.round(C.cost), S.rs]]);
-    row([['', S.text], ['Gain', S.btext], [Math.round(C.gain), S.rs], [C.cost ? C.gain / C.cost : null, S.pct]]);
-    if (C.detailed && C.detailed.xirr != null) row([['', S.text], ['Your return a year (XIRR)', S.btext], [C.detailed.xirr, S.pct]]);
-    for (const t of [...$('pc-line').querySelectorAll('li')].map((n) => n.textContent)) row([['', S.text], [t, S.text]]);
-    for (const b of cmp.blocks) {
+    row([['Value', S.btext], [Math.round(C.total), S.rs]]); row([['Invested', S.btext], [Math.round(C.cost), S.rs]]);
+    row([['Gain', S.btext], [Math.round(C.gain), S.rs], [C.cost ? C.gain / C.cost : null, S.pct]]);
+    if (C.detailed && C.detailed.xirr != null) row([['Your return (XIRR)', S.btext], [C.detailed.xirr, S.pct]]);
+    for (const t of [...$('pc-line').querySelectorAll('li')].map((n) => n.textContent)) row([[t, S.text]]);
+    r++;
+    row([['Returns (CAGR, % a year)', S.title]], 20);
+    row(['Fund', ...PERIODS, '3Y rank', 'Out of'].map((h, j) => [h, j === 0 ? S.head : S.headN]), 24);
+    row([["Today's mix", S.btext], ...rets(X.mix, true)]); row([['Same mix of category averages', S.text], ...rets(X.cat)]); row([['Nifty 50 index fund', S.text], ...rets(X.nifty)]);
+    const hs = C.live.slice().sort((a, b) => b.value - a.value);
+    for (const h of hs) { const f = X.cmp.get(keyOf(h)); row([[h.s.name, S.btext], ...(f ? rets(f.r[11]) : PERIODS.map(() => ['', S.text])), [f && f.rank[4] ? f.rank[4].rank : null, S.int], [f && f.rank[4] ? f.rank[4].of : null, S.int]]); }
+    for (const h of hs) {
+      const f = X.cmp.get(keyOf(h)); if (!f) continue;
       r++;
-      row([[b.g.cat, S.title]], 20);
-      row([[`${b.mine.length} fund${b.mine.length === 1 ? '' : 's'} · ${rsShort(b.value)}${b.plan ? ' · ' + b.plan + ' plans' : ''}`, S.sub]]);
-      row(['', 'Fund', 'Your value', '1Y', '3Y (a year)', '5Y (a year)', `Rank (${PLAB[k].replace('*', '')})`, 'Out of'].map((h, j) => [h, j <= 1 ? S.head : S.headN]), 28);
-      for (const m of b.mine) row([['Yours', S.text], [m.h.s.name, S.btext], [Math.round(m.h.value), S.rs], ...[3, 4, 5].map((q) => [m.r ? m.r[11][q] : null, q === k ? S.bpct : S.pct]), [m.rk ? m.rk.rank : null, S.int], [m.rk ? m.rk.of : null, S.int]]);
-      row([['Average', S.text], [`Category average (${b.counts[k - 3]} funds)`, S.btext], ['', S.text], ...[0, 1, 2].map((i) => [b.avg[i], i === k - 3 ? S.bpct : S.pct]), ['', S.text], ['', S.text]]);
-      b.top.forEach((t, i) => row([[`Top ${i + 1}`, S.text], [t[2], S.text], ['', S.text], ...[3, 4, 5].map((q) => [t[11][q], q === k ? S.bpct : S.pct]), [i + 1, S.int], [b.L.length, S.int]]));
-      for (const t of insights(b, k)) row([['', S.text], [t, S.text]]);
+      row([[`${h.s.name} against the top 5 in ${catShort(f.g.cat)}${f.plan ? ` (${f.plan} plans)` : ''}, ranked by ${PLONG[kk]}`, S.title]], 20);
+      row(['', ...PERIODS].map((t, j) => [t, j === 0 ? S.head : S.headN]), 20);
+      row([[h.s.name + ' (this fund)', S.btext], ...rets(f.r[11], true)]);
+      row([['Its rank', S.text], ...f.rank.map((x) => [x ? `${x.rank} of ${x.of}` : '–', S.text])]);
+      row([['Category average', S.text], ...rets(f.med)]);
+      f.lists[kk].slice(0, 5).forEach((t, i) => row([[`${i + 1}. ${t[2]}`, S.text], ...rets(t[11])]));
     }
-    if (cmp.unmatched.length) { r++; row([['Not found in AMFI data', S.title]]); for (const h of cmp.unmatched) row([['', S.text], [h.s.name, S.text], [Math.round(h.value), S.rs]]); }
-    r++; row([[$('pc-note').textContent, S.note]]);
+    r++; row([["All returns are CAGR (yearly rate), including 1M to 6M, which swing widely over short periods. Funds' own returns, not your return on them. Not investment advice.", S.note]]);
     x = x.replace(/<sheetData>[\s\S]*<\/sheetData>|<sheetData\/>/, `<sheetData>${out.join('')}</sheetData>`)
-      .replace(/<dimension ref="[^"]*"\/>/, `<dimension ref="A1:H${r}"/>`).replace(/<pane [^>]*\/>/, '').replace(/<selection [^>]*\/>/g, '');
-    const widths = [9, 52, 13, 10, 12, 12, 10, 8];
+      .replace(/<dimension ref="[^"]*"\/>/, `<dimension ref="A1:I${r}"/>`).replace(/<pane [^>]*\/>/, '').replace(/<selection [^>]*\/>/g, '');
+    const widths = [56, 10, 10, 10, 10, 10, 10, 9, 8];
     x = x.replace(/<cols>[\s\S]*?<\/cols>/, '').replace('<sheetData>', `<cols>${widths.map((w, j) => `<col min="${j + 1}" max="${j + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>`);
     zip.file(p, x);
     const wb = await zip.file('xl/workbook.xml').async('string');
@@ -924,7 +888,7 @@
       if (kind === 'summary') parsed = parseSummary(lines, ocr);
       else { parsed = parseCAS(lines, ocr); parsed.kind = 'detailed'; parsed.ocr = ocr; if (ocr) parsed.repaired = repairFromBalances(parsed); }
       if (!parsed.schemes.length) { msg('No mutual fund holdings were found. Please use a CAMS or KFintech Consolidated Account Summary or Statement PDF.', 'warn'); return; }
-      STATE = { parsed, period: 4, open: null };
+      STATE = { parsed, rankBy: 3, open: null };
       STATE.C = build(parsed);
       render(STATE.C);
       $('pcclear').hidden = false; $('pcup').classList.add('done');
@@ -937,7 +901,7 @@
   function clear() {
     STATE = null; $('pc').hidden = true; $('pcclear').hidden = true; $('pcup').classList.remove('done');
     $('pcfile').value = ''; $('pcpw').value = ''; $('pcdrop-t').textContent = 'Choose or drop your CAS PDF'; msg('Statement closed and cleared from this page.');
-    ['pc-head', 'pc-recon', 'pc-tiles', 'pc-line', 'pc-period', 'pc-cats', 'pc-unmatched'].forEach((id) => $(id).replaceChildren()); $('pc-note').textContent = '';
+    ['pc-head', 'pc-recon', 'pc-tiles', 'pc-line', 'pc-glance'].forEach((id) => $(id).replaceChildren()); $('pc-note').textContent = '';
   }
   $('pcgo').addEventListener('click', run);
   $('pcpw').addEventListener('keydown', (e) => { if (e.key === 'Enter') run(); });
@@ -955,6 +919,6 @@
   window.MFCHECK = {
     refresh() { if (STATE && STATE.parsed) { STATE.C = build(STATE.parsed); render(STATE.C); } },
     redraw() {},
-    _test: { parseSummary, parseCAS, kindOf, build, compare, insights, exportXlsx, pdfLines, xirr, state: () => STATE },
+    _test: { parseSummary, parseCAS, kindOf, build, fundCmp, cagr, exportXlsx, pdfLines, xirr, state: () => STATE },
   };
 })();
