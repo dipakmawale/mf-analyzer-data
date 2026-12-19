@@ -605,19 +605,12 @@ def render_page(tpl, lib, js):
     BUG = 'return"string"==typeof t?t:t.data}))'   # tesseract.js 5.1.1 initialises with a language object's data instead of its code
     assert ocrw_src.count(BUG) == 1, "tesseract worker changed: recheck the language-code patch"
     ocrw = json.dumps(ocrw_src.replace(BUG, 'return"string"==typeof t?t:t.code}))')).replace("</", "<\\/").replace("<!--", "<\\!--")
-    xlsx = "null"
-    tpl_py = os.path.join(HERE, "excel_check.py")
-    if os.path.exists(tpl_py):
-        import base64
-        sys.path.insert(0, HERE)
-        from excel_check import build_template
-        xlsx = json.dumps(base64.b64encode(build_template()).decode("ascii"))
-    import base64
+    import base64   # one small Excel template serves both Explore funds and Portfolio Check
     sys.path.insert(0, HERE)
     from excel_explore import build_template as explore_template
     exl = json.dumps(base64.b64encode(explore_template()).decode("ascii"))
     return (html.replace("/*__PDFWORKER__*/null", worker).replace("/*__OCRWORKER__*/null", ocrw)
-                .replace("/*__PCXLSX__*/null", xlsx).replace("/*__EXXLSX__*/null", exl)
+                .replace("/*__EXXLSX__*/null", exl)
                 .replace("/*__VERSION__*/null", json.dumps(app_version())).replace("/*__DATA__*/null", js))
 
 
