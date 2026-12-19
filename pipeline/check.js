@@ -723,42 +723,62 @@
 
   function summary(C, X) {
     const D = C.D, out = [], T = C.total || 1, live = C.live;
+    const round1k = (v) => Math.round(v / 1000) * 1000;
+    // 1. today's holdings over 3 years (1 year if too young) against the Nifty 50 and the same categories' average funds
     const k = X.mix[4] != null ? 4 : X.mix[3] != null ? 3 : null;
-    if (k != null) out.push(`Your current mix returned ${pct(cagr(X.mix[k], k))} a year over ${PLONG[k]}, against ${pct(cagr(X.cat[k], k))} for the same categories' average${X.nifty[k] != null ? ` and ${pct(cagr(X.nifty[k], k))} for the Nifty 50` : ''}.`);
+    if (k != null) {
+      const g = (v) => (v == null ? null : k >= 4 ? Math.pow(1 + v, YRS[k]) : 1 + v), start = T / g(X.mix[k]);
+      const part = (end, what) => { if (end == null) return null; const d = round1k(T - end); return Math.abs(d) < 1000 ? { s: 0, t: `about the same as ${what}` } : { s: Math.sign(d), t: `${rsShort(Math.abs(d))} ${d > 0 ? 'more' : 'less'} than ${what}` }; };
+      const a = part(X.nifty[k] != null ? start * g(X.nifty[k]) : null, 'the same money would have in a Nifty 50 index fund');
+      const b = part(X.cat[k] != null ? start * g(X.cat[k]) : null, 'in average funds of the same categories');
+      const both = [a, b].filter(Boolean);
+      if (both.length) out.push(`Over the last ${PLONG[k]}, your current funds grew ${both.length === 2 ? `${a.t}, ${a.s && b.s && a.s !== b.s ? 'but' : 'and'} ${b.t}` : both[0].t}.`);
+    }
+    // 2. what Regular plans cost, a year and over 10 years at 10% a year
     const reg = live.filter((h) => h.plan === 'Regular'), yearly = d3.sum(reg, (h) => h.commission || 0);
-    if (reg.length && yearly) out.push(`${reg.length === live.length ? (reg.length === 1 ? 'Your fund is a Regular plan' : `All ${reg.length} funds are Regular plans`) : `${reg.length} of your funds are Regular plans`}, costing about ${rsShort(yearly)} a year more than Direct.`);
+    if (reg.length && yearly) {
+      const ten = d3.sum(d3.range(1, 11), (y) => yearly * Math.pow(1.1, 10 - y));
+      out.push(`Regular plans cost you about ${rsShort(Math.round(yearly / 100) * 100)} a year more than Direct, roughly ${ten >= 1e5 ? '₹' + (ten / 1e5).toFixed(1) + ' L' : rsShort(Math.round(ten / 1000) * 1000)} over 10 years.`);
+    }
+    // 3. money in funds in the bottom quarter of their category
+    const short = (n) => n.replace(/\s*-?\s*Tax Saver Fund$/i, '').replace(/ Fund$/, '');
+    const lag = live.filter((h) => { const f = X.cmp.get(keyOf(h)); return f && [4, 5].some((p) => f.rank[p] && f.rank[p].of >= 8 && f.rank[p].rank > 0.75 * f.rank[p].of); });
+    if (lag.length) {
+      const v = d3.sum(lag, (h) => h.value);
+      out.push(`${rsShort(v)}, ${Math.round(v / T * 100)}% of your money, sits in ${lag.length === 1 ? 'a fund' : lag.length + ' funds'} in the bottom quarter of ${lag.length === 1 ? 'its' : 'their'} category over 3 or 5 years: ${lag.map((h) => short(h.s.name)).join(', ').replace(/, ([^,]+)$/, ' and $1')}.`);
+    }
+    // 4. several funds in one category
     const byCat = d3.rollups(live.filter((h) => h.row), (hs) => ({ n: new Set(hs.map((h) => h.code)).size, v: d3.sum(hs, (h) => h.value) }), (h) => catShort(D.dict.cat[h.row[6]]).replace(/\s*\(close-ended\)/, ''))
       .filter(([c, x]) => x.n >= 2 && !/Liquid|Overnight|Money Market/.test(c)).sort((a, b) => b[1].v - a[1].v);
-    if (byCat.length) out.push(`You hold ${byCat.map(([c, x], i) => `${x.n} ${c} funds (${Math.round(x.v / T * 100)}%${i === 0 ? ' of your money' : ''})`).join(' and ')}; funds in one category tend to hold much the same shares.`);
-    const lag = live.filter((h) => { const f = X.cmp.get(keyOf(h)); return f && [4, 5].some((p) => f.rank[p] && f.rank[p].of >= 8 && f.rank[p].rank > 0.75 * f.rank[p].of); });
-    const short = (n) => n.replace(/\s*-?\s*Tax Saver Fund$/i, '').replace(/ Fund$/, '');
-    if (lag.length) out.push(`In the bottom quarter of their category over 3 or 5 years: ${lag.map((h) => short(h.s.name)).join(', ').replace(/, ([^,]+)$/, ' and $1')}.`);
-    const big = live.filter((h) => live.length > 2 && h.value / T > 0.2).sort((a, b) => b.value - a.value);
+    if (byCat.length) out.push(`${byCat.map(([c, x]) => `${x.n} ${c} funds (${Math.round(x.v / T * 100)}%)`).join(' and ')} mostly own the same shares, so the extra funds add little spread.`);
+    // 5. one fund carrying too much of the money
+    const big = live.filter((h) => live.length > 2 && h.value / T > 0.3).sort((a, b) => b.value - a.value);
     if (big.length) out.push(`${big.map((h) => `${h.s.name} is ${Math.round(h.value / T * 100)}%`).join(' and ')} of your portfolio.`);
     return out.slice(0, 5);
   }
 
   const cagrCell = (v, k, strong) => { const x = cagr(v, k), td = el('td', { text: pct(x) }); if (x < 0) td.classList.add('neg'); if (strong) td.classList.add('nb'); return td; };
-  // the comparison that opens under a fund
-  function panel(C, h, f) {
-    const kk = STATE.rankBy, L = f.lists[kk], mine = new Map(C.live.map((x) => [cmpRow(x) && cmpRow(x)[0], x]));
-    const nm = (r, label, tag) => el('td', { class: 'fn' }, el('button', { class: 'fbtn', type: 'button', title: 'Open in Fund Analyzer', text: label, onclick: (e) => { e.stopPropagation(); A.openFund(r[0]); } }), tag ? el('span', { class: 'tag', text: tag }) : null);
-    const head = el('tr', null, el('th', { text: 'Fund' }), ...PERIODS.map((p, k) => el('th', { class: k === kk ? 'cur' : null, text: p })));
-    const tb = el('tbody', null,
-      el('tr', { class: 'mine' }, nm(f.r, h.s.name, 'this fund'), ...PERIODS.map((_, k) => cagrCell(f.r[11][k], k, k === kk))),
-      el('tr', { class: 'rk' }, el('td', { class: 'fn', text: 'Its rank' }), ...f.rank.map((x, k) => { const td = el('td', { text: x ? `${x.rank} of ${x.of}` : '–' }); if (x && x.of >= 8 && x.rank > 0.75 * x.of) td.classList.add('neg'); if (k === kk) td.classList.add('nb'); return td; })),
-      el('tr', { class: 'avg' }, el('td', { class: 'fn', text: 'Category average' }), ...f.med.map((v, k) => cagrCell(v, k, k === kk))),
-      el('tr', { class: 'grp' }, el('td', { colspan: '7' }, el('span', { text: `Top 5 in ${catShort(f.g.cat)} by ${PLONG[kk]}` }))));
-    L.slice(0, 5).forEach((r, i) => { const y = mine.get(r[0]); tb.append(el('tr', null, nm(r, `${i + 1}. ${r[2]}`, y ? (y === h ? 'this fund' : 'yours') : null), ...PERIODS.map((_, k) => cagrCell(r[11][k], k, k === kk)))); });
-    const x = f.rank[kk];
-    const line = !L.length ? `No fund in this category has ${PLONG[kk]} of history yet.` : !x ? `This fund is not ${PLONG[kk]} old yet.`
-      : x.rank === 1 ? `This is the top fund in its category over ${PLONG[kk]}.` : x.rank <= 5 ? `This fund is in the top 5 of its category over ${PLONG[kk]}.`
-      : `The leader, ${L[0][2]}, returned ${Math.abs((cagr(L[0][11][kk], kk) - cagr(f.r[11][kk], kk)) * 100).toFixed(1)} pts a year more over ${PLONG[kk]}.`;
-    return el('div', { class: 'pcpanel' },
-      el('div', { class: 'pchd' }, el('span', { class: 'pl', text: `Compared with ${f.all.length} ${catShort(f.g.cat)} funds${f.plan ? ` (${f.plan} plans)` : ''} · top 5 by` }),
-        el('div', { class: 'seg small', role: 'radiogroup', 'aria-label': 'Rank the top 5 by' }, ...PERIODS.map((p, k) => el('button', { type: 'button', role: 'radio', 'aria-checked': String(k === kk), class: k === kk ? 'on' : '', text: p, onclick: (e) => { e.stopPropagation(); STATE.rankBy = k; renderTable(); } })))),
-      el('div', { class: 'scroll' }, el('table', { class: 'ptable cmp' }, el('thead', null, head), tb)),
-      el('p', { class: 'pcl', text: line }));
+  // the comparison that opens under a fund: extra rows of the same table, so every figure sits under its column
+  function compareRows(C, h, f) {
+    const kk = STATE.rankBy, L = f.lists[kk], mine = new Map(C.live.map((x) => [cmpRow(x) && cmpRow(x)[0], x])), rows = [];
+    const wide = (cls, ...kids) => el('tr', { class: 'sub ' + cls }, el('td', { colspan: '8' }, el('div', { class: 'subw' }, ...kids)));
+    rows.push(el('tr', { class: 'sub rk' }, el('td', { class: 'fn', text: 'Its rank' }), ...f.rank.map((x, k) => { const td = el('td', { text: x ? `${x.rank} of ${x.of}` : '–' }); if (x && x.of >= 8 && x.rank > 0.75 * x.of) td.classList.add('neg'); if (k === kk) td.classList.add('nb'); return td; }), el('td')));
+    rows.push(el('tr', { class: 'sub avg' }, el('td', { class: 'fn', text: `${catShort(f.g.cat)} average` }), ...f.med.map((v, k) => cagrCell(v, k, k === kk)), el('td')));
+    rows.push(wide('ctl', el('span', { class: 'pl', text: `Top 5 of ${f.all.length} ${catShort(f.g.cat)} funds${f.plan ? ` (${f.plan} plans)` : ''}, ranked by` }),
+      el('div', { class: 'seg small', role: 'radiogroup', 'aria-label': 'Rank the top 5 by' }, ...PERIODS.map((p, k) => el('button', { type: 'button', role: 'radio', 'aria-checked': String(k === kk), class: k === kk ? 'on' : '', text: p, onclick: (e) => { e.stopPropagation(); STATE.rankBy = k; renderTable(); } })))));
+    L.slice(0, 5).forEach((r, i) => {
+      const y = mine.get(r[0]);
+      rows.push(el('tr', { class: 'sub t5' }, el('td', { class: 'fn' }, el('button', { class: 'fbtn', type: 'button', title: 'Open in Fund Analyzer', text: `${i + 1}. ${r[2]}`, onclick: (e) => { e.stopPropagation(); A.openFund(r[0]); } }), y ? el('span', { class: 'tag', text: y === h ? 'this fund' : 'yours' }) : null),
+        ...PERIODS.map((_, k) => cagrCell(r[11][k], k, k === kk)), el('td')));
+    });
+    const x = f.rank[kk], P = PLONG[kk];
+    const gap = L.length && x ? (k2) => `${Math.abs((cagr(L[0][11][k2], k2) - cagr(f.r[11][k2], k2)) * 100).toFixed(1)} pts a year` : null;
+    const line = !L.length ? `No fund in this category has ${P} of history yet.` : !x ? `This fund is not ${P} old yet.`
+      : x.rank === 1 ? `This is the top fund in its category over ${P}.` : x.rank <= 5 ? `This fund is in the top 5 of its category over ${P}.`
+      : kk >= 3 ? `The leader, ${L[0][2]}, returned ${gap(kk)} more over ${P}.`
+      : `Over ${P}, the leader, ${L[0][2]}, is well ahead (${pct(cagr(L[0][11][kk], kk))} against ${pct(cagr(f.r[11][kk], kk))}, as CAGR); short periods move a lot.`;
+    rows.push(wide('line', el('span', { text: line })));
+    return rows;
   }
   function renderTable() {
     const C = STATE.C, X = STATE.X;
@@ -770,14 +790,14 @@
     for (const h of C.live.slice().sort((a, b) => b.value - a.value)) {
       const f = X.cmp.get(keyOf(h)), key = keyOf(h), open = STATE.open === key;
       if (!f) { tb.append(el('tr', null, el('td', { class: 'fn' }, el('span', { class: 'fname', text: h.s.name }), el('div', { class: 'hs', text: 'Not in AMFI data (merged or closed), so not compared' })), ...PERIODS.map(() => el('td', { text: '–' })), el('td', { text: '–' }))); continue; }
-      const toggle = () => { STATE.open = open ? null : key; renderTable(); if (!open) { const p = document.querySelector('#pc-glance tr.pp'); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } };
+      const toggle = () => { STATE.open = open ? null : key; renderTable(); if (!open) { const p = document.querySelector('#pc-glance tr.sub.line'); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } };
       const q = f.rank[4] ? Math.min(4, Math.ceil(f.rank[4].rank / f.rank[4].of * 4)) : null;
       tb.append(el('tr', { class: 'fr' + (open ? ' open' : ''), onclick: toggle },
         el('td', { class: 'fn' }, el('button', { class: 'fbtn', type: 'button', 'aria-expanded': String(open), text: (open ? '▾ ' : '▸ ') + h.s.name, onclick: (e) => { e.stopPropagation(); toggle(); } }), mixed && h.plan === 'Regular' ? el('span', { class: 'tag red', text: 'Regular' }) : null,
           el('div', { class: 'hs', text: `${rsShort(h.value)} · ${catShort(f.g.cat)}` })),
         ...PERIODS.map((_, k) => cagrCell(f.r[11][k], k)),
         (() => { const td = el('td'); if (q) td.append(el('span', { class: 'q q' + q, text: 'Q' + q })); else td.textContent = '–'; return td; })()));
-      if (open) tb.append(el('tr', { class: 'pp' }, el('td', { colspan: '8' }, panel(C, h, f))));
+      if (open) tb.append(...compareRows(C, h, f));
     }
     $('pc-glance').replaceChildren(el('section', { class: 'card' }, el('h2', { text: 'Returns (CAGR, % a year)' }),
       el('div', { class: 'scroll' }, el('table', { class: 'ptable flist v3' }, el('thead', null, head), mix, tb)),
