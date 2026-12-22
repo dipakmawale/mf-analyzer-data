@@ -80,6 +80,9 @@ class History:
                 continue
             if url == AMFI_LATEST_URL and t.count(f";{d:%d-%b-%Y}") < 1000:
                 continue                        # the latest file is for another day
+            if url == AMFI_LATEST_URL:          # it also lists old prices of inactive schemes: keep only this day's rows
+                day = f";{d:%d-%b-%Y}"
+                t = "\n".join(l for l in t.splitlines() if not re.match(r"^\d+;", l) or l.rstrip().endswith(day)) + "\n"
             txt = t; break
         self.fetched += 1
         if self.fetched % 25 == 0: print(f"  fetched {self.fetched} files (now at {d})", flush=True)

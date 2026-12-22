@@ -44,7 +44,7 @@ with httpx.Client(timeout=60, headers={"User-Agent": managers.UA}) as c:
         r = c.get(managers.SSD_URL.format(k))
         if r.status_code == 200: open(f"{OUT}/fail/check_{k}.xml", "wb").write(r.content)
 
-# NSE total-return index through the pipeline's own fetcher (run 10)
+# NSE total-return index through the pipeline's own fetcher (run 11)
 import datetime as _dt, indices as _ix
 try:
     with httpx.Client(timeout=60, headers=_ix.HEADERS, follow_redirects=True) as c:
