@@ -1,11 +1,11 @@
-documents 2754  with managers 2618  with dates 2606
+documents 2754  with managers 2619  with dates 2606
 
-icici          docs  213  managers  212  dates  212
+icici          docs  213  managers  213  dates  213
 sbi            docs  213  managers  140  dates  140
 kotak          docs  169  managers  168  dates  168
 nippon         docs  159  managers  159  dates  159
 aditya         docs  140  managers  139  dates  139
-uti            docs  136  managers  135  dates  135
+uti            docs  136  managers  135  dates  134
 hdfc           docs  131  managers  131  dates  131
 mirae          docs  107  managers  107  dates  107
 axis           docs  106  managers  106  dates  103
