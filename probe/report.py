@@ -37,4 +37,9 @@ with httpx.Client(timeout=60, headers={"User-Agent": managers.UA}) as c:
             open(f"{OUT}/fail/{k}.xml", "wb").write(r.content)
         if sum(seen_house.values()) >= 60: break
 print("\n".join(lines[:3]))
-# rerun
+
+# raw copies of chosen documents, for checking against factsheets
+with httpx.Client(timeout=60, headers={"User-Agent": managers.UA}) as c:
+    for k in "14307 4353 14224 14223".split():
+        r = c.get(managers.SSD_URL.format(k))
+        if r.status_code == 200: open(f"{OUT}/fail/check_{k}.xml", "wb").write(r.content)

@@ -574,6 +574,9 @@ def sizes(history_dir, today, M, qnav):
     for sid, d in g.groupby("sid"):
         d = d.sort_values("plan")                 # "Direct" sorts before "Regular"
         ref[sid] = int(d.index[0])
+    # plans AMFI doesn't label: the one with the highest NAV is normally the growth option
+    for sid, d in M[~M.segregated & M.nav_T.notna()].groupby("sid"):
+        if sid not in ref: ref[sid] = int(d["nav_T"].idxmax())
     out, split = {}, {}
     for sid, v in by_sid.items():
         out[_sid_int(sid)] = [None if x is None or x <= 0 else (round(x) if x >= 100 else round(x, 1)) for x in v]

@@ -415,7 +415,7 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     set('t-gap', fmtP(r[23] === null ? null : r[23]));
     set('t-plan', D.dict.plan[r[4]] + ' · ' + D.dict.option[r[5]]);
     const z = MFX.size(r[26]), mg = MFX.mgr(r[26]);
-    set('t-size', z ? MFX.cr(z.now) : '–');
+    set('t-size', z ? MFX.crTile(z.now) : '–');
     $('t-size-s').textContent = z ? (z.y1 != null ? fmtP(z.y1) + ' in 1 year · ' : '') + 'avg ' + MFX.qlab(z.q[z.q.length - 1]) : 'Not published yet';
     const tm = $('t-mgr'); tm.replaceChildren(mg ? mg.lead.n : '–');
     if (mg && MFX.newer(r[26], 1)) tm.append(MFX.badge('New manager', 'Took over less than a year ago'));
@@ -549,7 +549,7 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     const y = d3.scaleLinear().domain([0, d3.max(data, (d) => d.v)]).nice().range([h - m.b, m.t]);
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h);
     svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(w - m.l - m.r)).tickFormat(''));
-    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat((v) => MFX.cr(v).replace(' Cr', ''))).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat((v) => (v ? MFX.cr(v).replace(' Cr', '') : '0'))).call((g) => g.select('.domain').remove());
     const every = Math.ceil(z.q.length / Math.max(2, Math.floor((w - m.l) / 52)));
     svg.append('g').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).tickSize(0).tickValues(z.q.filter((q, i) => (z.q.length - 1 - i) % every === 0)).tickFormat(MFX.qshort)).call((g) => g.select('.domain').remove()).call((g) => g.selectAll('text').attr('dy', '1em'));
     const t = tipFor(el);
@@ -638,6 +638,7 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
       if (v == null) return '–';
       return '₹' + (v >= 100 ? Math.round(v).toLocaleString('en-IN') : v >= 10 ? v.toFixed(0) : v.toFixed(1)) + ' Cr';
     },
+    crTile(v) { return v != null && v >= 1e5 ? '₹' + (v / 1e5).toFixed(2) + ' L Cr' : MFX.cr(v); },   // ₹1.47 L Cr = 1.47 lakh crore
     qlab(q) { const [y, m] = q.split('-').map(Number); return MON3[m - 3] + '–' + MON3[m - 1] + ' ' + y; },
     qshort(q) { const [y, m] = q.split('-').map(Number); return MON3[m - 1] + ' ' + String(y).slice(2); },
     mon(iso) { const [y, m] = iso.split('-').map(Number); return MON3[m - 1] + ' ' + y; },

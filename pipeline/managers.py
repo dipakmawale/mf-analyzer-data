@@ -19,6 +19,7 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
 SSD_URL = "https://portal.amfiindia.com/spages/SSD_{}.xml"
 REFRESH_DAYS = 7
+PARSER = 3          # bump when the reader changes: stored data is then read again at the next run
 ISIN = re.compile(r"\bIN[A-Z0-9]{9}\d\b")
 AMFI_CODE = re.compile(r"(?<!\d)1[0-5]\d{4}(?!\d)")
 CELLS = {"cell", "table-cell"}
@@ -88,10 +89,10 @@ DATE_RX = re.compile(
     r"(?P<iso>(?<!\d)(19|20)\d\d-\d\d-\d\d(?!\d))"
     r"|(?P<num>(?<!\d)\d{1,2}[-/.]\d{1,2}[-/.](19|20)?\d\d(?!\d)(\s+\d{1,2}:\d\d(:\d\d)?\s*(?P<ampm>[AP]M))?)"
     r"|(?P<dmy>(?<!\d)\d{1,2}(st|nd|rd|th)?[\s,\-/.]*(of\s+)?(?P<m1>jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[\s,\-/.']*(?P<y1>(19|20)?\d\d)(?!\d))"
-    r"|(?P<mdy>(?P<m2>jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[\s\-/.]*(?P<d2>\d{1,2})(st|nd|rd|th)?[\s,\-/.]+(?P<y2>(19|20)\d\d)(?!\d))"
+    r"|(?P<mdy>(?P<m2>jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[\s\-/.]*(?P<d2>\d{1,2})(st|nd|rd|th)?[\s,\-/.]+(?P<y2>(19|20)?\d\d)(?!\d))"
     r"|(?P<my>(?P<m3>jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[\s,\-/.']*(?P<y3>(19|20)\d\d)(?!\d))"
     r"|(?P<serial>(?<!\d)[34]\d{4}(\.0)?(?!\d))"
-    r"|(?P<inc>inception|launch|nfo|allotment)",
+    r"|(?P<inc>incep\w*|incpe\w*|launch|nfo|allotment)",
     re.I)
 
 
@@ -158,7 +159,7 @@ def find_dates(text, order="dmy", allot=None):
 
 # ------------------------------------------------------------------ names and roles
 TITLE = re.compile(r"^(mr|ms|mrs|miss|dr|shri|smt|cfa|ca)\b\.?\s*", re.I)
-FM_MARK = re.compile(r"\bFM\s*[-–]?\s*(\d+|[IVX]{1,4})\b\s*[-–:.)]*\s*", re.I)
+FM_MARK = re.compile(r"(?:\b|(?<=[a-z]))FM\s*[-–]?\s*(\d+|[IVX]{1,4})\b\s*[-–:.)]*\s*")
 
 
 def role_of(text):
@@ -175,13 +176,16 @@ def role_of(text):
 
 def clean_name(s):
     s = re.sub(r"\(.*?\)", " ", s or "")
+    s = re.sub(r"\(.*$", " ", s)                       # an unclosed bracket: drop the rest
+    s = re.sub(r"^\s*\d{1,2}\s*[.)]\s*", "", s)
     s = FM_MARK.sub(" ", s)
     s = re.sub(r"\b(primary|co[\s-]*manage[rs]?|comanage[rs]?|fund\s*manager[s]?|for)\b.*$", " ", s, flags=re.I)
     s = re.sub(r"[\-–:,;|]+\s*$", "", s.strip())
     s = re.sub(r"^[\-–:,;|.\s]+", "", s)
     while TITLE.match(s):
         s = TITLE.sub("", s, count=1)
-    s = s.replace("’", "'").replace("`", "'")
+    import html
+    s = html.unescape(html.unescape(s)).replace("’", "'").replace("`", "'")
     s = " ".join(s.split()).strip(" .-")
     if not re.search(r"[A-Za-z]{2}", s) or len(s) > 40 or re.search(r"\d", s):
         return ""
@@ -197,20 +201,30 @@ def key_name(s):
 
 
 def split_marked(text):
-    """{index: segment} if the text uses 'FM 1 - ... FM 2 - ...' markers, else None."""
-    parts = FM_MARK.split(text or "")
+    """{index: segment} if the text uses 'FM 1 - ...' markers, written before the text they label
+    ('FM 1 - Rajat Chandak') or after it ('Karthikraj Lakshmanan FM 1', '14 Aug 2023 (FM 1, FM 2)')."""
+    text = text or ""
+    parts = FM_MARK.split(text)
     if len(parts) < 3:
         return None
+    idx = lambda k: int(k) if k.isdigit() else ROMAN.get(k.lower(), 0)
     out = {}
-    for i in range(1, len(parts) - 1, 2):
-        k = parts[i].lower()
-        idx = int(k) if k.isdigit() else ROMAN.get(k, 0)
-        out[idx] = parts[i + 1].strip(" ,;|&\n")
+    if not parts[0].strip(" ,;|&\n(") :        # leading markers
+        for i in range(1, len(parts) - 1, 2):
+            out[idx(parts[i])] = parts[i + 1].strip(" ,;|&\n")
+        return out
+    # trailing markers: each one labels the text since the previous marker; a run of markers shares it
+    seg = ""
+    for i, p in enumerate(parts):
+        if i % 2 == 0:
+            if p.strip(" ,;|&\n()"): seg = p.strip(" ,;|&\n()")
+        else:
+            out[idx(p)] = seg
     return out
 
 
 def split_names(text):
-    text = (text or "").replace("\n", ";")
+    text = re.sub(r"(?:^|[,;&\s])\s*\d{1,2}\s*[.)]\s*(?=[A-Za-z])", "; ", (text or "").replace("\n", ";"))
     pieces = re.split(r"\s*[;,|/&]\s*|\s+and\s+|(?=\b(?:Mr|Ms|Mrs|Dr)\.?\s+[A-Z])", text)
     return [p for p in (x.strip() for x in pieces) if p]
 
@@ -220,7 +234,26 @@ def _label_key(label):
     return re.sub(r"[^a-z0-9]", "", (label or "").lower())
 
 
-FIELD_RX = re.compile(r"^(?:nameofthe)?fundmanagers?(?P<i>\d+|i{1,3}|iv|vi{0,3}|ix|x)?(?P<what>name|type.*|fromdate|from|since.*|managingsince.*|date.*|tenure.*)?$")
+FIELD_RX = re.compile(r"^(?:nameofthe)?fundmanagers?(?P<i>\d+|i{1,3}|iv|vi{0,3}|ix|x)?(?P<what>names?|type.*|fromdate|from.*|since.*|managingsince.*|date.*|tenure.*)?$")
+
+
+def nested_managers(raw):
+    """[{name, type, date}] from documents that list managers as nested items."""
+    if raw.lstrip(b"\xef\xbb\xbf \r\n\t")[:1] in (b"{", b"["):
+        return []
+    import lxml.etree
+    root = lxml.etree.fromstring(raw, lxml.etree.XMLParser(recover=True, resolve_entities=False, no_network=True, huge_tree=True))
+    out = []
+    if root is None: return out
+    for el in root.iter():
+        if not re.match(r"fund_?managers?_?\d*$", _local(el).lower()) or not len(el): continue
+        for it in el:
+            kids = {_local(c).lower(): _flat(c) for c in it if isinstance(c.tag, str)}
+            n = next((v for k, v in kids.items() if "name" in k), "")
+            if not n: continue
+            out.append(dict(name=n, type=next((v for k, v in kids.items() if "type" in k), ""),
+                            date=next((v for k, v in kids.items() if "date" in k or "from" in k), "")))
+    return out
 
 
 def parse_doc(raw, mf_id=None):
@@ -230,7 +263,7 @@ def parse_doc(raw, mf_id=None):
     order = slash_order(text)
     fields, idxed, allot_txt, codes, name = {}, {}, "", set(), ""
     for label, value in found:
-        value = (value or "").replace("&amp;", "&").strip()
+        value = re.sub(r"\n\d{1,3}$", "", (value or "").replace("&amp;", "&").strip())   # row numbers some layouts append
         k = _label_key(label)
         if not value:
             continue
@@ -244,7 +277,7 @@ def parse_doc(raw, mf_id=None):
         if not m or k.startswith("fundmanagerial"):
             continue
         what = m.group("what") or "name"
-        what = "name" if what == "name" else "type" if what.startswith("type") else "date"
+        what = "name" if what.startswith("name") else "date" if re.search(r"date|from|since", what) else "type"
         i = m.group("i")
         if i:
             idx = int(i) if i.isdigit() else ROMAN.get(i, 0)
@@ -254,6 +287,20 @@ def parse_doc(raw, mf_id=None):
     ad = find_dates(allot_txt, order)
     allot = ad[0] if ad and isinstance(ad[0], dt.date) else None
     fms = []
+    nested = nested_managers(raw)
+    if nested:
+        idxed = {i: dict(name=x["name"], type=x["type"], date=x["date"]) for i, x in enumerate(nested, 1)}
+    # numbered fields that hold no names (names are in a plain field): read them as one block
+    if idxed and not any(f.get("name") for f in idxed.values()) and fields.get("name"):
+        fields["type"] = "; ".join(f.get("type", "") for f in idxed.values() if f.get("type")) or fields.get("type", "")
+        fields["date"] = "; ".join(f.get("date", "") for f in idxed.values() if f.get("date")) or fields.get("date", "")
+        idxed = {}
+    # one numbered field holding several names: read that field as a block
+    if idxed and len(idxed) == 1:
+        f = next(iter(idxed.values()))
+        if len(split_names(f.get("name", ""))) > 1 or split_marked(f.get("name", "")):
+            fields = dict(name=f.get("name", ""), type=f.get("type", ""), date=f.get("date", ""))
+            idxed = {}
     if idxed:
         for idx in sorted(idxed):
             f = idxed[idx]
@@ -280,7 +327,7 @@ def _combined(ntxt, ttxt, dtxt, order, allot):
     for i, seg in raw_names:
         n = clean_name(seg)
         if n and key_name(n) not in {key_name(p["n"]) for p in people}:
-            people.append(dict(i=i, n=n, hint=" ".join(re.findall(r"\(([^)]*)\)", seg))))
+            people.append(dict(i=i, n=n, hint=" ".join(re.findall(r"\(([^)]*)\)?", seg))))
     if not people:
         return []
     tm, dm = split_marked(ttxt), split_marked(dtxt)
@@ -317,6 +364,8 @@ def _combined(ntxt, ttxt, dtxt, order, allot):
             ds = all_dates
         else:
             ds = all_dates[k:k + 1]
+        if not ds:   # a date written next to the name: "Mr. Nitin Gosar (w.e.f September 27, 2022)"
+            ds = [d for d in find_dates(p["hint"], order, allot) if isinstance(d, dt.date)]
         tseg = by_person(ttxt, tm, p, k)
         if tseg is None:
             tseg = t_parts[k] if len(t_parts) == len(people) else (ttxt if len(t_parts) <= 1 else "")
@@ -375,7 +424,7 @@ def refresh(history_dir, today=None, force=False, threads=8):
     cur = json.load(open(cur_p)) if os.path.exists(cur_p) else {"fetched": "", "schemes": {}}
     changes = json.load(open(chg_p)) if os.path.exists(chg_p) else []
     last = dt.date.fromisoformat(cur["fetched"]) if cur.get("fetched") else None
-    if not force and last and cur.get("schemes") and (today - last).days < REFRESH_DAYS:
+    if not force and last and cur.get("schemes") and cur.get("parser") == PARSER and (today - last).days < REFRESH_DAYS:
         return cur, changes
     print("Fund managers: reading AMFI scheme summary documents", flush=True)
     with _client() as c:
@@ -414,7 +463,8 @@ def refresh(history_dir, today=None, force=False, threads=8):
         print(f"  only {len(new)} documents read (had {len(cur['schemes'])}): keeping the previous set")
         return cur, changes
     # changes: compare the set of managers, by person, for schemes read both times
-    for k, doc in new.items():
+    same_reader = cur.get("parser") == PARSER
+    for k, doc in (new.items() if same_reader else []):
         old = cur["schemes"].get(k)
         if not old or not old.get("fms") or not doc.get("fms"):
             continue
@@ -427,7 +477,7 @@ def refresh(history_dir, today=None, force=False, threads=8):
     with_date = sum(1 for x in new.values() if any(f.get("s") for f in x.get("fms", [])))
     print(f"  read {len(new)} documents ({errors} failed): managers in {with_fm}, start dates in {with_date}; "
           f"{len(changes)} changes on record", flush=True)
-    cur = {"fetched": today.isoformat(), "schemes": new}
+    cur = {"fetched": today.isoformat(), "parser": PARSER, "schemes": new}
     json.dump(cur, open(cur_p, "w"), ensure_ascii=False, separators=(",", ":"))
     json.dump(changes, open(chg_p, "w"), ensure_ascii=False, indent=0)
     return cur, changes
