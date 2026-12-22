@@ -2,16 +2,14 @@
   ! https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=22-Dec-2026&todt=22-Dec-2026: not a NAV file: '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Frameset//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-frameset.dtd"> <!-- X'
   ! https://raw.githubusercontent.com/captn3m0/historical-mf-data/main/data/2026/12/22.csv: HTTP Error 404: Not Found
 Latest full AMFI date: 2026-12-21
-Files fetched this run: 2
-History: 2017 to 2026 YTD; rated now 2478 plans (as of 30 Nov 2026); by year: 2019: 1080, 2020: 1117, 2021: 1203, 2022: 1389, 2023: 1502, 2024: 1757, 2025: 2178
+  fetched 25 files (now at 2013-09-30)
+  fetched 50 files (now at 2015-08-31)
+Files fetched this run: 66
+  index NIFTY 100: 0 days stored (+0); stopped: JSONDecodeError: Expecting value: line 1 column 2 (char 1)
+  index site not reachable: skipping the other indices this run
+History: 2017 to 2026 YTD; rated now 730 plans (as of 30 Nov 2026); by year: 2017: 337, 2018: 353, 2019: 389, 2020: 403, 2021: 443, 2022: 481, 2023: 511, 2024: 569, 2025: 645
   scheme list from https://portal.amfiindia.com/DownloadSchemeData_Po.aspx?mf=0: 16626 rows, 0 skipped, columns ['amc', 'code', 'scheme name', 'scheme type', 'scheme category', 'scheme nav name', 'scheme minimum amount', 'launch date', 'closure date', 'isin div payout/ isin growthisin div reinvestment']
 Open NFOs: 2
-Fund size: fetching 5 quarter(s) from AMFI
-  2016-12: 11256 plans
-  2017-12: 9948 plans
-  2018-12: 10354 plans
-  2019-12: 10099 plans
-  2020-12: 9270 plans
 Fund size: 2138 schemes over 21 quarters (2021-09 to 2026-09); split for 1999
 Fund managers: 2086 schemes matched (data from 2026-12-22); 0 with a recorded change; 8 documents skipped (identifiers of another scheme)
     skipped: UTI - Master Equity Plan Unit Scheme -> UTI - Large Cap Fund
@@ -22,7 +20,7 @@ Fund managers: 2086 schemes matched (data from 2026-12-22); 0 with a recorded ch
     skipped: Baroda BNP Paribas Gold ETF -> Baroda BNP Paribas Small Cap Fund
     skipped: Helios Large & Mid Cap Fund -> Helios Financial Services Fund
     skipped: Axis Nifty50 Equal Weight Index Fund -> Axis Nifty Energy Index Fund
-Risk: 6395 plans; 227 indices with an index fund; own-benchmark index for 2012 growth plans
+Risk: 6395 plans; category index for 0 plans (none available); own-benchmark index fund for 2012 growth plans
 Wrote site for 2026-12-21: 8807 plans
 documents 2754  with managers 2619  with dates 2606
 
