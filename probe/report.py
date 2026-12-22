@@ -43,3 +43,20 @@ with httpx.Client(timeout=60, headers={"User-Agent": managers.UA}) as c:
     for k in "14307 4353 14224 14223".split():
         r = c.get(managers.SSD_URL.format(k))
         if r.status_code == 200: open(f"{OUT}/fail/check_{k}.xml", "wb").write(r.content)
+
+# NSE total-return index: what does niftyindices.com send back to a GitHub runner? (run 8)
+import json as _json
+_lines = []
+for base in ("https://www.niftyindices.com", "https://niftyindices.com"):
+    try:
+        with httpx.Client(timeout=40, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36", "Accept-Language": "en-US,en;q=0.9"}) as c:
+            g = c.get(base + "/reports/historical-data")
+            _lines.append(f"GET {base}/reports/historical-data -> {g.status_code} {g.headers.get('content-type')} server={g.headers.get('server')} cf={g.headers.get('cf-ray')} len={len(g.content)} cookies={list(c.cookies.keys())}")
+            body = {"cinfo": _json.dumps({"name": "NIFTY 500", "startDate": "01-Nov-2026", "endDate": "30-Nov-2026", "indexName": "NIFTY 500"})}
+            for hdr in ({"Content-Type": "application/json; charset=UTF-8", "X-Requested-With": "XMLHttpRequest", "Origin": base, "Referer": base + "/reports/historical-data", "Accept": "application/json, text/javascript, */*; q=0.01"},):
+                r = c.post(base + "/Backpage.aspx/getTotalReturnIndexString", json=body, headers=hdr)
+                _lines.append(f"POST {base} -> {r.status_code} {r.headers.get('content-type')} len={len(r.content)} first: {r.text[:300]!r}")
+    except Exception as e:
+        _lines.append(f"{base}: {type(e).__name__}: {e}")
+open(f"{OUT}/nse_probe.txt", "w").write("\n".join(_lines))
+print("\n".join(_lines))
