@@ -44,30 +44,13 @@ with httpx.Client(timeout=60, headers={"User-Agent": managers.UA}) as c:
         r = c.get(managers.SSD_URL.format(k))
         if r.status_code == 200: open(f"{OUT}/fail/check_{k}.xml", "wb").write(r.content)
 
-# NSE total-return index: save the historical-data page and its scripts, to find where the page gets its data (run 9)
-import re as _re, os as _os
-_os.makedirs(f"{OUT}/nse", exist_ok=True)
-_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"}
-_lines = []
+# NSE total-return index through the pipeline's own fetcher (run 10)
+import datetime as _dt, indices as _ix
 try:
-    with httpx.Client(timeout=40, follow_redirects=True, headers=_UA) as c:
-        g = c.get("https://www.niftyindices.com/reports/historical-data")
-        open(f"{OUT}/nse/page.html", "w").write(g.text)
-        srcs = _re.findall(r'<script[^>]+src="([^"]+)"', g.text)
-        _lines.append(f"page {g.status_code} {len(g.text)} scripts: {srcs}")
-        for src in srcs:
-            if src.startswith("http") and "niftyindices" not in src: continue
-            u = src if src.startswith("http") else "https://www.niftyindices.com" + ("" if src.startswith("/") else "/") + src
-            try:
-                r = c.get(u)
-                if any(k in r.text for k in ("TotalReturn", "Backpage", "getHistor", "api/", "ajax", "fetch(")):
-                    name = _re.sub(r"[^A-Za-z0-9_.-]", "_", src.split("?")[0])[-80:]
-                    open(f"{OUT}/nse/{name}", "w").write(r.text[:400000])
-                    hits = sorted(set(_re.findall(r'["\'](/?[A-Za-z0-9_/.-]*(?:Backpage|api|Api|API|Service|svc|asmx|Handler)[A-Za-z0-9_/.-]*)["\']', r.text)))[:60]
-                    _lines.append(f"{src}: {len(r.text)} chars; endpoints: {hits}")
-            except Exception as e:
-                _lines.append(f"{src}: {type(e).__name__}")
+    with httpx.Client(timeout=60, headers=_ix.HEADERS, follow_redirects=True) as c:
+        c.get("https://www.niftyindices.com/reports/historical-data")
+        got = _ix._fetch(c, "NIFTY 500", _dt.date(2026, 11, 1), _dt.date(2026, 11, 30))
+    msg = f"NIFTY 500 Nov 2026: {len(got)} days; first {sorted(got.items())[:2]}"
 except Exception as e:
-    _lines.append(f"{type(e).__name__}: {e}")
-open(f"{OUT}/nse_probe.txt", "w").write("\n".join(_lines))
-print("\n".join(_lines))
+    msg = f"fetch failed: {type(e).__name__}: {e}"
+open(f"{OUT}/nse_probe.txt", "w").write(msg); print(msg)

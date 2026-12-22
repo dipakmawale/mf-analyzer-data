@@ -7,7 +7,7 @@ updated each night from the last stored date. If NSE can't be reached, the page 
 """
 import csv, datetime as dt, json, os, re, time
 
-URL = "https://www.niftyindices.com/Backpage.aspx/getTotalReturnIndexString"
+URL = "https://www.niftyindices.com/BackPage/getTotalReturnIndexString"      # the page's own data address (2026 site)
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
            "Accept": "application/json, text/javascript, */*; q=0.01", "Content-Type": "application/json; charset=UTF-8",
            "X-Requested-With": "XMLHttpRequest", "Origin": "https://www.niftyindices.com",
@@ -43,12 +43,14 @@ def _parse_day(s):
 
 
 def _fetch(c, name, a, b):
-    body = {"cinfo": json.dumps({"name": name, "startDate": f"{a:%d-%b-%Y}", "endDate": f"{b:%d-%b-%Y}", "indexName": name})}
+    body = {"cinfo": "{'name':'%s','startDate':'%s','endDate':'%s','indexName':'%s'}" % (name, f"{a:%d-%b-%Y}", f"{b:%d-%b-%Y}", name)}
     for attempt in range(3):
         try:
             r = c.post(URL, json=body)
             r.raise_for_status()
-            rows = json.loads(r.json()["d"])
+            j = r.json()
+            rows = json.loads(j["d"]) if isinstance(j, dict) and isinstance(j.get("d"), str) else (j.get("d") if isinstance(j, dict) else j)
+            if isinstance(rows, str): rows = json.loads(rows)
             out = {}
             for x in rows:
                 d = _parse_day(str(x.get("Date", "")))
