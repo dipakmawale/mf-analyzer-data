@@ -2,21 +2,17 @@
   ! https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=22-Dec-2026&todt=22-Dec-2026: not a NAV file: '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Frameset//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-frameset.dtd"> <!-- X'
   ! https://raw.githubusercontent.com/captn3m0/historical-mf-data/main/data/2026/12/22.csv: HTTP Error 404: Not Found
 Latest full AMFI date: 2026-12-21
-  fetched 25 files (now at 2018-07-31)
-  fetched 50 files (now at 2020-08-31)
-  fetched 75 files (now at 2023-01-31)
-  fetched 100 files (now at 2026-09-30)
-Files fetched this run: 100
+Files fetched this run: 2
 History: 2017 to 2026 YTD; rated now 2478 plans (as of 30 Nov 2026); by year: 2019: 1080, 2020: 1117, 2021: 1203, 2022: 1389, 2023: 1502, 2024: 1757, 2025: 2178
   scheme list from https://portal.amfiindia.com/DownloadSchemeData_Po.aspx?mf=0: 16626 rows, 0 skipped, columns ['amc', 'code', 'scheme name', 'scheme type', 'scheme category', 'scheme nav name', 'scheme minimum amount', 'launch date', 'closure date', 'isin div payout/ isin growthisin div reinvestment']
 Open NFOs: 2
 Fund size: fetching 5 quarter(s) from AMFI
-  ! fund size fetch failed (RemoteProtocolError: Server disconnected without sending a response.); using stored quarters
+  2016-12: 11256 plans
+  2017-12: 9948 plans
+  2018-12: 10354 plans
+  2019-12: 10099 plans
+  2020-12: 9270 plans
 Fund size: 2138 schemes over 21 quarters (2021-09 to 2026-09); split for 1999
-Fund managers: reading AMFI scheme summary documents
-  scheme ids: public list 11195, AMFI lists 12448, overlap 11193
-  65 fund houses, 12600 ids to check
-  read 2754 documents (0 failed): managers in 2619, start dates in 2606; 0 changes on record
 Fund managers: 2086 schemes matched (data from 2026-12-22); 0 with a recorded change; 8 documents skipped (identifiers of another scheme)
     skipped: UTI - Master Equity Plan Unit Scheme -> UTI - Large Cap Fund
     skipped: Motilal Oswal Nifty Midcap 100 ETF -> Motilal Oswal Nifty 5 year benchmark G-Sec ETF
