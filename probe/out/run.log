@@ -18,12 +18,17 @@ Fund managers: 2086 schemes matched (data from 2026-12-22); 0 with a recorded ch
     skipped: Baroda BNP Paribas Gold ETF -> Baroda BNP Paribas Small Cap Fund
     skipped: Helios Large & Mid Cap Fund -> Helios Financial Services Fund
     skipped: Axis Nifty50 Equal Weight Index Fund -> Axis Nifty Energy Index Fund
-Risk: 6395 plans; category index for 0 plans (none available); own-benchmark index fund for 2012 growth plans
+Risk: 6395 plans; category index for 0 plans (none available); own-benchmark index fund for 1571 growth plans
 Wrote site for 2026-12-21: 8807 plans
 documents 2754  with managers 2619  with dates 2606
 
 icici          docs  213  managers  213  dates  213
-GET https://www.niftyindices.com/reports/historical-data -> 200 text/html; charset=utf-8 server=None cf=None len=111501 cookies=[]
-POST https://www.niftyindices.com -> 200 text/html; charset=utf-8 len=97496 first: ' <!DOCTYPE html> <html> <head> <meta charset="utf-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" /> <meta http-equiv="X-UA-Compatible" content="IE=edge" /> <link rel="icon" href="/assets/images/For_Favicon.ico" type="image/gif" sizes="16x16"> <title>\r\n'
-GET https://niftyindices.com/reports/historical-data -> 200 text/html; charset=utf-8 server=None cf=None len=111501 cookies=[]
-POST https://niftyindices.com -> 200 text/html; charset=utf-8 len=97492 first: ' <!DOCTYPE html> <html> <head> <meta charset="utf-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" /> <meta http-equiv="X-UA-Compatible" content="IE=edge" /> <link rel="icon" href="/assets/images/For_Favicon.ico" type="image/gif" sizes="16x16"> <title>\r\n'
+page 200 111501 scripts: ['https://www.googletagmanager.com/gtag/js?id=G-0821T6PLHB', 'https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js', '/assets/js/jquery-3.7.1.min.js', '/assets/js/developer.js', 'https://liveindexsa.niftyindices.com/assets/js/historicalData.js', 'https://liveindexsa.niftyindices.com/assets/js/IISLComponet.js', 'https://liveindexsa.niftyindices.com/assets/js/developer.js', 'https://cdnjs.cloudflare.com/ajax/libs/malihu-custom-scrollbar-plugin/3.1.5/jquery.mCustomScrollbar.js', 'https://liveindexsa.niftyindices.com/assets/js/vendor.js', 'https://liveindexsa.niftyindices.com/assets/js/global.js', 'https://liveindexsa.niftyindices.com/assets/js/IISLComponet.js']
+/assets/js/jquery-3.7.1.min.js: 105294 chars; endpoints: []
+/assets/js/developer.js: 32266 chars; endpoints: []
+https://liveindexsa.niftyindices.com/assets/js/historicalData.js: 502733 chars; endpoints: ['_eventHandler']
+https://liveindexsa.niftyindices.com/assets/js/IISLComponet.js: 191156 chars; endpoints: []
+https://liveindexsa.niftyindices.com/assets/js/developer.js: 32272 chars; endpoints: []
+https://liveindexsa.niftyindices.com/assets/js/vendor.js: 138065 chars; endpoints: ['//vimeo.com/api/v2/video/', '//vzaar.com/api/videos/', 'click.bs.alert.data-api', 'click.bs.button.data-api', 'click.bs.carousel.data-api', 'click.bs.collapse.data-api', 'click.bs.dropdown.data-api', 'click.bs.modal.data-api', 'click.bs.offcanvas.data-api', 'click.bs.tab.data-api', 'keydown.bs.dropdown.data-api', 'keyup.bs.dropdown.data-api', 'load.bs.carousel.data-api', 'load.bs.offcanvas.data-api', 'load.bs.scrollspy.data-api']
+https://liveindexsa.niftyindices.com/assets/js/global.js: 44191 chars; endpoints: []
+https://liveindexsa.niftyindices.com/assets/js/IISLComponet.js: 191156 chars; endpoints: []
