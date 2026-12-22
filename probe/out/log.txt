@@ -1,0 +1,35 @@
+fy list 200 application/json; charset=utf-8
+saved aaum_fys.json 1225
+saved aaum_periods.json 10225
+saved aaum_sw_fys.json 1225
+saved aaum_sw_periods.json 1374
+lists took 3.7 s
+periods sample [{"id": 1, "period": "July - September 2026"}, {"id": 2, "period": "April - June 2026"}]
+schemewise 1 1 200 2157102 1.5 s
+saved aaum_q.json.gz 160197
+oldest fy {"id": 21, "financial_year": "April 2006 - March 2007"}
+ssd 12253 200 6664
+saved ssd_12253.xml 6664
+ssd 11969 200 7161
+saved ssd_11969.xml 7161
+ssd 7086 200 7588
+saved ssd_7086.xml 7588
+ssd 4761 200 7154
+saved ssd_4761.xml 7154
+ssd 4422 200 5602
+saved ssd_4422.xml 5602
+ssd 1475 200 52290
+saved ssd_1475.xml 52290
+ssd 116 200 6565
+saved ssd_116.xml 6565
+ssd 79 200 7062
+saved ssd_79.xml 7062
+ssd 12496 200 5550
+saved ssd_12496.xml 5550
+ssd 13685 200 7372
+saved ssd_13685.xml 7372
+ssd 7913 200 23574
+saved ssd_7913.xml 23574
+icici November 404 215 application/xml
+icici October 404 215 application/xml
+icici flexi single 200 481303

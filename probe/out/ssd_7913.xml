@@ -1,0 +1,611 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<data>
+  <columns>
+    <Fund_Name_ index="1">Fund Name </Fund_Name_>
+    <Motilal_Oswal_Midcap_Fund index="2">Motilal Oswal Midcap Fund</Motilal_Oswal_Midcap_Fund>
+  </columns>
+  <records>
+    <record index="1">
+      <Fund_Name_>Option Names Regular and Direct</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>IDCWPayout &amp; IDCWReinvestment- Regular &amp; Direct plan  ;
+Growth Option- Direct &amp; Regular Plan
+</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="2">
+      <Fund_Name_>Fund Type</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Midcap Fund</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="3">
+      <Fund_Name_>Riskometer (At the time of Launch)</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Very high</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="4">
+      <Fund_Name_>Riskometer As on date</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Very high</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="5">
+      <Fund_Name_>Category as per Categorization Circular</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Midcap Fund</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="6">
+      <Fund_Name_>Description Objective of the scheme</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>To achieve Long-term capital growth &amp; Investment in equity and equity related instruments in quality mid-cap companies having long-term competitive advantages and potential for growth.</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="7">
+      <Fund_Name_>Potential Risk Class as on date</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="8">
+      <Fund_Name_>Stated Asset Allocation</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Equity and equity related instruments selected between Top 101st and 250th listed companies by full market capitalization 65-100%; Equity and equity related 0 -35%; Debt, Money Market Instruments, G-Sec,Bonds, Cash and Cash Equivalents, etc.instruments* other than above 0-35%;  Units issued by REITs  and InvITs  0-10%.</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="9">
+      <Fund_Name_>-</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund></Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="10">
+      <Fund_Name_>-</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>-</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="11">
+      <Fund_Name_>-</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>-</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="12">
+      <Fund_Name_>-</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>-</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="13">
+      <Fund_Name_>Face Value</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>10</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="14">
+      <Fund_Name_>NFO Open date</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Monday, February 03, 2014</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="15">
+      <Fund_Name_>NFO Close Date</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Monday, February 17, 2014</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="16">
+      <Fund_Name_>ALLOTMENT DATE </Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Monday, February 24, 2014</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="17">
+      <Fund_Name_>REOPEN DATE</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Tuesday, February 25, 2014</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="18">
+      <Fund_Name_>Maturiy date  for Closure End Funds</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="19">
+      <Fund_Name_>Benchmark Tier 1</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Nifty Midcap 150 Index TRI</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="20">
+      <Fund_Name_>Benchmark Tier 2</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not Applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="21">
+      <Fund_Name_>Fund Manager 1 -  Name</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Mr. Niket Shah</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="22">
+      <Fund_Name_>Fund Manager 1 -  Type</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>For Equity Component</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="23">
+      <Fund_Name_>Fund Manager 1 - From Date</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>7/1/2020</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="24">
+      <Fund_Name_>Fund Manager 2 -  Name</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Mr. Abhiroop Mukherjee</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="25">
+      <Fund_Name_>Fund Manager 2 -  Type</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>For Debt Component</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="26">
+      <Fund_Name_>Fund Manager 2 - From Date</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>24-02-2014 (Since Inception)</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="27">
+      <Fund_Name_>Fund Manager 3 - Name</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>-</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="28">
+      <Fund_Name_>Fund Manager 3 - Type (Primary/Comanage/Description)</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>-</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="29">
+      <Fund_Name_>Fund Manager 3  - From Date</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>-</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="30">
+      <Fund_Name_>Annual Expense stated Maximum</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Upto 2.25%</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="31">
+      <Fund_Name_>Exit Load</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Yes</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="32">
+      <Fund_Name_>Custodian</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Deutsche Bank AG. </Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="33">
+      <Fund_Name_>Auditor</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>M/s. S. R. Batliboi &amp; Co. </Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="34">
+      <Fund_Name_>Registrar</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>KFin Technologies Limited</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="35">
+      <Fund_Name_>RTA Code to be phased  out</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>127</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="36">
+      <Fund_Name_>Listing Details</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="37">
+      <Fund_Name_>ISINS</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>INF247L01437</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="38">
+      <Fund_Name_>AMFI Codes to be phased out</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>127039 &amp; 127042</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="39">
+      <Fund_Name_>SEBI Codes</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>MOTO/O/E/MIF/14/01/0006</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="40">
+      <Fund_Name_>Minimum Application Amount</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>500</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="41">
+      <Fund_Name_>Minimum Application Amount multiples of Rs </Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="42">
+      <Fund_Name_>Minimum Adddtional Amount</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>500</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="43">
+      <Fund_Name_>Minimum Adddtional Amount in multiples of Rs</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="44">
+      <Fund_Name_>Minimum Redemption Amount in Rs</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>500</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="45">
+      <Fund_Name_>Minimum Redemption Amount in Units</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>0.0001</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="46">
+      <Fund_Name_>Minimum Balance Amount If applicable</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not Applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="47">
+      <Fund_Name_>Minimum Balance Amount  in units If applicable</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not Applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="48">
+      <Fund_Name_>Max Investment Amount</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>NA</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="49">
+      <Fund_Name_>Minimum switch amount  if applicable</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>500</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="50">
+      <Fund_Name_>Minimum Switch units</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>0.001</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="51">
+      <Fund_Name_>Switch multiple Amount if applicable</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>NA</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="52">
+      <Fund_Name_>Switch multiple units if applicable</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="53">
+      <Fund_Name_>Max switch Amount</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="54">
+      <Fund_Name_>Max Switch Units if applicable</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="55">
+      <Fund_Name_>Swing Pricing</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="56">
+      <Fund_Name_>Side Pocketing if applicable</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Yes</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="57">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund></Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="58">
+      <Fund_Name_>SIP</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund></Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="59">
+      <Fund_Name_>Frequency</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Annual</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="60">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Fortnightly</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="61">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Monthly</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="62">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Quarterly</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="63">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Weekly</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="64">
+      <Fund_Name_>Minimum Amount</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>6000</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="65">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>500</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="66">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>500</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="67">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1500</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="68">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>500</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="69">
+      <Fund_Name_>In multiple of </Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="70">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="71">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="72">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="73">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="74">
+      <Fund_Name_>Minimum Instalments</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="75">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>12</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="76">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>12</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="77">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>4</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="78">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>12</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="79">
+      <Fund_Name_>Dates</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>All</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="80">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1,7,14,21,28</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="81">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="82">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="83">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>All</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="84">
+      <Fund_Name_>Maximum Amount if ANY</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="85">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="86">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="87">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="88">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="89">
+      <Fund_Name_>STP</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund></Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="90">
+      <Fund_Name_>Frequency</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Fortnightly</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="91">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Monthly</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="92">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Quarterly</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="93">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Weekly</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="94">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Daily</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="95">
+      <Fund_Name_>Minimum Amount</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>500</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="96">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>500</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="97">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1500</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="98">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>500</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="99">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>500</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="100">
+      <Fund_Name_>In multiple of </Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="101">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="102">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="103">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="104">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="105">
+      <Fund_Name_>Minimum Instalments</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>6</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="106">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>6</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="107">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>6</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="108">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>6</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="109">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>12</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="110">
+      <Fund_Name_>Dates</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1,7,14,21,28</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="111">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1,7,14,21,28</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="112">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1,7,14,21,28</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="113">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1,7,14,21,28</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="114">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="115">
+      <Fund_Name_>Maximum Amount if ANY</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not Applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="116">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not Applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="117">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not Applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="118">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not Applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="119">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not Applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="120">
+      <Fund_Name_>SWP</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund></Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="121">
+      <Fund_Name_>Frequency</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Quarterly</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="122">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Weekly</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="123">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Annual</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="124">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Fortnightly</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="125">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Monthly</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="126">
+      <Fund_Name_>Minimum Amount</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1500</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="127">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>500</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="128">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>6000</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="129">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>500</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="130">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>500</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="131">
+      <Fund_Name_>In multiple of </Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="132">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="133">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="134">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="135">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="136">
+      <Fund_Name_>Minimum Instalments</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>4</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="137">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>12</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="138">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="139">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>12</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="140">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>12</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="141">
+      <Fund_Name_>Dates</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1,7,14,21,28</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="142">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1,7,14,21,28</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="143">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1,7,14,21,28</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="144">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1,7,14,21,28</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="145">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>1,7,14,21,28</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="146">
+      <Fund_Name_>Maximum Amount if ANY</Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="147">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="148">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="149">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+    <record index="150">
+      <Fund_Name_></Fund_Name_>
+      <Motilal_Oswal_Midcap_Fund>Not applicable</Motilal_Oswal_Midcap_Fund>
+    </record>
+  </records>
+</data>
