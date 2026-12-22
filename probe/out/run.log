@@ -1,15 +1,19 @@
   ! https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=22-Dec-2026: not a NAV file: '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Frameset//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-frameset.dtd"> <!-- X'
   ! https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=22-Dec-2026&todt=22-Dec-2026: not a NAV file: '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Frameset//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-frameset.dtd"> <!-- X'
   ! https://raw.githubusercontent.com/captn3m0/historical-mf-data/main/data/2026/12/22.csv: HTTP Error 404: Not Found
-Latest full AMFI date: 2026-12-21
+Latest full AMFI date: 2026-12-22
 Files fetched this run: 2
-  index NIFTY 100: 0 days stored (+0); stopped: JSONDecodeError: Expecting value: line 1 column 2 (char 1)
-  index site not reachable: skipping the other indices this run
-History: 2017 to 2026 YTD; rated now 730 plans (as of 30 Nov 2026); by year: 2017: 337, 2018: 353, 2019: 389, 2020: 403, 2021: 443, 2022: 481, 2023: 511, 2024: 569, 2025: 645
+  index NIFTY 100: 3733 days stored (+3733)
+  index NIFTY 500: 3733 days stored (+3733)
+  index NIFTY LARGEMIDCAP 250: 3733 days stored (+3733)
+  index NIFTY MIDCAP 150: 3733 days stored (+3733)
+  index NIFTY SMALLCAP 250: 3733 days stored (+3733)
+  index NIFTY500 MULTICAP 50:25:25: 3733 days stored (+3733)
+History: 2017 to 2026 YTD; rated now 730 plans (as of 30 Nov 2026); by year: 2017: 337, 2018: 353, 2019: 391, 2020: 405, 2021: 445, 2022: 483, 2023: 513, 2024: 571, 2025: 647
   scheme list from https://portal.amfiindia.com/DownloadSchemeData_Po.aspx?mf=0: 16626 rows, 0 skipped, columns ['amc', 'code', 'scheme name', 'scheme type', 'scheme category', 'scheme nav name', 'scheme minimum amount', 'launch date', 'closure date', 'isin div payout/ isin growthisin div reinvestment']
 Open NFOs: 2
-Fund size: 2138 schemes over 21 quarters (2021-09 to 2026-09); split for 1999
-Fund managers: 2086 schemes matched (data from 2026-12-22); 0 with a recorded change; 8 documents skipped (identifiers of another scheme)
+Fund size: 2480 schemes over 21 quarters (2021-09 to 2026-09); split for 2026
+Fund managers: 2309 schemes matched (data from 2026-12-22); 0 with a recorded change; 8 documents skipped (identifiers of another scheme)
     skipped: UTI - Master Equity Plan Unit Scheme -> UTI - Large Cap Fund
     skipped: Motilal Oswal Nifty Midcap 100 ETF -> Motilal Oswal Nifty 5 year benchmark G-Sec ETF
     skipped: Baroda BNP Paribas Dynamic Asset Allocation Fund -> Baroda BNP Paribas Balanced Advantage Fund
@@ -18,17 +22,9 @@ Fund managers: 2086 schemes matched (data from 2026-12-22); 0 with a recorded ch
     skipped: Baroda BNP Paribas Gold ETF -> Baroda BNP Paribas Small Cap Fund
     skipped: Helios Large & Mid Cap Fund -> Helios Financial Services Fund
     skipped: Axis Nifty50 Equal Weight Index Fund -> Axis Nifty Energy Index Fund
-Risk: 6395 plans; category index for 0 plans (none available); own-benchmark index fund for 1571 growth plans
-Wrote site for 2026-12-21: 8807 plans
+Risk: 6419 plans; category index for 1482 plans (NIFTY 100, NIFTY 500, NIFTY LARGEMIDCAP 250, NIFTY MIDCAP 150, NIFTY SMALLCAP 250, NIFTY500 MULTICAP 50:25:25); own-benchmark index fund for 1589 growth plans
+Wrote site for 2026-12-22: 14319 plans
 documents 2754  with managers 2619  with dates 2606
 
 icici          docs  213  managers  213  dates  213
-page 200 111501 scripts: ['https://www.googletagmanager.com/gtag/js?id=G-0821T6PLHB', 'https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js', '/assets/js/jquery-3.7.1.min.js', '/assets/js/developer.js', 'https://liveindexsa.niftyindices.com/assets/js/historicalData.js', 'https://liveindexsa.niftyindices.com/assets/js/IISLComponet.js', 'https://liveindexsa.niftyindices.com/assets/js/developer.js', 'https://cdnjs.cloudflare.com/ajax/libs/malihu-custom-scrollbar-plugin/3.1.5/jquery.mCustomScrollbar.js', 'https://liveindexsa.niftyindices.com/assets/js/vendor.js', 'https://liveindexsa.niftyindices.com/assets/js/global.js', 'https://liveindexsa.niftyindices.com/assets/js/IISLComponet.js']
-/assets/js/jquery-3.7.1.min.js: 105294 chars; endpoints: []
-/assets/js/developer.js: 32266 chars; endpoints: []
-https://liveindexsa.niftyindices.com/assets/js/historicalData.js: 502733 chars; endpoints: ['_eventHandler']
-https://liveindexsa.niftyindices.com/assets/js/IISLComponet.js: 191156 chars; endpoints: []
-https://liveindexsa.niftyindices.com/assets/js/developer.js: 32272 chars; endpoints: []
-https://liveindexsa.niftyindices.com/assets/js/vendor.js: 138065 chars; endpoints: ['//vimeo.com/api/v2/video/', '//vzaar.com/api/videos/', 'click.bs.alert.data-api', 'click.bs.button.data-api', 'click.bs.carousel.data-api', 'click.bs.collapse.data-api', 'click.bs.dropdown.data-api', 'click.bs.modal.data-api', 'click.bs.offcanvas.data-api', 'click.bs.tab.data-api', 'keydown.bs.dropdown.data-api', 'keyup.bs.dropdown.data-api', 'load.bs.carousel.data-api', 'load.bs.offcanvas.data-api', 'load.bs.scrollspy.data-api']
-https://liveindexsa.niftyindices.com/assets/js/global.js: 44191 chars; endpoints: []
-https://liveindexsa.niftyindices.com/assets/js/IISLComponet.js: 191156 chars; endpoints: []
+NIFTY 500 Nov 2026: 20 days; first [(datetime.date(2026, 11, 2), 35795.81), (datetime.date(2026, 11, 3), 36244.88)]
