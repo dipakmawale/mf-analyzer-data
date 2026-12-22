@@ -59,6 +59,19 @@ def _client():
                                  "Referer": BASE + "/aum-data/average-aum"})
 
 
+def _json(c, params):
+    """GET the API with retries: AMFI sometimes drops a connection."""
+    import time
+    for attempt in range(4):
+        try:
+            r = c.get(API, params=params)
+            r.raise_for_status()
+            return r.json()
+        except Exception as e:
+            if attempt == 3: raise
+            time.sleep(5 * (attempt + 1))
+
+
 def _data(j):
     return j.get("data", j) if isinstance(j, dict) else j
 
@@ -72,11 +85,14 @@ def refresh(history_dir, today=None):
         os.makedirs(os.path.join(history_dir, "aaum"), exist_ok=True)
         print(f"Fund size: fetching {len(missing)} quarter(s) from AMFI", flush=True)
         with _client() as c:
-            fys = _data(c.get(API, params={"strType": "Categorywise"}).json())
+            fys = _data(_json(c, {"strType": "Categorywise"}))
             labels = {}
             for fy in fys:
                 fid = fy["id"]
-                per = _data(c.get(API, params={"strType": "Categorywise", "fyId": fid}).json())
+                try:
+                    per = _data(_json(c, {"strType": "Categorywise", "fyId": fid}))
+                except Exception as e:
+                    print(f"  periods of year {fid} failed: {type(e).__name__}"); continue
                 per = per.get("periods", []) if isinstance(per, dict) else per
                 for p in per:
                     k = qkey(p.get("period"))
@@ -87,9 +103,10 @@ def refresh(history_dir, today=None):
                 if q not in labels:
                     print(f"  {q}: not published yet"); continue
                 fid, pid = labels[q]
-                r = c.get(API, params={"strType": "Categorywise", "fyId": fid, "periodId": pid, "MF_ID": "0"})
-                r.raise_for_status()
-                j = r.json()
+                try:
+                    j = _json(c, {"strType": "Categorywise", "fyId": fid, "periodId": pid, "MF_ID": "0"})
+                except Exception as e:
+                    print(f"  {q}: failed ({type(e).__name__}), will retry next run"); continue
                 got = qkey(j.get("selectedPeriod", "")) if isinstance(j, dict) else None
                 if got and got != q:
                     print(f"  {q}: AMFI returned {got}, skipped"); continue
