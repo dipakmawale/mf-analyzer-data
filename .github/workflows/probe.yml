@@ -2,7 +2,7 @@ name: Probe (temporary, feature branch only)
 
 on:
   push:
-    branches: [feature/size-managers]
+    branches: [feature/size-managers, feature/risk-history]
     paths: [probe/probe.py, probe/report.py, .github/workflows/probe.yml]
 
 permissions:
@@ -28,4 +28,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add probe/out history
           git commit -m "Probe results: pipeline run with fund size and managers" || exit 0
-          git push origin HEAD:feature/size-managers
+          git push origin HEAD:${GITHUB_REF_NAME}

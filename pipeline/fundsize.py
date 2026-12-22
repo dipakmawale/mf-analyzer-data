@@ -41,6 +41,13 @@ def quarter_ends(today, n=QUARTERS):
     return sorted(out)
 
 
+def wanted(today):
+    """The last 21 quarters, plus each October-December quarter of the last 10 years (corpus by year)."""
+    q = quarter_ends(today)
+    years = [f"{y}-12" for y in range(today.year - 10, today.year)]
+    return sorted(set(q) | set(years))
+
+
 def path(history_dir, q):
     return os.path.join(history_dir, "aaum", f"{q}.csv.gz")
 
@@ -59,7 +66,7 @@ def _data(j):
 def refresh(history_dir, today=None):
     """Fetch any of the last 21 quarters not yet stored. Returns the quarters now stored."""
     today = today or dt.date.today()
-    want = quarter_ends(today)
+    want = wanted(today)
     missing = [q for q in want if not os.path.exists(path(history_dir, q))]
     if missing:
         os.makedirs(os.path.join(history_dir, "aaum"), exist_ok=True)

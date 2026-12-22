@@ -19,7 +19,7 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
 SSD_URL = "https://portal.amfiindia.com/spages/SSD_{}.xml"
 REFRESH_DAYS = 7
-PARSER = 4          # bump when the reader changes: stored data is then read again at the next run
+PARSER = 5          # bump when the reader changes: stored data is then read again at the next run
 ISIN = re.compile(r"\bIN[A-Z0-9]{9}\d\b")
 AMFI_CODE = re.compile(r"(?<!\d)1[0-5]\d{4}(?!\d)")
 CELLS = {"cell", "table-cell"}
@@ -270,7 +270,7 @@ def parse_doc(raw, mf_id=None):
     found = pairs(raw)
     text = raw.decode("utf-8", "replace")
     order = slash_order(text)
-    fields, idxed, allot_txt, codes, name = {}, {}, "", set(), ""
+    fields, idxed, allot_txt, codes, name, bench = {}, {}, "", set(), "", ""
     for label, value in found:
         value = re.sub(r"\n\d{1,3}$", "", (value or "").replace("&amp;", "&").strip())   # row numbers some layouts append
         k = _label_key(label)
@@ -280,6 +280,8 @@ def parse_doc(raw, mf_id=None):
             allot_txt = value
         elif k.startswith("amficode"):
             codes |= set(AMFI_CODE.findall(value))
+        elif re.match(r"^benchmar(k|ch)(tier)?(1|i)\b|^benchmar(k|ch)tier1|^tier1benchmark", k) and not bench:
+            bench = " ".join(value.split())[:120]
         elif k in ("fundname", "schemename") and not name:
             name = " ".join(value.split())
         m = FIELD_RX.match(k)
@@ -322,7 +324,7 @@ def parse_doc(raw, mf_id=None):
     elif fields.get("name"):
         fms = _combined(fields.get("name", ""), fields.get("type", ""), fields.get("date", ""), order, allot)
     codes |= set()  # AMFI codes are also found by ISIN later
-    return dict(id=mf_id, name=name, allot=allot.isoformat() if allot else "",
+    return dict(id=mf_id, name=name, bench=bench, allot=allot.isoformat() if allot else "",
                 codes=sorted(codes), isins=sorted(set(ISIN.findall(text.upper()))), fms=fms)
 
 

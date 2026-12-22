@@ -77,6 +77,15 @@
   .tile .sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
   .tile.go { cursor: pointer; } .tile.go:hover { border-color: #C9D0D9; box-shadow: 0 2px 8px rgba(11,31,58,.06); } .tile.go:focus-visible { outline: 2px solid var(--amber); }
   .tile.go .k::after { content: ' ›'; color: var(--grey); }
+  .stars { color: var(--amber); letter-spacing: 1px; font-size: 18px; } .extable td.stars { font-size: 12px; letter-spacing: 0; text-align: left; } .stars .off { color: #DCE2EA; } .stars.nr { color: var(--muted); font-size: 13px; letter-spacing: 0; }
+  .hhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; } .hhead h2 { margin: 0; }
+  .hsub { font-size: 12px; color: var(--muted); margin: 2px 0 4px; }
+  #h-win button { padding: 4px 11px; font-size: 12px; }
+  .htab { margin-top: 12px; } .htab th:first-child, .htab td:first-child { position: sticky; left: 0; background: var(--panel); z-index: 1; min-width: 118px; }
+  .htab th:first-child { background: var(--navy); } .htab td { font-size: 12.5px; } .htab .stars { font-size: 12px; letter-spacing: 0; }
+  .htab tr.fr td { font-weight: 600; } .htab td.cur, .htab th.cur { background: var(--tint); } .htab th.cur { background: #16335C; }
+  .hnote { font-size: 11px; color: var(--muted); margin: 8px 0 0; }
+  .rtab td:not(:first-child), .rtab th:not(:first-child) { width: 22%; }
   .nm { display: inline-block; font-size: 10.5px; font-weight: 600; line-height: 1.5; color: #7A4B00; background: #FFF1D6; border: 1px solid #F3D49A; border-radius: 9px; padding: 0 6px; margin-left: 6px; vertical-align: 1px; white-space: nowrap; }
   .szl { font-size: 13px; color: #374151; margin: 2px 0 8px; } .szl b { color: var(--navy); }
   .mgl { list-style: none; margin: 0; padding: 0; } .mgl li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
@@ -222,7 +231,7 @@
     <div class="tile"><div class="k">Max drawdown</div><div class="n" id="t-mdd"></div></div>
     <div class="tile"><div class="k">Beats category*</div><div class="n" id="t-beat"></div></div>
     <div class="tile"><div class="k">Direct vs Regular (3Y)</div><div class="n" id="t-gap"></div></div>
-    <div class="tile"><div class="k">Plan</div><div class="t" id="t-plan"></div></div>
+    <div class="tile go" id="tile-rating" role="button" tabindex="0" title="Our rating: risk-adjusted return over 3, 5 and 10 years, against funds in the same category and plan. See each year in History."><div class="k">Rating</div><div class="t stars" id="t-rating"></div><div class="sub" id="t-rating-s"></div></div>
   </div>
 
   <div class="two">
@@ -250,17 +259,20 @@
     </div>
   </div>
 
-  <div class="card">
-    <h2>Growth of ₹10,000</h2>
+  <div class="card" id="card-hist">
+    <div class="hhead"><h2>History</h2><div class="seg small" role="radiogroup" aria-label="Chart period" id="h-win"></div></div>
+    <div class="hsub">Growth of ₹10,000</div>
     <div class="legend"><span><i class="sw" style="background:var(--navy)"></i>Fund</span><span><i class="sw" style="background:var(--amber)"></i>Category</span><span><i class="sw" style="background:var(--grey)"></i>Index</span></div>
     <div class="chart" id="c-growth"></div>
+    <div class="scroll" id="h-wrap"><table class="htab" id="h-tab"></table></div>
+    <p class="hnote" id="h-note"></p>
   </div>
 
   <div class="two">
-    <div class="card">
-      <h2>Calendar-year returns</h2>
-      <div class="legend"><span><i class="sw" style="background:var(--navy)"></i>Fund</span><span><i class="sw" style="background:var(--amber)"></i>Category</span></div>
-      <div class="chart" id="c-cy"></div>
+    <div class="card" id="card-risk">
+      <h2 id="risk-title">Risk measures</h2>
+      <table class="rtab" id="risk-tab"></table>
+      <p class="hnote" id="risk-note"></p>
     </div>
     <div class="card">
       <h2>Drawdown from peak</h2>
@@ -274,7 +286,7 @@
     <div class="chart" id="c-lead"></div>
   </div>
 
-  <p class="foot">* 3Y and 5Y annualised. Category = median of same category and plan type. Index = matching index fund. Beats category = share of rolling 1-year periods above the category median. Fund Size (Corpus) = AMFI quarterly average assets (AUM), all plans of the scheme. Fund managers = scheme summary documents filed with AMFI. Source: AMFI.</p>
+  <p class="foot">* 3Y and 5Y annualised. Category = median of same category and plan type. Index = matching index fund. Beats category = share of rolling 1-year periods above the category median. Fund Size (Corpus) = AMFI quarterly average assets (AUM), all plans of the scheme. Risk measures use monthly returns over 3 years; volatility and Sharpe in the tiles too. Rating = our own calculation from AMFI data (not Morningstar's): risk-adjusted return over 3, 5 and 10 years, ranked within the category and plan; it describes the past and is not a recommendation. Fund managers = scheme summary documents filed with AMFI. Source: AMFI.</p>
 </div>
 <div class="view" id="view-ex" role="tabpanel" aria-labelledby="sw-ex" hidden></div>
 <div class="view" id="view-pc" role="tabpanel" aria-labelledby="sw-pc" hidden>
@@ -418,7 +430,9 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     set('t-mdd', fmtP(r[20]), r[20] < 0 ? -1 : null);
     set('t-beat', r[22] === null ? '–' : Math.round(r[22] * 100) + '%');
     set('t-gap', fmtP(r[23] === null ? null : r[23]));
-    set('t-plan', D.dict.plan[r[4]] + ' · ' + D.dict.option[r[5]]);
+    const tr = $('t-rating');
+    if (r[30] != null) { tr.className = 't stars'; tr.replaceChildren(starEl(r[30])); $('t-rating-s').textContent = 'risk-adjusted, 3–10 yrs' + (D.hist ? ' · ' + MFX.mon(D.hist.asof) : ''); }
+    else { tr.className = 't stars nr'; tr.textContent = 'Not rated'; $('t-rating-s').textContent = isGrowth(r) ? 'needs 3 years and 10 peers' : 'shown for Growth plans'; }
     const z = MFX.size(r[26]), mg = MFX.mgr(r[26]);
     set('t-size', z ? MFX.crTile(z.now) : '–');
     $('t-size-s').textContent = z ? (z.y1 != null ? fmtP(z.y1) + ' in 1 year · ' : '') + 'avg ' + MFX.qlab(z.q[z.q.length - 1]) : 'Not published yet';
@@ -473,10 +487,12 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
 
   function lines(el, series, h, o) {
     el.replaceChildren();
-    const all = series.flatMap((s) => s.v.filter((v) => v !== null));
+    const all = series.flatMap((s) => s.v.filter((v, i) => v !== null && i >= (o.from || 0)));
     if (!all.length) { empty(el, 'No NAV history'); return; }
     const w = Math.max(300, el.clientWidth), m = { t: 10, r: 14, b: 26, l: o.left };
-    const x = d3.scaleUtc().domain(d3.extent(dates)).range([m.l, w - m.r]);
+    const fi = o.from || 0;
+    series = series.map((s) => ({ ...s, v: s.v.map((x, i) => (i < fi ? null : x)) }));
+    const x = d3.scaleUtc().domain([dates[fi], dates[dates.length - 1]]).range([m.l, w - m.r]);
     const y = d3.scaleLinear().domain([d3.min(all), o.zeroTop ? 0 : d3.max(all)]).nice().range([h - m.b, m.t]);
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h);
     svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(w - m.l - m.r)).tickFormat(''));
@@ -489,7 +505,7 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     const nums = dates.map(Number);
     svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', w - m.l - m.r).attr('height', h - m.t - m.b).attr('fill', 'transparent')
       .on('mousemove touchmove', (ev) => {
-        const i = Math.max(0, Math.min(dates.length - 1, d3.bisectCenter(nums, +x.invert(d3.pointer(ev)[0]))));
+        const i = Math.max(fi, Math.min(dates.length - 1, d3.bisectCenter(nums, +x.invert(d3.pointer(ev)[0]))));
         guide.attr('x1', x(dates[i])).attr('x2', x(dates[i])).attr('visibility', 'visible');
         const lines_ = [d3.utcFormat('%b %Y')(dates[i])].concat(series.filter((s) => s.v[i] !== null).map((s) => s.n + ': ' + o.ft(s.v[i])));
         t.replaceChildren(...lines_.map((s, k) => { const d = document.createElement('div'); d.textContent = s; if (!k) d.style.fontWeight = '600'; return d; }));
@@ -504,6 +520,57 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     return v.map((x, i) => (i < i0 || x === null ? null : (10000 * x) / b));
   }
 
+  function starEl(n) {
+    const s = document.createElement('span'); s.setAttribute('aria-label', n + ' of 5 stars');
+    s.append('★'.repeat(n), Object.assign(document.createElement('span'), { className: 'off', textContent: '★'.repeat(5 - n) }));
+    return s;
+  }
+  let HWIN = 10;   // History chart period, in years
+  function histTable(r) {
+    const tab = $('h-tab'), H = D.hist, h = r[32], note = $('h-note');
+    if (!H || !h) { tab.replaceChildren(); note.textContent = r[9] === 1 ? '' : 'Year-by-year history is shown for Growth plans. Pick the Growth option of this fund to see it.'; return; }
+    const L = H.labels, g = r[7], med = H.med[g] || [], n = H.n[g] || [];
+    const px = r[10] != null ? byCode.get(r[10]) : null, ph = px && px[32];
+    const Z = D.size, zy = Z && Z.y ? Z.y[r[26]] : null;
+    const corpus = (i) => { if (!zy) return null; const want = i === L.length - 1 ? Z.yq[Z.yq.length - 1] : L[i] + '-12'; const k = Z.yq.indexOf(want); return k >= 0 ? zy[k] : null; };
+    const pc = (v) => (v == null ? '–' : (v * 100).toFixed(1));
+    const mk = (tag, txt, cls) => { const e = document.createElement(tag); if (txt instanceof Node) e.append(txt); else e.textContent = txt; if (cls) e.className = cls; return e; };
+    const last = L.length - 1;
+    const head = mk('tr'); head.append(mk('th', 'Year'), ...L.map((l, i) => mk('th', l.replace(' YTD', ' (YTD)'), i === last ? 'cur' : '')));
+    const row = (lab, cells, cls) => { const tr = mk('tr', '', cls); tr.append(mk('td', lab), ...cells.map((c, i) => { const td = mk('td', c); if (i === last) td.classList.add('cur'); return td; })); return tr; };
+    const neg = (tr, vals) => { vals.forEach((v, i) => { if (v != null && v < 0) tr.children[i + 1].classList.add('neg'); }); return tr; };
+    const q = L.map((_, i) => (h[1][i] && n[i] >= 4 ? Math.min(4, Math.ceil(4 * h[1][i] / n[i])) : null));
+    const rows = [
+      row('Rating', h[2].map((v) => (v == null ? '–' : (() => { const e = starEl(v); e.className = 'stars'; return e; })()))),
+      row('Quartile', q.map((v) => (v == null ? '–' : mk('span', 'Q' + v, 'q q' + v)))),
+      neg(row('Fund return %', h[0].map(pc), 'fr'), h[0]),
+      neg(row('Category %', L.map((_, i) => pc(med[i]))), med),
+      neg(row('Index %', L.map((_, i) => pc(ph ? ph[0][i] : null))), ph ? ph[0] : []),
+      row('Rank in category', L.map((_, i) => (h[1][i] ? h[1][i] + '/' + n[i] : '–'))),
+      row('Corpus (₹ Cr)', L.map((_, i) => { const v = corpus(i); return v == null ? '–' : Math.round(v).toLocaleString('en-IN'); })),
+    ];
+    tab.replaceChildren(mk('thead', head), (() => { const b = document.createElement('tbody'); b.append(...rows); return b; })());
+    const w = $('h-wrap'); requestAnimationFrame(() => { w.scrollLeft = w.scrollWidth; });
+    note.textContent = `Calendar-year returns (${L[last]} to ${fmtDay(D.asof)}). Rank and quartile among ${D.dict.plan[r[4]] || ''} Growth funds in the category that year. Rating at each year-end, and now as of ${MFX.mon(H.asof)}; it needs 3 years of history, so early years show –. Corpus = October–December average; this year: latest quarter.` + (px ? ` Index = ${px[3].replace(/ - Direct Plan.*| - Growth.*|\s+-\s+Direct.*/i, '')}.` : '');
+  }
+  function riskTable(r) {
+    const tab = $('risk-tab'), k = r[31], RS = D.risk, note = $('risk-note');
+    $('risk-title').textContent = 'Risk measures · 3 years' + (RS ? ' to ' + fmtDay(RS.asof) : '');
+    if (!k || !RS) { tab.replaceChildren(); note.textContent = 'Needs 36 months of history.'; return; }
+    const px = r[10] != null && r[10] !== r[0] ? byCode.get(r[10]) : null, ik = px && px[31], ck = RS.cat[r[7]] || [];
+    const f = [(v) => (v == null ? '–' : (v * 100).toFixed(2)), (v) => (v == null ? '–' : v.toFixed(2)), (v) => (v == null ? '–' : v.toFixed(2)),
+      (v) => (v == null ? '–' : v.toFixed(2)), (v) => (v == null ? '–' : v.toFixed(2)), (v) => (v == null ? '–' : (v * 100).toFixed(2))];
+    const labs = ['Standard deviation (%)', 'Sharpe ratio', 'Sortino ratio', 'Beta', 'R-squared', 'Alpha (% a year)'];
+    const mk = (tag, txt) => { const e = document.createElement(tag); e.textContent = txt; return e; };
+    const head = mk('tr', ''); head.append(mk('th', ''), mk('th', 'Fund'), mk('th', 'Index'), mk('th', 'Category'));
+    const body = document.createElement('tbody');
+    labs.forEach((l, j) => { const tr = mk('tr', ''); tr.append(mk('td', l), mk('td', f[j](k[j])), mk('td', j >= 3 ? '–' : f[j](ik ? ik[j] : null)), mk('td', f[j](ck[j]))); tr.children[1].className = 'f'; body.append(tr); });
+    const th = document.createElement('thead'); th.append(head); tab.replaceChildren(th, body);
+    const b = RS.bench && RS.bench[r[26]];
+    note.textContent = 'Monthly returns; risk-free rate = the median overnight fund. Sortino counts only falls below that rate. Beta, R-squared and alpha are measured against the index. '
+      + (px ? 'Index: ' + px[3].replace(/ - Direct Plan.*| - Growth.*|\s+-\s+Direct.*/i, '') + (b ? ', standing in for the fund\'s benchmark, ' + b : ', the category\'s index fund') + '.' : 'No index fund is available for this fund\'s benchmark' + (b ? ' (' + b + ')' : '') + '.')
+      + ' Category = middle fund of the same category and plan.';
+  }
   function mgrBox(r) {
     const box = $('mg-box'), m = MFX.mgr(r[26]);
     const P_ = (cls, txt) => Object.assign(document.createElement('p'), { className: cls, textContent: txt });
@@ -573,23 +640,29 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     const r = cur;
     mgrBox(r); sizeChart(r);
     bars($('c-trail'), ['1M', '3M', '6M', '1Y', '3Y*', '5Y*'], [{ n: 'Fund', v: r[11], c: C.navy }, { n: 'Category', v: r[12], c: C.amber }, { n: 'Index', v: r[13], c: C.grey }], 250);
-    bars($('c-cy'), CY, [{ n: 'Fund', v: r[17], c: C.navy }, { n: 'Category', v: r[18], c: C.amber }], 250);
+    histTable(r); riskTable(r);
+    $('h-win').replaceChildren(...[3, 5, 10].map((y) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(y === HWIN)); b.className = y === HWIN ? 'on' : ''; b.textContent = y + 'Y'; b.onclick = () => { HWIN = y; drawAll(); }; return b; }));
 
     const f = path(D.series[r[0]]);
-    const i0 = f ? f.findIndex((v) => v !== null) : -1;
+    const from = Math.max(0, dates.length - 1 - 12 * HWIN);
+    const i0 = f ? f.findIndex((v, i) => i >= from && v !== null) : -1;
     const cat = path(D.catpath[r[7]]);
     const g = [];
     if (f) g.push({ n: 'Fund', v: rebase(f, i0), c: C.navy, w: 2.5 });
-    const cr = rebase(cat, i0); if (cr) g.push({ n: 'Category', v: cr, c: C.amber, w: 2 });
-    if (r[10] !== null && D.series[r[10]]) { const pr = rebase(path(D.series[r[10]]), i0); if (pr) g.push({ n: 'Index', v: pr, c: C.grey, w: 1.5, dash: '5 4' }); }
-    if (f) lines($('c-growth'), g, 320, { left: 62, fy: (v) => '₹' + d3.format(',.0f')(v), ft: (v) => '₹' + d3.format(',.0f')(v) });
+    // a line that starts later than the fund (an index fund launched in 2019, say) starts at the fund's value that month
+    const join = (v) => { if (!v || !g.length) return null; const j = v.findIndex((x, i) => i >= i0 && x !== null); if (j < 0 || g[0].v[j] == null) return null;
+      return v.map((x, i) => (i < j || x === null ? null : g[0].v[j] * x / v[j])); };
+    const cr = join(cat); if (cr) g.push({ n: 'Category', v: cr, c: C.amber, w: 2 });
+    if (r[10] !== null && r[10] !== r[0] && D.series[r[10]]) { const pr = join(path(D.series[r[10]])); if (pr) g.push({ n: 'Index', v: pr, c: C.grey, w: 1.5, dash: '5 4' }); }
+    if (f) lines($('c-growth'), g, 300, { left: 62, from: Math.max(from, i0), fy: (v) => '₹' + d3.format(',.0f')(v), ft: (v) => '₹' + d3.format(',.0f')(v) });
     else empty($('c-growth'), 'No NAV history');
 
-    const dd = (v) => { if (!v) return null; let pk = null; return v.map((x, i) => { if (i < i0 || x === null) return null; pk = pk === null ? x : Math.max(pk, x); return x / pk - 1; }); };
+    const d0 = f ? f.findIndex((v, i) => i >= Math.max(0, dates.length - 61) && v !== null) : -1;   // drawdown: last 5 years, as before
+    const dd = (v) => { if (!v) return null; let pk = null; return v.map((x, i) => { if (i < d0 || x === null) return null; pk = pk === null ? x : Math.max(pk, x); return x / pk - 1; }); };
     const ds = [];
     if (f) ds.push({ n: 'Fund', v: dd(f), c: C.navy, w: 2 });
     if (cat) ds.push({ n: 'Category', v: dd(cat), c: C.amber, w: 1.5 });
-    if (f) lines($('c-dd'), ds, 250, { left: 44, zeroTop: true, fy: d3.format('.0%'), ft: d3.format('.1%') });
+    if (f) lines($('c-dd'), ds, 250, { left: 44, zeroTop: true, from: Math.max(0, d0), fy: d3.format('.0%'), ft: d3.format('.1%') });
     else empty($('c-dd'), 'No NAV history');
 
     // leaders
@@ -690,7 +763,7 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
   window.MFX = MFX;
 
   // the size and manager tiles open their card
-  for (const [t, c] of [['tile-size', 'card-size'], ['tile-mgr', 'card-mgr']]) {
+  for (const [t, c] of [['tile-size', 'card-size'], ['tile-mgr', 'card-mgr'], ['tile-rating', 'card-hist']]) {
     const go = () => $(c).scrollIntoView({ behavior: 'smooth', block: 'start' });
     $(t).addEventListener('click', go); $(t).addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   }

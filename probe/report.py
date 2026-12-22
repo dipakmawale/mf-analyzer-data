@@ -38,7 +38,7 @@ with httpx.Client(timeout=60, headers={"User-Agent": managers.UA}) as c:
         if sum(seen_house.values()) >= 60: break
 print("\n".join(lines[:3]))
 
-# raw copies of chosen documents, for checking against factsheets (run 4)
+# raw copies of chosen documents, for checking against factsheets (run 5: risk and history)
 with httpx.Client(timeout=60, headers={"User-Agent": managers.UA}) as c:
     for k in "14307 4353 14224 14223".split():
         r = c.get(managers.SSD_URL.format(k))
