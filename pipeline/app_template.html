@@ -418,8 +418,8 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     set('t-size', z ? MFX.crTile(z.now) : '–');
     $('t-size-s').textContent = z ? (z.y1 != null ? fmtP(z.y1) + ' in 1 year · ' : '') + 'avg ' + MFX.qlab(z.q[z.q.length - 1]) : 'Not published yet';
     const tm = $('t-mgr'); tm.replaceChildren(mg ? mg.lead.n : '–');
-    if (mg && MFX.newer(r[26], 1)) tm.append(MFX.badge('New manager', 'Took over less than a year ago'));
-    $('t-mgr-s').textContent = mg ? (mg.since ? 'since ' + MFX.mon(mg.since) + ' · ' + MFX.ten(mg.mo) : 'start date not filed') + (mg.others.length ? ' · +' + mg.others.length + ' more' : '') : '';
+    if (mg && MFX.newer(r[26], 1)) tm.append(MFX.badge('New manager', 'The current managers joined less than a year ago'));
+    $('t-mgr-s').textContent = mg ? (mg.lead.s ? 'since ' + MFX.mon(mg.lead.s) + ' · ' + MFX.ten(mg.lead.mo) : 'start date not filed') + (mg.others.length ? ' · +' + mg.others.length + ' more' : '') : '';
 
     $('ret').replaceChildren(...P.map((p, i) => {
       const tr = document.createElement('tr');
@@ -427,7 +427,7 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
       const before = i >= 4 && r[11][i] !== null && MFX.newer(r[26], i === 4 ? 3 : 5);
       cells.forEach((t, k) => {
         const td = document.createElement('td');
-        if (k === 0 && before) { td.append(t, Object.assign(document.createElement('span'), { className: 'rsub', textContent: 'mostly before the current manager' })); }
+        if (k === 0 && before) { td.append(t, Object.assign(document.createElement('span'), { className: 'rsub', textContent: MFX.beforeText(r[26], i === 4 ? 3 : 5) + ' before the current manager' })); }
         else if (k === 5 && t !== '–') { const s = document.createElement('span'); s.className = 'q q' + r[16][i]; s.textContent = t; td.appendChild(s); }
         else td.textContent = t;
         if (k === 1) { td.className = 'f'; tone(td, r[11][i]); }
@@ -507,18 +507,23 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     [m.lead, ...m.others].forEach((f, i) => {
       const li = document.createElement('li'), a = document.createElement('div'), b = document.createElement('div');
       const w = Object.assign(document.createElement('span'), { className: 'who' + (i ? ' co' : ''), textContent: f.n });
-      a.append(w); if (f.role || !i) a.append(Object.assign(document.createElement('span'), { className: 'rl', textContent: i ? f.role : (f.role && f.role !== 'Primary' ? 'Lead · ' + f.role : 'Lead') }));
+      const rl = i ? f.role : (['Primary', 'Co-manager', ''].includes(f.role) ? 'Lead' : 'Lead · ' + f.role);
+      a.append(w); if (rl) a.append(Object.assign(document.createElement('span'), { className: 'rl', textContent: rl }));
       b.className = 'since'; b.textContent = f.s ? 'since ' + MFX.mon(f.s) + ' · ' + MFX.ten(f.mo) : 'start date not filed';
       li.append(a, b); ul.append(li);
     });
     const kids = [ul];
     if (m.since) {
       let t;
-      if (!m.tookOver) t = m.launch ? 'Has managed the fund since it launched.' : 'Has managed the fund for over ' + Math.floor(m.mo / 12) + ' years.';
+      const who = m.by && m.by !== m.lead ? m.by.n : null;   // a co-manager who has been there longer than the lead
+      const pre = who ? `${m.lead.n} became lead in ${MFX.mon(m.lead.s)}; ${who} has co-managed since ${MFX.mon(m.since)}. ` : '';
+      if (!m.tookOver) t = pre + (m.launch ? (who ? 'The team has run the fund since it launched.' : 'Has managed the fund since it launched.') : (who ? 'The same team has run it for over ' : 'Has managed the fund for over ') + Math.floor(m.mo / 12) + ' years.');
       else {
-        t = 'Took over in ' + MFX.mon(m.since) + '.';
-        if (m.mo < 36) t += ' The 3-year' + (r[11][5] !== null ? ' and 5-year' : '') + ' returns are mostly the earlier manager\'s work.';
-        else if (m.mo < 60 && r[11][5] !== null) t += ' The 5-year return is partly the earlier manager\'s work.';
+        t = pre + (who ? 'The longest-serving manager joined in ' : 'Took over in ') + MFX.mon(m.since) + '.';
+        const b3 = r[11][4] !== null ? MFX.beforeText(r[26], 3) : '', b5 = r[11][5] !== null ? MFX.beforeText(r[26], 5) : '';
+        if (b3 && b5) t += b3 === b5 ? ` The 3-year and 5-year returns are ${b3} the earlier manager's work.` : ` The 3-year return is ${b3}, and the 5-year return ${b5}, the earlier manager's work.`;
+        else if (b5) t += ` The 5-year return is ${b5} the earlier manager's work.`;
+        else if (b3) t += ` The 3-year return is ${b3} the earlier manager's work.`;
       }
       kids.push(P_('mgn', t));
     }
@@ -591,23 +596,23 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     const el = $('c-lead'); el.replaceChildren();
     if (!list.length) { empty(el, 'No peers'); return; }
     const w = Math.max(320, el.clientWidth), lab = Math.min(300, Math.max(130, w * 0.36)), bh = 26, h = list.length * bh + 26 + 16;
-    const wide = w >= 560, extra = wide ? 150 : 34;   // right-hand columns: size and manager tenure (tenure only on narrow screens)
+    const wide = w >= 560, extra = wide ? 175 : 40;   // right-hand columns: size and manager tenure (tenure only on narrow screens)
     const xs = d3.scaleLinear().domain([Math.min(0, d3.min(list, (d) => d.v)), Math.max(0, d3.max(list, (d) => d.v))]).nice().range([lab, w - 60 - extra]);
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h);
     const top = 16, base = h - 22;
     svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${base})`).call(d3.axisBottom(xs).ticks(Math.max(2, Math.floor((w - lab - extra) / 90))).tickSize(-(base - top)).tickFormat(''));
     svg.append('g').attr('transform', `translate(0,${base})`).call(d3.axisBottom(xs).ticks(Math.max(2, Math.floor((w - lab - extra) / 90))).tickFormat(d3.format('.0%')));
-    const colS = w - 54, colM = w - 4;
+    const colS = w - 84, colM = w - 4;
     if (wide) svg.append('text').attr('x', colS).attr('y', 10).attr('text-anchor', 'end').attr('font-size', 11).attr('fill', '#6B7280').text('Size');
     svg.append('text').attr('x', colM).attr('y', 10).attr('text-anchor', 'end').attr('font-size', 11).attr('fill', '#6B7280').text(wide ? 'Manager' : 'Mgr');
     const max = Math.floor((lab - 12) / 7.2);
     list.forEach((d, i) => {
       const yy = top + i * bh;
       const z = MFX.size(d.sid), mg = MFX.mgr(d.sid), nw = MFX.newer(d.sid, k === 4 ? 3 : 1);
-      if (wide) svg.append('text').attr('x', colS).attr('y', yy + bh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').attr('font-size', 11.5).attr('fill', z && z.now < 500 ? '#A8432A' : '#4B5563').text(z ? MFX.cr(z.now) : '–');
+      if (wide) svg.append('text').attr('x', colS).attr('y', yy + bh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').attr('font-size', 11.5).attr('fill', '#4B5563').text(z ? MFX.cr(z.now) : '–');
       svg.append('text').attr('x', colM).attr('y', yy + bh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').attr('font-size', 11.5).attr('font-weight', nw ? 700 : 400).attr('fill', nw ? '#7A4B00' : '#4B5563')
-        .text(mg && mg.mo != null ? (wide ? MFX.ten(mg.mo).replace(/ (\d+) mo$/, '') : MFX.tenShort(mg.mo)) + (nw ? ' new' : '') : '–')
-        .append('title').text(mg ? mg.lead.n + (mg.since ? ' since ' + MFX.mon(mg.since) : '') : 'Manager not available');
+        .text(mg && mg.mo != null ? (wide ? MFX.ten(mg.mo).replace(/ (\d+) mo$/, '') : MFX.tenShort(mg.mo)) + (nw ? (wide ? ' · new' : '*') : '') : '–')
+        .append('title').text(mg ? 'Lead: ' + mg.lead.n + (mg.lead.s ? ' since ' + MFX.mon(mg.lead.s) : '') + (mg.since ? ' · team since ' + MFX.mon(mg.since) : '') : 'Manager not available');
       svg.append('text').attr('x', lab - 8).attr('y', yy + bh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').attr('font-size', 12).attr('fill', d.me ? C.navy : '#4B5563').attr('font-weight', d.me ? 700 : 400)
         .text(d.n.length > max ? d.n.slice(0, max - 1) + '…' : d.n);
       svg.append('rect').attr('x', xs(Math.min(0, d.v))).attr('y', yy + 5).attr('height', bh - 10).attr('width', Math.max(1, Math.abs(xs(d.v) - xs(0)))).attr('fill', d.me ? C.amber : C.navy).attr('rx', 2);
@@ -662,11 +667,18 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
       const list = G.mg[sid]; if (!list || !list.length) return null;
       const fm = list.map(([n, r, s]) => ({ n, r, s, mo: s ? months(s, D.asof) : null, role: ROLE[r] || '' }));
       const lead = fm[0], L = MFX.launch(sid);
+      // continuity: the longest-serving manager of the fund's main assets (overseas, commodity and arbitrage roles
+      // left out, and debt unless the lead is a debt manager). A new lead joining a long-serving co-manager is not a new team.
+      const main = fm.filter((f) => f.s && !['o', 'g', 'a'].includes(f.r) && (f.r !== 'd' || lead.r === 'd'));
+      const first = main.length ? main.reduce((a, b) => (b.s < a.s ? b : a)) : (lead.s ? lead : null);
+      const since = first ? first.s : null;
       // took over from someone else: started well after the scheme began (old schemes: before the 5-year window)
-      const after = lead.s ? (L ? months(L, lead.s) > 6 : lead.s > D.months[0]) : false;
-      return { lead, others: fm.slice(1), since: lead.s, mo: lead.mo, tookOver: after, launch: L, changes: (G.chg && G.chg[sid]) || [], fetched: G.fetched };
+      const after = since ? (L ? months(L, since) > 6 : since > D.months[0]) : false;
+      return { lead, others: fm.slice(1), since, mo: since ? months(since, D.asof) : null, by: first, tookOver: after, launch: L, changes: (G.chg && G.chg[sid]) || [], fetched: G.fetched };
     },
     // the current manager is newer than `years` and someone else ran the fund before
+    before(sid, years) { const m = MFX.mgr(sid); return m && m.mo != null && m.tookOver && m.mo < years * 12 ? 1 - m.mo / (years * 12) : 0; },
+    beforeText(sid, years) { const b = MFX.before(sid, years); return b > 0.5 ? 'mostly' : b > 0 ? 'partly' : ''; },
     newer(sid, years) { const m = MFX.mgr(sid); return !!(m && m.mo != null && m.tookOver && m.mo < years * 12); },
     badge(text, title) { const b = document.createElement('span'); b.className = 'nm'; b.textContent = text; if (title) b.title = title; return b; },
   };

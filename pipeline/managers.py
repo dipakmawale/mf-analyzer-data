@@ -19,7 +19,7 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
 SSD_URL = "https://portal.amfiindia.com/spages/SSD_{}.xml"
 REFRESH_DAYS = 7
-PARSER = 3          # bump when the reader changes: stored data is then read again at the next run
+PARSER = 4          # bump when the reader changes: stored data is then read again at the next run
 ISIN = re.compile(r"\bIN[A-Z0-9]{9}\d\b")
 AMFI_CODE = re.compile(r"(?<!\d)1[0-5]\d{4}(?!\d)")
 CELLS = {"cell", "table-cell"}
@@ -204,14 +204,23 @@ def split_marked(text):
     """{index: segment} if the text uses 'FM 1 - ...' markers, written before the text they label
     ('FM 1 - Rajat Chandak') or after it ('Karthikraj Lakshmanan FM 1', '14 Aug 2023 (FM 1, FM 2)')."""
     text = text or ""
+    if "FM" in text:   # "F 1 - name" typed for "FM 1 - name"; "FM 1 & 2 - date" shared by two managers
+        text = re.sub(r"(?<![A-Za-z])F\s*(\d+)\s*(?=[-–:])", r"FM \1 ", text)
+        for _ in range(3):
+            text = re.sub(r"(FM\s*\d+)\s*(?:,|&|and)\s*(\d+)\b", r"\1 FM \2", text)
     parts = FM_MARK.split(text)
     if len(parts) < 3:
         return None
     idx = lambda k: int(k) if k.isdigit() else ROMAN.get(k.lower(), 0)
     out = {}
-    if not parts[0].strip(" ,;|&\n(") :        # leading markers
+    if not parts[0].strip(" ,;|&\n(") :        # leading markers; a run of markers shares the next text
+        waiting = []
         for i in range(1, len(parts) - 1, 2):
-            out[idx(parts[i])] = parts[i + 1].strip(" ,;|&\n")
+            seg = parts[i + 1].strip(" ,;|&\n")
+            waiting.append(idx(parts[i]))
+            if seg:
+                for k in waiting: out[k] = seg
+                waiting = []
         return out
     # trailing markers: each one labels the text since the previous marker; a run of markers shares it
     seg = ""

@@ -788,7 +788,7 @@
       const y = mine.get(r[0]);
       const X = window.MFX, nm = X && X.newer(r[26], MGR_YEARS[kk]) ? X.mgr(r[26]) : null;
       rows.push(el('tr', { class: 'sub t5' }, el('td', { class: 'fn' }, el('button', { class: 'fbtn', type: 'button', title: 'Open in Fund Analyzer', text: `${i + 1}. ${r[2]}`, onclick: (e) => { e.stopPropagation(); A.openFund(r[0]); } }), y ? el('span', { class: 'tag', text: y === h ? 'this fund' : 'yours' }) : null,
-        nm ? X.badge('new mgr', `${nm.lead.n} took over in ${X.mon(nm.since)}: most of this ${PLONG[kk]} record is the earlier manager's`) : null),
+        nm ? X.badge('new mgr', `Current managers since ${X.mon(nm.since)}: ${X.beforeText(r[26], MGR_YEARS[kk]) === 'mostly' ? 'most' : 'part'} of the last ${PLONG[kk]} is the earlier manager's record`) : null),
         ...PERIODS.map((_, k) => cagrCell(r[11][k], k, k === kk)), el('td')));
     });
     const x = f.rank[kk], P = PLONG[kk];
@@ -798,7 +798,8 @@
       : kk >= 3 ? `The leader, ${L[0][2]}, returned ${gap(kk)} more over ${P}.`
       : `Over ${P}, the leader, ${L[0][2]}, is well ahead (${pct(cagr(L[0][11][kk], kk))} against ${pct(cagr(f.r[11][kk], kk))}, as CAGR); short periods move a lot.`;
     const X = window.MFX, m = X && X.newer(f.r[26], MGR_YEARS[kk]) ? X.mgr(f.r[26]) : null;
-    const more = m ? ` Its manager, ${m.lead.n}, took over in ${X.mon(m.since)}, so ${kk >= 4 ? `most of this ${P} record is the earlier manager's` : 'the record before that is the earlier manager\'s'}.` : '';
+    const most = (b) => (b === 'mostly' ? 'most' : 'part');
+    const more = m ? ` Its ${m.by && m.by !== m.lead ? 'longest-serving manager, ' + m.by.n + ', joined' : 'manager, ' + m.lead.n + ', took over'} in ${X.mon(m.since)}, so ${kk >= 4 ? `${most(X.beforeText(f.r[26], MGR_YEARS[kk]))} of the last ${P} is the earlier manager's record` : 'the record before that is the earlier manager\'s'}.` : '';
     const anyNew = L.slice(0, 5).some((r) => X && X.newer(r[26], MGR_YEARS[kk]));
     rows.push(wide('line', el('span', { text: line + more + (anyNew ? ' "new mgr": that fund\'s manager is newer than the period.' : '') })));
     return rows;
@@ -808,9 +809,9 @@
     const X = window.MFX, sid = f.r[26], z = X && X.size(sid), m = X && X.mgr(sid);
     const bits = [rsShort(h.value), catShort(f.g.cat)];
     if (z) bits.push(`${X.cr(z.now)} fund`);
-    if (m && m.mo != null) bits.push(`manager ${X.ten(m.mo).replace(/ (\d+) mo$/, '')}`);
+    if (m && m.mo != null) bits.push(`managers ${X.ten(m.mo).replace(/ (\d+) mo$/, '')}`);
     const d = el('div', { class: 'hs', text: bits.join(' · ') });
-    if (X && X.newer(sid, 1)) d.append(X.badge('New manager', `${m.lead.n} took over in ${X.mon(m.since)}`));
+    if (X && X.newer(sid, 1)) d.append(X.badge('New manager', `Current managers since ${X.mon(m.since)}`));
     return d;
   }
   const MGR_YEARS = [1, 1, 1, 1, 3, 5];   // a manager "newer than the ranking period" (at least a year)

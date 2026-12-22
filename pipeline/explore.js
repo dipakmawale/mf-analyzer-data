@@ -293,7 +293,7 @@
     if (hs && marks) {
       const X = MX();
       if (isSmall(r)) hs.append(el('span', { class: 'tag', text: 'small', title: 'Fund size under ₹500 Cr' }));
-      if (X && r[26] != null && X.newer(r[26], mgrYears())) { const m = X.mgr(r[26]); hs.append(X.badge('new mgr', `${m.lead.n} took over in ${X.mon(m.since)}: most of this record is the earlier manager's`)); }
+      if (X && r[26] != null && X.newer(r[26], mgrYears())) { const m = X.mgr(r[26]); hs.append(X.badge('new mgr', `Current managers since ${X.mon(m.since)}: ${X.beforeText(r[26], mgrYears()) === 'mostly' ? 'most' : 'part'} of this period is the earlier manager's record`)); }
     }
     return el('td', { class: 'fn' }, el('button', { class: 'fbtn', type: 'button', title: 'Open in Fund Analyzer', text: r[2], onclick: () => window.MFAPP.openFund(r[0]) }), hs);
   }
