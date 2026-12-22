@@ -696,7 +696,8 @@ def risk_vs_index(M, ML, MR, rf_m, bench_by_sid, IXM=None, IXD=None, anchors=Non
         if not k or pd.isna(f): continue
         rank = (f, 0 if r.plan == "Direct" else 1, c)
         if k not in best or rank < best[k][0]: best[k] = (rank, c)
-    idx = {k: v[1] for k, v in best.items()}
+    # an index fund counts only with the 3 years of prices the risk measures need; else the category's index fund
+    idx = {k: v[1] for k, v in best.items() if v[0][0] <= ML.index[max(0, len(ML) - 38)]}
     own, used = {}, 0
     for c, sid in M["sid"].items():
         p = idx.get(riskhist.bench_key(bench_by_sid.get(sid, "")))

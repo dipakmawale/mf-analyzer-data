@@ -44,19 +44,30 @@ with httpx.Client(timeout=60, headers={"User-Agent": managers.UA}) as c:
         r = c.get(managers.SSD_URL.format(k))
         if r.status_code == 200: open(f"{OUT}/fail/check_{k}.xml", "wb").write(r.content)
 
-# NSE total-return index: what does niftyindices.com send back to a GitHub runner? (run 8)
-import json as _json
+# NSE total-return index: save the historical-data page and its scripts, to find where the page gets its data (run 9)
+import re as _re, os as _os
+_os.makedirs(f"{OUT}/nse", exist_ok=True)
+_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"}
 _lines = []
-for base in ("https://www.niftyindices.com", "https://niftyindices.com"):
-    try:
-        with httpx.Client(timeout=40, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36", "Accept-Language": "en-US,en;q=0.9"}) as c:
-            g = c.get(base + "/reports/historical-data")
-            _lines.append(f"GET {base}/reports/historical-data -> {g.status_code} {g.headers.get('content-type')} server={g.headers.get('server')} cf={g.headers.get('cf-ray')} len={len(g.content)} cookies={list(c.cookies.keys())}")
-            body = {"cinfo": _json.dumps({"name": "NIFTY 500", "startDate": "01-Nov-2026", "endDate": "30-Nov-2026", "indexName": "NIFTY 500"})}
-            for hdr in ({"Content-Type": "application/json; charset=UTF-8", "X-Requested-With": "XMLHttpRequest", "Origin": base, "Referer": base + "/reports/historical-data", "Accept": "application/json, text/javascript, */*; q=0.01"},):
-                r = c.post(base + "/Backpage.aspx/getTotalReturnIndexString", json=body, headers=hdr)
-                _lines.append(f"POST {base} -> {r.status_code} {r.headers.get('content-type')} len={len(r.content)} first: {r.text[:300]!r}")
-    except Exception as e:
-        _lines.append(f"{base}: {type(e).__name__}: {e}")
+try:
+    with httpx.Client(timeout=40, follow_redirects=True, headers=_UA) as c:
+        g = c.get("https://www.niftyindices.com/reports/historical-data")
+        open(f"{OUT}/nse/page.html", "w").write(g.text)
+        srcs = _re.findall(r'<script[^>]+src="([^"]+)"', g.text)
+        _lines.append(f"page {g.status_code} {len(g.text)} scripts: {srcs}")
+        for src in srcs:
+            if src.startswith("http") and "niftyindices" not in src: continue
+            u = src if src.startswith("http") else "https://www.niftyindices.com" + ("" if src.startswith("/") else "/") + src
+            try:
+                r = c.get(u)
+                if any(k in r.text for k in ("TotalReturn", "Backpage", "getHistor", "api/", "ajax", "fetch(")):
+                    name = _re.sub(r"[^A-Za-z0-9_.-]", "_", src.split("?")[0])[-80:]
+                    open(f"{OUT}/nse/{name}", "w").write(r.text[:400000])
+                    hits = sorted(set(_re.findall(r'["\'](/?[A-Za-z0-9_/.-]*(?:Backpage|api|Api|API|Service|svc|asmx|Handler)[A-Za-z0-9_/.-]*)["\']', r.text)))[:60]
+                    _lines.append(f"{src}: {len(r.text)} chars; endpoints: {hits}")
+            except Exception as e:
+                _lines.append(f"{src}: {type(e).__name__}")
+except Exception as e:
+    _lines.append(f"{type(e).__name__}: {e}")
 open(f"{OUT}/nse_probe.txt", "w").write("\n".join(_lines))
 print("\n".join(_lines))
