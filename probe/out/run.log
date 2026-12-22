@@ -2,9 +2,7 @@
   ! https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=22-Dec-2026&todt=22-Dec-2026: not a NAV file: '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Frameset//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-frameset.dtd"> <!-- X'
   ! https://raw.githubusercontent.com/captn3m0/historical-mf-data/main/data/2026/12/22.csv: HTTP Error 404: Not Found
 Latest full AMFI date: 2026-12-21
-  fetched 25 files (now at 2013-09-30)
-  fetched 50 files (now at 2015-08-31)
-Files fetched this run: 66
+Files fetched this run: 2
   index NIFTY 100: 0 days stored (+0); stopped: JSONDecodeError: Expecting value: line 1 column 2 (char 1)
   index site not reachable: skipping the other indices this run
 History: 2017 to 2026 YTD; rated now 730 plans (as of 30 Nov 2026); by year: 2017: 337, 2018: 353, 2019: 389, 2020: 403, 2021: 443, 2022: 481, 2023: 511, 2024: 569, 2025: 645
@@ -25,3 +23,7 @@ Wrote site for 2026-12-21: 8807 plans
 documents 2754  with managers 2619  with dates 2606
 
 icici          docs  213  managers  213  dates  213
+GET https://www.niftyindices.com/reports/historical-data -> 200 text/html; charset=utf-8 server=None cf=None len=111501 cookies=[]
+POST https://www.niftyindices.com -> 200 text/html; charset=utf-8 len=97496 first: ' <!DOCTYPE html> <html> <head> <meta charset="utf-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" /> <meta http-equiv="X-UA-Compatible" content="IE=edge" /> <link rel="icon" href="/assets/images/For_Favicon.ico" type="image/gif" sizes="16x16"> <title>\r\n'
+GET https://niftyindices.com/reports/historical-data -> 200 text/html; charset=utf-8 server=None cf=None len=111501 cookies=[]
+POST https://niftyindices.com -> 200 text/html; charset=utf-8 len=97492 first: ' <!DOCTYPE html> <html> <head> <meta charset="utf-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" /> <meta http-equiv="X-UA-Compatible" content="IE=edge" /> <link rel="icon" href="/assets/images/For_Favicon.ico" type="image/gif" sizes="16x16"> <title>\r\n'
