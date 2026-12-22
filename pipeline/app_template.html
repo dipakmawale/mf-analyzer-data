@@ -75,6 +75,8 @@
   .note.busy { border-left-color: var(--navy); }
   .note.warn { border-left-color: var(--rust); }
   .tile .sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .tile.go { cursor: pointer; } .tile.go:hover { border-color: #C9D0D9; box-shadow: 0 2px 8px rgba(11,31,58,.06); } .tile.go:focus-visible { outline: 2px solid var(--amber); }
+  .tile.go .k::after { content: ' ›'; color: var(--grey); }
   .nm { display: inline-block; font-size: 10.5px; font-weight: 600; line-height: 1.5; color: #7A4B00; background: #FFF1D6; border: 1px solid #F3D49A; border-radius: 9px; padding: 0 6px; margin-left: 6px; vertical-align: 1px; white-space: nowrap; }
   .szl { font-size: 13px; color: #374151; margin: 2px 0 8px; } .szl b { color: var(--navy); }
   .mgl { list-style: none; margin: 0; padding: 0; } .mgl li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
@@ -178,6 +180,7 @@
   .exblock + .exblock { margin-top: 22px; } .exblock .empty, #ex-result .empty { padding: 14px 0; text-align: left; }
   .extable td.fn .hs { font-size: 11.5px; color: var(--muted); font-weight: 400; margin-top: 1px; }
   .extable td.fn.hasrk { padding-left: 38px; } .extable td.fn .rk { position: absolute; left: 8px; top: 7px; width: 26px; text-align: right; color: var(--muted); font-weight: 600; }
+  .extable th.wrap { white-space: normal; width: 132px; min-width: 132px; line-height: 1.2; }
   .extable th.click { cursor: pointer; } .extable th.click:hover { text-decoration: underline; } .extable th.cur { color: var(--amber); }
   @media (max-width: 720px) { .askrow { flex-direction: column; } .exbar #ex-xlsx { margin-left: 0; }
     .switch { overflow-x: auto; scrollbar-width: none; } .sw-b { white-space: nowrap; padding: 9px 10px; font-size: 13.5px; }
@@ -213,8 +216,8 @@
     <div class="tile"><div class="k">3Y rank</div><div class="n" id="t-rank"></div></div>
     <div class="tile"><div class="k">Sharpe</div><div class="n" id="t-sharpe"></div></div>
     <div class="tile"><div class="k">Category</div><div class="t" id="t-cat"></div></div>
-    <div class="tile"><div class="k">Fund size</div><div class="n" id="t-size"></div><div class="sub" id="t-size-s"></div></div>
-    <div class="tile"><div class="k">Fund manager</div><div class="t" id="t-mgr"></div><div class="sub" id="t-mgr-s"></div></div>
+    <div class="tile go" id="tile-size" role="button" tabindex="0" title="See the corpus over 5 years"><div class="k">Fund Size (Corpus)</div><div class="n" id="t-size"></div><div class="sub" id="t-size-s"></div></div>
+    <div class="tile go" id="tile-mgr" role="button" tabindex="0" title="See all managers and their start dates"><div class="k">Fund manager</div><div class="t" id="t-mgr"></div><div class="sub" id="t-mgr-s"></div></div>
     <div class="tile"><div class="k">Volatility</div><div class="n" id="t-vol"></div></div>
     <div class="tile"><div class="k">Max drawdown</div><div class="n" id="t-mdd"></div></div>
     <div class="tile"><div class="k">Beats category*</div><div class="n" id="t-beat"></div></div>
@@ -235,12 +238,12 @@
   </div>
 
   <div class="two">
-    <div class="card">
+    <div class="card" id="card-mgr">
       <h2>Fund manager</h2>
       <div id="mg-box"></div>
     </div>
-    <div class="card">
-      <h2>Fund size</h2>
+    <div class="card" id="card-size">
+      <h2>Fund Size (Corpus)</h2>
       <div class="szl" id="sz-line"></div>
       <div class="chart" id="c-size"></div>
       <div class="szl" id="sz-split"></div>
@@ -271,7 +274,7 @@
     <div class="chart" id="c-lead"></div>
   </div>
 
-  <p class="foot">* 3Y and 5Y annualised. Category = median of same category and plan type. Index = matching index fund. Beats category = share of rolling 1-year periods above the category median. Fund size = AMFI quarterly average assets, all plans of the scheme. Fund managers = scheme summary documents filed with AMFI. Source: AMFI.</p>
+  <p class="foot">* 3Y and 5Y annualised. Category = median of same category and plan type. Index = matching index fund. Beats category = share of rolling 1-year periods above the category median. Fund Size (Corpus) = AMFI quarterly average assets (AUM), all plans of the scheme. Fund managers = scheme summary documents filed with AMFI. Source: AMFI.</p>
 </div>
 <div class="view" id="view-ex" role="tabpanel" aria-labelledby="sw-ex" hidden></div>
 <div class="view" id="view-pc" role="tabpanel" aria-labelledby="sw-pc" hidden>
@@ -421,7 +424,7 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     $('t-size-s').textContent = z ? (z.y1 != null ? fmtP(z.y1) + ' in 1 year · ' : '') + 'avg ' + MFX.qlab(z.q[z.q.length - 1]) : 'Not published yet';
     const tm = $('t-mgr'); tm.replaceChildren(mg ? mg.lead.n : '–');
     if (mg && MFX.newer(r[26], 1)) tm.append(MFX.badge('New manager', 'The current managers joined less than a year ago'));
-    $('t-mgr-s').textContent = mg ? (mg.lead.s ? 'since ' + MFX.mon(mg.lead.s) + ' · ' + MFX.ten(mg.lead.mo) : 'start date not filed') + (mg.others.length ? ' · +' + mg.others.length + ' more' : '') : '';
+    $('t-mgr-s').textContent = mg ? (mg.lead.s ? 'since ' + MFX.mon(mg.lead.s) + ' · ' + MFX.ten(mg.lead.mo) : 'start date not filed') + (mg.others.length ? ' · +' + mg.others.length + ' in team' : '') : '';
 
     $('ret').replaceChildren(...P.map((p, i) => {
       const tr = document.createElement('tr');
@@ -605,7 +608,7 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${base})`).call(d3.axisBottom(xs).ticks(Math.max(2, Math.floor((w - lab - extra) / 90))).tickSize(-(base - top)).tickFormat(''));
     svg.append('g').attr('transform', `translate(0,${base})`).call(d3.axisBottom(xs).ticks(Math.max(2, Math.floor((w - lab - extra) / 90))).tickFormat(d3.format('.0%')));
     const colS = w - 84, colM = w - 4;
-    if (wide) svg.append('text').attr('x', colS).attr('y', 10).attr('text-anchor', 'end').attr('font-size', 11).attr('fill', '#6B7280').text('Size');
+    if (wide) svg.append('text').attr('x', colS).attr('y', 10).attr('text-anchor', 'end').attr('font-size', 11).attr('fill', '#6B7280').text('Corpus');
     svg.append('text').attr('x', colM).attr('y', 10).attr('text-anchor', 'end').attr('font-size', 11).attr('fill', '#6B7280').text(wide ? 'Manager' : 'Mgr');
     const max = Math.floor((lab - 12) / 7.2);
     list.forEach((d, i) => {
@@ -686,6 +689,11 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
   };
   window.MFX = MFX;
 
+  // the size and manager tiles open their card
+  for (const [t, c] of [['tile-size', 'card-size'], ['tile-mgr', 'card-mgr']]) {
+    const go = () => $(c).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $(t).addEventListener('click', go); $(t).addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  }
   let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!views.an[1].hidden) drawAll(); else if (window.MFCHECK) window.MFCHECK.redraw(); }, 150); });
   render();
   if (location.hash === '#check') setTimeout(() => show('pc', false), 0);

@@ -808,7 +808,7 @@
   function fundLine(h, f) {
     const X = window.MFX, sid = f.r[26], z = X && X.size(sid), m = X && X.mgr(sid);
     const bits = [rsShort(h.value), catShort(f.g.cat)];
-    if (z) bits.push(`${X.cr(z.now)} fund`);
+    if (z) bits.push(`corpus ${X.cr(z.now)}`);
     if (m && m.mo != null) bits.push(`managers ${X.ten(m.mo).replace(/ (\d+) mo$/, '')}`);
     const d = el('div', { class: 'hs', text: bits.join(' · ') });
     if (X && X.newer(sid, 1)) d.append(X.badge('New manager', `Current managers since ${X.mon(m.since)}`));
@@ -894,7 +894,7 @@
     for (const t of [...$('pc-line').querySelectorAll('li')].map((n) => n.textContent)) row([[t, S.text]]);
     r++;
     row([['Returns (CAGR, % a year)', S.title]], 20);
-    row(['Fund', ...PERIODS, '3Y rank', 'Out of', 'Fund size (₹ Cr)', 'Lead manager', 'Lead since', 'Team since'].map((h, j) => [h, j === 0 || j > 9 ? S.head : S.headN]), 24);
+    row(['Fund', ...PERIODS, '3Y rank', 'Out of', 'Fund Size (Corpus, ₹ Cr)', 'Lead manager', 'Lead since', 'Team since'].map((h, j) => [h, j === 0 || j > 9 ? S.head : S.headN]), 24);
     row([["Today's mix", S.btext], ...rets(X.mix, true)]); row([['Same mix of category averages', S.text], ...rets(X.cat)]); row([['Nifty 50 index fund', S.text], ...rets(X.nifty)]);
     const hs = C.live.slice().sort((a, b) => b.value - a.value);
     const MX = window.MFX;

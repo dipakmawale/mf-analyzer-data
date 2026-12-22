@@ -292,7 +292,7 @@
     const hs = sub ? el('div', { class: 'hs', text: sub }) : null;
     if (hs && marks) {
       const X = MX();
-      if (isSmall(r)) hs.append(el('span', { class: 'tag', text: 'small', title: 'Fund size under ₹500 Cr' }));
+      if (isSmall(r)) hs.append(el('span', { class: 'tag', text: 'small', title: 'Fund Size (Corpus) under ₹500 Cr' }));
       if (X && r[26] != null && X.newer(r[26], mgrYears())) { const m = X.mgr(r[26]); hs.append(X.badge('new mgr', `Current managers since ${X.mon(m.since)}: ${X.beforeText(r[26], mgrYears()) === 'mostly' ? 'most' : 'part'} of this period is the earlier manager's record`)); }
     }
     return el('td', { class: 'fn' }, el('button', { class: 'fbtn', type: 'button', title: 'Open in Fund Analyzer', text: r[2], onclick: () => window.MFAPP.openFund(r[0]) }), hs);
@@ -301,7 +301,7 @@
   const num = (v, f, strong, neg) => { const td = el('td', { text: f(v) }); if (strong) td.classList.add('nb'); if (neg !== false) tone(td, v); return td; };
   function topTable(res) {
     const leaders = S.cat[0] === '*';
-    const head = [['Fund', null], leaders ? ['Category', null, 'txt'] : null, ['Size (₹ Cr)', null], ...PERIODS.map((p, k) => [p + (k >= 4 ? '*' : ''), () => { S.by = 'ret'; S.period = k; S.asked.delete('by'); S.asked.delete('period'); render(); }, null, S.by === 'ret' && S.period === k]),
+    const head = [['Fund', null], leaders ? ['Category', null, 'txt'] : null, ['Fund Size (Corpus, ₹ Cr)', null, 'wrap'], ...PERIODS.map((p, k) => [p + (k >= 4 ? '*' : ''), () => { S.by = 'ret'; S.period = k; S.asked.delete('by'); S.asked.delete('period'); render(); }, null, S.by === 'ret' && S.period === k]),
       [`vs category (${PERIODS[S.period]})`, null], ['Steadiness', () => set('by', 'steady'), null, S.by === 'steady'], ['Volatility', () => set('by', 'vol'), null, S.by === 'vol'],
       ['Worst fall', () => set('by', 'mdd'), null, S.by === 'mdd'], ['Sharpe', () => set('by', 'sharpe'), null, S.by === 'sharpe']].filter(Boolean);
     const tr = el('tr', null, ...head.map(([h, on, cls, cur]) => el('th', { class: [cls, on ? 'click' : null, cur ? 'cur' : null].filter(Boolean).join(' ') || null, title: on ? 'Rank by this' : null, onclick: on, text: h + (cur ? (BY[S.by].low ? ' ▲' : ' ▼') : '') })));
@@ -360,12 +360,12 @@
       const count = leaders ? `${res.total} categor${res.total === 1 ? 'y' : 'ies'}` : S.house != null ? `${res.total} ${hn}fund${res.total === 1 ? '' : 's'}, ranked among all ${res.of}`
         : (res.rows.length < res.total ? `top ${res.rows.length} of ${res.total} funds` : `${res.total} fund${res.total === 1 ? '' : 's'}`);
       const X = MX(), sm = X && X.size ? (showSmall
-        ? el('button', { type: 'button', class: 'exchip smallchip', text: 'Hide small funds', title: 'Hide funds under ₹500 Cr', onclick: () => { showSmall = false; render(); } })
-        : res.hidden ? el('button', { type: 'button', class: 'exchip smallchip', title: 'Funds under ₹500 Cr are hidden', onclick: () => { showSmall = true; render(); } }, `${res.hidden} small fund${res.hidden === 1 ? '' : 's'} hidden · `, el('b', { text: 'Show' })) : null) : null;
+        ? el('button', { type: 'button', class: 'exchip smallchip', text: 'Hide small funds', title: 'Hide funds with a corpus under ₹500 Cr', onclick: () => { showSmall = false; render(); } })
+        : res.hidden ? el('button', { type: 'button', class: 'exchip smallchip', title: 'Funds with a corpus under ₹500 Cr are hidden', onclick: () => { showSmall = true; render(); } }, `${res.hidden} small fund${res.hidden === 1 ? '' : 's'} hidden · `, el('b', { text: 'Show' })) : null) : null;
       box.append(el('div', { class: 'exhead' }, el('h2', { text: title() }), el('span', { class: 'cnt', text: count }), sm));
       if (!res.rows.length) box.append(el('p', { class: 'empty', text: S.by === 'ret' && S.period >= 3 ? `No fund here has ${PLAB[S.period]} of history yet. Try a shorter period.` : 'No funds match these choices. Try another plan, option or category.' }));
       else box.append(topTable(res));
-      box.append(el('p', { class: 'foot', text: `* a year. A fund needs the full period to be ranked${S.by !== 'ret' ? '; risk measures need 3 years of history' : ''}. One row per fund (${S.plan} plan, ${S.option} option, except ETFs, which have one plan). Steadiness = share of rolling 1-year periods in which the fund beat its category average. Size = AMFI quarterly average assets of all the fund's plans; small = under ₹500 Cr. "new mgr" = the manager took over within the ranking period. Click a column heading to rank by it, or a fund to open it in Fund Analyzer. Past returns do not reliably repeat.` }));
+      box.append(el('p', { class: 'foot', text: `* a year. A fund needs the full period to be ranked${S.by !== 'ret' ? '; risk measures need 3 years of history' : ''}. One row per fund (${S.plan} plan, ${S.option} option, except ETFs, which have one plan). Steadiness = share of rolling 1-year periods in which the fund beat its category average. Fund Size (Corpus) = AMFI quarterly average assets (AUM) of all the fund's plans; small = corpus under ₹500 Cr. "new mgr" = the manager took over within the ranking period. Click a column heading to rank by it, or a fund to open it in Fund Analyzer. Past returns do not reliably repeat.` }));
       last = { kind: 'top', title: title(), sub: count, rows: res.rows, leaders };
     } else {
       const N = nfos();
@@ -423,7 +423,7 @@
       const asof = fDay(T.D.asof);
       if (last.kind === 'top') {
         ttl = last.title; sub = `${last.sub} · NAV data ${asof}`;
-        cols = [['Rank', 'int', 7], ['Fund', 'btext', 46], ['Fund house', 'text', 22], ...(last.leaders ? [['Category', 'text', 26]] : []), ['Fund size (₹ Cr)', 'int', 13],
+        cols = [['Rank', 'int', 7], ['Fund', 'btext', 46], ['Fund house', 'text', 22], ...(last.leaders ? [['Category', 'text', 26]] : []), ['Fund Size (Corpus, ₹ Cr)', 'int', 15],
           ...PERIODS.map((p, k) => [p + (k >= 4 ? ' (a year)' : ''), S.by === 'ret' && S.period === k ? 'bpct' : 'pct', 11]),
           [`Category average ${PERIODS[S.period]}`, 'pct', 13], ['Steadiness', 'pct', 11], ['Volatility', 'pct', 11], ['Worst fall', 'pct', 11], ['Sharpe', 'num', 9], ['AMFI code', 'int', 10]];
         rows = last.rows.map(({ r, rank, cat }) => [rank, r[2], T.houses[r[1]].short, ...(last.leaders ? [cat] : []), sizeOf(r) == null ? null : Math.round(sizeOf(r)), ...r[11], r[12][S.period], r[22], r[19], r[20], r[21], r[0]]);
