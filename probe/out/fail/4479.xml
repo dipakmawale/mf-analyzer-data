@@ -1,0 +1,908 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <Author>Admin</Author>
+  <LastAuthor>Admin</LastAuthor>
+  <LastPrinted>2022-08-08T08:16:34Z</LastPrinted>
+  <Created>2022-04-14T09:15:50Z</Created>
+  <LastSaved>2022-11-07T06:31:43Z</LastSaved>
+  <Version>16.00</Version>
+ </DocumentProperties>
+ <OfficeDocumentSettings xmlns="urn:schemas-microsoft-com:office:office">
+  <AllowPNG/>
+ </OfficeDocumentSettings>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>11265</WindowHeight>
+  <WindowWidth>28800</WindowWidth>
+  <WindowTopX>32767</WindowTopX>
+  <WindowTopY>32767</WindowTopY>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s63">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s64">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s65">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s66">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s67">
+   <Alignment ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:Family="Swiss" ss:Color="#000000" ss:Bold="1"/>
+  </Style>
+  <Style ss:ID="s68">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Top" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s69">
+   <Alignment ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s70">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s71">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s72">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s73">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior/>
+   <NumberFormat ss:Format="Percent"/>
+  </Style>
+  <Style ss:ID="s74">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#231F20"/>
+   <Interior/>
+   <NumberFormat ss:Format="dd\-mmm\-yyyy"/>
+  </Style>
+  <Style ss:ID="s75">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#231F20"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s76">
+   <Alignment ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s77">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior/>
+   <NumberFormat ss:Format="dd\.mm\.yyyy;@"/>
+  </Style>
+  <Style ss:ID="s78">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:Family="Swiss" ss:Color="#231F20"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s79">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:Family="Swiss"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s80">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s81">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:Family="Swiss" ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat ss:Format="#,##0"/>
+  </Style>
+  <Style ss:ID="s82">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:Family="Swiss" ss:Color="#000000"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s83">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s84">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+  </Style>
+  <Style ss:ID="s85">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#000000"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s86">
+   <Alignment ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#000000"
+    ss:Bold="1"/>
+  </Style>
+  <Style ss:ID="s87">
+   <Alignment ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#000000"
+    ss:Bold="1"/>
+  </Style>
+  <Style ss:ID="s88">
+   <Alignment ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Arial" x:Family="Swiss" ss:Color="#000000" ss:Bold="1"/>
+  </Style>
+  <Style ss:ID="s89">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s90">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <NumberFormat ss:Format="Percent"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="L&amp;T Triple Ace Bond Fund">
+  <Table ss:ExpandedColumnCount="3" ss:ExpandedRowCount="113" x:FullColumns="1"
+   x:FullRows="1" ss:DefaultRowHeight="15">
+   <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="29.25"/>
+   <Column ss:StyleID="s63" ss:AutoFitWidth="0" ss:Width="188.25"/>
+   <Column ss:StyleID="s68" ss:AutoFitWidth="0" ss:Width="212.25"/>
+   <Row>
+    <Cell><Data ss:Type="String">Scheme Summary Document</Data></Cell>
+    <Cell ss:StyleID="s69"/>
+    <Cell ss:StyleID="s70"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Fund Name</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Options Name (Regular &amp;Direct)</Data></Cell>
+    <Cell ss:StyleID="s71"/>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Direct</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Direct Plan - Annual IDCW</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Direct</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Direct Plan - Growth</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Regular</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Regular Plan - Annual IDCW</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Regular</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Regular Plan - Bonus</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Regular</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Regular Plan - Growth</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Direct</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Direct Plan - Semi Annual IDCW</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Regular</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Regular Plan - Quarterly IDCW</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Direct</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Direct Plan - Quarterly IDCW</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Regular</Data></Cell>
+    <Cell ss:StyleID="s72"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Regular Plan - Semi Annual IDCW</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Direct</Data></Cell>
+    <Cell ss:StyleID="s72"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Regular</Data></Cell>
+    <Cell ss:StyleID="s72"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Regular</Data></Cell>
+    <Cell ss:StyleID="s72"/>
+   </Row>
+   <Row ss:Height="75" ss:StyleID="s84">
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Fund Type</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">An open-ended debt scheme predominantly investing in AA+ and above rated corporate bonds. A relatively high interest rate risk and relatively low credit risk. </Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">4</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Riskometer (At the time of launch)</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Moderate</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Riskometer (As on date)</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Moderate</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">6</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Category as per SEBI Categorization Circular</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Open Ended-Debt- Corporate Bond Fund</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">7</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Potential Risk Matrix (as on date)</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">A-III</Data></Cell>
+   </Row>
+   <Row ss:Height="90" ss:StyleID="s84">
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Description, Objective of the scheme</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">To generate regular return by investing predominantly in AA+ and above rated debt and money market instruments. There is no assurance that the objective of the Scheme will be realised and the Scheme does not assure or guarantee any returns.</Data></Cell>
+   </Row>
+   <Row ss:Height="60" ss:StyleID="s84">
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">9</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Stated Asset Allocation</Data></Cell>
+    <Cell ss:StyleID="s73"><Data ss:Type="String">AA+ and above rated corporate debt instruments including TREP* : 80% -100%                                             Other debt** and Money market instruments^:  0%-20%</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Face Value</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">11</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">NFO open date</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="DateTime">1997-02-10T00:00:00.000</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">12</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">NFO close date</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="DateTime">1997-03-01T00:00:00.000</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">13</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Allotment date</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="DateTime">1997-03-31T00:00:00.000</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">14</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Reopen date</Data></Cell>
+    <Cell ss:StyleID="s74"><Data ss:Type="DateTime">1997-06-12T00:00:00.000</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">15</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Maturity date </Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">-</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">16</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Benchmark (Tier 1)</Data></Cell>
+    <Cell ss:StyleID="s85"><Data ss:Type="String">NIFTY Corporate Bond Index B-III</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">17</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Benchmark (Tier 2)</Data></Cell>
+    <Cell ss:StyleID="s75"><Data ss:Type="String">-</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">18</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Fund Managers</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Shriram Ramanathan, Jalpan Shah</Data></Cell>
+   </Row>
+   <Row ss:Height="45" ss:StyleID="s84">
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">19</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Fund Manager 1 - Type (Primary/Commanage/Description)- From Date</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Mr. Shriram Ramanathan (FM)- June 30, 2014</Data></Cell>
+   </Row>
+   <Row ss:Height="45" ss:StyleID="s84">
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Fund Manager 2 - Type (Primary/Commanage/Description)- From Date</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="String">Mr. Jalpan Shah (Co-FM) - April 03, 2017</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s77"/>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">21</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Annual Expense (Estimated) - Regular Plan</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="Number">6.3E-3</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Annual Expense(Estimated) - Direct Plan</Data></Cell>
+    <Cell ss:StyleID="s90"><Data ss:Type="Number">2.8999999999999998E-3</Data></Cell>
+   </Row>
+   <Row ss:Height="76.5" ss:StyleID="s84">
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">22</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Exit Load (if applicable)</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">If the amount sought to be redeemed or switched out on or before 3 months from the date of allotment: 0.50%. If the amount sought to be redeemed or switched out is invested for a period of more than 3 months from&#10;the date of allotment: Nil (w.e.f. June 09, 2021)</Data></Cell>
+   </Row>
+   <Row ss:Height="60" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">23</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Custodian</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Citibank, N.A.,11th Floor, First International Financial Centre (FIFC)  C-54 &amp; C-55, G Block, Bandra Kurla Complex,Bandra (East), Mumbai 400 051</Data></Cell>
+   </Row>
+   <Row ss:Height="75" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">24</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Auditor</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">Deloitte Haskins and Sells LLP, Chartered Accountants, Indiabulls Finance Centre, Tower 3,32nd Floor, Elphinstone Mill Compound,Senapati Bapat Marg, Mumbai - 400013Elphinstone Road (W),</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">25</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Registrar</Data></Cell>
+    <Cell ss:StyleID="s71"><Data ss:Type="String">Computer Age Management Services Limited</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">26</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">RTA code (To be  phased out)</Data></Cell>
+    <Cell ss:StyleID="s78"><Data ss:Type="String">CTA</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">27</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Listing Details</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">NA</Data></Cell>
+   </Row>
+   <Row ss:Height="25.5" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">28</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">ISINs</Data></Cell>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Quarterly IDCW-INF917K01AG2</Data></Cell>
+   </Row>
+   <Row ss:Height="25.5" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund Direct Plan - Quarterly IDCW-INF917K01HO1</Data></Cell>
+   </Row>
+   <Row ss:Height="25.5" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Quarterly IDCW Payout-INF917K01AF4</Data></Cell>
+   </Row>
+   <Row ss:Height="25.5" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Growth-INF917K01AH0</Data></Cell>
+   </Row>
+   <Row ss:Height="25.5" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund Direct Plan - Growth-INF917K01HN3</Data></Cell>
+   </Row>
+   <Row ss:Height="25.5" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund 54EA - Quarterly IDCW-</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund 54EA - Growth-</Data></Cell>
+   </Row>
+   <Row ss:Height="25.5" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund 54EB - Quarterly IDCW-</Data></Cell>
+   </Row>
+   <Row ss:Height="25.5" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Bonus - Original-INF917K01AK4</Data></Cell>
+   </Row>
+   <Row ss:Height="25.5" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Bonus - Bonus Units-</Data></Cell>
+   </Row>
+   <Row ss:Height="25.5" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Semi Annual IDCW-INF917K01AJ6</Data></Cell>
+   </Row>
+   <Row ss:Height="25.5" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund Direct Plan - Semi Annual IDCW-INF917K01HQ6</Data></Cell>
+   </Row>
+   <Row ss:Height="25.5" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Annual IDCW Payout-INF917K01WB7</Data></Cell>
+   </Row>
+   <Row ss:Height="25.5" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Annual IDCW-INF917K01WA9</Data></Cell>
+   </Row>
+   <Row ss:Height="25.5" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">L&amp;T Triple Ace - Regular - Semi Annual IDCW Payout-INF917K01AI8</Data></Cell>
+   </Row>
+   <Row ss:Height="25.5" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund Direct Plan - Annual IDCW Payout-INF917K01VZ8</Data></Cell>
+   </Row>
+   <Row ss:Height="25.5" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund Direct Plan - Annual IDCW-INF917K01VY1</Data></Cell>
+   </Row>
+   <Row ss:Height="25.5" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund Direct Plan - Quarterly IDCW Payout-INF917K01HP8</Data></Cell>
+   </Row>
+   <Row ss:Height="25.5" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s79"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund Direct Plan - Semi Annual IDCW Payout-INF917K01HR4</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">29</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">AMFI Code (To phased out)</Data></Cell>
+    <Cell ss:StyleID="s70"/>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Direct Plan - Annual IDCW-134423</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Direct Plan - Growth-119844</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Direct Plan - Quarterly IDCW-119847</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Direct Plan - Semi Annual IDCW-119846</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Regular Plan - Annual IDCW-134424</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Regular Plan - Bonus-112420</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Regular Plan - Growth-112410</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Regular Plan - Quarterly IDCW-112414</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"/>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">L&amp;T Triple Ace Bond Fund - Regular Plan - Semi Annual IDCW-112416</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">SEBI Codes</Data></Cell>
+    <Cell ss:StyleID="s70"><Data ss:Type="String">LTMF/O/D/CBF/97/01/0001</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s80"><Data ss:Type="String">Minimum Application Amount</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="Number">10000</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Minimum Application Amount in multiples of Rs.</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="Number">1</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"/>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Minimum Additional Amount</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="Number">1000</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Minimum Additional Amount in multiples of Rs</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="Number">1</Data></Cell>
+   </Row>
+   <Row ss:Height="105" ss:StyleID="s84">
+    <Cell ss:StyleID="s86"><Data ss:Type="String">Investment Amount Details</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Minimum Redemption Amount in Rs.</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="Number">500</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s65"><Data ss:Type="Number">31</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Minimum Redemption Amount in Units</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="Number">50</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">32</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Minimum Balance Amount (if applicable)</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">NA</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">33</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Minimum Balance Amount in Units (if applicable)</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">NA</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">34</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Max Investment Amount</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">NA</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">35</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Minimum Switch Amount (if applicable)</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="Number">500</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">36</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Minimum Switch Units</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="Number">50</Data></Cell>
+   </Row>
+   <Row ss:Height="30" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">37</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Switch Multiple Amount (if applicable)</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">NA</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">38</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Switch Multiple Units (if applicable)</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">NA</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">39</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Max Switch Amount</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">NA</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Max Switch Units (if applicable)</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">NA</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">41</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Swing Pricing (if applicable)</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">NA</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">42</Data></Cell>
+    <Cell ss:StyleID="s76"><Data ss:Type="String">Side - pocketing (if applicable)</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Applicable</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">43</Data></Cell>
+    <Cell ss:StyleID="s87"/>
+    <Cell ss:StyleID="s70"/>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">44</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">SIP Frequency</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Monthly, Quarterly</Data></Cell>
+   </Row>
+   <Row ss:Height="25.5" ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">45</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">SIP Minimum Amount</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">1000 (Monthly 6: Quarterly 4), Aggregate - 6000</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">46</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">SIP In multiple of</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="Number">1</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s83"><Data ss:Type="Number">47</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">SIP Minimum Instalments</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">(Monthly 6: Quarterly 4), Aggregate - 6000</Data></Cell>
+   </Row>
+   <Row ss:Height="90" ss:StyleID="s84">
+    <Cell ss:StyleID="s86"><Data ss:Type="String">SIP SWP &amp; STP Details</Data></Cell>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">SIP Dates</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">1,5,7,10,15,20,25,28</Data></Cell>
+   </Row>
+   <Row ss:StyleID="s84">
+    <Cell ss:StyleID="s89"/>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">SIP Maximum Amount (if any)</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">NA</Data></Cell>
+   </Row>
+   <Row ss:Height="25.5" ss:StyleID="s84">
+    <Cell ss:StyleID="s89"/>
+    <Cell ss:StyleID="s88"><Data ss:Type="String">STP Frequency</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Weekly, Monthly, Quarterly, Twice a Month, Daily (Business Days)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"/>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">STP Minimum Amount</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">500 (Aggregate amt 6000)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"/>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">STP In multiple of</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="Number">1</Data></Cell>
+   </Row>
+   <Row ss:Height="25.5">
+    <Cell ss:StyleID="s66"/>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">STP Minimum Instalments</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">(Weekly 6: Monthly 6: Quarterly 4: Twice a Month 6, Daily 6), Aggregate - 6000</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"/>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">STP Dates</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">All Business Days</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"/>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">STP Maximum Amount (if any)</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">NA</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"/>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">SWP Frequency</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">Monthly, Quarterly, Semi Annual, Annual</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"/>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">SWP Minimum Amount</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="Number">500</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"/>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">SWP In multiple of</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="Number">1</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"/>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">SWP Minimum Instalments</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">NA</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"/>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">SWP Dates</Data></Cell>
+    <Cell ss:StyleID="s81"><Data ss:Type="String">1,5,7,10,15,20,25,28</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"/>
+    <Cell ss:StyleID="s67"><Data ss:Type="String">SWP Maximum Amount (if any)</Data></Cell>
+    <Cell ss:StyleID="s82"><Data ss:Type="String">NA</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"/>
+    <Cell ss:StyleID="s69"/>
+    <Cell ss:StyleID="s70"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"/>
+    <Cell ss:StyleID="s69"/>
+    <Cell ss:StyleID="s70"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"/>
+    <Cell ss:StyleID="s69"/>
+    <Cell ss:StyleID="s70"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s66"/>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Header x:Margin="0.3"/>
+    <Footer x:Margin="0.3"/>
+    <PageMargins x:Bottom="0.75" x:Left="0.7" x:Right="0.7" x:Top="0.75"/>
+   </PageSetup>
+   <Print>
+    <ValidPrinterInfo/>
+    <PaperSizeIndex>9</PaperSizeIndex>
+    <HorizontalResolution>600</HorizontalResolution>
+    <VerticalResolution>0</VerticalResolution>
+   </Print>
+   <Selected/>
+   <TopRowVisible>27</TopRowVisible>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+     <ActiveRow>37</ActiveRow>
+     <ActiveCol>9</ActiveCol>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>

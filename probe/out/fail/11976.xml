@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+<Worksheet ss:Name="Sheet1"><Table>
+<Row>
+<Cell><Data ss:Type="String">Fields</Data></Cell>
+<Cell><Data ss:Type="String">SCHEME SUMMARY DOCUMENT</Data></Cell>
+<Cell/>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">1.0</Data></Cell>
+<Cell><Data ss:Type="String">Fund Name</Data></Cell>
+<Cell><Data ss:Type="String">Shriram Balanced Advantage Fund</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">2.0</Data></Cell>
+<Cell><Data ss:Type="String">Option Names (Regular &amp; Direct)</Data></Cell>
+<Cell><Data ss:Type="String">Regular Plan:
+Growth option &amp; IDCW option (Payout &amp; Reinvestment)
+Direct Plan:
+Growth option &amp; IDCW option (Payout &amp; Reinvestment)</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">3.0</Data></Cell>
+<Cell><Data ss:Type="String">Fund Type</Data></Cell>
+<Cell><Data ss:Type="String">An open ended dynamic asset allocation fund investing in debt and equity instruments only</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">4.0</Data></Cell>
+<Cell><Data ss:Type="String">Riskometer (At the time of Launch)</Data></Cell>
+<Cell><Data ss:Type="String">Moderately High Risk</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">5.0</Data></Cell>
+<Cell><Data ss:Type="String">Riskometer (as on date)</Data></Cell>
+<Cell><Data ss:Type="String">Very High Risk</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">6.0</Data></Cell>
+<Cell><Data ss:Type="String">Category as Per SEBI Categorization Circular</Data></Cell>
+<Cell><Data ss:Type="String">Dynamic Asset Allocation or Balanced Advantage</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">7.0</Data></Cell>
+<Cell><Data ss:Type="String">Potential Risk Class (as on date)</Data></Cell>
+<Cell><Data ss:Type="String">Not Applicable</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">8.0</Data></Cell>
+<Cell><Data ss:Type="String">Description, Objective of the scheme</Data></Cell>
+<Cell><Data ss:Type="String">The primary objective of the Scheme is to generate capital appreciation with relatively lower volatility over a longer tenure of time. The Scheme will accordingly invest in equities, arbitrage opportunities, derivative strategies and debt and money market instruments. 
+
+There is no assurance that the investment objective of the Scheme will be achieved. The Scheme does not assure or guarantee any returns.</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">9.0</Data></Cell>
+<Cell><Data ss:Type="String">Stated Asset Allocation</Data></Cell>
+<Cell><Data ss:Type="String">Equity, Equity related instruments including Derivatives: 65% to 100%;  Debt (including money market instruments, securitized debt &amp; units of debt and liquid category schemes) &amp; Cash: 0% to 35%</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">10.0</Data></Cell>
+<Cell><Data ss:Type="String">Face Value</Data></Cell>
+<Cell><Data ss:Type="String">Rs. 10/- per Unit</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">11.0</Data></Cell>
+<Cell><Data ss:Type="String">NFO Open Date</Data></Cell>
+<Cell><Data ss:Type="String">June 14, 2019</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">12.0</Data></Cell>
+<Cell><Data ss:Type="String">NFO Close date</Data></Cell>
+<Cell><Data ss:Type="String">June 28, 2019</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">13.0</Data></Cell>
+<Cell><Data ss:Type="String">Allotment Date</Data></Cell>
+<Cell><Data ss:Type="String">July 05, 2019</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">14.0</Data></Cell>
+<Cell><Data ss:Type="String">Reopen Date</Data></Cell>
+<Cell><Data ss:Type="String">July 12, 2019</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">15.0</Data></Cell>
+<Cell><Data ss:Type="String">Maturity Date (For closed-end funds)</Data></Cell>
+<Cell><Data ss:Type="String">Not applicable</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">16.0</Data></Cell>
+<Cell><Data ss:Type="String">Benchmark (Tier 1)</Data></Cell>
+<Cell><Data ss:Type="String">CRISIL Hybrid 50+50 Moderate Index</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">17.0</Data></Cell>
+<Cell><Data ss:Type="String">Benchmark (Tier 2)</Data></Cell>
+<Cell><Data ss:Type="String">Nifty 50 TRI</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">18.0</Data></Cell>
+<Cell><Data ss:Type="String">Fund Manager 1 - Name</Data></Cell>
+<Cell><Data ss:Type="String">Mr. Prateek Nigudkar, Mr. Ketankumar Shah, Mr. Amit Modani and Mr. Utssav Paressh Modi</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">19.0</Data></Cell>
+<Cell><Data ss:Type="String">Fund Manager 1 - Type (Primary/Comanage/Description)</Data></Cell>
+<Cell><Data ss:Type="String">Comanage</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">20.0</Data></Cell>
+<Cell><Data ss:Type="String">Fund Manager 1 - From Date</Data></Cell>
+<Cell><Data ss:Type="String">The scheme is being currently managed by Mr. Prateek Nigudkar with effect from August 07, 2025, Mr. Ketankumar Shah with effect from  November 06, 2026,  Mr. Amit Modani with effect from November 01, 2025 along with Mr. Utssav Paressh Modi with effect from  November 11, 2026</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">21.0</Data></Cell>
+<Cell><Data ss:Type="String">Annual Expense (TER)</Data></Cell>
+<Cell><Data ss:Type="String">Direct Plan: 0.90% ; Regular Plan: 2.57% </Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">22.0</Data></Cell>
+<Cell><Data ss:Type="String">Exit Load (if applicable)</Data></Cell>
+<Cell><Data ss:Type="String">If redeemed / switched-out within 90 days from the date of allotment :- 
+• Upto 12% of units: Nil 
+• More than 12% of units: 1% of applicable Net Asset Value (NAV)
+If redeemed/switched-out after 90 days from the date of allotment: Nil</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">23.0</Data></Cell>
+<Cell><Data ss:Type="String">Custodian</Data></Cell>
+<Cell><Data ss:Type="String">Standard Chartered Bank (SCB)</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">24.0</Data></Cell>
+<Cell><Data ss:Type="String">Auditor</Data></Cell>
+<Cell><Data ss:Type="String">M/s. MSKA &amp; Associates, Chartered Accountants</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">25.0</Data></Cell>
+<Cell><Data ss:Type="String">Registrar</Data></Cell>
+<Cell><Data ss:Type="String">Computer Age Management Services Ltd. (CAMS)</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">26.0</Data></Cell>
+<Cell><Data ss:Type="String">RTA Code (To be phased out)</Data></Cell>
+<Cell><Data ss:Type="String">Direct Growth:107D; Regular Growth: 107; Direct IDCW Reinvestment: 108D; Regular IDCW Reinvestment: 108; Direct IDCW Payout: 108PD &amp; Regular IDCW Payout: 108P</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">27.0</Data></Cell>
+<Cell><Data ss:Type="String">Listing Details</Data></Cell>
+<Cell><Data ss:Type="String">Not listed</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">28.0</Data></Cell>
+<Cell><Data ss:Type="String">ISINs</Data></Cell>
+<Cell><Data ss:Type="String">Direct Growth:INF680P01208; Regular Growth: INF680P01174; Direct IDCW Reinvestment:INF680P01224; Regular IDCW Reinvestment: INF680P01190; Direct IDCW Payout: INF680P01216 &amp; Regular IDCW Payout: INF680P01182</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">29.0</Data></Cell>
+<Cell><Data ss:Type="String">AMFI Codes (To be phased out)</Data></Cell>
+<Cell><Data ss:Type="String">Direct Growth: 147406; Direct IDCW Payout/Reinvestment: 147403; Regular Growth: 147405; Regular IDCW Payout/Reinvestment: 147404</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">30.0</Data></Cell>
+<Cell><Data ss:Type="String">SEBI Scheme Code</Data></Cell>
+<Cell><Data ss:Type="String">SHRI/O/H/BAF/19/03/0004</Data></Cell>
+</Row>
+<Row>
+<Cell/>
+<Cell><Data ss:Type="String">Investment Amount Details</Data></Cell>
+<Cell/>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">31.0</Data></Cell>
+<Cell><Data ss:Type="String">Minimum Application Amount</Data></Cell>
+<Cell><Data ss:Type="String">Rs. 500/-</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">32.0</Data></Cell>
+<Cell><Data ss:Type="String">Minimum Application Amount in multiples of Rs.</Data></Cell>
+<Cell><Data ss:Type="String">In multiples of Re. 1/-</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">33.0</Data></Cell>
+<Cell><Data ss:Type="String">Minimum Additional Amount</Data></Cell>
+<Cell><Data ss:Type="String">Rs. 500/-</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">34.0</Data></Cell>
+<Cell><Data ss:Type="String">Minimum Additional Amount in multiples of Rs.</Data></Cell>
+<Cell><Data ss:Type="String">In multiples of Re. 1/-</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">35.0</Data></Cell>
+<Cell><Data ss:Type="String">Minimum Redemption Amount in Rs.</Data></Cell>
+<Cell><Data ss:Type="String">In Value / Amount: Rs. 1000/- </Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">36.0</Data></Cell>
+<Cell><Data ss:Type="String">Minimum Redemption Amount in Units</Data></Cell>
+<Cell><Data ss:Type="String">100 units </Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">37.0</Data></Cell>
+<Cell><Data ss:Type="String">Minimum Balance Amount (if applicable)</Data></Cell>
+<Cell><Data ss:Type="String">Currently, there is no minimum balance requirement.</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">38.0</Data></Cell>
+<Cell><Data ss:Type="String">Minimum Balance Amount in Units (if applicable)</Data></Cell>
+<Cell><Data ss:Type="String">Currently, there is no minimum balance requirement.</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">39.0</Data></Cell>
+<Cell><Data ss:Type="String">Max Investment Amount</Data></Cell>
+<Cell><Data ss:Type="String">Not Applicable</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">40.0</Data></Cell>
+<Cell><Data ss:Type="String">Minimum Switch Amount (if applicable)</Data></Cell>
+<Cell><Data ss:Type="String">Initial Switch in : Minimum of Rs. 500/-                                                        Additional Switch in:  Minimum of Rs. 500/-                                               Switch out:  Minimum of Rs. 1000/-                                             </Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">41.0</Data></Cell>
+<Cell><Data ss:Type="String">Minimum Switch Units</Data></Cell>
+<Cell><Data ss:Type="String">Switch out: 100 units </Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">42.0</Data></Cell>
+<Cell><Data ss:Type="String">Switch Multiple Amount (if applicable)</Data></Cell>
+<Cell><Data ss:Type="String">In multiples of Re. 1/-</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">43.0</Data></Cell>
+<Cell><Data ss:Type="String">Switch Multiple Units (if applicable)</Data></Cell>
+<Cell><Data ss:Type="String">Not applicable</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">44.0</Data></Cell>
+<Cell><Data ss:Type="String">Max Switch Amount</Data></Cell>
+<Cell><Data ss:Type="String">Not applicable</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">45.0</Data></Cell>
+<Cell><Data ss:Type="String">Max Switch Units (if applicable)</Data></Cell>
+<Cell><Data ss:Type="String">Not applicable</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">46.0</Data></Cell>
+<Cell><Data ss:Type="String">Swing Pricing (if applicable)</Data></Cell>
+<Cell><Data ss:Type="String">Not applicable</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">47.0</Data></Cell>
+<Cell><Data ss:Type="String">Segregated Portfolio (if applicable)</Data></Cell>
+<Cell><Data ss:Type="String">The Scheme has the provision to segregate a portfolio comprising of debt or money market instrument affected by a credit event.</Data></Cell>
+</Row>
+<Row>
+<Cell/>
+<Cell><Data ss:Type="String">SIP SWP &amp; STP Details</Data></Cell>
+<Cell/>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">48.0</Data></Cell>
+<Cell><Data ss:Type="String">Frequency</Data></Cell>
+<Cell><Data ss:Type="String">Weekly/Fortnightly/Monthly/Quarterly</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">49.0</Data></Cell>
+<Cell><Data ss:Type="String">Minimum amount</Data></Cell>
+<Cell><Data ss:Type="String">SIP, STP &amp; SWP : i)Rs. 500/- and in multiples of Re. 1/-thereafter for minimum 24 installments                                                                          ii)Rs. 1000/-and in multiples of Re. 1/-thereafter for minimum 12
+installments</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">50.0</Data></Cell>
+<Cell><Data ss:Type="String">In multiple of</Data></Cell>
+<Cell><Data ss:Type="String">In multiples of Re. 1/-</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">51.0</Data></Cell>
+<Cell><Data ss:Type="String">Minimum Instalments</Data></Cell>
+<Cell><Data ss:Type="String">i) For Rs 500 - minimum 24 installments 
+ii) For Rs 1000 - minimum 12 installments</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">52.0</Data></Cell>
+<Cell><Data ss:Type="String">Dates</Data></Cell>
+<Cell><Data ss:Type="String">SIP, STP &amp; SWP: Any date of every month (between 1st &amp; 28th) (In case, the date fixed happens to be holiday/non-business day, the cheques shall be deposited/ Auto Debit Facility will be affected on the next business day)</Data></Cell>
+</Row>
+<Row>
+<Cell><Data ss:Type="Number">53.0</Data></Cell>
+<Cell><Data ss:Type="String">Maximum Amount (if any)</Data></Cell>
+<Cell><Data ss:Type="String">Not Applicable</Data></Cell>
+</Row>
+</Table></Worksheet>
+</Workbook>

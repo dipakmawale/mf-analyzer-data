@@ -1,0 +1,59 @@
+﻿<SchemeSummaryDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <SchemeSummary>
+        <Fund_Name>Angel One Nifty 50 ETF</Fund_Name>
+        <Option_Names_Regular__Direct>Not Applicable</Option_Names_Regular__Direct>
+        <Fund_Type>An open-ended scheme replicating/tracking Nifty 50 Index</Fund_Type>
+        <Riskometer_At_the_time_of_Launch>Very High Risk. Investors understand that their principal will be at Very High Risk.</Riskometer_At_the_time_of_Launch>
+        <Riskometer_as_on_Date>Very High Risk. Investors understand that their principal will be at Very High Risk.</Riskometer_as_on_Date>
+        <Category_as_Per_SEBI_Categorization_Circular>Other schemes - Exchange Traded Fund</Category_as_Per_SEBI_Categorization_Circular>
+        <Potential_Risk_Class_as_on_date>Not Applicable</Potential_Risk_Class_as_on_date>
+        <Description_Objective_of_the_scheme>The investment objective of the Scheme is to replicate Nifty 50 Index with an aim to provide returns before expenses that track the total return of Nifty 50 Index, subject to Tracking Errors. However, there can be no assurance or guarantee that the investment objective of the Scheme will be achieved.</Description_Objective_of_the_scheme>
+        <Stated_Asset_Allocation>Equities and equity related securities constituting Nifty 50 Index (including stock and index derivatives) - 95 - 100%
+Cash &amp; Cash Equivalents and Money Market instruments, Reverse Repo and / or Tri-Party Repo on Government Securities and / or Treasury bills and/or units of money market / liquid schemes - 0-5%</Stated_Asset_Allocation>
+        <Face_Value>Rs. 10/- per unit</Face_Value>
+        <NFO_Open_Date>May-5-25</NFO_Open_Date>
+        <NFO_Close_date>May-16-25</NFO_Close_date>
+        <Allotment_Date>May-22-25</Allotment_Date>
+        <Reopen_Date>May-28-25</Reopen_Date>
+        <Maturity_Date_For_closedend_funds>Not Applicable</Maturity_Date_For_closedend_funds>
+        <Benchmark_Tier_1>Nifty 50 TRI (Total Return Index)</Benchmark_Tier_1>
+        <Benchmark_Tier_2>Not Applicable</Benchmark_Tier_2>
+        <Fund_Manager_Name>FM1 - Mr. Kewal Shah</Fund_Manager_Name>
+        <Fund_Manager_Type_PrimaryComanageDescription>FM1 - Primary</Fund_Manager_Type_PrimaryComanageDescription>
+        <Fund_Manager_From_Date>Mr. Kewal Shah (Since inception)</Fund_Manager_From_Date>
+        <Annual_Expense_Stated_maximum>0.90 % p.a.</Annual_Expense_Stated_maximum>
+        <Exit_Load_if_applicable>Nil</Exit_Load_if_applicable>
+        <Custodian>HDFC Bank Limited</Custodian>
+        <Auditor>Deloitte Haskins &amp; Sells LLP</Auditor>
+        <Registrar>Computer Age Management Services Ltd.</Registrar>
+        <RTA_Code_To_be_phased_out>NET</RTA_Code_To_be_phased_out>
+        <Listing_Details>National Stock Exchange of India Ltd.</Listing_Details>
+        <ISINs>INF1J2R01064</ISINs>
+        <AMFI_Codes_To_be_phased_out>153531</AMFI_Codes_To_be_phased_out>
+        <SEBI_Codes>AOMF/O/O /EET/25/02/0004</SEBI_Codes>
+        <Minimum_Application_Amount>The facility of creating units in Creation Unit Size is available to the Authorised Participants/ Market Makers (whose names will be available on our website www.angelonemf.com) and Large Investors. However, in case of Large Investors, the execution value shall be greater than Rs. 25 crores or such other amount as may be specified by SEBI from time to time (except for schemes managed by Employee Provident Fund Organisation (EPFO), India and Recognized Provident Funds, Approved Gratuity Funds and Approved Superannuation Funds under Income Tax Act, 1961, till August 31, 2025 or as specified in the Regulations from time to time). The limit of Rs. 25 crores shall not be applicable to Market Makers.
+Minimum number of Units (Creation Units) - 3,00,000 units &amp; in multiples thereafter.</Minimum_Application_Amount>
+        <Minimum_Application_Amount_in_multiples_of_Rs>Re. 1/-</Minimum_Application_Amount_in_multiples_of_Rs>
+        <Minimum_Additional_Amount>Not applicable</Minimum_Additional_Amount>
+        <Minimum_Additional_Amount_in_multiples_of_Rs>Re. 1/-</Minimum_Additional_Amount_in_multiples_of_Rs>
+        <Minimum_Redemption_Amount_in_Rs>Any</Minimum_Redemption_Amount_in_Rs>
+        <Minimum_Redemption_Amount_in_Units>The facility of redeeming units in Creation Unit Size is available to the Authorised Participants/ Market Makers (whose names will be available on our website www.angelonemf.com) and Large Investors. However, in case of Large Investors, the execution value for direct Redemption with the Fund shall be greater than Rs. 25 crores or such other amount as may be specified by SEBI from time to time (except for schemes managed by Employee Provident Fund Organisation (EPFO), India and Recognized Provident Funds, Approved Gratuity Funds and Approved Superannuation Funds under Income Tax Act, 1961, till August 31, 2025 or as specified in the Regulations from time to time). The limit of Rs. 25 crores shall not be applicable to Market Makers.</Minimum_Redemption_Amount_in_Units>
+        <Minimum_Balance_Amount_if_applicable>Not Applicable</Minimum_Balance_Amount_if_applicable>
+        <Minimum_Balance_Amount_in_Units_if_applicable>Not Applicable</Minimum_Balance_Amount_in_Units_if_applicable>
+        <Max_Investment_Amount>Not Applicable</Max_Investment_Amount>
+        <Minimum_Switch_Amount_if_applicable>Not Applicable</Minimum_Switch_Amount_if_applicable>
+        <Minimum_Switch_Units>Not Applicable</Minimum_Switch_Units>
+        <Switch_Multiple_Amount_if_applicable>Not Applicable</Switch_Multiple_Amount_if_applicable>
+        <Switch_Multiple_Units_if_applicable>Not Applicable</Switch_Multiple_Units_if_applicable>
+        <Max_Switch_Amount>Not Applicable</Max_Switch_Amount>
+        <Max_Switch_Units_if_applicable>Not Applicable</Max_Switch_Units_if_applicable>
+        <Swing_Pricing_if_applicable>Not Applicable</Swing_Pricing_if_applicable>
+        <Sidepocketing_if_applicable>Not Applicable.</Sidepocketing_if_applicable>
+        <SIP_SWP__STP_Details_Frequency>Not Applicable</SIP_SWP__STP_Details_Frequency>
+        <SIP_SWP__STP_Details_Minimum_amount>Not Applicable</SIP_SWP__STP_Details_Minimum_amount>
+        <SIP_SWP__STP_Details_In_multiple_of>Not Applicable</SIP_SWP__STP_Details_In_multiple_of>
+        <SIP_SWP__STP_Details_Minimum_Instalments>Not Applicable</SIP_SWP__STP_Details_Minimum_Instalments>
+        <SIP_SWP__STP_Details_Dates>Not Applicable</SIP_SWP__STP_Details_Dates>
+        <SIP_SWP__STP_Details_Maximum_Amount_if_any>Not Applicable</SIP_SWP__STP_Details_Maximum_Amount_if_any>
+    </SchemeSummary>
+</SchemeSummaryDocument>

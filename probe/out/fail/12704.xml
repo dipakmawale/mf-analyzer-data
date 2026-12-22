@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SchemeSummaryDocument>
+  <Scheme>
+    <FundName>TRUSTMF Overnight Fund</FundName>
+    <OptionNames>
+      <Option plan="Direct">Direct Plan - Daily IDCW-Reinvestment</Option>
+      <Option plan="Direct">Direct Plan - Growth</Option>
+      <Option plan="Regular">Regular Plan - Daily IDCW-Reinvestment</Option>
+      <Option plan="Regular">Regular Plan - Growth</Option>
+    </OptionNames>
+    <FundType>An open-ended debt scheme investing in overnight securities. A relatively low interest rate risk and relatively low credit risk.</FundType>
+    <RiskometerAtLaunch>Low</RiskometerAtLaunch>
+    <RiskometerAsOnDate>Low</RiskometerAsOnDate>
+    <SEBICategory>Overnight Fund</SEBICategory>
+    <PotentialRiskClass>A-I</PotentialRiskClass>
+    <Objective>The investment objective of the Scheme is to provide reasonable returns commensurating with overnight call rates and providing a high level of liquidity, through investments in overnight securities having maturity / unexpired maturity of 1 business day. There can be no assurance that the investment objective of the scheme will be realised</Objective>
+    <StatedAssetAllocation>Overnight Instruments / Debt Securities* - 0 to 100
+
+*instruments including money market instruments with unexpired maturity of not greater than 1 business day.</StatedAssetAllocation>
+    <FaceValue>Rs. 1,000</FaceValue>
+    <NFOOpenDate>17th January 2022</NFOOpenDate>
+    <NFOCloseDate>18th January 2022</NFOCloseDate>
+    <AllotmentDate>19th January 2022</AllotmentDate>
+    <ReopenDate>20th January 2022</ReopenDate>
+    <MaturityDate>N.A</MaturityDate>
+    <BenchmarkTier1>CRISIL Liquid Overnight Index</BenchmarkTier1>
+    <BenchmarkTier2>N.A</BenchmarkTier2>
+    <FundManagerNames>FM1 - Mr. Jalpan Shah &amp; FM2 - Ms. Shradhanjali Panda</FundManagerNames>
+    <FundManagerType>Comanage</FundManagerType>
+    <FundManagerFromDate>FM1 - 11th June 2024 &amp; FM2 - 1st October 2025</FundManagerFromDate>
+    <ActualExpense>Direct - 0.10% (annualized)
+Regular - 0.16% (annualized)</ActualExpense>
+    <ExitLoad>Nil</ExitLoad>
+    <Custodian>Deutsche Bank AG</Custodian>
+    <Auditor>Haribhakti &amp; Co. LLP</Auditor>
+    <Registrar>KFin Technologies Limited</Registrar>
+    <RTACodes>
+      <Entry no="1" code="OFDD">TRUSTMF Overnight Fund - Direct Plan - Daily IDCW Reinvestment</Entry>
+      <Entry no="2" code="OFDG">TRUSTMF Overnight Fund - Direct Plan - Growth</Entry>
+      <Entry no="3" code="OFRD">TRUSTMF Overnight Fund - Regular Plan - Daily IDCW Reinvestment</Entry>
+      <Entry no="4" code="OFRG">TRUSTMF Overnight Fund - Regular Plan - Growth</Entry>
+    </RTACodes>
+    <ListingDetails>N.A</ListingDetails>
+    <ISINs>
+      <Entry no="1" isin="INF0GCD01461">TRUSTMF Overnight Fund - Direct Plan - Daily IDCW Reinvestment</Entry>
+      <Entry no="2" isin="INF0GCD01453">TRUSTMF Overnight Fund - Direct Plan - Growth</Entry>
+      <Entry no="3" isin="INF0GCD01446">TRUSTMF Overnight Fund - Regular Plan - Daily IDCW Reinvestment</Entry>
+      <Entry no="4" isin="INF0GCD01438">TRUSTMF Overnight Fund - Regular Plan - Growth</Entry>
+    </ISINs>
+    <AMFICodes>
+      <Entry no="1" code="149796">TRUSTMF Overnight Fund - Direct Plan - Daily IDCW Reinvestment</Entry>
+      <Entry no="2" code="149797">TRUSTMF Overnight Fund - Direct Plan - Growth</Entry>
+      <Entry no="3" code="149798">TRUSTMF Overnight Fund - Regular Plan - Daily IDCW Reinvestment</Entry>
+      <Entry no="4" code="149795">TRUSTMF Overnight Fund - Regular Plan - Growth</Entry>
+    </AMFICodes>
+    <SEBICode>TRUS/O/D/ONF/21/09/0004</SEBICode>
+    <InvestmentAmountDetails>
+      <MinimumApplicationAmount>Rs. 1,000</MinimumApplicationAmount>
+      <MinimumApplicationAmountMultiple>Rs. 1 thereafter</MinimumApplicationAmountMultiple>
+      <MinimumAdditionalAmount>Rs. 1,000</MinimumAdditionalAmount>
+      <MinimumAdditionalAmountMultiple>Rs. 1 thereafter</MinimumAdditionalAmountMultiple>
+      <MinimumRedemptionAmountRs>Nil</MinimumRedemptionAmountRs>
+      <MinimumRedemptionAmountUnits>Nil</MinimumRedemptionAmountUnits>
+      <MinimumBalanceAmount>N.A</MinimumBalanceAmount>
+      <MinimumBalanceUnits>N.A</MinimumBalanceUnits>
+      <MaxInvestmentAmount>N.A</MaxInvestmentAmount>
+      <MinimumSwitchAmount>Rs. 1,000</MinimumSwitchAmount>
+      <MinimumSwitchUnits>N.A</MinimumSwitchUnits>
+      <SwitchMultipleAmount>Rs. 1 thereafter</SwitchMultipleAmount>
+      <SwitchMultipleUnits>N.A</SwitchMultipleUnits>
+      <MaxSwitchAmount>N.A</MaxSwitchAmount>
+      <MaxSwitchUnits>N.A</MaxSwitchUnits>
+      <SwingPricing>N.A</SwingPricing>
+      <SegregatedPortfolio>N.A</SegregatedPortfolio>
+    </InvestmentAmountDetails>
+    <SIPSWPSTPDetails>
+      <Frequency>
+        <SIP>Weekly,Fortnightly,Quarterly &amp; Monthly</SIP>
+        <STP>Daily,Weekly,Fortnightly,Quarterly &amp; Monthly</STP>
+        <SWP>Monthly, Quarterly , Half Yearly &amp; Annually</SWP>
+      </Frequency>
+      <MinimumAmount>
+        <SIP>Rs. 1000/-</SIP>
+        <STP>Rs. 1000/-</STP>
+        <SWP>Rs. 1000/-</SWP>
+      </MinimumAmount>
+      <InMultipleOf>
+        <Value>Rs. 1 thereafter</Value>
+      </InMultipleOf>
+      <MinimumInstalments>
+        <SIP>Monthly - 6 instalments ; Quarterly - 4 instalments ; Fortnightly - 12 ; Weekly - 24</SIP>
+        <STP>Daily - One month; Weekly, Fortnightly, Monthly &amp; Quarterly - 6 instalments</STP>
+        <SWP>6 instalments</SWP>
+      </MinimumInstalments>
+      <Dates>
+        <SIP>Weekly - 1st, 8th, 15th &amp; 22nd of every month , Fortnightly - 1st and 16th of every month, Monthly and Quarterly - Any date (from 1st to 28th)</SIP>
+        <STP>Daily - All business days; Weekly - Any day between Monday To Friday; Fortnightly - 1st &amp; 15th of every month; Quarterly - Any date (from 1st to 28th) &amp; Monthly - Any date (from 1st to 28th)</STP>
+        <SWP>Monthly, Quarterly, Half Yearly &amp; Annually - 1, 7, 10, 15, 21, 25, 28, All 7 dates</SWP>
+      </Dates>
+      <MaximumAmount>
+        <Value>N.A.</Value>
+      </MaximumAmount>
+    </SIPSWPSTPDetails>
+  </Scheme>
+</SchemeSummaryDocument>

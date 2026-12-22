@@ -1,0 +1,316 @@
+<?xml version="1.0" standalone="yes"?>
+<Summary>
+  <Summary>
+    <Fields>1</Fields>
+    <Scheme_Summary_Document>Fund Name</Scheme_Summary_Document>
+    <F3>Edelweiss ETF - Nifty Bank </F3>
+  </Summary>
+  <Summary>
+    <Fields>2</Fields>
+    <Scheme_Summary_Document>Option Name (Regular/Direct)</Scheme_Summary_Document>
+    <F3>Regular Plan
+ Growth</F3>
+  </Summary>
+  <Summary>
+    <Fields>3</Fields>
+    <Scheme_Summary_Document>Fund Type</Scheme_Summary_Document>
+    <F3>Equity Fund</F3>
+  </Summary>
+  <Summary>
+    <Fields>4</Fields>
+    <Scheme_Summary_Document>Riskometer (At the time of Launch)</Scheme_Summary_Document>
+    <F3>Very High Risk</F3>
+  </Summary>
+  <Summary>
+    <Fields>5</Fields>
+    <Scheme_Summary_Document>Riskometer (As on date)</Scheme_Summary_Document>
+    <F3>Very High Risk</F3>
+  </Summary>
+  <Summary>
+    <Fields>6</Fields>
+    <Scheme_Summary_Document>Category as per SEBI Categorization Circular</Scheme_Summary_Document>
+    <F3>Other ETFs</F3>
+  </Summary>
+  <Summary>
+    <Fields>7</Fields>
+    <Scheme_Summary_Document>Potential Risk Class (as on date)</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary>
+    <Fields>8</Fields>
+    <Scheme_Summary_Document>Description, Objective of the scheme</Scheme_Summary_Document>
+    <F3>The investment objective of the scheme is to provide returns before expenses that closely correspond to the total returns of the Nifty Bank subject to tracking errors.
+However, there is no assurance that the investment objective of the Scheme will be realized and the Scheme does not assure or guarantee any returns</F3>
+  </Summary>
+  <Summary>
+    <Fields>9</Fields>
+    <Scheme_Summary_Document>Stated Asset Allocation</Scheme_Summary_Document>
+    <F3>1. Stocks constituting Nifty Bank - 95-100%
+2. Debt &amp; money market instruments (with unexpired maturity not exceeding 91 days) and Liquid Schemes - 0-5%</F3>
+  </Summary>
+  <Summary>
+    <Fields>10</Fields>
+    <Scheme_Summary_Document>Face Value</Scheme_Summary_Document>
+    <F3>Rs. 10/-</F3>
+  </Summary>
+  <Summary>
+    <Fields>11</Fields>
+    <Scheme_Summary_Document>NFO Open Date</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>12</Fields>
+    <Scheme_Summary_Document>NFO Close Date</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>13</Fields>
+    <Scheme_Summary_Document>Allotment Date</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>14</Fields>
+    <Scheme_Summary_Document>Reopen Date</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>15</Fields>
+    <Scheme_Summary_Document>Maturity Date (For close-end funds)</Scheme_Summary_Document>
+    <F3>Not Applicable</F3>
+  </Summary>
+  <Summary>
+    <Fields>16</Fields>
+    <Scheme_Summary_Document>Benchmark (Tier 1)</Scheme_Summary_Document>
+    <F3>Nifty Bank TR Index</F3>
+  </Summary>
+  <Summary>
+    <Fields>17</Fields>
+    <Scheme_Summary_Document>Benchmark (Tier 2)</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>18</Fields>
+    <Scheme_Summary_Document>Fund Manager 1 - Name</Scheme_Summary_Document>
+    <F3>Mr. Bhavesh Jain</F3>
+  </Summary>
+  <Summary>
+    <Fields>19</Fields>
+    <Scheme_Summary_Document>Fund Manager 1 - Type (Primary/Comanage/Description)</Scheme_Summary_Document>
+    <F3>Co-Manage</F3>
+  </Summary>
+  <Summary>
+    <Fields>20</Fields>
+    <Scheme_Summary_Document>Fund Manager 1 - From Date</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>21</Fields>
+    <Scheme_Summary_Document>Fund Manager 2 - Name</Scheme_Summary_Document>
+    <F3>Mr. Bharat Lahoti</F3>
+  </Summary>
+  <Summary>
+    <Fields>22</Fields>
+    <Scheme_Summary_Document>Fund Manager 2 - Type (Primary/Comanage/Description)</Scheme_Summary_Document>
+    <F3>Co-Manage</F3>
+  </Summary>
+  <Summary>
+    <Fields>23</Fields>
+    <Scheme_Summary_Document>Fund Manager 2 - From Date</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>24</Fields>
+    <Scheme_Summary_Document>Fund Manager 3 - Name</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>25</Fields>
+    <Scheme_Summary_Document>Fund Manager 3 - Type (Primary/Comanage/Description)</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>26</Fields>
+    <Scheme_Summary_Document>Fund Manager 3 - From Date</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>27</Fields>
+    <Scheme_Summary_Document>Annual Expense (Stated Maximum)</Scheme_Summary_Document>
+    <F3>Regular Plan - 0.00%, Direct Plan - o.05%</F3>
+  </Summary>
+  <Summary>
+    <Fields>28</Fields>
+    <Scheme_Summary_Document>Exit Load (if applicable)</Scheme_Summary_Document>
+    <F3>No</F3>
+  </Summary>
+  <Summary>
+    <Fields>29</Fields>
+    <Scheme_Summary_Document>Custodian</Scheme_Summary_Document>
+    <F3>Standard Chartered</F3>
+  </Summary>
+  <Summary>
+    <Fields>30</Fields>
+    <Scheme_Summary_Document>Auditor</Scheme_Summary_Document>
+    <F3>BSR &amp; Associates LLP</F3>
+  </Summary>
+  <Summary>
+    <Fields>31</Fields>
+    <Scheme_Summary_Document>Registrar</Scheme_Summary_Document>
+    <F3>KFIN Technologies Pvt Ltd</F3>
+  </Summary>
+  <Summary>
+    <Fields>32</Fields>
+    <Scheme_Summary_Document>RTA Code (To be phased out)</Scheme_Summary_Document>
+    <F3>BNGP - Edelweiss ETF - Nifty Bank - Growth Plan</F3>
+  </Summary>
+  <Summary>
+    <Fields>33</Fields>
+    <Scheme_Summary_Document>Listing Details</Scheme_Summary_Document>
+    <F3>NSE &amp; BSE</F3>
+  </Summary>
+  <Summary>
+    <Fields>34</Fields>
+    <Scheme_Summary_Document>ISINs</Scheme_Summary_Document>
+    <F3>INF754K01EL1 - Edelweiss ETF - Nifty Bank - Growth Plan</F3>
+  </Summary>
+  <Summary>
+    <Fields>35</Fields>
+    <Scheme_Summary_Document>AMFI Codes (To be phased out)</Scheme_Summary_Document>
+    <F3>135859 - Edelweiss ETF - Nifty Bank - Growth Plan</F3>
+  </Summary>
+  <Summary>
+    <Fields>36</Fields>
+    <Scheme_Summary_Document>SEBI Codes</Scheme_Summary_Document>
+    <F3>EDEL/O/E/EET/15/11/0020</F3>
+  </Summary>
+  <Summary />
+  <Summary>
+    <Fields>1</Fields>
+    <Scheme_Summary_Document>Minimum Application Amount</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary>
+    <Fields>2</Fields>
+    <Scheme_Summary_Document>Minimum Application Amount in multiple of Rs.</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary>
+    <Fields>3</Fields>
+    <Scheme_Summary_Document>Minimum Additional Amount</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary>
+    <Fields>4</Fields>
+    <Scheme_Summary_Document>Minimum Additional Amount in multiple of Rs.</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary>
+    <Fields>5</Fields>
+    <Scheme_Summary_Document>Minimum Redemption Amount in Rs.</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary>
+    <Fields>6</Fields>
+    <Scheme_Summary_Document>Minimum Redemption Amount in Units</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>7</Fields>
+    <Scheme_Summary_Document>Minimum Balance Amount (if applicable)</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary>
+    <Fields>8</Fields>
+    <Scheme_Summary_Document>Minimum Balance Amount in Units (if applicable)</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary>
+    <Fields>9</Fields>
+    <Scheme_Summary_Document>Max Investment Amount</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary>
+    <Fields>10</Fields>
+    <Scheme_Summary_Document>Minimum Switch Amount (if applicable)</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary>
+    <Fields>11</Fields>
+    <Scheme_Summary_Document>Minimum Switch Units</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary>
+    <Fields>12</Fields>
+    <Scheme_Summary_Document>Switch Multiple Amount (if applicable)</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary>
+    <Fields>13</Fields>
+    <Scheme_Summary_Document>Switch Multiple Units (if applicable)</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary>
+    <Fields>14</Fields>
+    <Scheme_Summary_Document>Max Switch Amount</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary>
+    <Fields>15</Fields>
+    <Scheme_Summary_Document>Max Switch Units (if applicable)</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary>
+    <Fields>16</Fields>
+    <Scheme_Summary_Document>Swing Pricing (if applicable)</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary>
+    <Fields>17</Fields>
+    <Scheme_Summary_Document>Side-pocketing (if applicable)</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary />
+  <Summary>
+    <Fields>1</Fields>
+    <Scheme_Summary_Document>Frequency</Scheme_Summary_Document>
+    <F3>Daily</F3>
+    <F4>Weekly</F4>
+    <F5>Fortnightly</F5>
+    <F6>Monthly </F6>
+    <F7>Quarterly</F7>
+  </Summary>
+  <Summary>
+    <Fields>2</Fields>
+    <Scheme_Summary_Document>Minimum Amount</Scheme_Summary_Document>
+    <F3>NA</F3>
+    <F4>NA</F4>
+    <F5>NA</F5>
+    <F6>NA</F6>
+    <F7>NA</F7>
+  </Summary>
+  <Summary>
+    <Fields>3</Fields>
+    <Scheme_Summary_Document>In multiple of</Scheme_Summary_Document>
+    <F3>NA</F3>
+    <F4>NA</F4>
+    <F5>NA</F5>
+    <F6>NA</F6>
+    <F7>NA</F7>
+  </Summary>
+  <Summary>
+    <Fields>4</Fields>
+    <Scheme_Summary_Document>Minimum Instalments</Scheme_Summary_Document>
+    <F3>NA</F3>
+    <F4>NA</F4>
+    <F5>NA</F5>
+    <F6>NA</F6>
+    <F7>NA</F7>
+  </Summary>
+  <Summary>
+    <Fields>5</Fields>
+    <Scheme_Summary_Document>Dates</Scheme_Summary_Document>
+    <F3>NA</F3>
+    <F4>NA</F4>
+    <F5>NA</F5>
+    <F6>NA</F6>
+    <F7>NA</F7>
+  </Summary>
+  <Summary>
+    <Fields>6</Fields>
+    <Scheme_Summary_Document>Maximum Amount (if any)</Scheme_Summary_Document>
+    <F3>NA</F3>
+    <F4>NA</F4>
+    <F5>NA</F5>
+    <F6>NA</F6>
+    <F7>NA</F7>
+  </Summary>
+</Summary>

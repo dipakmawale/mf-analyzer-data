@@ -1,0 +1,783 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <Author>Narahari Rao</Author>
+  <LastAuthor>Narahari Rao</LastAuthor>
+  <Created>2022-04-12T10:03:49Z</Created>
+  <LastSaved>2022-04-12T10:04:10Z</LastSaved>
+  <Version>16.00</Version>
+ </DocumentProperties>
+ <OfficeDocumentSettings xmlns="urn:schemas-microsoft-com:office:office">
+  <AllowPNG/>
+ </OfficeDocumentSettings>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>7410</WindowHeight>
+  <WindowWidth>19200</WindowWidth>
+  <WindowTopX>32767</WindowTopX>
+  <WindowTopY>32767</WindowTopY>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s16">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Interior ss:Color="#FFFF00" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="s17">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s18">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Color="#000000"/>
+  </Style>
+  <Style ss:ID="s19">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s20">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Tahoma" x:CharSet="1" x:Family="Swiss" ss:Color="#000000"/>
+   <NumberFormat ss:Format="Short Date"/>
+  </Style>
+  <Style ss:ID="s21">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <NumberFormat ss:Format="Standard"/>
+  </Style>
+  <Style ss:ID="s22">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s23">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s24">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#000000"
+    ss:Underline="Single"/>
+  </Style>
+  <Style ss:ID="s25">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Tahoma" x:CharSet="1" x:Family="Swiss" ss:Color="#000000"/>
+  </Style>
+  <Style ss:ID="s26">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Tahoma" x:CharSet="1" x:Family="Swiss" ss:Color="#000000"/>
+   <NumberFormat ss:Format="0"/>
+  </Style>
+  <Style ss:ID="s27">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="Navi 3 In 1 Fund">
+  <Table ss:ExpandedColumnCount="3" ss:ExpandedRowCount="122" x:FullColumns="1"
+   x:FullRows="1" ss:DefaultRowHeight="14.5">
+   <Column ss:StyleID="s27" ss:Width="34.5"/>
+   <Column ss:Width="284.5"/>
+   <Column ss:StyleID="s27" ss:AutoFitWidth="0" ss:Width="990.5"/>
+   <Row>
+    <Cell ss:StyleID="s16"><Data ss:Type="String">Fields</Data></Cell>
+    <Cell ss:StyleID="s16"><Data ss:Type="String">Scheme Summary Documents:</Data></Cell>
+    <Cell ss:StyleID="s16"><Data ss:Type="String">Navi 3 In 1 Fund</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Fund Name</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 In 1 Fund</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Option Names (Regular &amp; Direct)</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Regular &amp; Direct</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Fund Type</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Open Ended</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">4</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Riskometer (At the time of Launch)</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">VERY HIGH RISK</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Riskometer (As on Date)</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">VERY HIGH RISK</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">6</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Category as per SEBI Categorization Circular</Data></Cell>
+    <Cell ss:StyleID="s18"><Data ss:Type="String">Hybrid Schemes</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">7</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Potential Risk Class (as on date)</Data></Cell>
+    <Cell ss:StyleID="s17"/>
+   </Row>
+   <Row ss:Height="29">
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Description, Objective of the Scheme</Data></Cell>
+    <Cell ss:StyleID="s19"><Data ss:Type="String">The investment objective of the scheme is to generate long term capital appreciation through a portfolio of fixed income securities, Gold Exchange traded funds (ETFs) of other mutual funds and gold related instruments and equity &amp; equity related Instruments.</Data></Cell>
+   </Row>
+   <Row ss:Height="29">
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">9</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Stated Asset Allocation</Data></Cell>
+    <Cell ss:StyleID="s19"><Data ss:Type="String">Equity &amp; Equity related instruments – 65 to 80%; Debt instruments of all types of companies and money market instruments – 10 to 15%; Gold ETFs of other mutual funds and gold related instruments -10 to 15%; Investment in REIT and INVIT – 0 to 10%</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Face Value</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">11</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">NFO Open Date</Data></Cell>
+    <Cell ss:StyleID="s20"><Data ss:Type="DateTime">2011-03-11T00:00:00.000</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">12</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">NFO Close Date</Data></Cell>
+    <Cell ss:StyleID="s20"><Data ss:Type="DateTime">2011-03-25T00:00:00.000</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">13</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Allotment Date</Data></Cell>
+    <Cell ss:StyleID="s20"><Data ss:Type="DateTime">2011-04-05T00:00:00.000</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">14</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Reopen Date</Data></Cell>
+    <Cell ss:StyleID="s17"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">15</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Maturity Date (for closed-end funds)</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">NIL</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">16</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Benchmark (Tier 1)</Data></Cell>
+    <Cell ss:StyleID="Default"><Data ss:Type="String">CRISIL Composite Bond @ 15% + Price of Gold@15% + Nifty TRI@30% + NSE Arbitrage Index @40%^</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">17</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Benchmark (Tier 2)</Data></Cell>
+    <Cell ss:StyleID="s17"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">18</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Fund Manager 1- Name</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Mr. Aditya Mulki</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">19</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Fund Manager 1- Type (Primary/Comanage/Description)</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Equity</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">20</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Fund Manager 1- From Date</Data></Cell>
+    <Cell ss:StyleID="s17"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Fund Manager 2- Name</Data></Cell>
+    <Cell ss:StyleID="s17"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Fund Manager 2- Type (Primary/Comanage/Description)</Data></Cell>
+    <Cell ss:StyleID="s17"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Fund Manager 2- From Date</Data></Cell>
+    <Cell ss:StyleID="s17"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">21</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Annual Expense (Stated Maximum)</Data></Cell>
+    <Cell ss:StyleID="s21"><Data ss:Type="Number">2.5019</Data></Cell>
+   </Row>
+   <Row ss:Height="58">
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">22</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Exit Load (if applicable)</Data></Cell>
+    <Cell ss:StyleID="s22"><Data ss:Type="String">15% of the units allotted shall be redeemed without any Exit Load on or before completion of 365 days from the date of allotment of units.&#10;Any redemption in excess of such limit within 365 days from the date of allotment shall be subject to the following Exit Load:-&#10;• If redeemed or switched out on or before completion of 365 days from the date of allotment of units – 1.00%;&#10;• If redeemed or switched out after completion of 365 days from the date of allotment of units – NIL.</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">23</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Custodian</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">HDFC Bank</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">24</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Auditor</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">MP CHITALE &amp; CO</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">25</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Registrar</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">KFIN</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">26</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">RTA Code (to be phased out)</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">CP</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">27</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Listing Details</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">N.A</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">28</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">ISINs</Data></Cell>
+    <Cell ss:StyleID="s23"><Data ss:Type="String">Navi 3 IN 1 FUND Regular Plan Normal IDCW Reinvestment-INF959L01FK3</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s23"><Data ss:Type="String">Navi 3 IN 1 FUND - Direct Plan Quarterly IDCW Payout-INF959L01577</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s23"><Data ss:Type="String">Navi 3 IN 1 FUND - Direct Plan Quarterly IDCW ReInvestment-INF959L01585</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s23"><Data ss:Type="String">Navi 3 IN 1 FUND - Direct Plan Growth-INF959L01544</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s23"><Data ss:Type="String">Navi 3 IN 1 FUND - Growth-INF959L01015</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s23"><Data ss:Type="String">Navi 3 IN 1 FUND Regular Plan Half Yearly IDCW Payout-INF959L01FL1</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s23"><Data ss:Type="String">Navi 3 IN 1 FUND Regular Plan Half Yearly IDCW Reinvestment-INF959L01FM9</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s23"><Data ss:Type="String">Navi 3 IN 1 FUND - MONTHLY IDCW Payout-INF959L01023</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s23"><Data ss:Type="String">Navi 3 IN 1 FUND - MONTHLY IDCW ReInvestment-INF959L01049</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s23"><Data ss:Type="String">Navi 3 IN 1 FUND Direct Plan Normal IDCW Payout-INF959L01FD8</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s23"><Data ss:Type="String">Navi 3 IN 1 FUND Direct Plan Normal IDCW Reinvestment-INF959L01FE6</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s23"><Data ss:Type="String">Navi 3 IN 1 FUND - QUARTERLY IDCW Payout-INF959L01031</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s23"><Data ss:Type="String">Navi 3 IN 1 FUND - QUARTERLY IDCW ReInvestment-INF959L01056</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s23"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s23"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s23"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s23"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s23"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s23" ss:Formula="=+CONCATENATE(#REF!,&quot;-&quot;,#REF!)"><Data
+      ss:Type="Error">#REF!</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s23" ss:Formula="=+CONCATENATE(#REF!,&quot;-&quot;,#REF!)"><Data
+      ss:Type="Error">#REF!</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s23" ss:Formula="=+CONCATENATE(#REF!,&quot;-&quot;,#REF!)"><Data
+      ss:Type="Error">#REF!</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s23" ss:Formula="=+CONCATENATE(#REF!,&quot;-&quot;,#REF!)"><Data
+      ss:Type="Error">#REF!</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">29</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">AMFI Codes (to be phased out)</Data></Cell>
+    <Cell ss:StyleID="s17"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 IN 1 FUND Regular Plan Annual IDCW Payout-146440</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 IN 1 FUND Regular Plan Annual IDCW Reinvestment-146440</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 IN 1 FUND Direct Plan Annual IDCW Payout-146436</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 IN 1 FUND Direct Plan Annual IDCW Reinvestment-146436</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 IN 1 FUND Direct Plan Half Yearly IDCW Payout-146435</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 IN 1 FUND Direct Plan Half Yearly IDCW Reinvestment-146435</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 IN 1 FUND - Direct Plan Monthly IDCW Payout-119174</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 IN 1 FUND - Direct Plan Monthly IDCW ReInvestment-119174</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 IN 1 FUND Regular Plan Normal IDCW Payout-146439</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 IN 1 FUND Regular Plan Normal IDCW Reinvestment-146439</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 IN 1 FUND - Direct Plan Quarterly IDCW Payout-119175</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 IN 1 FUND - Direct Plan Quarterly IDCW ReInvestment-119175</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 IN 1 FUND - Direct Plan Growth-119176</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 IN 1 FUND - Growth-114855</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 IN 1 FUND Regular Plan Half Yearly IDCW Payout-146438</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 IN 1 FUND Regular Plan Half Yearly IDCW Reinvestment-146438</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 IN 1 FUND - MONTHLY IDCW Payout-114854</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 IN 1 FUND - MONTHLY IDCW ReInvestment-114854</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 IN 1 FUND Direct Plan Normal IDCW Payout-146437</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 IN 1 FUND Direct Plan Normal IDCW Reinvestment-146437</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 IN 1 FUND - QUARTERLY IDCW Payout-115101</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Navi 3 IN 1 FUND - QUARTERLY IDCW ReInvestment-115101</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">30</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">SEBI codes</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">NAVI/O/H /MAA/11/02/0004</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s24"><Data ss:Type="String">Investment Amount Details:</Data></Cell>
+    <Cell ss:StyleID="s17"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">31</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Minimum Application Amount</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="Number">1000</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">32</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Minimum Application Amount in multiples of Rs.</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">1</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">33</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Minimum Additional Amount</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="Number">100</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">34</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Minimum Additional Amount in multiples of Rs.</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">NA</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">35</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Minimum Redemption Amount</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="Number">1000</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">36</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Minimum Redemption Amount in units</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="Number">100</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">37</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Minimum Balance Amount (if applicable)</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">NA</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">38</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Minimum Balance Amount in units (if applicable)</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">NA</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">39</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Max Investment amount</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">999999999999999</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">40</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Minimum Switch Amount (if applicable)</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="Number">1000</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">41</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Minimum Switch Units</Data></Cell>
+    <Cell ss:StyleID="s25"><Data ss:Type="Number">100</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">42</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Switch multiple Amounts (if applicable)</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">NA</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">43</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Switch multiple units (if applicable)</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">NA</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">44</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Max Switch Amount </Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">999999999999999</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">45</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Max Switch Units (if applicable)</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">999999999999999</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">46</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Swing pricing (If applicable)</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">NA</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">47</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Side-pocketing (if applicable)</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">NA</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s24"><Data ss:Type="String">SIP SWP &amp; STP Details:</Data></Cell>
+    <Cell ss:StyleID="s17"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">46</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Frequency</Data></Cell>
+    <Cell ss:StyleID="s17"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">SIP</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Fortnightly / Monthly /Quarterly / Half</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">SWP</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Monthly / Quarterly</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">STP</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Daily  / Weekly / Fortnightly / Monthly</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">47</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Minimum Amount</Data></Cell>
+    <Cell ss:StyleID="s17"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">SIP</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">500 / 500 /1000 / 2000</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">SWP</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Rs 500 or 50 Units / Rs. 1500 or 150 units and Additional amount In multiples of Rs 100/- or 10 units / 100/- or 10 units</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">STP</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Daily Rs 50 and Rs 500 for rest min 12 transfers</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">48</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">in multiple of</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">100</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">49</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Minimum instalments</Data></Cell>
+    <Cell ss:StyleID="s17"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">SIP</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">SWP</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">STP</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">50</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Dates</Data></Cell>
+    <Cell ss:StyleID="s17"/>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">SIP</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Every alternate Wednesday / Any Day of the month except 29th, 30th, 31st / Any Day of the month except for each Quarter (i.e. January, April, July, October) except 29th, 30th, 31st / Any Day of the month except for each Half Yearly (i.e. September, March) except 29th, 30th, 31st</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">SWP</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Every Month 5th</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"/>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">STP</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">1st, 7th, 10th, 15th, 20th or 25th of every month or all 5 dates</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s17"><Data ss:Type="Number">51</Data></Cell>
+    <Cell ss:StyleID="s17"><Data ss:Type="String">Maximum amout (if any)</Data></Cell>
+    <Cell ss:StyleID="s26"><Data ss:Type="Number">999999999999999</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Header x:Margin="0.3"/>
+    <Footer x:Margin="0.3"/>
+    <PageMargins x:Bottom="0.75" x:Left="0.7" x:Right="0.7" x:Top="0.75"/>
+   </PageSetup>
+   <Selected/>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+     <ActiveCol>2</ActiveCol>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>
