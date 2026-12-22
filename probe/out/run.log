@@ -1,0 +1,39 @@
+  ! https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=22-Dec-2026: not a NAV file: '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Frameset//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-frameset.dtd"> <!-- X'
+  ! https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=22-Dec-2026&todt=22-Dec-2026: not a NAV file: '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Frameset//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-frameset.dtd"> <!-- X'
+  ! https://raw.githubusercontent.com/captn3m0/historical-mf-data/main/data/2026/12/22.csv: HTTP Error 404: Not Found
+Latest full AMFI date: 2026-12-21
+Files fetched this run: 23
+  scheme list from https://portal.amfiindia.com/DownloadSchemeData_Po.aspx?mf=0: 16626 rows, 0 skipped, columns ['amc', 'code', 'scheme name', 'scheme type', 'scheme category', 'scheme nav name', 'scheme minimum amount', 'launch date', 'closure date', 'isin div payout/ isin growthisin div reinvestment']
+Open NFOs: 2
+Fund size: fetching 21 quarter(s) from AMFI
+  2021-09: 8274 plans
+  2021-12: 7804 plans
+  2022-03: 7741 plans
+  2022-06: 7608 plans
+  2022-09: 6826 plans
+  2022-12: 6875 plans
+  2023-03: 7095 plans
+  2023-06: 7131 plans
+  2023-09: 7080 plans
+  2023-12: 7138 plans
+  2024-03: 7325 plans
+  2024-06: 7382 plans
+  2024-09: 7508 plans
+  2024-12: 7744 plans
+  2025-03: 7953 plans
+  2025-06: 8030 plans
+  2025-09: 8153 plans
+  2025-12: 8325 plans
+  2026-03: 8514 plans
+  2026-06: 8545 plans
+  2026-09: 8583 plans
+Fund size: 2138 schemes over 21 quarters (2021-09 to 2026-09); split for 1909
+Fund managers: reading AMFI scheme summary documents
+  scheme list failed: HTTPStatusError Client error '404 Not Found' for url 'https://www.amfiindia.com/research-information/other-data/scheme-details'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+  0 fund houses, 0 ids to check
+  read 0 documents (0 failed): managers in 0, start dates in 0; 0 changes on record
+Fund managers: 0 schemes matched (data from 2026-12-22); 0 with a recorded change
+Wrote site for 2026-12-21: 8807 plans
+documents 0  with managers 0  with dates 0
+
