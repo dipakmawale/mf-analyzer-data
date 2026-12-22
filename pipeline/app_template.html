@@ -75,6 +75,13 @@
   .note.busy { border-left-color: var(--navy); }
   .note.warn { border-left-color: var(--rust); }
   .tile .sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .nm { display: inline-block; font-size: 10.5px; font-weight: 600; line-height: 1.5; color: #7A4B00; background: #FFF1D6; border: 1px solid #F3D49A; border-radius: 9px; padding: 0 6px; margin-left: 6px; vertical-align: 1px; white-space: nowrap; }
+  .szl { font-size: 13px; color: #374151; margin: 2px 0 8px; } .szl b { color: var(--navy); }
+  .mgl { list-style: none; margin: 0; padding: 0; } .mgl li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .mgl li:last-child { border-bottom: 0; } .mgl .who { font-weight: 600; color: var(--navy); } .mgl .who.co { font-weight: 400; color: var(--fg); }
+  .mgl .rl { color: var(--muted); font-size: 12px; margin-left: 6px; } .mgl .since { color: #374151; white-space: nowrap; text-align: right; }
+  .mgn { font-size: 13px; color: #374151; margin: 10px 0 0; } .mgsrc { font-size: 11px; color: var(--muted); margin: 8px 0 0; }
+  .rsub { display: block; font-size: 10.5px; color: var(--muted); font-weight: 400; }
   .recon { font-size: 13px; padding: 10px 12px; border-radius: 8px; }
   .recon.warn { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--rust); color: var(--fg); }
   .issues { margin: 8px 0 0; padding-left: 20px; font-size: 13px; color: #374151; }
@@ -155,6 +162,7 @@
   .exchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .exchip { all: unset; cursor: pointer; font-size: 12.5px; color: var(--navy); border: 1px solid #C9D0D9; border-radius: 14px; padding: 4px 11px; background: var(--panel); }
   .exchip:hover { border-color: var(--navy); } .exchip:focus-visible { outline: 2px solid var(--amber); }
+  .exhead .smallchip { margin-left: auto; font-size: 12px; } .hs .tag { color: var(--muted); box-shadow: inset 0 0 0 1px #C9D0D9; font-weight: 600; }
   #ex-msg { margin-top: 10px; }
   .exbar { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; } .exbar #ex-xlsx { margin-left: auto; }
   .under { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; } .under .ul { font-size: 12px; color: var(--muted); }
@@ -203,6 +211,8 @@
     <div class="tile"><div class="k">3Y rank</div><div class="n" id="t-rank"></div></div>
     <div class="tile"><div class="k">Sharpe</div><div class="n" id="t-sharpe"></div></div>
     <div class="tile"><div class="k">Category</div><div class="t" id="t-cat"></div></div>
+    <div class="tile"><div class="k">Fund size</div><div class="n" id="t-size"></div><div class="sub" id="t-size-s"></div></div>
+    <div class="tile"><div class="k">Fund manager</div><div class="t" id="t-mgr"></div><div class="sub" id="t-mgr-s"></div></div>
     <div class="tile"><div class="k">Volatility</div><div class="n" id="t-vol"></div></div>
     <div class="tile"><div class="k">Max drawdown</div><div class="n" id="t-mdd"></div></div>
     <div class="tile"><div class="k">Beats category*</div><div class="n" id="t-beat"></div></div>
@@ -219,6 +229,19 @@
       <h2>Trailing returns</h2>
       <div class="legend"><span><i class="sw" style="background:var(--navy)"></i>Fund</span><span><i class="sw" style="background:var(--amber)"></i>Category</span><span><i class="sw" style="background:var(--grey)"></i>Index</span></div>
       <div class="chart" id="c-trail"></div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h2>Fund manager</h2>
+      <div id="mg-box"></div>
+    </div>
+    <div class="card">
+      <h2>Fund size</h2>
+      <div class="szl" id="sz-line"></div>
+      <div class="chart" id="c-size"></div>
+      <div class="szl" id="sz-split"></div>
     </div>
   </div>
 
@@ -246,7 +269,7 @@
     <div class="chart" id="c-lead"></div>
   </div>
 
-  <p class="foot">* 3Y and 5Y annualised. Category = median of same category and plan type. Index = matching index fund. Beats category = share of rolling 1-year periods above the category median. Source: AMFI NAV data.</p>
+  <p class="foot">* 3Y and 5Y annualised. Category = median of same category and plan type. Index = matching index fund. Beats category = share of rolling 1-year periods above the category median. Fund size = AMFI quarterly average assets, all plans of the scheme. Fund managers = scheme summary documents filed with AMFI. Source: AMFI.</p>
 </div>
 <div class="view" id="view-ex" role="tabpanel" aria-labelledby="sw-ex" hidden></div>
 <div class="view" id="view-pc" role="tabpanel" aria-labelledby="sw-pc" hidden>
@@ -391,13 +414,21 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     set('t-beat', r[22] === null ? '–' : Math.round(r[22] * 100) + '%');
     set('t-gap', fmtP(r[23] === null ? null : r[23]));
     set('t-plan', D.dict.plan[r[4]] + ' · ' + D.dict.option[r[5]]);
+    const z = MFX.size(r[26]), mg = MFX.mgr(r[26]);
+    set('t-size', z ? MFX.cr(z.now) : '–');
+    $('t-size-s').textContent = z ? (z.y1 != null ? fmtP(z.y1) + ' in 1 year · ' : '') + 'avg ' + MFX.qlab(z.q[z.q.length - 1]) : 'Not published yet';
+    const tm = $('t-mgr'); tm.replaceChildren(mg ? mg.lead.n : '–');
+    if (mg && MFX.newer(r[26], 1)) tm.append(MFX.badge('New manager', 'Took over less than a year ago'));
+    $('t-mgr-s').textContent = mg ? (mg.since ? 'since ' + MFX.mon(mg.since) + ' · ' + MFX.ten(mg.mo) : 'start date not filed') + (mg.others.length ? ' · +' + mg.others.length + ' more' : '') : '';
 
     $('ret').replaceChildren(...P.map((p, i) => {
       const tr = document.createElement('tr');
       const cells = [PL[i], fmtP(r[11][i]), fmtP(r[12][i]), fmtP(r[13][i]), r[14][i] !== null ? r[14][i] + ' / ' + r[15][i] : '–', r[16][i] !== null ? 'Q' + r[16][i] : '–'];
+      const before = i >= 4 && r[11][i] !== null && MFX.newer(r[26], i === 4 ? 3 : 5);
       cells.forEach((t, k) => {
         const td = document.createElement('td');
-        if (k === 5 && t !== '–') { const s = document.createElement('span'); s.className = 'q q' + r[16][i]; s.textContent = t; td.appendChild(s); }
+        if (k === 0 && before) { td.append(t, Object.assign(document.createElement('span'), { className: 'rsub', textContent: 'mostly before the current manager' })); }
+        else if (k === 5 && t !== '–') { const s = document.createElement('span'); s.className = 'q q' + r[16][i]; s.textContent = t; td.appendChild(s); }
         else td.textContent = t;
         if (k === 1) { td.className = 'f'; tone(td, r[11][i]); }
         if (k === 2 || k === 3) tone(td, k === 2 ? r[12][i] : r[13][i]);
@@ -468,8 +499,69 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     return v.map((x, i) => (i < i0 || x === null ? null : (10000 * x) / b));
   }
 
+  function mgrBox(r) {
+    const box = $('mg-box'), m = MFX.mgr(r[26]);
+    const P_ = (cls, txt) => Object.assign(document.createElement('p'), { className: cls, textContent: txt });
+    if (!m) { box.replaceChildren(P_('mgn', 'Not available yet: this scheme\'s summary document did not name a manager we could read.')); return; }
+    const ul = document.createElement('ul'); ul.className = 'mgl';
+    [m.lead, ...m.others].forEach((f, i) => {
+      const li = document.createElement('li'), a = document.createElement('div'), b = document.createElement('div');
+      const w = Object.assign(document.createElement('span'), { className: 'who' + (i ? ' co' : ''), textContent: f.n });
+      a.append(w); if (f.role || !i) a.append(Object.assign(document.createElement('span'), { className: 'rl', textContent: i ? f.role : (f.role && f.role !== 'Primary' ? 'Lead · ' + f.role : 'Lead') }));
+      b.className = 'since'; b.textContent = f.s ? 'since ' + MFX.mon(f.s) + ' · ' + MFX.ten(f.mo) : 'start date not filed';
+      li.append(a, b); ul.append(li);
+    });
+    const kids = [ul];
+    if (m.since) {
+      let t;
+      if (!m.tookOver) t = m.launch ? 'Has managed the fund since it launched.' : 'Has managed the fund for over ' + Math.floor(m.mo / 12) + ' years.';
+      else {
+        t = 'Took over in ' + MFX.mon(m.since) + '.';
+        if (m.mo < 36) t += ' The 3-year' + (r[11][5] !== null ? ' and 5-year' : '') + ' returns are mostly the earlier manager\'s work.';
+        else if (m.mo < 60 && r[11][5] !== null) t += ' The 5-year return is partly the earlier manager\'s work.';
+      }
+      kids.push(P_('mgn', t));
+    }
+    m.changes.slice(-3).forEach((c) => kids.push(P_('mgn', 'Change seen ' + MFX.mon(c[0]) + ': ' + c[1].join(', ') + ' → ' + c[2].join(', '))));
+    kids.push(P_('mgsrc', 'As filed by the fund house with AMFI' + (m.fetched ? ', read ' + fmtDay(m.fetched) : '') + '. Changes are recorded from Dec 2026 onwards.'));
+    box.replaceChildren(...kids);
+  }
+
+  function sizeChart(r) {
+    const el = $('c-size'), z = MFX.size(r[26]);
+    const line = $('sz-line'), sp = $('sz-split');
+    if (!z) { line.textContent = ''; sp.textContent = ''; empty(el, 'Not published by AMFI yet'); return; }
+    const b = (t) => Object.assign(document.createElement('b'), { textContent: t });
+    line.replaceChildren(b(MFX.cr(z.now)), ' average in ' + MFX.qlab(z.q[z.q.length - 1]) +
+      (z.y1 != null ? ' · ' + fmtP(z.y1) + ' in 1 year' : '') + (z.y5 != null ? ' · ' + fmtP(z.y5) + ' in 5 years' : ''));
+    sp.textContent = '';
+    if (z.split) {
+      const [mk, fl, i0] = z.split, start = z.v[i0], grow = z.now - start;
+      const since = i0 === 0 ? 'Over 5 years' : 'Since ' + MFX.qlab(z.q[i0]);
+      sp.replaceChildren(since + ', the fund ' + (grow >= 0 ? 'grew by ' : 'shrank by ') + MFX.cr(Math.abs(grow)) + ': about ',
+        b(MFX.cr(Math.abs(mk))), mk >= 0 ? ' from returns and ' : ' lost to falling prices and ',
+        b(MFX.cr(Math.abs(fl))), fl >= 0 ? ' from new money put in.' : ' taken out by investors.');
+    }
+    el.replaceChildren();
+    const data = z.v.map((v, i) => ({ q: z.q[i], v })).filter((d) => d.v != null);
+    const w = Math.max(300, el.clientWidth), h = 200, m = { t: 8, r: 6, b: 24, l: 62 };
+    const x = d3.scaleBand().domain(z.q).range([m.l, w - m.r]).padding(0.2);
+    const y = d3.scaleLinear().domain([0, d3.max(data, (d) => d.v)]).nice().range([h - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(w - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat((v) => MFX.cr(v).replace(' Cr', ''))).call((g) => g.select('.domain').remove());
+    const every = Math.ceil(z.q.length / Math.max(2, Math.floor((w - m.l) / 52)));
+    svg.append('g').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).tickSize(0).tickValues(z.q.filter((q, i) => (z.q.length - 1 - i) % every === 0)).tickFormat(MFX.qshort)).call((g) => g.select('.domain').remove()).call((g) => g.selectAll('text').attr('dy', '1em'));
+    const t = tipFor(el);
+    data.forEach((d, i) => svg.append('rect').attr('x', x(d.q)).attr('width', x.bandwidth()).attr('y', y(d.v)).attr('height', Math.max(1, y(0) - y(d.v))).attr('rx', 2)
+      .attr('fill', i === data.length - 1 ? C.amber : C.navy)
+      .on('mousemove', (ev) => { t.textContent = MFX.qlab(d.q) + ': ' + MFX.cr(d.v); t.hidden = false; place(el, t, ev); })
+      .on('mouseleave', () => { t.hidden = true; }));
+  }
+
   function drawAll() {
     const r = cur;
+    mgrBox(r); sizeChart(r);
     bars($('c-trail'), ['1M', '3M', '6M', '1Y', '3Y*', '5Y*'], [{ n: 'Fund', v: r[11], c: C.navy }, { n: 'Category', v: r[12], c: C.amber }, { n: 'Index', v: r[13], c: C.grey }], 250);
     bars($('c-cy'), CY, [{ n: 'Fund', v: r[17], c: C.navy }, { n: 'Category', v: r[18], c: C.amber }], 250);
 
@@ -494,18 +586,28 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     const k = r[11][4] !== null ? 4 : 3;
     $('lead-title').textContent = 'Category leaders vs this fund · ' + (k === 4 ? '3-year CAGR' : '1-year return');
     const peers = rows.filter((x) => x[7] === r[7] && x[9] === 1 && x[11][k] !== null).sort((a, b) => b[11][k] - a[11][k]).slice(0, 10);
-    const list = peers.map((x) => ({ n: x[2], v: x[11][k], me: x[0] === r[0] }));
-    if (!list.some((d) => d.me) && r[11][k] !== null) list.push({ n: '► ' + r[2], v: r[11][k], me: true });
+    const list = peers.map((x) => ({ n: x[2], v: x[11][k], me: x[0] === r[0], sid: x[26] }));
+    if (!list.some((d) => d.me) && r[11][k] !== null) list.push({ n: '► ' + r[2], v: r[11][k], me: true, sid: r[26] });
     const el = $('c-lead'); el.replaceChildren();
     if (!list.length) { empty(el, 'No peers'); return; }
-    const w = Math.max(320, el.clientWidth), lab = Math.min(300, Math.max(130, w * 0.36)), bh = 26, h = list.length * bh + 26;
-    const xs = d3.scaleLinear().domain([Math.min(0, d3.min(list, (d) => d.v)), Math.max(0, d3.max(list, (d) => d.v))]).nice().range([lab, w - 60]);
+    const w = Math.max(320, el.clientWidth), lab = Math.min(300, Math.max(130, w * 0.36)), bh = 26, h = list.length * bh + 26 + 16;
+    const wide = w >= 560, extra = wide ? 150 : 34;   // right-hand columns: size and manager tenure (tenure only on narrow screens)
+    const xs = d3.scaleLinear().domain([Math.min(0, d3.min(list, (d) => d.v)), Math.max(0, d3.max(list, (d) => d.v))]).nice().range([lab, w - 60 - extra]);
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h);
-    svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${h - 22})`).call(d3.axisBottom(xs).ticks(Math.max(2, Math.floor((w - lab) / 90))).tickSize(-(h - 22)).tickFormat(''));
-    svg.append('g').attr('transform', `translate(0,${h - 22})`).call(d3.axisBottom(xs).ticks(Math.max(2, Math.floor((w - lab) / 90))).tickFormat(d3.format('.0%')));
+    const top = 16, base = h - 22;
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${base})`).call(d3.axisBottom(xs).ticks(Math.max(2, Math.floor((w - lab - extra) / 90))).tickSize(-(base - top)).tickFormat(''));
+    svg.append('g').attr('transform', `translate(0,${base})`).call(d3.axisBottom(xs).ticks(Math.max(2, Math.floor((w - lab - extra) / 90))).tickFormat(d3.format('.0%')));
+    const colS = w - 54, colM = w - 4;
+    if (wide) svg.append('text').attr('x', colS).attr('y', 10).attr('text-anchor', 'end').attr('font-size', 11).attr('fill', '#6B7280').text('Size');
+    svg.append('text').attr('x', colM).attr('y', 10).attr('text-anchor', 'end').attr('font-size', 11).attr('fill', '#6B7280').text(wide ? 'Manager' : 'Mgr');
     const max = Math.floor((lab - 12) / 7.2);
     list.forEach((d, i) => {
-      const yy = i * bh;
+      const yy = top + i * bh;
+      const z = MFX.size(d.sid), mg = MFX.mgr(d.sid), nw = MFX.newer(d.sid, k === 4 ? 3 : 1);
+      if (wide) svg.append('text').attr('x', colS).attr('y', yy + bh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').attr('font-size', 11.5).attr('fill', z && z.now < 500 ? '#A8432A' : '#4B5563').text(z ? MFX.cr(z.now) : '–');
+      svg.append('text').attr('x', colM).attr('y', yy + bh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').attr('font-size', 11.5).attr('font-weight', nw ? 700 : 400).attr('fill', nw ? '#7A4B00' : '#4B5563')
+        .text(mg && mg.mo != null ? (wide ? MFX.ten(mg.mo).replace(/ (\d+) mo$/, '') : MFX.tenShort(mg.mo)) + (nw ? ' new' : '') : '–')
+        .append('title').text(mg ? mg.lead.n + (mg.since ? ' since ' + MFX.mon(mg.since) : '') : 'Manager not available');
       svg.append('text').attr('x', lab - 8).attr('y', yy + bh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').attr('font-size', 12).attr('fill', d.me ? C.navy : '#4B5563').attr('font-weight', d.me ? 700 : 400)
         .text(d.n.length > max ? d.n.slice(0, max - 1) + '…' : d.n);
       svg.append('rect').attr('x', xs(Math.min(0, d.v))).attr('y', yy + 5).attr('height', bh - 10).attr('width', Math.max(1, Math.abs(xs(d.v) - xs(0)))).attr('fill', d.me ? C.amber : C.navy).attr('rx', 2);
@@ -524,6 +626,50 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
   }
   views.an[0].onclick = () => show('an'); views.pc[0].onclick = () => show('pc'); views.ex[0].onclick = () => show('ex');
   window.MFAPP = { D: () => D, byCode: () => byCode, path, lines, openFund(code) { const r = byCode.get(code); if (!r) return; show('an'); select(r); window.scrollTo({ top: 0, behavior: 'smooth' }); } };
+
+
+  // ---------- fund size and fund managers, shared by all three tabs (keyed by scheme id, row column 26)
+  const MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const ROLE = { p: 'Primary', c: 'Co-manager', e: 'Equity', d: 'Debt', o: 'Overseas', g: 'Commodities', a: 'Arbitrage', '': '' };
+  const months = (a, b) => { const [y1, m1, d1] = a.split('-').map(Number), [y2, m2, d2] = b.split('-').map(Number); return (y2 - y1) * 12 + (m2 - m1) - (d2 < d1 ? 1 : 0); };
+  let launchOf = null;
+  const MFX = {
+    cr(v) {   // ₹ crore, Indian grouping
+      if (v == null) return '–';
+      return '₹' + (v >= 100 ? Math.round(v).toLocaleString('en-IN') : v >= 10 ? v.toFixed(0) : v.toFixed(1)) + ' Cr';
+    },
+    qlab(q) { const [y, m] = q.split('-').map(Number); return MON3[m - 3] + '–' + MON3[m - 1] + ' ' + y; },
+    qshort(q) { const [y, m] = q.split('-').map(Number); return MON3[m - 1] + ' ' + String(y).slice(2); },
+    mon(iso) { const [y, m] = iso.split('-').map(Number); return MON3[m - 1] + ' ' + y; },
+    ten(mo) { if (mo == null || mo < 0) return ''; const y = Math.floor(mo / 12), m = mo % 12; return y ? y + (y === 1 ? ' yr' : ' yrs') + (m ? ' ' + m + ' mo' : '') : (m || 1) + ' mo'; },
+    tenShort(mo) { if (mo == null || mo < 0) return ''; return mo >= 12 ? Math.floor(mo / 12) + 'y' : mo + 'm'; },
+    size(sid) {
+      const S = D.size; if (!S || !S.sz) return null;
+      const v = S.sz[sid]; if (!v) return null;
+      const n = v.length, now = v[n - 1];
+      if (now == null) return null;
+      const ch = (k) => (n - 1 - k >= 0 && v[n - 1 - k] ? now / v[n - 1 - k] - 1 : null);
+      return { now, q: S.q, v, y1: ch(4), y5: ch(20), split: S.split ? S.split[sid] || null : null };
+    },
+    small(sid) { const z = MFX.size(sid); return z ? z.now < 500 : false; },
+    launch(sid) {
+      if (!launchOf || launchOf.D !== D) { launchOf = { D, m: new Map() }; for (const r of D.rows) if (r[27] && (!launchOf.m.has(r[26]) || r[27] < launchOf.m.get(r[26]))) launchOf.m.set(r[26], r[27]); }
+      return launchOf.m.get(sid) || null;   // null: older than the 5-year window
+    },
+    mgr(sid) {
+      const G = D.mgr; if (!G || !G.mg) return null;
+      const list = G.mg[sid]; if (!list || !list.length) return null;
+      const fm = list.map(([n, r, s]) => ({ n, r, s, mo: s ? months(s, D.asof) : null, role: ROLE[r] || '' }));
+      const lead = fm[0], L = MFX.launch(sid);
+      // took over from someone else: started well after the scheme began (old schemes: before the 5-year window)
+      const after = lead.s ? (L ? months(L, lead.s) > 6 : lead.s > D.months[0]) : false;
+      return { lead, others: fm.slice(1), since: lead.s, mo: lead.mo, tookOver: after, launch: L, changes: (G.chg && G.chg[sid]) || [], fetched: G.fetched };
+    },
+    // the current manager is newer than `years` and someone else ran the fund before
+    newer(sid, years) { const m = MFX.mgr(sid); return !!(m && m.mo != null && m.tookOver && m.mo < years * 12); },
+    badge(text, title) { const b = document.createElement('span'); b.className = 'nm'; b.textContent = text; if (title) b.title = title; return b; },
+  };
+  window.MFX = MFX;
 
   let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!views.an[1].hidden) drawAll(); else if (window.MFCHECK) window.MFCHECK.redraw(); }, 150); });
   render();

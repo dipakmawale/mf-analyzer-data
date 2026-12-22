@@ -37,3 +37,4 @@ with httpx.Client(timeout=60, headers={"User-Agent": managers.UA}) as c:
             open(f"{OUT}/fail/{k}.xml", "wb").write(r.content)
         if sum(seen_house.values()) >= 60: break
 print("\n".join(lines[:3]))
+# rerun

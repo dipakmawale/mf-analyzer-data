@@ -330,20 +330,40 @@ def _client():
     return httpx.Client(timeout=60, follow_redirects=True, headers={"User-Agent": UA})
 
 
+KV_FUNDS = "https://raw.githubusercontent.com/captn3m0/india-mutual-funds-info/main/amfi_funds.csv"
+
+
 def scheme_ids(c):
-    """Every SSD id AMFI lists, fund house by fund house."""
-    r = c.get("https://www.amfiindia.com/research-information/other-data/scheme-details")
-    r.raise_for_status()
-    amcs = sorted(set(re.findall(r'option value="(\d+)"', r.text)), key=int)
-    ids = set()
-    for a in amcs:
+    """Every SSD id we can find: AMFI's scheme lists per fund house, with the public
+    india-mutual-funds-info list (built from AMFI the same way) as a fallback."""
+    ids, amcs, src = set(), set(), {}
+    try:   # fallback list first: it also gives the fund-house ids
+        r = c.get(KV_FUNDS)
+        if r.status_code == 200:
+            for line in r.text.splitlines()[1:]:
+                p = line.split(",")
+                if len(p) >= 2 and p[0].isdigit() and p[1].isdigit():
+                    amcs.add(int(p[0])); ids.add(int(p[1]))
+        src["public list"] = len(ids)
+    except Exception as e:
+        print("  public scheme list failed:", type(e).__name__)
+    hdr = {"Accept": "application/json, text/plain, */*", "Referer": "https://www.amfiindia.com/otherdata/scheme-wise-dividend-history"}
+    got = set()
+    for a in sorted(amcs | set(range(1, 90))):
         try:
-            rr = c.post("https://www.amfiindia.com/modules/FetchSchemeFromMFID", data={"ID": a},
-                        headers={"X-Requested-With": "XMLHttpRequest"})
-            ids |= {int(x["Value"]) for x in rr.json() if str(x.get("Value", "")).lstrip("-").isdigit() and int(x["Value"]) > 0}
-        except Exception as e:
-            print("  fund house list failed:", a, type(e).__name__)
-    return amcs, ids
+            r = c.get("https://www.amfiindia.com/api/populate-scheme", params={"MF_ID": str(a)}, headers=hdr)
+            if r.status_code != 200: continue
+            j = r.json(); j = j if isinstance(j, list) else j.get("data", [])
+            for x in j or []:
+                v = str((x or {}).get("scheme_id") or (x or {}).get("SD_Id") or "")
+                if v.isdigit() and int(v) > 0: got.add(int(v))
+        except Exception:
+            pass
+    src["AMFI lists"] = len(got)
+    src["overlap"] = len(got & ids)
+    ids |= got
+    print("  scheme ids:", ", ".join(f"{k} {v}" for k, v in src.items()), flush=True)
+    return sorted(amcs), ids
 
 
 def refresh(history_dir, today=None, force=False, threads=8):
@@ -355,7 +375,7 @@ def refresh(history_dir, today=None, force=False, threads=8):
     cur = json.load(open(cur_p)) if os.path.exists(cur_p) else {"fetched": "", "schemes": {}}
     changes = json.load(open(chg_p)) if os.path.exists(chg_p) else []
     last = dt.date.fromisoformat(cur["fetched"]) if cur.get("fetched") else None
-    if not force and last and (today - last).days < REFRESH_DAYS:
+    if not force and last and cur.get("schemes") and (today - last).days < REFRESH_DAYS:
         return cur, changes
     print("Fund managers: reading AMFI scheme summary documents", flush=True)
     with _client() as c:
@@ -390,7 +410,7 @@ def refresh(history_dir, today=None, force=False, threads=8):
                 new[str(i)] = cur["schemes"][str(i)]   # keep last known on a failed read
         elif doc:
             new[str(i)] = doc
-    if len(new) < 0.7 * len(cur["schemes"]):
+    if not new or len(new) < 0.7 * len(cur["schemes"]):
         print(f"  only {len(new)} documents read (had {len(cur['schemes'])}): keeping the previous set")
         return cur, changes
     # changes: compare the set of managers, by person, for schemes read both times
