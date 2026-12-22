@@ -3,7 +3,7 @@ name: Probe (temporary, feature branch only)
 on:
   push:
     branches: [feature/size-managers]
-    paths: [probe/probe.py, .github/workflows/probe.yml]
+    paths: [probe/probe.py, probe/report.py, .github/workflows/probe.yml]
 
 permissions:
   contents: write
@@ -11,18 +11,21 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install httpx pypdf
-      - run: python probe/probe.py
+      - run: pip install -r pipeline/requirements.txt
+      - name: Run the nightly pipeline on this branch (site is not published)
+        run: python pipeline/mfpipe.py --history history --out site 2>&1 | tee probe/out/run.log
+      - run: python probe/report.py 2>&1 | tee -a probe/out/run.log
+        continue-on-error: true
       - name: Save results to the branch
         run: |
           git config user.name "mf-analyzer-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add probe/out
-          git commit -m "Probe results" || exit 0
+          git add probe/out history
+          git commit -m "Probe results: pipeline run with fund size and managers" || exit 0
           git push origin HEAD:feature/size-managers

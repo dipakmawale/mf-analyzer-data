@@ -1,0 +1,39 @@
+"""Temporary: quality report on the manager data (runs after the pipeline on the probe branch)."""
+import collections, json, os, re, sys
+sys.path.insert(0, "pipeline")
+import httpx, managers
+
+OUT = "probe/out"
+cur = json.load(open("history/managers/current.json"))
+S = cur["schemes"]
+by_house = collections.defaultdict(lambda: [0, 0, 0])
+fails = []
+for k, d in S.items():
+    h = (d.get("name") or "?").split()[0].lower()
+    b = by_house[h]; b[0] += 1
+    if d.get("fms"): b[1] += 1
+    if any(f.get("s") for f in d.get("fms", [])): b[2] += 1
+    if not d.get("fms") or not any(f.get("s") for f in d["fms"]): fails.append(k)
+lines = [f"documents {len(S)}  with managers {sum(1 for d in S.values() if d.get('fms'))}  "
+         f"with dates {sum(1 for d in S.values() if any(f.get('s') for f in d.get('fms', [])))}", ""]
+for h, (n, a, b) in sorted(by_house.items(), key=lambda x: -x[1][0])[:70]:
+    lines.append(f"{h:14s} docs {n:4d}  managers {a:4d}  dates {b:4d}")
+open(f"{OUT}/mgr_quality.txt", "w").write("\n".join(lines))
+# compact table of every scheme, for checking by eye
+rows = []
+for k, d in sorted(S.items(), key=lambda x: x[1].get("name", "")):
+    rows.append(f"{k}\t{d.get('name','')}\t{d.get('allot','')}\t" + " | ".join(f"{f['n']} [{f['r']}] {f['s']}" for f in d.get("fms", [])))
+open(f"{OUT}/mgr_all.tsv", "w").write("\n".join(rows))
+# raw copies of up to 60 documents that gave no manager or no date, to improve the reader
+os.makedirs(f"{OUT}/fail", exist_ok=True)
+seen_house = collections.Counter()
+with httpx.Client(timeout=60, headers={"User-Agent": managers.UA}) as c:
+    for k in fails:
+        h = (S[k].get("name") or "?").split()[0].lower()
+        if seen_house[h] >= 3: continue
+        seen_house[h] += 1
+        r = c.get(managers.SSD_URL.format(k))
+        if r.status_code == 200:
+            open(f"{OUT}/fail/{k}.xml", "wb").write(r.content)
+        if sum(seen_house.values()) >= 60: break
+print("\n".join(lines[:3]))

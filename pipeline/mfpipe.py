@@ -358,7 +358,12 @@ def build(history_dir, out_dir, today=None):
     T = latest_full_date(hist, today)
     print("Latest full AMFI date:", T, flush=True)
     anchors, yends, fridays = needed_dates(T)
-    for d in list(fridays) + list(anchors.values()) + list(yends.values()):
+    sys.path.insert(0, HERE)
+    import fundsize
+    want_q = fundsize.quarter_ends(today)
+    qstart = dt.date(int(want_q[0][:4]), int(want_q[0][5:]) - 2, 1)      # first day of the oldest size quarter
+    qfridays = [d for d in pd.date_range(qstart, fridays[0], freq="W-FRI") if d < fridays[0]]
+    for d in list(fridays) + list(anchors.values()) + list(yends.values()) + qfridays:
         hist.ensure_near(d.date())
     for k in range(14):
         d = T - dt.timedelta(days=k)
@@ -369,9 +374,14 @@ def build(history_dir, out_dir, today=None):
     # ---- load history window
     start = (anchors["5Y"] - pd.Timedelta(days=21)).date()
     rows, latest = [], {}
+    qsum, qn = collections.defaultdict(float), collections.defaultdict(int)   # (code, quarter) -> NAV sum, count
     for d in hist.dates():
-        if d < start or d > T: continue
+        if d < min(start, qstart) or d > T: continue
         recs = parse_file(hist.read(d))
+        qk = fundsize.quarter_of(d)
+        for r in recs:
+            if r["nav"] and r["nav"] > 0: qsum[(r["code"], qk)] += r["nav"]; qn[(r["code"], qk)] += 1
+        if d < start: continue
         for r in recs: rows.append((d, r["code"], r["nav"]))
         if d > T - dt.timedelta(days=14):
             for r in recs: latest[r["code"]] = r            # later files overwrite
@@ -528,10 +538,98 @@ def build(history_dir, out_dir, today=None):
     nfo = open_nfos(master, today, set(int(c) for c in M.index), {int(c): h for c, h in M["fund_house"].items()}) if master else None
     if nfo is not None: print(f"Open NFOs: {len(nfo)}")
 
+    # ---- fund size (AMFI quarterly average AUM) and fund managers (AMFI scheme summary documents)
+    size = sizes(history_dir, today, M, {k: qsum[k] / qn[k] for k in qsum})
+    mgr = manager_data(history_dir, today, M)
+
     ctx = dict(M=M, me=me, cme=cme, T=Tts, cy_cols=cy_cols, cy_labels=cy_labels, rf3=rf3, nfo=nfo,
-               nfo_day=master_day.isoformat() if master_day else None)
+               nfo_day=master_day.isoformat() if master_day else None, size=size, mgr=mgr)
     write_outputs(ctx, out_dir)
     return ctx
+
+# ---------------------------------------------------------------- fund size and managers
+def _sid_int(sid): return int(str(sid)[1:])
+
+def sizes(history_dir, today, M, qnav):
+    """Per scheme: size in ₹ crore for each stored quarter, and the 5-year change split into
+    returns and new money (about: average assets times the change in quarter-average NAV)."""
+    import fundsize
+    try:
+        qs = fundsize.refresh(history_dir, today)
+    except Exception as e:
+        print(f"  ! fund size fetch failed ({type(e).__name__}: {e}); using stored quarters")
+        qs = [q for q in fundsize.quarter_ends(today) if os.path.exists(fundsize.path(history_dir, q))]
+    if not qs: return None
+    raw = fundsize.load(history_dir, qs)
+    by_sid = {}
+    for code, sid in M["sid"].items():
+        v = raw.get(int(code))
+        if not v: continue
+        acc = by_sid.setdefault(sid, [None] * len(qs))
+        for i, x in enumerate(v):
+            if x is not None: acc[i] = (acc[i] or 0) + x / 100.0    # lakh -> crore
+    # reference plan for the NAV change: Direct growth, else Regular growth
+    ref = {}
+    g = M[M.is_growth & ~M.segregated]
+    for sid, d in g.groupby("sid"):
+        d = d.sort_values("plan")                 # "Direct" sorts before "Regular"
+        ref[sid] = int(d.index[0])
+    out, split = {}, {}
+    for sid, v in by_sid.items():
+        out[_sid_int(sid)] = [None if x is None or x <= 0 else (round(x) if x >= 100 else round(x, 1)) for x in v]
+        c = ref.get(sid)
+        first = next((i for i, x in enumerate(v) if x), None)
+        if c is None or first is None or first == len(v) - 1 or not v[-1]: continue
+        mkt = flow = 0.0; ok = True
+        for i in range(first + 1, len(v)):
+            a, b = v[i - 1], v[i]
+            n0, n1 = qnav.get((c, qs[i - 1])), qnav.get((c, qs[i]))
+            if a is None or b is None or not n0 or not n1: ok = False; break
+            m = a * (n1 / n0 - 1); mkt += m; flow += b - a - m
+        if ok: split[_sid_int(sid)] = [round(mkt), round(flow), first]
+    print(f"Fund size: {len(out)} schemes over {len(qs)} quarters ({qs[0]} to {qs[-1]}); split for {len(split)}")
+    return dict(q=qs, sz=out, split=split)
+
+
+def manager_data(history_dir, today, M):
+    """Per scheme: managers (lead first) as [name, role, since], and changes seen since tracking began."""
+    import managers
+    try:
+        cur, changes = managers.refresh(history_dir, today)
+    except Exception as e:
+        print(f"  ! fund manager refresh failed ({type(e).__name__}: {e}); using stored data")
+        p = os.path.join(history_dir, "managers", "current.json")
+        if not os.path.exists(p): return None
+        cur = json.load(open(p))
+        cp = os.path.join(history_dir, "managers", "changes.json")
+        changes = json.load(open(cp)) if os.path.exists(cp) else []
+    by_isin = {}
+    for code, r in M.iterrows():
+        for k in ("isin", "isin2"):
+            x = str(r.get(k) or "").strip().upper()
+            if x: by_isin[x] = code
+    codes = set(int(c) for c in M.index)
+    sid_of = M["sid"].to_dict()
+    ac_of = M.groupby("sid")["asset_class"].first().to_dict()
+    best = {}        # sid -> (matched plans, doc)
+    for k, doc in cur.get("schemes", {}).items():
+        if not doc.get("fms"): continue
+        hit = {int(c) for c in doc.get("codes", []) if int(c) in codes} | {by_isin[i] for i in doc.get("isins", []) if i in by_isin}
+        if not hit: continue
+        sids = collections.Counter(sid_of[c] for c in hit)
+        sid, n = sids.most_common(1)[0]
+        if n > best.get(sid, (0, None))[0]: best[sid] = (n, doc)
+    out, docsid = {}, {}
+    for sid, (n, doc) in best.items():
+        fms = managers.lead_order(doc["fms"], ac_of.get(sid, ""))
+        out[_sid_int(sid)] = [[f["n"], f["r"], f["s"]] for f in fms[:8]]
+        docsid[int(doc["id"])] = _sid_int(sid)
+    chg = {}
+    for c in changes:
+        s = docsid.get(int(c["id"]))
+        if s: chg.setdefault(s, []).append([c["seen"], c["before"], c["after"]])
+    print(f"Fund managers: {len(out)} schemes matched (data from {cur.get('fetched')}); {len(chg)} with a recorded change")
+    return dict(fetched=cur.get("fetched"), mg=out, chg=chg)
 
 # ---------------------------------------------------------------- outputs
 def r4(x):
@@ -578,7 +676,8 @@ def app_data(ctx):
     return dict(asof=f"{T:%Y-%m-%d}", generated=dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 months=[f"{d:%Y-%m-%d}" for d in me.index], cy=ctx["cy_labels"],
                 dict={"house": dicts["fund_house"], "cat": dicts["hsub"], "group": dicts["group"], "plan": dicts["plan"], "option": dicts["option"]},
-                rows=rows, series=series, catpath=cat, nfo=ctx.get("nfo"), nfo_day=ctx.get("nfo_day"))
+                rows=rows, series=series, catpath=cat, nfo=ctx.get("nfo"), nfo_day=ctx.get("nfo_day"),
+                size=ctx.get("size"), mgr=ctx.get("mgr"))
 
 EXCEL_NAME = "India-MF-Analyzer-Simple.xlsx"
 
