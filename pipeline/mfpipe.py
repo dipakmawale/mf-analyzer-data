@@ -379,7 +379,7 @@ def build(history_dir, out_dir, today=None):
     qstart = dt.date(int(want_q[0][:4]), int(want_q[0][5:]) - 2, 1)      # first day of the oldest size quarter
     qfridays = [d for d in pd.date_range(qstart, fridays[0], freq="W-FRI") if d < fridays[0]]
     # month-end files for 10 years of history (risk measures, ratings, year-by-year history); fetched once
-    long_start = dt.date(T.year - 10, 12, 31)
+    long_start = dt.date(T.year - 15, 12, 31)     # 15 years: 10 shown, plus 5 more for the 5-year part of early ratings
     for d in list(fridays) + list(anchors.values()) + qfridays:
         hist.ensure_near(d.date())
     # the exact last trading day of every month for 10 years: calendar-year returns, monthly risk, ratings
@@ -536,7 +536,7 @@ def build(history_dir, out_dir, today=None):
     rf3 = float(on["3Y"].median()) if on["3Y"].notna().any() else 0.06
     # risk on the monthly convention (36 months to the last complete month-end), as Morningstar and factsheets do
     import riskhist
-    rf_m = (1 + rf3) ** (1 / 12) - 1
+    rf_m = (1 + riskhist.RF) ** (1 / 12) - 1     # SBI 46-179 day deposit rate (Value Research's risk-free rate)
     RK = riskhist.risk_measures(MR, len(MR) - 1, rf_m, {})
     for j, k in enumerate(["vol", "sharpe", "sortino"]):
         M[k] = [RK[c][j] if c in RK and RK[c][j] is not None else np.nan for c in M.index]
@@ -580,7 +580,22 @@ def build(history_dir, out_dir, today=None):
     M["proxy_name"] = M.proxy_code.map(lambda c: M.at[int(c), "plan_name"] if pd.notna(c) else None)
     me = Wk.groupby([Wk.index.year, Wk.index.month]).tail(1).ffill(limit=2)
     cme = pd.DataFrame(cat_path).reindex(me.index)
+    # category index (NSE total-return values); on any failure the stored values, else index funds as before
+    import indices
+    try:
+        IX = indices.refresh(history_dir, today)
+    except Exception as e:
+        print(f"  ! index values not refreshed ({type(e).__name__}: {e}); using stored values")
+        IX = {n: indices.load(history_dir, n) for n in set(indices.CAT_INDEX.values())}
+        IX = {n: v for n, v in IX.items() if v}
+    IXD = {n: pd.Series(v).sort_index() for n, v in IX.items()}
+    for n in IXD: IXD[n].index = pd.to_datetime(IXD[n].index)
+    IXM = pd.DataFrame({n: s_.resample("ME").last() for n, s_ in IXD.items()}).reindex(ML.index) if IXD else pd.DataFrame(index=ML.index)
+    for n, s_ in IXD.items():          # this month so far: the value on the latest NAV date
+        v = s_[s_.index <= Tts]
+        if len(v) and partial: IXM.loc[ML.index[-1], n] = v.iloc[-1]
     H = year_history(M, ML, MLc, MR, Tts, rf_m)
+    H["idx"] = index_years(IXM, H["labels"], Tts)
 
     # ---- open new fund offers, from AMFI's scheme list
     master, master_day = scheme_master(hist)
@@ -599,12 +614,12 @@ def build(history_dir, out_dir, today=None):
         import traceback; traceback.print_exc(); print(f"  ! fund managers skipped: {type(e).__name__}: {e}"); mgr = None
 
     try:
-        R = risk_vs_index(M, ML, MR, rf_m, (mgr or {}).get("bench", {}))
+        R = risk_vs_index(M, ML, MR, rf_m, (mgr or {}).get("bench", {}), IXM, IXD, anchors, Tts, partial)
     except Exception as e:
         import traceback; traceback.print_exc(); print(f"  ! risk against benchmarks skipped: {type(e).__name__}: {e}"); R = None
 
     ctx = dict(M=M, me=me, cme=cme, T=Tts, cy_cols=cy_cols, cy_labels=cy_labels, rf3=rf3, nfo=nfo,
-               nfo_day=master_day.isoformat() if master_day else None, size=size, mgr=mgr, H=H, R=R, ML=ML)
+               nfo_day=master_day.isoformat() if master_day else None, size=size, mgr=mgr, H=H, R=R, ML=ML, IXM=IXM)
     write_outputs(ctx, out_dir)
     return ctx
 
@@ -653,10 +668,25 @@ def year_history(M, ML, MLc, MR, Tts, rf_m):
     return dict(labels=labels, RET=RET, RANK=RANK, STARS=STARS, med=med, n=cnt, asof=f"{MR.index[-1]:%Y-%m-%d}")
 
 
-def risk_vs_index(M, ML, MR, rf_m, bench_by_sid):
-    """Each fund's index: an index fund or ETF tracking its own benchmark (longest history), else the
-    category's index fund. Updates the Index figures and returns the risk measures against it."""
-    import riskhist
+def index_years(IXM, labels, Tts):
+    """{index: [calendar-year returns aligned with the history labels]}."""
+    out = {}
+    for n in IXM.columns:
+        s_ = IXM[n]
+        v = []
+        for l in labels:
+            y = int(l[:4]); a = pd.Timestamp(f"{y - 1}-12-31"); b = pd.Timestamp(f"{y}-12-31") if "YTD" not in l else IXM.index[-1]
+            x0, x1 = s_.get(a), s_.get(b)
+            v.append(r4(x1 / x0 - 1) if pd.notna(x0) and pd.notna(x1) else None)
+        out[n] = v
+    return out
+
+
+def risk_vs_index(M, ML, MR, rf_m, bench_by_sid, IXM=None, IXD=None, anchors=None, Tts=None, partial=False):
+    """Each fund's index. Equity categories: the category's total-return index (as Value Research does), when its
+    values are available. Otherwise an index fund or ETF tracking the fund's own benchmark (longest history), else
+    the category's index fund. Updates the Index figures and returns the risk measures against it."""
+    import riskhist, indices
     cand = M[M.asset_class.isin(["Index Fund", "ETF"]) & M.is_growth & ~M.stale & ~M.segregated]
     first = ML.apply(lambda s: s.first_valid_index())
     best = {}
@@ -676,19 +706,41 @@ def risk_vs_index(M, ML, MR, rf_m, bench_by_sid):
         p = own.get(c)
         if p is None and pd.notna(M.at[c, "proxy_code"]): p = int(M.at[c, "proxy_code"])
         if p is not None: proxy[c] = p
-    M["proxy_code"] = pd.Series(proxy).reindex(M.index)
+    # the category index, where its values cover the 3 years the risk measures need
+    IXc = IXM.iloc[:-1] if (IXM is not None and partial) else IXM
+    have = [n for n in (IXc.columns if IXc is not None else []) if IXc[n].iloc[-37:].notna().all()]
+    cat_idx = {}
+    for c in M.index:
+        n = indices.CAT_INDEX.get(M.at[c, "hsub"]) if M.at[c, "asset_class"] == "Equity" else None
+        if n in have: cat_idx[c] = n; proxy[c] = "IDX:" + n
+    M["proxy_code"] = pd.Series({c: p for c, p in proxy.items() if not isinstance(p, str)}).reindex(M.index)
+    M["index_name"] = pd.Series(cat_idx).reindex(M.index)
+    yrs = {"1M": 1 / 12, "3M": .25, "6M": .5, "1Y": 1, "3Y": 3, "5Y": 5}
+    def idx_ret(n, p):
+        s_ = IXD[n]; now = s_[s_.index <= Tts]
+        then = s_[(s_.index <= anchors[p]) & (s_.index > anchors[p] - pd.Timedelta(days=7))]
+        if not len(now) or not len(then): return np.nan
+        r = now.iloc[-1] / then.iloc[-1]
+        return r ** (1 / yrs[p]) - 1 if yrs[p] > 1 else r - 1
+    iret = {(n, p): idx_ret(n, p) for n in have for p in yrs}
     for p in ["1M", "3M", "6M", "1Y", "3Y", "5Y"]:
-        M[p + "_proxy"] = M.proxy_code.map(lambda c: M.at[int(c), p] if pd.notna(c) and int(c) in M.index else np.nan)
-    M["proxy_name"] = M.proxy_code.map(lambda c: M.at[int(c), "plan_name"] if pd.notna(c) and int(c) in M.index else None)
-    RK = riskhist.risk_measures(MR, len(MR) - 1, rf_m, proxy)
+        M[p + "_proxy"] = [iret[(cat_idx[c], p)] if c in cat_idx else (M.at[int(proxy[c]), p] if c in proxy and int(proxy[c]) in M.index else np.nan) for c in M.index]
+    M["proxy_name"] = [indices.SHOW.get(cat_idx[c], cat_idx[c]) if c in cat_idx else (M.at[int(proxy[c]), "plan_name"] if c in proxy and int(proxy[c]) in M.index else None) for c in M.index]
+    MRx = MR
+    if have:
+        IXR = IXc[have].pct_change(fill_method=None); IXR.columns = ["IDX:" + n for n in have]
+        MRx = MR.join(IXR)
+    RK = riskhist.risk_measures(MRx, len(MRx) - 1, rf_m, proxy)
     cat = {}
     for g, codes in _peer_groups(M).items():
         vals = [RK[c] for c in codes if c in RK]
-        cat[g] = [r4(np.nanmedian([v[j] for v in vals if v[j] is not None])) if any(v[j] is not None for v in vals) else None for j in range(6)]
+        cat[g] = [r4(np.mean([v[j] for v in vals if v[j] is not None])) if any(v[j] is not None for v in vals) else None for j in range(6)]
     n_own = sum(1 for c in M[M.is_growth].index if c in own)
-    print(f"Risk: {len(RK)} plans; {len(idx)} indices with an index fund; own-benchmark index for {n_own} growth plans", flush=True)
+    print(f"Risk: {len(RK)} plans; category index for {len(cat_idx)} plans ({', '.join(have) or 'none available'}); "
+          f"own-benchmark index fund for {n_own} growth plans", flush=True)
     bench = {_sid_int(sid): b for sid, b in bench_by_sid.items()}
-    return dict(risk=RK, cat=cat, bench=bench, own=set(own), asof=f"{MR.index[-1]:%Y-%m-%d}")
+    idx_risk = {n: RK.get("IDX:" + n) for n in have}
+    return dict(risk=RK, cat=cat, bench=bench, own=set(own), asof=f"{MR.index[-1]:%Y-%m-%d}", idx_risk=idx_risk, have=have)
 
 
 # ---------------------------------------------------------------- fund size and managers
@@ -857,7 +909,8 @@ def app_data(ctx):
                      isin_ok(r["isin"]), isin_ok(r.get("isin2")),
                      int(r.sid[1:]), r.slaunch if isinstance(r.slaunch, str) else None,
                      r4(r.SL) if isinstance(r.slaunch, str) else None, STRUCT.get(r.structure, 0),
-                     ii(r.get("rating")), risk_of(r.code), hist_of(r.code)])
+                     ii(r.get("rating")), risk_of(r.code), hist_of(r.code),
+                     r.get("index_name") if isinstance(r.get("index_name"), str) else None])
     def path(s, keep_from=0):
         s = s.values.astype(float); ok = ~np.isnan(s)
         ok[:keep_from] = False
@@ -868,6 +921,7 @@ def app_data(ctx):
     # all 10 years for the History chart; other plans keep the last 5, as before, to keep the data small.
     ML = ctx.get("ML")
     if ML is None: ML = me
+    ML = ML.iloc[-121:]                       # the page shows 10 years; the extra years only feed the ratings
     MLd = ML.ffill(limit=2).where(ML.index.values[:, None] <= ML.apply(lambda c: c.last_valid_index()).values[None, :])
     mdates = list(MLd.index[:-1]) + [T]
     full = set(int(c) for c in M.index[M.is_growth & ~M.stale]) | set(int(c) for c in M.proxy_code.dropna())
@@ -894,8 +948,16 @@ def app_data(ctx):
     risk = None
     if R:
         risk = dict(asof=R["asof"], cat=[R["cat"].get(g) for g in dicts["group"]], bench=R["bench"])
+    idx = None
+    IXM = ctx.get("IXM")
+    if R and R.get("have") and IXM is not None:
+        import indices
+        IX10 = IXM.reindex(ML.index)
+        idx = {n: dict(label=indices.SHOW.get(n, n), path=path(IX10[n]), ret=(H or {}).get("idx", {}).get(n),
+                       risk=[r4(v[0]), *(None if x is None else round(float(x), 2) for x in v[1:3])] if (v := R["idx_risk"].get(n)) else None)
+               for n in R["have"]}
     return dict(asof=f"{T:%Y-%m-%d}", generated=dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                months=[f"{d:%Y-%m-%d}" for d in mdates], cy=ctx["cy_labels"], hist=hist, risk=risk,
+                months=[f"{d:%Y-%m-%d}" for d in mdates], cy=ctx["cy_labels"], hist=hist, risk=risk, idx=idx,
                 dict={"house": dicts["fund_house"], "cat": dicts["hsub"], "group": dicts["group"], "plan": dicts["plan"], "option": dicts["option"]},
                 rows=rows, series=series, catpath=cat, nfo=ctx.get("nfo"), nfo_day=ctx.get("nfo_day"),
                 size=ctx.get("size"), mgr=ctx.get("mgr"))

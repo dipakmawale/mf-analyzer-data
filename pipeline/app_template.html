@@ -231,7 +231,7 @@
     <div class="tile"><div class="k">Max drawdown</div><div class="n" id="t-mdd"></div></div>
     <div class="tile"><div class="k">Beats category*</div><div class="n" id="t-beat"></div></div>
     <div class="tile"><div class="k">Direct vs Regular (3Y)</div><div class="n" id="t-gap"></div></div>
-    <div class="tile go" id="tile-rating" role="button" tabindex="0" title="Our rating: risk-adjusted return over 3, 5 and 10 years, against funds in the same category and plan. See each year in History."><div class="k">Rating</div><div class="t stars" id="t-rating"></div><div class="sub" id="t-rating-s"></div></div>
+    <div class="tile go" id="tile-rating" role="button" tabindex="0" title="Our rating, by Value Research's published method: return above a deposit rate minus shortfalls below it, over 3 and 5 years, against funds in the same category and plan. See each year in History."><div class="k">Rating</div><div class="t stars" id="t-rating"></div><div class="sub" id="t-rating-s"></div></div>
   </div>
 
   <div class="two">
@@ -286,7 +286,7 @@
     <div class="chart" id="c-lead"></div>
   </div>
 
-  <p class="foot">* 3Y and 5Y annualised. Category = median of same category and plan type. Index = matching index fund. Beats category = share of rolling 1-year periods above the category median. Fund Size (Corpus) = AMFI quarterly average assets (AUM), all plans of the scheme. Risk measures use monthly returns over 3 years; volatility and Sharpe in the tiles too. Rating = our own calculation from AMFI data (not Morningstar's): risk-adjusted return over 3, 5 and 10 years, ranked within the category and plan; it describes the past and is not a recommendation. Fund managers = scheme summary documents filed with AMFI. Source: AMFI.</p>
+  <p class="foot">* 3Y and 5Y annualised. Category = median of same category and plan type. Index = matching index fund. Beats category = share of rolling 1-year periods above the category median. Fund Size (Corpus) = AMFI quarterly average assets (AUM), all plans of the scheme. Risk measures use monthly returns over 3 years; volatility and Sharpe in the tiles too. Rating = our own calculation from AMFI data using Value Research's published method (return score minus risk score over 3 and 5 years, ranked within the category and plan); it can differ from Value Research's own stars, describes the past and is not a recommendation. Fund managers = scheme summary documents filed with AMFI. Source: AMFI.</p>
 </div>
 <div class="view" id="view-ex" role="tabpanel" aria-labelledby="sw-ex" hidden></div>
 <div class="view" id="view-pc" role="tabpanel" aria-labelledby="sw-pc" hidden>
@@ -431,8 +431,8 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     set('t-beat', r[22] === null ? '–' : Math.round(r[22] * 100) + '%');
     set('t-gap', fmtP(r[23] === null ? null : r[23]));
     const tr = $('t-rating');
-    if (r[30] != null) { tr.className = 't stars'; tr.replaceChildren(starEl(r[30])); $('t-rating-s').textContent = 'risk-adjusted, 3–10 yrs' + (D.hist ? ' · ' + MFX.mon(D.hist.asof) : ''); }
-    else { tr.className = 't stars nr'; tr.textContent = 'Not rated'; $('t-rating-s').textContent = isGrowth(r) ? 'needs 3 years and 10 peers' : 'shown for Growth plans'; }
+    if (r[30] != null) { tr.className = 't stars'; tr.replaceChildren(starEl(r[30])); $('t-rating-s').textContent = 'risk-adjusted, 3 & 5 yrs' + (D.hist ? ' · ' + MFX.mon(D.hist.asof) : ''); }
+    else { tr.className = 't stars nr'; tr.textContent = 'Not rated'; $('t-rating-s').textContent = !isGrowth(r) ? 'shown for Growth plans' : /^(Equity|Hybrid)/.test(D.dict.group[r[7]]) && !/Sectoral|Thematic|Arbitrage/.test(D.dict.group[r[7]]) ? 'needs 3 years and 10 peers' : 'equity and hybrid funds only'; }
     const z = MFX.size(r[26]), mg = MFX.mgr(r[26]);
     set('t-size', z ? MFX.crTile(z.now) : '–');
     $('t-size-s').textContent = z ? (z.y1 != null ? fmtP(z.y1) + ' in 1 year · ' : '') + 'avg ' + MFX.qlab(z.q[z.q.length - 1]) : 'Not published yet';
@@ -530,7 +530,8 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     const tab = $('h-tab'), H = D.hist, h = r[32], note = $('h-note');
     if (!H || !h) { tab.replaceChildren(); note.textContent = r[9] === 1 ? '' : 'Year-by-year history is shown for Growth plans. Pick the Growth option of this fund to see it.'; return; }
     const L = H.labels, g = r[7], med = H.med[g] || [], n = H.n[g] || [];
-    const px = r[10] != null ? byCode.get(r[10]) : null, ph = px && px[32];
+    const IX = r[33] && D.idx ? D.idx[r[33]] : null;
+    const px = !IX && r[10] != null ? byCode.get(r[10]) : null, ph = IX ? [IX.ret || []] : px && px[32];
     const Z = D.size, zy = Z && Z.y ? Z.y[r[26]] : null;
     const corpus = (i) => { if (!zy) return null; const want = i === L.length - 1 ? Z.yq[Z.yq.length - 1] : L[i] + '-12'; const k = Z.yq.indexOf(want); return k >= 0 ? zy[k] : null; };
     const pc = (v) => (v == null ? '–' : (v * 100).toFixed(1));
@@ -551,13 +552,14 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     ];
     tab.replaceChildren(mk('thead', head), (() => { const b = document.createElement('tbody'); b.append(...rows); return b; })());
     const w = $('h-wrap'); requestAnimationFrame(() => { w.scrollLeft = w.scrollWidth; });
-    note.textContent = `Calendar-year returns (${L[last]} to ${fmtDay(D.asof)}). Rank and quartile among ${D.dict.plan[r[4]] || ''} Growth funds in the category that year. Rating at each year-end, and now as of ${MFX.mon(H.asof)}; it needs 3 years of history, so early years show –. Corpus = October–December average; this year: latest quarter.` + (px ? ` Index = ${px[3].replace(/ - Direct Plan.*| - Growth.*|\s+-\s+Direct.*/i, '')}.` : '');
+    note.textContent = `Calendar-year returns (${L[last]} to ${fmtDay(D.asof)}). Rank and quartile among ${D.dict.plan[r[4]] || ''} Growth funds in the category that year. Rating at each year-end, and now as of ${MFX.mon(H.asof)}; it needs 3 years of history. Corpus = October–December average; this year: latest quarter.` + (IX ? ` Index = ${IX.label}.` : px ? ` Index = ${px[3].replace(/ - Direct Plan.*| - Growth.*|\s+-\s+Direct.*/i, '')} (an index fund).` : '');
   }
   function riskTable(r) {
     const tab = $('risk-tab'), k = r[31], RS = D.risk, note = $('risk-note');
     $('risk-title').textContent = 'Risk measures · 3 years' + (RS ? ' to ' + fmtDay(RS.asof) : '');
     if (!k || !RS) { tab.replaceChildren(); note.textContent = 'Needs 36 months of history.'; return; }
-    const px = r[10] != null && r[10] !== r[0] ? byCode.get(r[10]) : null, ik = px && px[31], ck = RS.cat[r[7]] || [];
+    const IX = r[33] && D.idx ? D.idx[r[33]] : null;
+    const px = !IX && r[10] != null && r[10] !== r[0] ? byCode.get(r[10]) : null, ik = IX ? IX.risk : px && px[31], ck = RS.cat[r[7]] || [];
     const f = [(v) => (v == null ? '–' : (v * 100).toFixed(2)), (v) => (v == null ? '–' : v.toFixed(2)), (v) => (v == null ? '–' : v.toFixed(2)),
       (v) => (v == null ? '–' : v.toFixed(2)), (v) => (v == null ? '–' : v.toFixed(2)), (v) => (v == null ? '–' : (v * 100).toFixed(2))];
     const labs = ['Standard deviation (%)', 'Sharpe ratio', 'Sortino ratio', 'Beta', 'R-squared', 'Alpha (% a year)'];
@@ -567,9 +569,9 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     labs.forEach((l, j) => { const tr = mk('tr', ''); tr.append(mk('td', l), mk('td', f[j](k[j])), mk('td', j >= 3 ? '–' : f[j](ik ? ik[j] : null)), mk('td', f[j](ck[j]))); tr.children[1].className = 'f'; body.append(tr); });
     const th = document.createElement('thead'); th.append(head); tab.replaceChildren(th, body);
     const b = RS.bench && RS.bench[r[26]];
-    note.textContent = 'Monthly returns; risk-free rate = the median overnight fund. Sortino counts only falls below that rate. Beta, R-squared and alpha are measured against the index. '
-      + (px ? 'Index: ' + px[3].replace(/ - Direct Plan.*| - Growth.*|\s+-\s+Direct.*/i, '') + (b ? ', standing in for the fund\'s benchmark, ' + b : ', the category\'s index fund') + '.' : 'No index fund is available for this fund\'s benchmark' + (b ? ' (' + b + ')' : '') + '.')
-      + ' Category = middle fund of the same category and plan.';
+    note.textContent = 'Monthly returns; risk-free rate 5.5% (SBI 46–179 day deposits). Sortino uses the months below that rate. Beta, R-squared and alpha are measured against the index. '
+      + (IX ? 'Index: ' + IX.label + ', the category\'s index.' : px ? 'Index: ' + px[3].replace(/ - Direct Plan.*| - Growth.*|\s+-\s+Direct.*/i, '') + (b ? ', an index fund standing in for the fund\'s benchmark, ' + b : ', the category\'s index fund') + '.' : 'No index is available for this fund' + (b ? ' (benchmark: ' + b + ')' : '') + '.')
+      + ' Category = average of the funds in the same category and plan.';
   }
   function mgrBox(r) {
     const box = $('mg-box'), m = MFX.mgr(r[26]);
@@ -653,7 +655,8 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     const join = (v) => { if (!v || !g.length) return null; const j = v.findIndex((x, i) => i >= i0 && x !== null); if (j < 0 || g[0].v[j] == null) return null;
       return v.map((x, i) => (i < j || x === null ? null : g[0].v[j] * x / v[j])); };
     const cr = join(cat); if (cr) g.push({ n: 'Category', v: cr, c: C.amber, w: 2 });
-    if (r[10] !== null && r[10] !== r[0] && D.series[r[10]]) { const pr = join(path(D.series[r[10]])); if (pr) g.push({ n: 'Index', v: pr, c: C.grey, w: 1.5, dash: '5 4' }); }
+    const ixs = r[33] && D.idx && D.idx[r[33]] ? D.idx[r[33]].path : (r[10] !== null && r[10] !== r[0] ? D.series[r[10]] : null);
+    if (ixs) { const pr = join(path(ixs)); if (pr) g.push({ n: 'Index', v: pr, c: C.grey, w: 1.5, dash: '5 4' }); }
     if (f) lines($('c-growth'), g, 300, { left: 62, from: Math.max(from, i0), fy: (v) => '₹' + d3.format(',.0f')(v), ft: (v) => '₹' + d3.format(',.0f')(v) });
     else empty($('c-growth'), 'No NAV history');
 
