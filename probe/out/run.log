@@ -5,13 +5,13 @@ Latest full AMFI date: 2026-12-21
 Files fetched this run: 2
   scheme list from https://portal.amfiindia.com/DownloadSchemeData_Po.aspx?mf=0: 16626 rows, 0 skipped, columns ['amc', 'code', 'scheme name', 'scheme type', 'scheme category', 'scheme nav name', 'scheme minimum amount', 'launch date', 'closure date', 'isin div payout/ isin growthisin div reinvestment']
 Open NFOs: 2
-Fund size: 2138 schemes over 21 quarters (2021-09 to 2026-09); split for 1909
+Fund size: 2138 schemes over 21 quarters (2021-09 to 2026-09); split for 1962
 Fund managers: reading AMFI scheme summary documents
-  scheme ids: public list 11195, AMFI lists 12451, overlap 11193
-  65 fund houses, 12603 ids to check
-  read 2754 documents (0 failed): managers in 2361, start dates in 2338; 0 changes on record
-Fund managers: 1904 schemes matched (data from 2026-12-22); 0 with a recorded change
+  scheme ids: public list 11195, AMFI lists 12690, overlap 11193
+  65 fund houses, 12842 ids to check
+  read 2754 documents (0 failed): managers in 2618, start dates in 2606; 0 changes on record
+Fund managers: 2082 schemes matched (data from 2026-12-22); 0 with a recorded change
 Wrote site for 2026-12-21: 8807 plans
-documents 2754  with managers 2361  with dates 2338
+documents 2754  with managers 2618  with dates 2606
 
-icici          docs  213  managers  213  dates  213
+icici          docs  213  managers  212  dates  212

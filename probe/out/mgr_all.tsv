@@ -239,8 +239,8 @@
 14296	Angel One Gold ETF	2025-09-05	Kewal Shah [p] 2025-09-05
 14297	Angel One Gold ETF FOF	2025-09-10	Kewal Shah [p] 2025-09-10
 14175	Angel One Nifty 1D Rate Liquid ETF - Growth	2025-03-25	Kewal Shah [p] 2025-03-25
-14198	Angel One Nifty 50 ETF		Kewal Shah [p] 
-14197	Angel One Nifty 50 Index Fund		Kewal Shah [p] 
+14198	Angel One Nifty 50 ETF	2025-05-22	Kewal Shah [p] 2025-05-22
+14197	Angel One Nifty 50 Index Fund	2025-05-22	Kewal Shah [p] 2025-05-22
 14132	Angel One Nifty Total Market Index Fund	2025-02-28	Kewal Shah [p] 2025-02-28
 14345	Angel One Nifty Total Market Momentum Quality 50 ETF	2025-11-21	Kewal Shah [p] 2025-11-21
 14344	Angel One Nifty Total Market Momentum Quality 50 Index fund	2025-11-21	Kewal Shah [p] 2025-11-21
@@ -380,7 +380,7 @@
 13970	Bajaj Finserv Large Cap Fund	2024-08-20	Nimesh Chandan [e] 2024-08-20 | Sorbh Gupta [p] 2024-08-20 | Siddharth Chaudhary [d] 2024-08-20
 13672	Bajaj Finserv Liquid Fund	2023-07-05	Chirag Shah, Associate [] 2026-05-19
 13684	Bajaj Finserv Money Market Fund	2023-07-24	Siddharth Chaudhary [p] 2023-07-24 | Nimesh Chandan [p] 2023-07-24
-13924	Bajaj Finserv Multi Asset Allocation Fund	2024-06-03	Anup Kulkarni [d] 2025-06-10 | Cheragh Sidhwa [g] 2026-05-19
+13924	Bajaj Finserv Multi Asset Allocation Fund	2024-06-03	Anup Kulkarni [p] 2025-06-10 | Sabyasachi Mukerji Associate [p] 2026-05-19 | Siddharth Chaudhary [d] 2024-06-03 | Cheragh Sidhwa [g] 2026-05-19
 14123	Bajaj Finserv Multi Cap Fund	2025-02-27	Nimesh Chandan [e] 2025-02-27 | Sorbh Gupta [p] 2025-02-27 | Siddharth Chaudhary [d] 2025-02-27
 13923	Bajaj Finserv Nifty 1D Rate Liquid ETF – Growth	2024-05-28	Siddharth Chaudhary [p] 2024-05-28
 13848	Bajaj Finserv Nifty 50 ETF	2024-01-19	Ilesh Savla [p] 2024-01-19
@@ -431,7 +431,7 @@
 3568	Bandhan Medium to Long Term Fund	2000-06-14	Suyash Choudhary [p] 2010-10-15
 13090	Bandhan Mid Cap Fund	2022-08-18	Ritu Modi [e] 2022-11-16 | Harshal Joshi [d] 2022-08-18
 3544	Bandhan Money Market Fund	2003-02-18	Brijesh Shah [c] 2021-07-12 | Gautam Kaul [c] 2021-12-01
-13837	Bandhan Multi Asset Allocation Fund	2024-01-31	Viraj Kulkari [e] 2024-01-31 | Daylynn Pinto and [e] 2024-01-31 | Kapil Kankonkar; Debt Portion [e] 2025-06-16 | Ritika Behera [o] 2024-01-31 | Gaurav Satra and [o] 2024-01-31 | Brijesh Shah [o] 2024-01-31
+13837	Bandhan Multi Asset Allocation Fund	2024-01-31	Equity Portion [e] 2024-01-31 | Viraj Kulkari [e] 2024-01-31 | Daylynn Pinto and [e] 2025-06-16 | Kapil Kankonkar; Debt Portion [d] 2024-01-31 | Ritika Behera [o] 2024-01-31 | Gaurav Satra and [o] 2024-01-31
 12335	Bandhan Multi Cap Fund	2021-12-02	Daylynn Pinto [e] 2021-12-02 | Harshal Joshi [d] 2021-12-02
 4446	Bandhan Multi-Asset Passive FOF	2010-02-11	Karthik Kumar [p] 2026-05-29
 14257	Bandhan Multi-Factor Fund	2025-07-30	Rishi Sharma [e] 2025-07-30 | Nilesh Saha [e] 2026-03-19 | Brijesh Shah [d] 2025-07-30
@@ -474,10 +474,10 @@
 9146	Bank of India Credit Risk Fund	2015-02-27	Alok Singh [] 2015-02-27
 4295	Bank of India ELSS Tax Saver Fund	2009-02-25	Alok Singh [] 2022-04-27
 12125	Bank of India Flexi Cap Fund	2020-06-29	Alok Singh [] 2020-06-29
-4085	Bank of India Large & Mid Cap Fund	2008-10-21	
+4085	Bank of India Large & Mid Cap Fund	2008-10-21	Nitin Gosar [p] 2022-09-27
 12251	Bank of India Large Cap Fund	2021-06-29	Alok Singh [] 2022-01-20 | Nilesh Jethani [e] 2022-01-20
 3732	Bank of India Liquid Fund	2008-07-16	Mithraem Bharucha [] 2021-08-17
-4457	Bank of India Manufacturing & Infrastructure Fund	2010-03-05	
+4457	Bank of India Manufacturing & Infrastructure Fund	2010-03-05	Nitin Gosar [p] 2022-09-27
 14260	Bank of India Mid Cap Fund	2025-08-22	Alok Singh [] 2025-08-22
 10954	Bank of India Midcap Tax Fund - Series 1	2018-02-19	Nilesh Jethani [] 2024-10-01
 11367	Bank of India Midcap Tax Fund - Series 2	2018-10-19	Nilesh Jethani [] 2024-10-01
@@ -712,7 +712,7 @@
 12159	Edelweiss MSCI India Domestic & World Healthcare 45 Index Fund	2020-10-26	Bhavesh Jain [] 2021-10-01 | Manasi Jalgaonkar [c] 2026-04-01 | Amit Vora [o] 2021-12-02
 10604	Edelweiss Mid Cap Fund	2007-12-26	Sahil Shah [] 2026-11-23 | Trideep Bhattacharya [p] 2021-10-01 | Dhruv Bhatia [c] 2024-10-14 | Mehul Dalmia [c] 2026-08-03
 10605	Edelweiss Money Market Fund	2008-06-27	Rahul Dedhia [c] 2025-09-22 | Hetul Raval [c] 2024-07-01
-13661	Edelweiss Multi Asset Allocation Fund	2023-06-23	Bhavesh Jain [e] 2023-06-23 | Bharat Lahoti [e] 2023-06-23 | Rahul Dedhia [d] 2024-07-01 | Kedar Karnik [d] 2026-01-15 | Amit Vora (Overseas [c]  | Commodities) [c] 2023-06-23
+13661	Edelweiss Multi Asset Allocation Fund	2023-06-23	Bhavesh Jain [e] 2023-06-23 | Bharat Lahoti [e] 2023-06-23 | Rahul Dedhia [d] 2024-07-01 | Kedar Karnik [d] 2026-01-15 | Amit Vora [o]  | Commodities) [c] 2023-06-23
 14274	Edelweiss Multi Asset Omni Fund of Fund	2025-09-03	Bhavesh Jain [c] 2025-09-03 | Bharat Lahoti [c] 2025-09-03
 13778	Edelweiss Multi Cap Fund	2023-10-25	Trideep Bhattacharya [p] 2023-10-25 | Sumanta Khan [c] 2024-10-14 | Nikhil Gada [c] 2026-10-14 | Raj Koradia [c] 2024-08-01 | Amit Vora [o] 2023-10-25
 12342	Edelweiss NIFTY Large Midcap 250 Index Fund	2021-12-01	Bhavesh Jain [c] 2021-12-01 | Manasi Jalgaonkar [c] 2026-04-01
@@ -808,14 +808,14 @@
 14421	Groww BSE Hospitals ETF	2026-03-02	Nikhil Satam [c] 2026-03-02 | Aakash chauhan [c] 2026-03-02 | Shashi Kumar [c] 2026-03-02
 14422	Groww BSE Hospitals ETF FOF	2026-03-05	Nikhil Satam [c] 2026-03-05 | Aakash chauhan [c] 2026-03-05 | Shashi Kumar [c] 2026-03-05
 14266	Groww BSE Power ETF FOF	2025-08-07	Nikhil Satam [c] 2025-08-07 | Aakash chauhan [c] 2025-08-07 | Shashi Kumar [c] 2025-08-07
-13820	Groww Banking & Financial Services Fund	2024-02-07	Anupam Tiwari [e] 2024-02-07 | Saptarshee Chatterjee [e] 2025-02-24 | Nikhil Satam ( [] 2026-07-22 | Dealer - Equity) [] 2026-09-30 | Hitesh Das [p] 2026-09-30
+13820	Groww Banking & Financial Services Fund	2024-02-07	Anupam Tiwari [e] 2024-02-07 | Saptarshee Chatterjee [e] 2025-02-24 | Nikhil Satam [p] 2026-07-22 | Dealer - Equity) [] 2026-09-30 | Hitesh Das [p] 2026-09-30
 11636	Groww Dynamic Term Fund	2018-12-06	Kaustubh Sule [p] 2023-05-11 | Wilfred Gonsalves [c] 2026-06-04
 10927	Groww ELSS Tax Saver Fund	2017-12-28	Paras Matalia [p] 2025-07-14 | Nikhil Satam [] 2025-11-21
-14183	Groww Gilt Fund	2025-05-09	Kaustubh Sule [d] 2025-05-15 | Wilfred Gonsalves ( [] 2026-06-04 | Dealer-Fixed Income) [d] 
+14183	Groww Gilt Fund	2025-05-09	Kaustubh Sule [d] 2025-05-15 | Wilfred Gonsalves [c] 2026-06-04 | Dealer-Fixed Income) [] 
 14024	Groww Gold ETF	2024-10-22	Wilfered Gonsalaves [p] 2024-10-22 | Kaustubh Sule [c] 2026-10-16
-14031	Groww Gold ETF FOF	2024-11-06	Wilfred Gonsalves ( [] 2024-11-06 | Dealer Fixed Income) [] 2026-10-16 | Kaustubh Sule [d] 2026-10-16
+14031	Groww Gold ETF FOF	2024-11-06	Wilfred Gonsalves [p] 2024-11-06 | Dealer Fixed Income) [] 2026-10-16 | Kaustubh Sule [d] 2026-10-16
 5787	Groww Liquid Fund	2011-10-25	Kaustubh Sule [p] 2023-05-11 | Wilfred Gonsalves [c] 2026-05-04
-14353	Groww Money Market Fund	2025-11-19	Kaustubh Sule [d] 2025-11-19 | Wilfred Gonsalves ( [] 2026-06-04 | Dealer-Fixed Income) [d] 
+14353	Groww Money Market Fund	2025-11-19	Kaustubh Sule [d] 2025-11-19 | Wilfred Gonsalves [c] 2026-06-04 | Dealer-Fixed Income) [] 
 14367	Groww Multi Asset Omni FOF	2025-12-22	Paras Matalia [c] 2025-12-22 | Wilfred Gonslaves [c] 2025-12-22 | Shashi Kumar [c] 2025-12-22
 14047	Groww Multicap Fund	2024-12-16	Saptarshee Chatterjee [e] 2025-09-24 | Gagan Thareja [e] 2025-09-24 | Nikhil Satam [e] 2026-07-22 | Hitesh Das [] 2026-09-30
 14007	Groww Nifty 1D Rate Liquid ETF	2024-09-24	Kaustubh Sule [p] 2024-09-24 | Wilfred Gonsalves [c] 2026-10-16
@@ -828,7 +828,7 @@
 14321	Groww Nifty Capital Markets ETF	2025-12-02	Nikhil Satam [c] 2025-12-02 | Aakash chauhan [c] 2025-12-02 | Shashi Kumar [c] 2025-12-02
 14322	Groww Nifty Capital Markets ETF FOF	2025-12-04	Nikhil Satam [c] 2025-12-04 | Aakash chauhan [c] 2025-12-04 | Shashi Kumar [c] 2025-12-04
 14509	Groww Nifty Cements ETF	2026-07-24	Nikhil Satam [c] 2026-07-24 | Aakash chauhan [c] 2026-07-24 | Shashi Kumar [c] 2026-07-24
-14393	Groww Nifty Chemicals ETF	2026-01-13	Nikhil Satam [c]  | Aakash chauhan [c]  | Shashi Kumar [c] 
+14393	Groww Nifty Chemicals ETF	2026-01-13	Nikhil Satam [c] 2026-01-13 | Aakash chauhan [c] 2026-01-13 | Shashi Kumar [c] 2026-01-13
 13964	Groww Nifty EV & New Age Automotive ETF	2024-08-09	Nikhil Satam [p] 2025-02-21 | Aakash Chauhan [p] 2025-04-14 | Shashi Kumar [p] 2025-05-16
 13967	Groww Nifty EV & New Age Automotive ETF FOF	2024-08-14	Nikhil Satam [p] 2025-02-21 | Aakash Chauhan [p] 2025-04-14 | Shashi Kumar [p] 2025-05-16
 14228	Groww Nifty India Internet ETF	2025-07-01	Nikhil Satam [c] 2025-07-01 | Aakash chauhan [c] 2025-07-01 | Shashi Kumar [c] 2025-07-01
@@ -856,9 +856,9 @@
 11930	Groww Nifty50 Exchange Traded Fund	2019-04-26	Aakash Chauhan [e] 2025-07-18 | Nikhil Satam [d] 2025-07-18 | Shashi Kumar [] 2025-07-18
 11983	Groww Overnight Fund	2019-07-08	Kaustubh Sule [p] 2023-05-11 | Wilfred Gonsalves [c] 2026-10-16
 7313	Groww Short Term Fund	2013-09-13	Kaustubh Sule [p] 2023-05-11 | Wilfred Gonsalves [c] 2026-05-04
-14195	Groww Silver ETF	2025-05-21	Wilfred Gonsalves ( [] 2025-05-21 | Dealer-Debt) [] 2026-10-16 | Kaustubh Sule [d] 2026-10-16
-14196	Groww Silver ETF FOF	2025-05-23	Wilfred Gonsalves ( [] 2025-05-23 | Dealer-Debt) [] 2026-10-16 | Kaustubh Sule [d] 2026-10-16
-14377	Groww Small Cap Fund	2026-01-29	Anupam Tiwari [e] 2026-01-29 | Saptarshee Chatterjee [e] 2026-06-04 | Nikhil Satam ( [] 2026-07-22 | Dealer - Equity) [] 2026-09-30 | Hitesh Das [] 2026-09-30
+14195	Groww Silver ETF	2025-05-21	Wilfred Gonsalves [p] 2025-05-21 | Dealer-Debt) [] 2026-10-16 | Kaustubh Sule [d] 2026-10-16
+14196	Groww Silver ETF FOF	2025-05-23	Wilfred Gonsalves [p] 2025-05-23 | Dealer-Debt) [] 2026-10-16 | Kaustubh Sule [d] 2026-10-16
+14377	Groww Small Cap Fund	2026-01-29	Anupam Tiwari [e] 2026-01-29 | Saptarshee Chatterjee [e] 2026-06-04 | Nikhil Satam [] 2026-07-22 | Dealer - Equity) [] 2026-09-30 | Hitesh Das [] 2026-09-30
 9404	Groww Value Fund	2015-09-08	Saptarshee Chatterjee [e] 2025-09-24 | Anupam Tiwari [e] 2023-05-04 | Nikhil Satam [e] 2026-07-22 | Hitesh Das [] 2026-09-30
 1362	HDFC Aggressive Hybrid Fund	2000-09-11	Ihab Dalwai [e] 2026-09-11 | Gopal Agrawal [o] 2026-09-01 | Anupam Joshi [d] 2022-10-06 | Bhagyesh Kagalkar [g] 2026-08-26
 2893	HDFC Arbitrage Fund	2007-10-23	Nandita Menezes [] 2025-03-29 | Arun Agarwal [] 2020-08-24 | Anil Bamboli [] 2022-02-01 | Gopal Agrawal [o] 2026-09-01
@@ -1051,18 +1051,18 @@
 13392	HSBC Ultra Short to Short Term Fund	2010-12-04	Shriram Ramanathan [p] 2012-11-24 | Mohd Asif Rizwi [p] 2024-01-15
 13379	HSBC Value Fund	2010-01-08	Venugopal Manghat [p] 2012-11-24 | Mayank Chaturvedi [o] 2025-10-01 | Dipan S. Parikh [g] 2026-08-26
 14442	Helios Arbitrage Fund	2026-03-20	Alok Bahl [p] 2026-03-20 | Pratik Singh [c] 2026-03-20
-13889	Helios Balanced Advantage Fund	2024-03-27	Pratik Singh [p] 2024-03-27 | Devesh Kumar Bhatt [p] 2026-06-01
+13889	Helios Balanced Advantage Fund	2024-03-27	Alok Bahl [p] 2024-03-27 | Pratik Singh [p] 2024-03-27 | Devesh Kumar Bhatt [d] 2026-06-01
 13936	Helios Financial Services Fund	2024-06-24	Alok Bahl [p] 2024-06-24 | Pratik Singh [p] 2024-06-24
 13788	Helios Flexi Cap Fund	2023-11-13	Alok Bahl [p] 2023-11-13 | Pratik Singh [c] 2024-04-20
 14020	Helios Large & Mid Cap Fund	2024-10-30	Alok Bahl [p] 2024-10-30 | Pratik Singh [c] 2024-10-30
 14129	Helios Mid Cap Fund	2025-03-13	Alok Bahl [p] 2025-03-13 | Pratik Singh [c] 2025-03-13
-13791	Helios Overnight Fund	2023-10-25	Alok Bahl [p] 2026-06-01 | Devesh Kumar Bhatt [c] 
+13791	Helios Overnight Fund	2023-10-25	Alok Bahl [p] 2023-10-25 | Devesh Kumar Bhatt [c] 2026-06-01
 14323	Helios Small Cap Fund	2025-11-27	Alok Bahl [p] 2025-11-27 | Pratik Singh [c] 2025-11-27
 12372	ICICI PRUDENTIAL SILVER ETF	2022-01-24	Gaurav Chikane [p] 2022-01-24 | Nishit Patel [p] 2024-12-18 | Ashwini Bharucha [p] 2025-11-01 | Venus Ahuja [p] 2025-11-01
 8630	ICICI Prudential 10 year Constant Maturity Gilt Fund	2014-09-12	Manish Banthia [c]  | Raunak Surana [c] 2024-01-22
-14247	ICICI Prudential Active Momentum Fund	2025-07-25	Manasvi Shah [c] 2025-07-25 | Sharmila D&apos;silva [c] 2025-07-25
+14247	ICICI Prudential Active Momentum Fund	2025-07-25	Manasvi Shah [c] 2025-07-25 | Sharmila D'silva [c] 2025-07-25
 1020	ICICI Prudential Aggressive Hybrid Active FOF	2003-12-18	Dharmesh Kakkad [c] 2018-05-01 | Manish Banthia [] 2017-06-18 | Ritesh Lunawat [c] 2023-06-12
-132	ICICI Prudential Aggressive Hybrid Fund	1999-11-03	Sankaran Naren [c] 2015-12-07 | Mittul Kalawadia [c] 2021-01-01 | Manish Banthia [c] 2013-09-19 | Akhil Kakkar [c] 2024-01-22 | Sharmila D&apos;silva [o] 2022-04-01 | Nitya Mishra [c] 2024-11-04
+132	ICICI Prudential Aggressive Hybrid Fund	1999-11-03	Sankaran Naren [c] 2015-12-07 | Mittul Kalawadia [c] 2021-01-01 | Manish Banthia [c] 2013-09-19 | Akhil Kakkar [c] 2024-01-22 | Sharmila D'silva [o] 2022-04-01 | Nitya Mishra [c] 2024-11-04
 2081	ICICI Prudential Arbitrage Fund	2006-12-30	Archana Nair [c] 2024-02-01 | Nikhil Kabra [] 2021-01-01 | Ajaykumar Solanki [] 2024-08-23 | Darshil Dedhia [c] 2024-09-13
 1023	ICICI Prudential Asset Allocator Fund (FOF)	2003-12-18	Sankaran Naren [c] 2018-09-05 | Dharmesh Kakkad [c] 2018-05-28 | Manish Banthia [c] 2017-06-16 | Ritesh Lunawat [c] 2023-06-12
 11297	ICICI Prudential BHARAT 22 FOF	2018-06-29	Nishit Patel [c] 2021-01-16 | Ajaykumar Solanki [c] 2024-02-01 | Ashwini Bharucha [c] 2024-12-18 | Venus Ahuja [c] 2025-11-01
@@ -1075,11 +1075,11 @@
 14609	ICICI Prudential BSE Power ETF	2026-11-04	Nishit Patel [c] 2026-11-04 | Ahwini Bharucha [] 2026-11-04 | Venus Ahuja [c] 2026-11-04
 734	ICICI Prudential BSE Sensex ETF	2003-01-10	Nishit Patel [c] 2021-01-16 | Ajaykumar Solanki [c] 2024-02-01 | Ashwini Bharucha [c] 2024-11-04 | Venus Ahuja [c] 2025-11-01
 10933	ICICI Prudential BSE Sensex Index Fund	2017-09-21	Nishit Patel [c] 2021-01-16 | Ajaykumar Solanki [c] 2024-02-01 | Ashwini Bharucha [c] 2024-12-18 | Venus Ahuja [c] 2025-11-01
-2082	ICICI Prudential Balanced Advantage Fund	2006-12-30	Rajat Chandak [c] 2015-09-07 | Manish Banthia [c] 2017-07-14 | Akhil Kakkar [c] 2024-01-22 | Sri Sharma [a] 2024-11-04 | Sharmila D&apos;silva [o] 2024-11-04
+2082	ICICI Prudential Balanced Advantage Fund	2006-12-30	Rajat Chandak [c] 2015-09-07 | Manish Banthia [c] 2017-07-14 | Akhil Kakkar [c] 2024-01-22 | Sri Sharma [a] 2024-11-04 | Sharmila D'silva [o] 2024-11-04
 14493	ICICI Prudential Balanced Hybrid Fund	2026-07-17	Roshan Chutkey [c] 2026-07-17 | Manish Banthia [] 2026-07-17 | Akhil Kakkar [c] 2026-07-17
-3774	ICICI Prudential Banking & Financial Services Fund	2008-08-22	Antariksha Banerjee [p] 2026-03-02 | Sharmila D&apos;silva [o] 
+3774	ICICI Prudential Banking & Financial Services Fund	2008-08-22	Antariksha Banerjee [p] 2026-03-02 | Sharmila D'silva [o] 
 4450	ICICI Prudential Banking and PSU Debt Fund	2009-06-12	Rohit Lakhotia [] 2023-06-12 | Manish Banthia [] 2024-09-13
-11901	ICICI Prudential Bharat Consumption Fund	2019-04-12	Priyanka Khandelwal [p] 2022-05-02 | Sharmila D&apos;Silva [o] 2022-07-01
+11901	ICICI Prudential Bharat Consumption Fund	2019-04-12	Priyanka Khandelwal [p] 2022-05-02 | Sharmila D'Silva [o] 2022-07-01
 9416	ICICI Prudential Business Cycle Fund	2021-01-18	Anish Tawakley [c] 2021-01-19 | Manish Banthia [c] 2021-01-19 | Lalit Kumar [c] 2021-01-19 | Priyanka Khandelwal [o] 2021-01-19
 9443	ICICI Prudential Business Cycle Fund	2021-01-18	Anish Tawakley [c] 2021-01-19 | Manish Banthia [c] 2021-01-19 | Lalit Kumar [c] 2021-01-19 | Priyanka Khandelwal [o] 2021-01-19
 9531	ICICI Prudential Business Cycle Fund	2021-01-18	Anish Tawakley [c] 2021-01-19 | Manish Banthia [c] 2021-01-19 | Lalit Kumar [c] 2021-01-19 | Priyanka Khandelwal [o] 2021-01-19
@@ -1099,19 +1099,19 @@
 1027	ICICI Prudential Debt Management Fund (FOF)	2003-12-18	Manish Banthia [c] 2017-06-18 | Ritesh Lunawat [c] 2021-12-18
 1026	ICICI Prudential Diversified Debt Strategy Active FOF	2003-12-18	Manish Banthia [c] 2017-06-18 | Ritesh Lunawat [c] 2021-12-18
 14444	ICICI Prudential Diversified Equity All Cap Active FOF	2026-03-20	Dharmesh Kakkad [c] 2026-03-20 | Sharmila D'silva [c] 2026-03-20
-12081	ICICI Prudential Diversified Equity All Cap Omni FOF	2020-02-25	Dharmesh Kakkad [c] 2020-02-05 | Sharmila D&apos;mello [] 2024-05-13 | Masoomi Jhurmarvala [c] 2024-11-04
+12081	ICICI Prudential Diversified Equity All Cap Omni FOF	2020-02-25	Dharmesh Kakkad [c] 2020-02-05 | Sharmila D'mello [] 2024-05-13 | Masoomi Jhurmarvala [c] 2024-11-04
 8338	ICICI Prudential Dividend Yield Fund	2014-05-16	Mittul Kalawadia [p] 2018-01-29
-1022	ICICI Prudential Dynamic Asset Allocation Active FOF	2003-12-18	Dharmesh Kakkad [c] 2018-05-28 | Manish Banthia [c] 2017-06-16 | Ritesh Lunawat [c] 2023-06-12 | Sharmila D&apos;Silva [c] 2026-01-01
+1022	ICICI Prudential Dynamic Asset Allocation Active FOF	2003-12-18	Dharmesh Kakkad [c] 2018-05-28 | Manish Banthia [c] 2017-06-16 | Ritesh Lunawat [c] 2023-06-12 | Sharmila D'Silva [c] 2026-01-01
 14559	ICICI Prudential Dynamic Asset Allocation Passive FOF	2026-09-15	Manish Banthia [c] 2026-09-15 | Manan Tijoriwala [] 2026-09-15 | Ritesh Lunawat [] 2026-09-15 | Sharmila D'silva [c] 2026-09-15
 622	ICICI Prudential Dynamic Term Fund	2009-05-04	Manish Banthia [c] 2012-09-27 | Nikhil Kabra [c] 2024-01-22
-131	ICICI Prudential ELSS - Tax Saver Fund	1999-08-19	Mittul Kalawadia [p] 2018-11-01 | Priyanka Khandelwal [p] 2026-03-02 | Sharmila D&apos;silva [o] 
+131	ICICI Prudential ELSS - Tax Saver Fund	1999-08-19	Mittul Kalawadia [p] 2018-11-01 | Priyanka Khandelwal [p] 2026-03-02 | Sharmila D'silva [o] 
 12151	ICICI Prudential ESG Exclusionary Strategy Fund	2020-10-09	Mittul Kalawadia [p] 2022-03-01 | Ayush Shah [p] 2026-08-01
-13951	ICICI Prudential Energy Opportunities Fund	2024-07-22	Nitya Mishra [c] 2024-07-22 | Sharmila D&apos;silva [o] 2024-07-22
+13951	ICICI Prudential Energy Opportunities Fund	2024-07-22	Nitya Mishra [c] 2024-07-22 | Sharmila D'silva [o] 2024-07-22
 14057	ICICI Prudential Equity Minimum Varinace Fund	2024-12-06	Aatur Shah [c] 2026-02-05 | Nitya Mishra [c] 2024-12-06
 7846	ICICI Prudential Equity Savings Fund	2014-12-05	Dharmesh Kakkad [] 2021-02-01 | Archana Nair [] 2024-02-01 | Kaivalya Nadkarni [] 2024-02-01 | Manish Banthia [] 2014-12-01 | Ritesh Lunawat [] 2020-12-09 | Sri Sharma [a] 2021-04-30
 9003	ICICI Prudential Equity Savings Fund	2014-12-05	Dharmesh Kakkad [] 2021-02-01 | Archana Nair [] 2024-02-01 | Manish Banthia [] 2014-12-01 | Ritesh Lunawat [] 2020-12-09 | Sri Sharma [a] 2021-04-30 | Ajaykumar Solanki [] 2024-08-23
-1571	ICICI Prudential Exports and Services Fund	2005-11-30	Sri Sharma [c] 2023-05-01 | Sharmila D'mello [o] 2023-07-01
-130	ICICI Prudential FMCG Fund	1999-03-31	Nitya Mishra [p] 2026-03-02 | Sharmila D&apos;silva [o] 2022-07-01
+1571	ICICI Prudential Exports and Services Fund	2005-11-30	Sri Sharma [o] 2023-05-01 | Sharmila D'mello [o] 2023-07-01
+130	ICICI Prudential FMCG Fund	1999-03-31	Nitya Mishra [p] 2026-03-02 | Sharmila D'silva [o] 2022-07-01
 11266	ICICI Prudential FMP - Series 83 - 1392 Days Plan J	2018-06-20	Rahul Goswami [c] 2018-06-01 | Rohan Maru [c] 2018-06-01
 11217	ICICI Prudential FMP - Series 83 - 1406 Days Plan D	2018-05-31	Rahul Goswami [c] 2018-05-01 | Rohan Maru [c] 2018-05-01
 11209	ICICI Prudential FMP - Series 83 - 1412 Days Plan B	2018-05-25	Rahul Goswami [c] 2018-05-01 | Rohan Maru [c] 2018-05-01
@@ -1157,7 +1157,7 @@
 13614	ICICI Prudential Fixed Maturity Plan – Series 88 – Plan U	2023-03-24	Nikhil Kabra [c] 2023-03-24 | Rohan Maru [c] 2023-03-24
 12253	ICICI Prudential Flexi Cap Fund	2021-07-17	Rajat Chandak [p] 2021-06-28 | Sharmila D'silva [o] 2022-07-01
 796	ICICI Prudential Floating Interest Rates Fund	2005-11-17	Darshil Dedhia [c] 2023-06-12 | Ritesh Lunawat [c] 2024-09-13
-4353	ICICI Prudential Focused Fund	2009-05-28	Sharmila D'silva [o] 2022-08-08
+4353	ICICI Prudential Focused Fund	2009-05-28	
 136	ICICI Prudential Gilt Fund	1999-08-19	Manish Banthia [c] 2024-01-22 | Raunak Surana [c] 2024-01-22
 954	ICICI Prudential Gilt Fund	1999-08-19	Manish Banthia [c] 2024-01-22 | Raunak Surana [c] 2024-01-22
 1068	ICICI Prudential Gilt Fund	1999-08-19	Manish Banthia [c] 2024-01-22 | Raunak Surana [c] 2024-01-22
@@ -1165,15 +1165,15 @@
 7304	ICICI Prudential Global Stable Equity Fund (FOF)	2013-09-13	Ritesh Lunawat [p] 2024-09-13 | Sharmila Dsilva [o] 2022-04-01 | Venus Ahuja [o] 2026-08-01
 4728	ICICI Prudential Gold ETF	2010-08-24	Gaurav Chikane [p] 2022-02-16 | Nishit Patel [p] 2024-12-18 | Ashwini Bharucha [p] 2025-11-01 | Venus Ahuja [p] 2025-11-01
 5713	ICICI Prudential Gold ETF FOF (Erstwhile ICICI Prudential Regular Gold Savings Fund (FOF))	2011-10-11	Manish Banthia [c] 2012-09-27 | Nishit Patel [] 2020-12-01 | Ashwini Bharucha [] 2025-11-01 | Venus Ahuja [c] 2025-11-01
-11292	ICICI Prudential Healthcare Fund	2018-07-13	Dharmesh Kakkad [p] 2020-05-01 | Sharmila D&apos;silva [o] 
+11292	ICICI Prudential Healthcare Fund	2018-07-13	Dharmesh Kakkad [p] 2020-05-01 | Sharmila D'silva [o] 
 13068	ICICI Prudential Housing Opportunities Fund	2022-04-18	Sanket Gaidhani [c] 2025-08-29
 1025	ICICI Prudential Income Optimizer Fund (FOF)	2003-12-18	Dharmesh Kakkad [c] 2018-05-28 | Manish Banthia [c] 2017-06-16 | Ritesh Lunawat [c] 2021-01-01 | Sharmila D'mello [c] 2024-05-13 | Masoomi Jhurmarvala [c] 2024-11-04
 1024	ICICI Prudential Income plus Arbitrage Omni FOF	2003-12-18	Manish Banthia [c] 2017-06-16 | Ritesh Lunawat [c] 2021-01-01
 11708	ICICI Prudential India Opportunities Fund	2019-01-15	Sankaran Naren [c] 2019-01-01 | Roshan Chutkey [] 2025-08-01 | Divya Jain [c] 2025-08-01
-1465	ICICI Prudential Infrastructure Fund	2005-08-31	Sanket Gaidhani [p] 2026-06-15 | Sharmila D&apos;Silva [o] 
+1465	ICICI Prudential Infrastructure Fund	2005-08-31	Sanket Gaidhani [p] 2026-06-15 | Sharmila D'Silva [o] 
 13599	ICICI Prudential Innovation Fund	2023-04-28	Vaibhav Dusad [c] 2023-04-28
-129	ICICI Prudential Large & Mid Cap Fund	1998-07-09	Lalit Kumar [p] 2026-06-15 | Gaurav Jain [p] 2026-06-15 | Sharmila D&apos;silva [o] 2026-06-15
-3445	ICICI Prudential Large Cap Fund	2008-05-23	Sankaran Naren [c] 2026-02-05 | Vaibhav Dusad [c] 2021-01-16 | Sharmila D&apos;silva [a] 2026-03-02
+129	ICICI Prudential Large & Mid Cap Fund	1998-07-09	Lalit Kumar [p] 2026-06-15 | Gaurav Jain [p] 2026-06-15 | Sharmila D'silva [o] 2026-06-15
+3445	ICICI Prudential Large Cap Fund	2008-05-23	Sankaran Naren [c] 2026-02-05 | Vaibhav Dusad [c] 2021-01-16 | Sharmila D'silva [a] 2026-03-02
 14537	ICICI Prudential Life Cycle Fund 2031	2026-09-15	Aatur Shah [c] 2026-09-15 | Manish Banthia [] 2026-09-15 | Rohit Lakhotia [] 2026-09-15 | Gaurav Chikane [] 2026-09-15
 14541	ICICI Prudential Life Cycle Fund 2036	2026-09-15	Manasvi Shah [c] 2026-09-15 | Manish Banthia [c] 2026-09-15 | Rohit Lakhotia [c] 2026-09-15 | Gaurav Chikane [c] 2026-09-15
 14542	ICICI Prudential Life Cycle Fund 2041	2026-09-15	Divya Jain [c] 2026-09-15 | Manish Banthia [c] 2026-09-15 | Rohit Lakhotia [c] 2026-09-15 | Gaurav Chikane [c] 2026-09-15
@@ -1188,9 +1188,9 @@
 1278	ICICI Prudential Mid Cap Fund	2004-10-28	Lalit Kumar [p] 2022-08-08 | Sharmila D'silva [o] 2022-08-08
 594	ICICI Prudential Money Market Fund	2006-03-08	Manish Banthia [c] 2023-06-12 | Nikhil Kabra [c] 2016-08-03
 1700	ICICI Prudential Money Market Fund	2006-03-08	Manish Banthia [c] 2023-06-12 | Nikhil Kabra [c] 2016-08-03
-712	ICICI Prudential Multi Asset Allocation Fund	2002-10-31	Sankaran Naren [c] 2012-02-01 | Manish Banthia [c] 2024-01-22 | Gaurav Chikane [c] 2021-08-02 | Sharmila D&apos;silva [c] 2021-08-02 | Antariksha Banerjee [c] 2026-06-15 | Akhil Kakkar [c] 2024-01-22 | Masoomi Jumarvala [c] 2024-11-04
+712	ICICI Prudential Multi Asset Allocation Fund	2002-10-31	Sankaran Naren [c] 2012-02-01 | Manish Banthia [c] 2024-01-22 | Gaurav Chikane [c] 2021-08-02 | Sharmila D'silva [c] 2021-08-02 | Antariksha Banerjee [c] 2026-06-15 | Akhil Kakkar [c] 2024-01-22 | Masoomi Jumarvala [c] 2024-11-04
 526	ICICI Prudential Multi Cap Fund	2001-09-28	Lalit Kumar [p] 2025-08-29 | Sharmila D'silva [o] 2022-08-08
-1018	ICICI Prudential Multi Sector Passive FOF	2003-12-18	Dharmesh Kakkad [c] 2018-05-28 | Sankaran Naren [c] 2018-09-05 | Sharmila D&apos;silva [c] 2024-05-13 | Masoomi Jhurmarvala [c] 2024-11-04
+1018	ICICI Prudential Multi Sector Passive FOF	2003-12-18	Dharmesh Kakkad [c] 2018-05-28 | Sankaran Naren [c] 2018-09-05 | Sharmila D'silva [c] 2024-05-13 | Masoomi Jhurmarvala [c] 2024-11-04
 14500	ICICI Prudential Multi-Asset Active FOF	2026-07-17	Dharmesh Kakkad [c] 2026-07-17 | Manish Banthia [] 2026-07-17 | Akhil Kakkar [] 2026-07-17 | Gaurav Chikane [] 2026-07-17 | Sharmila D'silva [c] 2026-07-17
 12308	ICICI Prudential NASDAQ 100 Index Fund	2021-10-18	Sharmila Dmello [c] 2022-04-01 | Nitya Mishra [c] 2024-11-04 | Venus Ahuja [c] 2024-08-01
 13501	ICICI Prudential Nifty 10 yr Benchmark G-Sec ETF	2022-12-13	Darshil Dedhia [c] 2022-12-13 | Rohit Lakhotia [c] 2024-01-22
@@ -1249,25 +1249,25 @@
 13851	ICICI Prudential Nifty50 Value 20 Index Fund	2024-02-02	Nishit Patel [c] 2024-02-02 | Ashwini Shinde [c] 2024-12-18
 11627	ICICI Prudential Overnight Fund	2018-11-15	Darshil Dedhia [c] 2023-06-12 | Nikhil Kabra [c] 2024-09-13
 13128	ICICI Prudential PSU Equity Fund	2022-09-12	Antariksha Banerjee [c] 2025-08-29
-12366	ICICI Prudential Passive Multi - Asset Fund of Funds	2022-01-14	Manish Banthia [c] 2022-01-14 | Ritesh Lunawat [] 2026-05-01 | Sharmila D&apos;silva [c] 2026-05-01
+12366	ICICI Prudential Passive Multi - Asset Fund of Funds	2022-01-14	Manish Banthia [c] 2022-01-14 | Ritesh Lunawat [] 2026-05-01 | Sharmila D'silva [c] 2026-05-01
 1019	ICICI Prudential Passive Strategy Fund (FOF)	2003-12-18	Dharmesh Kakkad [c] 2018-05-28 | Sankaran Naren [c] 2018-09-05 | Sharmila D'mello [c] 2024-05-13
 14178	ICICI Prudential Quality Fund	2025-05-23	Masoomi Jhurmarvala [c] 2025-05-23
 12171	ICICI Prudential Quant Fund	2020-12-11	Roshan Chutkey [p] 2020-12-09 | Sharmila D'Silva [o] 2023-07-01
 11858	ICICI Prudential Retirement Fund - Hybrid Aggressive Plan	2019-02-27	Darshil Dedhia [c] 2024-01-22 | Rohit Lakhotia [] 2023-06-12 | Manasvi Shah [c] 2025-08-29
 11857	ICICI Prudential Retirement Fund - Hybrid Conservative Plan	2019-02-27	Darshil Dedhia [c] 2024-01-22 | Rohit Lakhotia [] 2023-06-12 | Manasvi Shah [c] 2025-08-29
 11859	ICICI Prudential Retirement Fund - Pure Debt Plan	2019-02-27	Darshil Dedhia [c] 2024-01-22 | Rohit Lakhotia [c] 2023-06-12
-11789	ICICI Prudential Retirement Fund - Pure Equity Plan	2019-02-27	Darshil Dedhia [c] 2024-01-22 | Rohit Lakhotia [] 2024-01-22 | Sanket Gaidhani [] 2025-08-29 | Sharmila D&apos;silva [o] 2022-07-01
+11789	ICICI Prudential Retirement Fund - Pure Equity Plan	2019-02-27	Darshil Dedhia [c] 2024-01-22 | Rohit Lakhotia [] 2024-01-22 | Sanket Gaidhani [] 2025-08-29 | Sharmila D'silva [o] 2022-07-01
 14089	ICICI Prudential Rural Opportunities Fund	2025-01-28	Priyanka Khandelwal [c] 2025-01-28
 527	ICICI Prudential Short Term Fund	2001-10-25	Manish Banthia [c] 2009-11-01 | Nikhil Kabra [c] 2020-12-05
 538	ICICI Prudential Short Term Fund	2001-10-25	Manish Banthia [c] 2009-11-01 | Nikhil Kabra [c] 2020-12-05
 783	ICICI Prudential Short Term Fund	2001-10-25	Manish Banthia [c] 2009-11-01 | Nikhil Kabra [c] 2020-12-05
 12698	ICICI Prudential Silver ETF FOF	2022-02-01	Manish Banthia [c] 2022-02-01 | Nishit Patel [c] 2022-02-01 | Venus Ahuja [c] 2025-11-01
-2899	ICICI Prudential Small Cap Fund	2007-10-18	Rajat Chandak [p] 2026-02-05 | Aatur Shah [] 2025-04-21 | Sakshat Goel [] 2026-02-05 | Gaurav Jain [p] 2026-02-05 | Sharmila D&apos;silva [o] 2022-07-01
+2899	ICICI Prudential Small Cap Fund	2007-10-18	Rajat Chandak [p] 2026-02-05 | Aatur Shah [] 2025-04-21 | Sakshat Goel [] 2026-02-05 | Gaurav Jain [p] 2026-02-05 | Sharmila D'silva [o] 2022-07-01
 12369	ICICI Prudential Strategic Metal and Energy Equity Fund of Fund	2022-02-02	Sharmila D'silva [p] 2022-04-08 | Venus Ahuja [] 2024-11-04
-134	ICICI Prudential Technology Fund	2000-03-03	Vaibhav Dusad [p] 2020-05-05 | Sharmila D&apos;silva [o] 
+134	ICICI Prudential Technology Fund	2000-03-03	Vaibhav Dusad [p] 2020-05-05 | Sharmila D'silva [o] 
 1021	ICICI Prudential Thematic Advantage Fund (FOF)	2003-12-18	Sankaran Naren [c] 2018-09-01 | Dharmesh Kakkad [c] 2018-05-01 | Manish Banthia [c] 2017-06-18 | Ritesh Lunawat [c] 2023-06-12
-13170	ICICI Prudential Transportation and Logistics Fund	2022-10-28	Rajat Chandak [c] 2023-09-18 | Priyanka Khandelwal [o] 2022-10-28 | Sharmila D&apos;silva [o] 2022-10-28
-6479	ICICI Prudential US Bluechip Equity Fund	2012-07-06	Ritesh Lunawat [] 2024-09-13 | Sharmila D&apos;mello [] 2022-07-01 | Nitya Mishra [] 2024-11-04 | Venus Ahuja [] 2026-08-01
+13170	ICICI Prudential Transportation and Logistics Fund	2022-10-28	Rajat Chandak [c] 2023-09-18 | Priyanka Khandelwal [o] 2022-10-28 | Sharmila D'silva [o] 2022-10-28
+6479	ICICI Prudential US Bluechip Equity Fund	2012-07-06	Ritesh Lunawat [] 2024-09-13 | Sharmila D'mello [] 2022-07-01 | Nitya Mishra [] 2024-11-04 | Venus Ahuja [] 2026-08-01
 5385	ICICI Prudential Ultra Short Term Fund	2011-05-03	Ritesh Lunawat [c] 2017-06-03 | Manish Banthia [c] 2013-09-19
 709	ICICI Prudential Ultra Short to Short Term Fund	2002-09-27	Darshil Dedia [c] 2013-09-19 | Nikhil Kabra [c] 2024-09-13
 1221	ICICI Prudential Value Fund	2004-08-16	Sankaran Naren [c] 2021-01-16 | Dharmesh Kakkad [] 2024-11-04 | Masoomi Jhurmarvala [c] 2024-11-04
@@ -1276,14 +1276,14 @@
 11668	IDBI Dividend Yield Fund	2018-12-21	Alok Ranjan [p] 2021-08-06
 6035	IDBI Dynamic Bond Fund	2012-02-21	Raju Sharma [p] 2022-09-07
 7301	IDBI Equity Advantage Fund	2013-09-10	Alok Ranjan [p] 2021-08-06
-5181	IDBI Equity Savings Fund (Earlier known as IDBI Monthly Income Plan)	2011-03-07	Alok Ranjan Mr. Raju Sharma [d] 2021-08-06
+5181	IDBI Equity Savings Fund (Earlier known as IDBI Monthly Income Plan)	2011-03-07	Alok Ranjan [p] 2021-08-06 | Raju Sharma [d] 2017-05-03
 8135	IDBI Flexi Cap Fund	2014-03-28	Alok Ranjan [p] 2021-08-06
 10948	IDBI Focused 30 Equity Fund	2017-11-17	Alok Ranjan [p] 2021-08-06
 6630	IDBI Gilt Fund	2012-12-21	Raju Sharma [p] 2017-05-03
 5761	IDBI Gold Exchange Traded Fund	2011-11-09	Nitin Dattaram Dalvi [p] 2023-02-14
 6521	IDBI Gold Fund	2012-08-14	Nitin Dattaram Dalvi [p] 2023-02-14
 11820	IDBI Healthcare Fund	2019-02-28	Alok Ranjan [p] 2021-08-06
-10544	IDBI Hybrid Equity Fund (Earlier known as IDBI Prudence Fund)	2016-10-24	Alok Ranjan Mr. Raju Sharma [d] 2021-08-06
+10544	IDBI Hybrid Equity Fund (Earlier known as IDBI Prudence Fund)	2016-10-24	Alok Ranjan [p] 2021-08-06 | Raju Sharma [d] 2017-05-03
 6344	IDBI India Top 100 Equity Fund	2012-05-15	Alok Ranjan [p] 2021-08-06
 4735	IDBI Liquid Fund	2010-07-09	Raju Sharma [p] 2017-05-03
 11391	IDBI Long Term Value Fund	2018-08-20	Alok Ranjan [p] 2021-08-06
@@ -1419,24 +1419,24 @@
 14268	Kotak Active Momentum Fund	2025-08-20	Rohit Tandon [o] 2025-08-20 | Abhishek Bisen [d] 2025-08-20
 98	Kotak Aggressive Hybrid Fund	1999-11-29	Atul Bhole [p] 2024-01-22 | Abhishek Bisen [p] 2008-04-15
 2613	Kotak Arbitrage Fund	2005-09-29	Hiten Shah [p] 2019-10-03
-13759	Kotak BSE Housing Index Fund	2023-08-28	Satish Dondapati [e]  | Abhishek Bisen [d] 2026-03-09 | Jeetu Valechha Sonar [e] 
-13961	Kotak BSE PSU Index Fund	2024-07-31	Satish Dondapati [e]  | Abhishek Bisen [d] 2026-03-09 | Jeetu Valechha Sonar [e] 
+13759	Kotak BSE Housing Index Fund	2023-08-28	Satish Dondapati [e] 2023-08-28 | Abhishek Bisen [d] 2023-08-28 | Jeetu Valechha Sonar [e] 2026-03-09
+13961	Kotak BSE PSU Index Fund	2024-07-31	Satish Dondapati [e] 2024-07-31 | Abhishek Bisen [d] 2024-07-31 | Jeetu Valechha Sonar [e] 2026-03-09
 3666	Kotak BSE Sensex ETF	2008-06-06	Satish Dondapati [p] 2019-05-09 | Jeetu Valechha Sonar [p] 2026-03-09
-14119	Kotak BSE Sensex Index Fund	2025-02-17	Satish Dondapati [e]  | Abhishek Bisen [d] 2026-03-09 | Jeetu Valechha Sonar [e] 
+14119	Kotak BSE Sensex Index Fund	2025-02-17	Satish Dondapati [e] 2025-02-17 | Abhishek Bisen [d] 2025-02-17 | Jeetu Valechha Sonar [e] 2026-03-09
 11372	Kotak Balanced Advantage Fund	2018-08-03	Rohit Tandon [p] 2024-01-22 | Hiten Shah [p] 2019-10-03 | Abhishek Bisen [p] 2018-08-03
-13548	Kotak Banking & Financial Services Fund	2023-02-27	Shibani Sircar Kurian []  | Abhishek Bisen [d] 2026-11-02 | Umang Shah [d] 
+13548	Kotak Banking & Financial Services Fund	2023-02-27	Shibani Sircar Kurian [] 2023-02-27 | Abhishek Bisen [d] 2023-02-27 | Umang Shah [e] 2026-11-02
 7311	Kotak Banking and PSU Debt Fund	1998-12-29	Deepak Agrawal [p] 2008-08-01 | Dharmesh Thakar [p] 2022-11-01
 13152	Kotak Business Cycle Fund	2022-09-28	Atul Bhole [e] 2026-11-02 | Abhishek Bisen [d] 2022-09-28
 14124	Kotak CRISIL-IBX AAA Bond Financial Services Index – Dec 2026 Fund	2025-02-12	Abhishek Bisen [d] 2025-02-12
 14146	Kotak CRISIL-IBX Financial Services 3-6 Months Debt Index Fund	2025-03-07	Manu Sharma [d] 2025-03-07
 14311	Kotak CRISIL-IBX Financial Services 9 to 12 Months Debt Index Fund	2025-09-24	Manu Sharma [d] 2025-09-24
 5287	Kotak Conservative Hybrid Fund	2003-12-02	Shibani Sircar Kurian [p] 2024-09-03 | Abhishek Bisen [p] 2008-04-01
-13798	Kotak Consumption Fund	2023-11-16	Devender Singhal []  | Abhishek Bisen [d] 2026-11-02 | Arjun Khanna []  | Mandar Pawar [e] 
+13798	Kotak Consumption Fund	2023-11-16	Devender Singhal [] 2023-11-16 | Abhishek Bisen [d] 2023-11-16 | Arjun Khanna [] 2026-11-02 | Mandar Pawar [e] 
 1427	Kotak Contra Fund	2005-07-27	Shibani Kurian [p] 2019-05-09
 9130	Kotak Corporate Bond Fund	2007-09-21	Deepak Agrawal [p] 2015-02-01 | Manu Sharma [p] 2022-11-01
 6522	Kotak Credit Risk Fund	2010-05-11	Vihag Mishra [p] 2025-10-24 | Deepak Agrawal [p] 2010-04-12
 14540	Kotak Diversified Equity All Cap Omni FOF	2026-08-24	Devender Singhal [e] 2026-08-24 | Abhishek Bisen [d] 2026-08-24
-14389	Kotak Dividend Yield Fund	2026-01-27	Shibani Sircar Kurian [o]  | Abhishek Bisen [d] 2026-11-02 | Mandar Pawar [e] 
+14389	Kotak Dividend Yield Fund	2026-01-27	Shibani Sircar Kurian [o] 2026-01-27 | Abhishek Bisen [d] 2026-01-27 | Mandar Pawar [e] 2026-11-02
 3456	Kotak Dynamic Term Fund	2008-05-26	Deepak Agrawal [p] 2008-05-26 | Abhishek Bisen [p] 2022-11-01
 1554	Kotak ELSS Tax Saver Fund	2005-11-23	Harsha Upadhyaya [p] 2015-08-25
 12172	Kotak ESG Exclusionary Strategy Fund	2020-12-11	Mandar Pawar [e] 2024-01-22
@@ -1494,7 +1494,7 @@
 2695	Kotak Gold ETF	2007-07-27	Abhishek Bisen [p] 2008-04-15 | Jeetu Valeccha Sonar [p] 2022-02-28
 5241	Kotak Gold Fund	2011-03-25	Abhishek Bisen [d] 2011-03-25 | Jeetu Valechha Sonar [o] 2022-10-01
 14326	Kotak Gold Silver Passive FOF	2025-10-28	Rohit Tandon [c] 2025-10-28 | Abhishek Bisen [d] 2025-10-28
-13809	Kotak Healthcare Fund	2023-12-12	Dhananjay Tikariha [e]  | Abhishek Bisen [d] 
+13809	Kotak Healthcare Fund	2023-12-12	Dhananjay Tikariha [e] 2023-12-11 | Abhishek Bisen [d] 2023-12-11
 13205	Kotak Income Plus Arbitrage Omni FOF	2022-11-17	Abhishek Bisen [p] 2022-11-17
 11037	Kotak India Growth Fund Series 4	2018-02-20	Devender Singhal [p] 2018-02-20
 9131	Kotak Infrastructure and Economic Reform Fund	2008-02-25	Nalin Rasik [p] 2023-10-01
@@ -1502,10 +1502,10 @@
 1506	Kotak Large & Mid Cap Fund	2004-09-09	Harsha Upadhyaya [p] 2012-08-04
 5107	Kotak Large Cap Fund	1998-12-29	Rohit Tandon [p] 2024-01-22
 349	Kotak Liquid Fund	2003-11-04	Deepak Agrawal and Mr. Sunil Pandey [p] 2019-01-15
-13885	Kotak Long Term Fund	2024-03-11	Abhishek Bisen [p] 
+13885	Kotak Long Term Fund	2024-03-11	Abhishek Bisen [p] 2024-03-11
 14009	Kotak MNC Fund	2024-10-28	Harsha Upadhyaya [o] 2024-10-28 | Dhananjay Thikaria [o] 2024-10-28 | Abhishek Bisen [d] 2024-10-28
-14125	Kotak MSCI India ETF	2025-02-19	Satish Dondapati []  | Abhishek Bisen [d] 2026-03-09 | Jeetu Valechha Sonar [] 
-12714	Kotak Manufacture in India Fund	2022-02-22	Harsha Upadhyaya [d] 2023-10-01 | Abhishek Bisen [d] 2022-02-22
+14125	Kotak MSCI India ETF	2025-02-19	Satish Dondapati [] 2025-02-19 | Abhishek Bisen [d] 2025-02-19 | Jeetu Valechha Sonar [] 2026-03-09
+12714	Kotak Manufacture in India Fund	2022-02-22	Harsha Upadhyaya [p] 2023-10-01 | Abhishek Bisen [d] 2022-02-22
 8092	Kotak Medium Term Fund	2014-03-21	Deepak Agrawal [p] 2015-06-22 | Vihag Mishra [p] 2025-06-01
 102	Kotak Medium to Long Term Fund	1999-11-25	Abhishek Bisen [p] 2008-04-01
 2191	Kotak Mid Cap Fund	2007-03-30	Atul Bhole [p] 2024-01-22
@@ -1516,40 +1516,40 @@
 12302	Kotak Multi Cap Fund	2021-09-29	Devender Singal [e] 2021-09-29 | Abhishek Bisen [d] 2021-09-29
 14447	Kotak Multi Factor Passive FOF	2026-03-20	Rohit Tandon [e] 2026-03-20 | Abhishek Bisen [d] 2026-03-20
 14573	Kotak Multi Sector Omni FOF	2026-09-28	Devender Singhal [e] 2026-09-28 | Abhishek Bisen [d] 2026-09-28
-14126	Kotak Nifty 100 Equal Weight ETF	2025-02-24	Satish Dondapati []  | Abhishek Bisen [d] 2026-03-09 | Jeetu Valechha Sonar [] 
+14126	Kotak Nifty 100 Equal Weight ETF	2025-02-24	Satish Dondapati [] 2025-02-24 | Abhishek Bisen [d] 2025-02-24 | Jeetu Valechha Sonar [] 2026-03-09
 14079	Kotak Nifty 100 Equal Weight Index Fund	2024-12-23	Satish Dondapati [e] 2025-02-24 | Abhishek Bisen [d] 2025-02-24 | Jeetu Valechha Sonar [e] 2026-03-09
 12752	Kotak Nifty 100 Low Volatility 30 ETF	2022-03-23	Satish Dondapati [p] 2022-03-23 | Abhishek Bisen [p] 2022-03-23 | Jeetu Valechha Sonar [p] 2026-03-09
-13931	Kotak Nifty 100 Low Volatility 30 Index Fund	2024-06-07	Satish Dondapati []  | Abhishek Bisen [d] 2026-03-09 | Jeetu Valechha Sonar [] 
+13931	Kotak Nifty 100 Low Volatility 30 Index Fund	2024-06-07	Satish Dondapati [] 2024-06-07 | Abhishek Bisen [d] 2024-06-07 | Jeetu Valechha Sonar [] 2026-03-09
 13538	Kotak Nifty 1D Rate Liquid ETF	2023-01-24	Satish Dondapati [p] 2023-01-24 | Abhishek Bisen [p] 2023-01-24 | Jeetu Valechha Sonar [p] 2026-03-09
-13658	Kotak Nifty 200 Momentum 30 Index Fund	2023-06-15	Satish Dondapati [e]  | Abhishek Bisen [d] 2026-03-09 | Jeetu Valechha Sonar [e] 
-14241	Kotak Nifty 200 Quality 30 Index Fund	2025-07-14	Satish Dondapati [e]  | Abhishek Bisen [d] 2026-03-09 | Jeetu Valechha Sonar [e] 
+13658	Kotak Nifty 200 Momentum 30 Index Fund	2023-06-15	Satish Dondapati [e] 2023-06-15 | Abhishek Bisen [d] 2023-06-15 | Jeetu Valechha Sonar [e] 2026-03-09
+14241	Kotak Nifty 200 Quality 30 Index Fund	2025-07-14	Satish Dondapati [e] 2025-07-14 | Abhishek Bisen [d] 2025-07-14 | Jeetu Valechha Sonar [e] 2026-03-09
 4453	Kotak Nifty 50 ETF	2010-02-02	Satish Dondapati [p] 2019-05-09 | Jeetu Valechha Sonar [p] 2026-03-09
-14080	Kotak Nifty 50 Equal Weight Index Fund	2024-12-23	Satish Dondapati [e]  | Abhishek Bisen [d] 2026-03-09 | Jeetu Valechha Sonar [e] 
+14080	Kotak Nifty 50 Equal Weight Index Fund	2024-12-23	Satish Dondapati [e] 2024-12-23 | Abhishek Bisen [d] 2024-12-23 | Jeetu Valechha Sonar [e] 2026-03-09
 12250	Kotak Nifty 50 Index Fund	2021-06-21	Satish Dondapati [p] 2021-06-21 | Abhishek Bisen [p] 2021-06-21 | Jeetu Valechha Sonar [p] 2026-03-09
 9480	Kotak Nifty 50 Value 20 ETF	2015-12-02	Satish Dondapati [p] 2019-05-09 | Jeetu Valechha Sonar [p] 2026-03-09
 14595	Kotak Nifty 500 Index Fund	2026-10-26	Satish Dondapati [] 2026-10-26 | Jeetu Valechha Sonar [] 2026-10-26 | Abhishek Bisen [d] 2026-10-26
 14246	Kotak Nifty AAA Bond Financial Services Mar 2028 Index Fund	2025-07-09	Abhishek Bisen [d] 2025-07-09
 13901	Kotak Nifty AAA Bond Jun 2025 HTM Index Fund	2024-03-28	Abhishek Bisen [d] 2024-03-28
 12355	Kotak Nifty Alpha 50 ETF	2021-12-22	Satish Dondapati [p] 2021-12-22 | Abhishek Bisen [p] 2021-12-22 | Jeetu Valechha Sonar [p] 2026-03-09
-14276	Kotak Nifty Alpha 50 Index Fund	2025-08-19	Jeetu Valechha Sonar [e] 
+14276	Kotak Nifty Alpha 50 Index Fund	2025-08-19	Satish Dondapati [e] 2025-08-19 | Abhishek Bisen [d] 2025-08-19 | Jeetu Valechha Sonar [e] 2026-03-09
 14488	Kotak Nifty Alpha Low-Volatility 30 Index Fund	2026-06-17	Satish Dondapati [] 2026-06-17 | Jeetu Valechha Sonar [e] 2026-07-01 | Abhishek Bisen [d] 2026-06-17
 9015	Kotak Nifty Bank ETF	2014-12-04	Satish Dondapati [p] 2019-05-09 | Jeetu Valechha Sonar [p] 2026-03-09
 14539	Kotak Nifty Bank Index Fund	2026-08-21	Satish Dondapati [] 2026-08-21 | Jeetu Valechha Sonar [] 2026-08-21 | Abhishek Bisen [d] 2026-08-21
 14579	Kotak Nifty Capital Markets Index Fund	2026-10-05	Satish Dondapati [] 2026-10-05 | Jeetu Valechha Sonar [] 2026-10-05 | Abhishek Bisen [d] 2026-10-05
-14335	Kotak Nifty Chemicals ETF	2025-11-12	Satish Dondapati []  | Abhishek Bisen [d] 2026-03-09 | Jeetu Valechha Sonar [] 
-14139	Kotak Nifty Commodities Index Fund	2025-03-10	Jeetu Valechha Sonar [] 
-13690	Kotak Nifty Financial Services Ex-Bank Index Fund	2023-08-14	Jeetu Valechha Sonar [e] 
+14335	Kotak Nifty Chemicals ETF	2025-11-12	Satish Dondapati [] 2025-11-12 | Abhishek Bisen [d] 2025-11-12 | Jeetu Valechha Sonar [] 2026-03-09
+14139	Kotak Nifty Commodities Index Fund	2025-03-10	Satish Dondapati [] 2025-03-10 | Abhishek Bisen [d] 2025-03-10 | Jeetu Valechha Sonar [] 2026-03-09
+13690	Kotak Nifty Financial Services Ex-Bank Index Fund	2023-08-14	Satish Dondapati [e] 2023-08-14 | Abhishek Bisen [d] 2023-08-14 | Jeetu Valechha Sonar [e] 2026-03-09
 13780	Kotak Nifty G-Sec July 2033 Index Fund	2023-10-11	Abhishek Bisen [p] 2023-10-11
 12204	Kotak Nifty IT ETF	2021-03-02	Satish Dondapati [p] 2021-03-02 | Jeetu Valechha Sonar [p] 2026-03-09
 13112	Kotak Nifty India Consumption ETF	2022-07-28	Satish Dondapati [p] 2022-07-28 | Abhishek Bisen [p] 2022-07-28 | Jeetu Valechha Sonar [p] 2026-03-09
-14000	Kotak Nifty India Tourism Index Fund	2024-09-23	Jeetu Valechha Sonar [e] 
+14000	Kotak Nifty India Tourism Index Fund	2024-09-23	Satish Dondapati [e] 2024-09-23 | Abhishek Bisen [d] 2024-09-23 | Jeetu Valechha Sonar [e] 2026-03-09
 13126	Kotak Nifty MNC ETF	2022-08-05	Satish Dondapati [p] 2022-08-05 | Abhishek Bisen [p] 2022-08-05 | Jeetu Valechha Sonar [p] 2026-03-09
-14156	Kotak Nifty Midcap 150 ETF	2025-03-21	Satish Dondapati []  | Abhishek Bisen [d] 2026-03-09 | Jeetu Valechha Sonar [] 
-14157	Kotak Nifty Midcap 150 Index Fund	2025-03-21	Jeetu Valechha Sonar [e] 
-14011	Kotak Nifty Midcap 150 Momentum 50 Index Fund	2024-10-08	Satish Dondapati [e]  | Abhishek Bisen [d] 2026-03-09 | Jeetu Valechha Sonar [e] 
+14156	Kotak Nifty Midcap 150 ETF	2025-03-21	Satish Dondapati [] 2025-03-21 | Abhishek Bisen [d] 2025-03-21 | Jeetu Valechha Sonar [] 2026-03-09
+14157	Kotak Nifty Midcap 150 Index Fund	2025-03-21	Satish Dondapati [e] 2025-03-21 | Abhishek Bisen [d] 2025-03-21 | Jeetu Valechha Sonar [e] 2026-03-09
+14011	Kotak Nifty Midcap 150 Momentum 50 Index Fund	2024-10-08	Satish Dondapati [e] 2024-10-08 | Abhishek Bisen [d] 2024-10-08 | Jeetu Valechha Sonar [e] 2026-03-09
 12692	Kotak Nifty Midcap 50 ETF	2022-01-28	Satish Dondapati [p] 2022-01-28 | Abhishek Bisen [p] 2022-01-28 | Jeetu Valechha Sonar [p] 2026-03-09
-13965	Kotak Nifty Midcap 50 Index Fund	2024-08-16	Satish Dondapati [e]  | Abhishek Bisen [d] 2026-03-09 | Jeetu Valechha Sonar [e] 
-14390	Kotak Nifty Next 50 ETF	2026-01-07	Satish Dondapati []  | Abhishek Bisen [d] 2026-03-09 | Jeetu Valechha Sonar [] 
+13965	Kotak Nifty Midcap 50 Index Fund	2024-08-16	Satish Dondapati [e] 2024-08-16 | Abhishek Bisen [d] 2024-08-16 | Jeetu Valechha Sonar [e] 2026-03-09
+14390	Kotak Nifty Next 50 ETF	2026-01-07	Satish Dondapati [] 2026-01-07 | Abhishek Bisen [d] 2026-01-07 | Jeetu Valechha Sonar [] 2026-03-09
 12198	Kotak Nifty Next 50 Index Fund	2021-03-10	Satish Dondapati [p] 2021-03-10 | Jeetu Valechha Sonar [p] 2026-03-09
 2937	Kotak Nifty PSU Bank ETF	2007-11-08	Satish Dondapati [p] 2019-05-09 | Jeetu Valechha Sonar [p] 2026-03-09
 14630	Kotak Nifty Pharma Index Fund	2026-12-03	Satish Dondapati [] 2026-12-03 | Jeetu Valechha Sonar [] 2026-12-03 | Abhishek Bisen [d] 2026-12-03
@@ -1561,62 +1561,62 @@
 13607	Kotak Nifty SDL Jul 2028 Index Fund	2023-03-27	Abhishek Bisen [p] 2023-03-27
 13557	Kotak Nifty SDL Jul 2033 Index Fund	2023-02-15	Abhishek Bisen [p] 2023-02-15
 13179	Kotak Nifty SDL Plus AAA PSU Bond Jul 2028 60:40 Index Fund	2022-10-13	Abhishek Bisen [p] 2022-10-13
-14101	Kotak Nifty Smallcap 250 Index Fund	2025-01-27	Satish Dondapati [e]  | Abhishek Bisen [d] 2026-03-09 | Jeetu Valechha Sonar [e] 
-13617	Kotak Nifty Smallcap 50 Index Fund	2023-04-10	Satish Dondapati [e]  | Abhishek Bisen [d] 2026-03-09 | Jeetu Valechha Sonar [e] 
-14179	Kotak Nifty Top 10 Equal Weight Index Fund	2025-04-28	Satish Dondapati []  | Abhishek Bisen [d] 2026-03-09 | Jeetu Valechha Sonar [] 
+14101	Kotak Nifty Smallcap 250 Index Fund	2025-01-27	Satish Dondapati [e] 2025-01-27 | Abhishek Bisen [d] 2025-01-27 | Jeetu Valechha Sonar [e] 2026-03-09
+13617	Kotak Nifty Smallcap 50 Index Fund	2023-04-10	Satish Dondapati [e] 2023-04-10 | Abhishek Bisen [d] 2023-04-10 | Jeetu Valechha Sonar [e] 2026-03-09
+14179	Kotak Nifty Top 10 Equal Weight Index Fund	2025-04-28	Satish Dondapati [] 2025-04-28 | Abhishek Bisen [d] 2025-04-28 | Jeetu Valechha Sonar [] 2026-03-09
 14318	Kotak Nifty200 Momentum 30 ETF	2025-10-10	Satish Dondapati [] 2025-10-10 | Abhishek Bisen [d] 2025-10-10 | Jeetu Valechha Sonar [] 2026-03-09
-14240	Kotak Nifty200 Quality 30 ETF	2025-07-14	Satish Dondapati []  | Abhishek Bisen [d] 2026-03-09 | Jeetu Valechha Sonar [] 
+14240	Kotak Nifty200 Quality 30 ETF	2025-07-14	Satish Dondapati [] 2025-07-14 | Abhishek Bisen [d] 2025-07-14 | Jeetu Valechha Sonar [] 2026-03-09
 14403	Kotak Nifty200 Value 30 Index Fund	2026-02-05	Devender Singhal [] 2026-02-05 | Satish Dondapati [e] 2026-02-05 | Abhishek Bisen [d] 2026-02-05
-14368	Kotak Nifty500 Momentum 50 Index Fund	2025-12-11	Satish Dondapati [e]  | Abhishek Bisen [d] 2026-03-09 | Jeetu Valechha Sonar [e] 
+14368	Kotak Nifty500 Momentum 50 Index Fund	2025-12-11	Satish Dondapati [e] 2025-12-11 | Abhishek Bisen [d] 2025-12-11 | Jeetu Valechha Sonar [e] 2026-03-09
 11754	Kotak Overnight Fund	2019-01-15	Deepak Agrawal [p] 2019-01-15 | Sunil Pandey [p] 2025-06-01
 12034	Kotak Pioneer Fund	2019-10-31	Shibani Kurian [p] 2023-10-20
 14451	Kotak Quality Overseas Equity Active FOF	2026-03-25	Arjun Khanna [] 2026-03-25 | Abhishek Bisen [d] 2026-03-25
 13679	Kotak Quant Fund	2023-08-02	Harsha Upadhyaya [p] 2023-08-02 | Abhishek Bisen [d] 2023-08-02 | Rohit Tandon [e] 2024-01-22
 14349	Kotak Rural Opportunities Fund	2025-11-27	Arjun Khanna [o] 2025-11-27 | Abhishek Bisen [d] 2025-11-27
-14404	Kotak Services Fund	2026-02-25	Rohit Tandon []  | Umang Shah []  | Venkata Sudheer Guntupalli [o]  | Abhishek Bisen [d] 2026-11-02
+14404	Kotak Services Fund	2026-02-25	Rohit Tandon [] 2026-02-25 | Umang Shah [] 2026-11-02 | Venkata Sudheer Guntupalli [o]  | Abhishek Bisen [d] 2026-02-25
 627	Kotak Short Term Fund	2002-05-02	Deepak Agrawal [p] 2007-07-11 | Abhishek Bisen [p] 2022-11-01
 13237	Kotak Silver ETF	2022-12-12	Jeetu Valecha [p] 2022-12-09 | Abhishek Bisen [p] 2022-12-09
 13605	Kotak Silver ETF Fund of Fund	2023-03-31	Abhishek Bisen [p] 2023-03-31 | Jeetu Valechha Sonar [p] 2023-03-31
 1322	Kotak Small Cap Fund	2005-02-24	Devender Singhal [p] 2023-10-20
-13942	Kotak Special Opportunities Fund	2024-07-01	Devender Singhal [p]  | Abhishek Bisen [p] 2026-11-02 | Saumil Mehta [p] 
-13877	Kotak Technology Fund	2024-03-04	Shibani Kurian []  | Abhishek Bisen [d] 2026-11-02 | Venkata Sudheer Guntupalli [d] 
+13942	Kotak Special Opportunities Fund	2024-07-01	Devender Singhal [p] 2024-07-25 | Abhishek Bisen [p]  | Saumil Mehta [p] 2026-11-02
+13877	Kotak Technology Fund	2024-03-04	Shibani Kurian [] 2024-03-04 | Abhishek Bisen [d] 2024-03-04 | Venkata Sudheer Guntupalli [d] 2026-11-02
 14073	Kotak Transportation & Logistics Fund	2024-12-16	Nalin Rasik Bhatt [] 2024-12-16 | Abhishek Bisen [d] 2024-12-16
 12186	Kotak US Specific Equity Passive FOF	2021-02-02	Abhishek Bisen [p] 2021-02-02 | Arjun Khanna [p] 2021-02-02
 1220	Kotak Ultra Short Term Fund	2004-08-13	Deepak Agrawal [p] 2008-04-01 | Manu Sharma [p] 2022-11-01
-9132	Kotak Ultra Short to Short Term Fund	2008-03-06	Deepak Agrawal [p] 2015-02-01
-8541	L&T Arbitrage Opportunities Fund	2014-06-30	
-6688	L&T Balanced Advantage Fund	2011-02-07	
-6642	L&T Banking and PSU Debt Fund	2007-09-20	
-8601	L&T Business Cycles Fund	2014-08-20	
-4508	L&T Conservative Hybrid Fund	1998-08-01	
-4565	L&T Credit Risk Fund	2009-10-08	
-8318	L&T Emerging Businesses Fund	2014-05-12	
-5736	L&T Equity Savings Fund	2011-10-18	
-11322	L&T FMP Series XVII - Plan B (1452 Days)	2018-06-28	
-11654	L&T FMP Series XVIII - Plan B (1229 Days)	2018-11-30	
-11803	L&T FMP Series XVIII - Plan C (1178 Days)	2019-02-18	
-11804	L&T FMP Series XVIII - Plan D (1155 Days)	2019-02-12	
-6638	L&T Flexi Bond Fund	2006-08-30	
-6634	L&T Flexicap Fund	2005-05-16	
-11561	L&T Focused Equity Fund	2018-11-05	
-4481	L&T Gilt Fund	2000-03-29	
-6687	L&T Hybrid Equity Fund	2011-02-07	
-6641	L&T India Large Cap Fund	2007-10-23	
-6648	L&T India Value Fund	2010-01-08	
-4556	L&T Infrastructure Fund	2007-09-27	
-6637	L&T Large and MidCap Fund	2006-05-22	
-4486	L&T Liquid Fund	2000-10-04	
-6663	L&T Low Duration Fund	2010-12-04	
-4515	L&T Midcap Fund	2004-08-09	
-5001	L&T Money Market Fund	2005-08-10	
-12112	L&T Nifty 50 Index Fund	2020-04-15	
-12113	L&T Nifty Next 50 Index Fund	2020-04-15	
-6639	L&T Overnight Fund	2006-11-27	
-9104	L&T Resurgent India Bond Fund	2015-02-02	
-5923	L&T Short Term Bond Fund	2011-12-27	
-6636	L&T Tax Advantage Fund	2006-02-27	
-4479	L&T Triple Ace Bond Fund	1997-03-31	
-4480	L&T Ultra Short Term Fund	1997-11-27	
+9132	Kotak Ultra Short to Short Term Fund	2008-03-06	
+8541	L&T Arbitrage Opportunities Fund	2014-06-30	Venugopal Manghat [] 2014-06-30 | Praveen Ayathan [] 2014-06-30 | Jalpan Shah []  | Sonal Gupta [] 
+6688	L&T Balanced Advantage Fund	2011-02-07	Vihang Naik [] 2019-12-17 | Cheenu Gupta [] 2021-07-02 | Praveen Ayathan []  | Jalpan Shah [] 
+6642	L&T Banking and PSU Debt Fund	2007-09-20	Jalpan Shah [] 2016-05-30 | Shriram Ramanathan [] 2017-03-29
+8601	L&T Business Cycles Fund	2014-08-20	Venugopal Manghat [] 2014-08-20 | Cheenu Gupta [] 2021-07-02 | Sonal Gupta [] 2021-07-02
+4508	L&T Conservative Hybrid Fund	1998-08-01	Cheenu Gupta [] 2021-07-02 | Venugopal Manghat [] 2012-11-24 | Jalpan Shah [] 2016-05-30
+4565	L&T Credit Risk Fund	2009-10-08	Shriram Ramanathan [] 2012-11-24 | Jalpan Shah [] 2020-03-21
+8318	L&T Emerging Businesses Fund	2014-05-12	Venugopal Manghat [] 2019-12-17 | Vihang Naik [] 2019-12-17 | Sonal Gupta [] 
+5736	L&T Equity Savings Fund	2011-10-18	Cheenu Gupta [] 2021-07-02 | Venugopal Manghat [] 2012-11-24 | Praveen Ayathan [] 2015-01-09 | Jalpan Shah [] 2016-05-30
+11322	L&T FMP Series XVII - Plan B (1452 Days)	2018-06-28	Jalpan Shah [] 2018-06-28 | Shriram Ramanathan [] 2020-03-21
+11654	L&T FMP Series XVIII - Plan B (1229 Days)	2018-11-30	Jalpan Shah [] 2018-06-28 | Shriram Ramanathan [] 2020-03-21
+11803	L&T FMP Series XVIII - Plan C (1178 Days)	2019-02-18	Jalpan Shah [] 2018-06-28 | Shriram Ramanathan [] 2020-03-21
+11804	L&T FMP Series XVIII - Plan D (1155 Days)	2019-02-12	Jalpan Shah [] 2018-06-28 | Shriram Ramanathan [] 2020-03-21
+6638	L&T Flexi Bond Fund	2006-08-30	Shriram Ramanathan [] 2015-02-02 | Jalpan Shah [] 2016-05-30
+6634	L&T Flexicap Fund	2005-05-16	Vihang Naik [] 2019-12-17 | Venugopal Manghat [] 2019-12-17 | Sonal Gupta [] 
+11561	L&T Focused Equity Fund	2018-11-05	Vihang Naik [] 2018-11-05 | Venugopal Manghat [] 2019-12-17
+4481	L&T Gilt Fund	2000-03-29	Jalpan Shah [] 2016-05-30 | Shriram Ramanathan [] 2017-04-03
+6687	L&T Hybrid Equity Fund	2011-02-07	Cheenu Gupta [] 2021-07-02 | Venugopal Manghat [] 2019-12-17 | Shriram Ramanathan []  | Sonal Gupta [] 2021-07-02
+6641	L&T India Large Cap Fund	2007-10-23	Venugopal Manghat [] 2012-11-24 | Cheenu Gupta [] 2021-07-02 | Sonal Gupta [] 2021-07-02
+6648	L&T India Value Fund	2010-01-08	Venugopal Manghat [] 2012-11-24 | Vihang Naik [] 2019-12-17 | Sonal Gupta [] 
+4556	L&T Infrastructure Fund	2007-09-27	Venugopal Manghat [] 2019-12-17 | Cheenu Gupta [] 2021-07-02
+6637	L&T Large and MidCap Fund	2006-05-22	Cheenu Gupta [] 2021-07-02 | Vihang Naik [] 2019-12-17 | Sonal Gupta [] 2021-07-02
+4486	L&T Liquid Fund	2000-10-04	Mahesh Chhabria [] 2021-11-25 | Shriram Ramanathan [] 2014-06-30
+6663	L&T Low Duration Fund	2010-12-04	Shriram Ramanathan [] 2012-11-24 | Jalpan Shah [] 2020-03-21
+4515	L&T Midcap Fund	2004-08-09	Vihang Naik [] 2016-06-28 | Venugopal Manghat [] 2019-12-17
+5001	L&T Money Market Fund	2005-08-10	Shriram Ramanathan [] 2020-03-21 | Mahesh Chhabria [] 2021-11-25
+12112	L&T Nifty 50 Index Fund	2020-04-15	Praveen Ayathan [] 2020-04-15
+12113	L&T Nifty Next 50 Index Fund	2020-04-15	Praveen Ayathan [] 2020-04-15
+6639	L&T Overnight Fund	2006-11-27	Mahesh Chhabria [] 2021-11-25 | Shriram Ramanathan [] 2017-04-03
+9104	L&T Resurgent India Bond Fund	2015-02-02	Shriram Ramanathan [] 2015-02-02 | Jalpan Shah [] 2020-03-21
+5923	L&T Short Term Bond Fund	2011-12-27	Shriram Ramanathan [] 2016-05-30 | Jalpan Shah [] 2016-05-30
+6636	L&T Tax Advantage Fund	2006-02-27	Cheenu Gupta [] 2021-07-02 | Vihang Naik [] 2019-12-17
+4479	L&T Triple Ace Bond Fund	1997-03-31	Shriram Ramanathan [] 2014-06-30 | Jalpan Shah [] 2017-04-03
+4480	L&T Ultra Short Term Fund	1997-11-27	Jalpan Shah [] 2014-06-30 | Mahesh Chhabria [] 2021-11-25
 106	LIC MF Aggressive Hybrid Fund	1991-01-01	Siddharth Panjwani [e] 2026-09-01 | Pratik Harish Shroff [d] 2023-09-26
 11707	LIC MF Arbitrage Fund	2019-01-25	Sumit Bhatnagar [a] 2023-10-03 | Sasikant Aravamuthan [a] 2026-07-01 | Pratik Harish Shroff [d] 2023-09-26
 9466	LIC MF BSE Sensex ETF	2015-11-30	Nikhil Kapoor [p] 2026-04-07 | Sasikant Aravamuthan [p] 2026-07-01
@@ -1629,7 +1629,7 @@
 14343	LIC MF Consumption Fund	2025-11-21	Nikhil Kapoor [p] 2026-07-01
 13755	LIC MF Dividend Yield Fund	2018-12-21	Sumit Bhatnagar [p] 2026-09-01
 353	LIC MF ELSS Tax Saver Fund	1997-03-31	Sumit Bhatnagar [p] 2026-04-07 | Nikhil Kapoor [p] 2026-07-01
-13697	LIC MF Equity Savings Fund	2011-03-07	Siddharth Panjwani [d] 2026-07-01 | Pratik Harish Shroff [d] 2023-09-26
+13697	LIC MF Equity Savings Fund	2011-03-07	Siddharth Panjwani [a] 2026-07-01 | Pratik Harish Shroff [d] 2023-09-26
 103	LIC MF Flexi Cap Fund	1993-04-15	Sudhanshu Asthana [p] 2026-04-07 | Nikhil Kapoor [p] 2026-07-01
 13752	LIC MF Focused Fund	2017-11-17	Mahesh Bendre [p] 2026-04-07
 105	LIC MF Gilt Fund	1999-12-10	Pratik Harish Shroff [p] 2023-09-26 | Rahul Singh [c] 2025-10-01
@@ -1671,8 +1671,8 @@
 12706	MOTILAL OSWAL NIFTY 200 MOMENTUM 30 ETF	2022-02-10	Swapnil Mayekar [e] 2022-02-10 | Rakesh Shetty [d] 2022-11-22
 13940	MOTILAL OSWAL QUANT FUND	2024-06-06	Ajay Khandelwal [e] 2024-06-06 | Rakesh Shetty [d] 2024-06-06
 13815	MOTILAL OSWAL SMALL CAP FUND	2023-12-26	Ajay Khandelwal [e] 2023-12-26 | Niket Shah [e] 2023-12-26 | Rakesh Shetty [d] 2023-12-26 | Ankush Sood [o] 2023-12-26
-11982	Mahindra Manulife Aggressive Hybrid Fund	2019-07-19	Kirti Dalvi [p] 2025-12-02 | Vishal Jajoo [e] 2026-07-21 | Rahul Pal [d] 2019-07-19 | Amit Garg (Debt Portion [d] 2024-05-02
-12141	Mahindra Manulife Arbitrage Fund	2020-08-24	
+11982	Mahindra Manulife Aggressive Hybrid Fund	2019-07-19	Kirti Dalvi [p] 2025-12-02 | Vishal Jajoo [e] 2026-07-21 | Rahul Pal [d] 2019-07-19 | Amit Garg [d] 2024-05-02
+12141	Mahindra Manulife Arbitrage Fund	2020-08-24	Navin Matta [p] 2024-10-24 | Manish Lodha [c] 2020-12-21 | Rahul Pal [c] 2020-08-24
 12309	Mahindra Manulife Asia Pacific REITs FOF	2021-10-20	Pranav Patel [o] 2024-01-05 | Amit Garg [d] 2021-10-20
 12359	Mahindra Manulife Balanced Advantage Fund	2021-12-30	Neelesh Dhamnaskar [p] 2026-02-16 | Fatema Pacha [e] 2021-12-30 | Rahul Pal [d] 2021-12-30 | Amit Garg [d] 2026-01-01
 13761	Mahindra Manulife Business Cycle Fund	2023-09-11	Krishna Sanghavi [] 2023-09-11 | Renjith Sivaram [] 2023-09-11 | Pranav Patel* [] 2024-01-05 | *Dedicated [] 
@@ -1681,15 +1681,15 @@
 10508	Mahindra Manulife ELSS Tax Saver Fund	2016-10-18	Fatema Pacha [p] 2020-10-16 | Neelesh Dhamnaskar [c] 2026-02-16
 10673	Mahindra Manulife Equity Savings Fund	2017-02-01	Renjith Sivaram [e] 2023-07-01 | Navin Matta [e] 2025-12-02 | Rahul Pal [d] 2017-02-01 | Pranav Patel [d] 2024-01-05
 12279	Mahindra Manulife Flexi Cap Fund	2021-08-23	Fatema Pacha [p] 2021-08-23 | Neelesh Dhamnaskar [c] 2026-02-16
-12162	Mahindra Manulife Focused Fund	2020-11-17	
+12162	Mahindra Manulife Focused Fund	2020-11-17	Krishna Sanghavi [p] 2020-11-17 | Kirti Dalvi [c] 2026-07-21
 14396	Mahindra Manulife Innovation Opportunities Fund	2026-01-30	Kirti Dalvi [p] 2026-01-30 | Renjith Sivaram Radhakrishnan [c] 2026-01-30
 12055	Mahindra Manulife Large & Mid Cap Fund	2019-12-30	Neelesh Dhamnaskar [p] 2026-02-16 | Kirti Dalvi [c] 2025-12-02
 11826	Mahindra Manulife Large Cap Fund	2019-03-15	Hemang Kapasi [p] 2026-09-25 | Kirti Dalvi [c] 2025-12-02
 10458	Mahindra Manulife Liquid Fund	2016-07-04	Rahul Pal [p] 2016-07-04 | Amit Garg [c] 2020-06-08
 13934	Mahindra Manulife Manufacturing Fund	2024-06-24	Navin Matta [] 2024-06-24
-10984	Mahindra Manulife Mid Cap Fund	2018-01-30	
+10984	Mahindra Manulife Mid Cap Fund	2018-01-30	Krishna Sanghavi [p] 2024-10-24 | Manish Lodha [c] 2020-12-21
 13872	Mahindra Manulife Multi Asset Allocation Fund	2024-03-13	Navin Matta [e] 2024-03-13 | Rahul Pal [] 2026-01-01 | Kush Sonigara [d] 2024-03-13 | The Scheme Shall Be Managed By [] 2026-01-01 | Manish Lodha [] 2024-03-13 | Renjith Sivaram [] 
-10811	Mahindra Manulife Multi Cap Fund	2017-05-11	Vishal Jajoo [p] 2026-07-21 | Neelesh Dhamnaskar [p] 2026-07-21
+10811	Mahindra Manulife Multi Cap Fund	2017-05-11	Vishal Jajoo [p] 2026-07-21 | Neelesh Dhamnaskar [c] 2026-07-21
 12006	Mahindra Manulife Overnight Fund	2019-07-23	Rahul Pal [p] 2020-06-08 | Amit Garg [c] 2019-07-23
 12194	Mahindra Manulife Short Term Fund	2021-02-23	Rahul Pal [p] 2021-02-23 | Kush Sonigara [c] 2026-01-01 | Pranav Patel [o] 2024-01-05
 13228	Mahindra Manulife Small Cap Fund	2022-12-12	Krishna Sanghavi [p] 2024-10-24 | Manish Lodha [c] 2022-12-12
@@ -1827,9 +1827,9 @@
 13590	Motilal Oswal Nifty G Sec May 2029 Index Fund	2023-03-08	Rakesh Shetty [d] 2023-03-08
 13945	Motilal Oswal Nifty India Defence Index Fund	2024-07-03	Swapnil Mayekar [e] 2024-07-03 | Rakesh Shetty [d] 2024-07-03
 13666	Motilal Oswal Nifty Microcap 250 Index Fund	2023-07-05	Swapnil Mayekar [e] 2023-06-05
-14042	Motilal Oswal Nifty MidSmall Healthcare Index Fund 1	2024-11-19	
-14045	Motilal Oswal Nifty MidSmall IT and Telecom Index Fund 1	2024-11-19	
-14043	Motilal Oswal Nifty MidSmall India Consumption Index Fund 1	2024-11-19	
+14042	Motilal Oswal Nifty MidSmall Healthcare Index Fund	2024-11-19	Swapnil Mayekar [p] 2024-11-19 | Rakesh Shetty [d] 2024-11-19
+14045	Motilal Oswal Nifty MidSmall IT and Telecom Index Fund	2024-11-19	Swapnil Mayekar [p] 2024-11-19 | Rakesh Shetty [d] 2024-11-19
+14043	Motilal Oswal Nifty MidSmall India Consumption Index Fund	2024-11-19	Swapnil Mayekar [p] 2024-11-19 | Rakesh Shetty [d] 2024-11-19
 5106	Motilal Oswal Nifty Midcap 100 ETF	2020-12-10	Abhiroop Mukherjee [d] 2020-12-10
 12018	Motilal Oswal Nifty Midcap 150 Index Fund	2019-09-06	Swapnil Mayekar [e] 2019-09-06
 12050	Motilal Oswal Nifty Next 50 Index Fund	2019-12-23	Swapnil Mayekar [e] 2019-12-23
@@ -1918,16 +1918,16 @@
 14118	Nippon India Active Momentum Fund	2025-02-28	Shirish Guthe [p] 2026-02-16
 4680	Nippon India Aggressive Hybrid Fund (Existing Number of Segregated Portfolios - 2)	2005-06-08	Sushil Budhia [p] 2020-02-01 | Meenakshi Dawar [p] 2021-09-01 | Jignesh Kamani [c] 2026-09-03
 4828	Nippon India Arbitrage Fund	2010-10-14	Vikash Agarwal [p] 2024-09-01 | Rohit Hashmukh Shah [p] 2024-04-01 | Nemish Sheth [p] 2025-03-01
-1285	Nippon India Balanced Advantage Fund	2004-11-15	Sushil Budhia [p] 2021-03-01
+1285	Nippon India Balanced Advantage Fund	2004-11-15	Bhavik Dave [p] 2026-01-01 | Sushil Budhia [p] 2021-03-01
 852	Nippon India Banking & Financial Services Fund	2003-05-26	Vinay Sharma [p] 2018-04-01 | Bhavik Dave [c] 2021-06-01
 9268	Nippon India Banking and PSU Debt Fund	2015-05-15	Pranay Sinha [c] 2021-03-01 | Vivek Sharma [c] 2020-06-01
-14035	Nippon India CRISIL - IBX AAA Financial Services - Dec 2026 Index Fund.	2024-10-25	
-14036	Nippon India CRISIL - IBX AAA Financial Services - Jan 2028 Index Fund.	2024-10-25	
+14035	Nippon India CRISIL - IBX AAA Financial Services - Dec 2026 Index Fund.	2024-10-25	Vivek Sharma [p] 2024-10-15
+14036	Nippon India CRISIL - IBX AAA Financial Services - Jan 2028 Index Fund.	2024-10-25	Vivek Sharma [p] 2024-10-15
 14591	Nippon India CRISIL-IBX FAR Gilt ETF	2026-10-14	Pranay Sinha [p] 2026-10-14 | Vivek Sharma [p] 2026-10-14
 14446	Nippon India CRISIL-IBX Financial Services 3-6 Months Debt Index Fund	2026-03-12	Vikash Agarwal [p] 2026-03-05
 14440	Nippon India CRISIL-IBX Financial Services 9-12 Months Debt Index Fund	2026-03-02	Vikash Agarwal [p] 2026-02-23
 10944	Nippon India Capital Builder Fund IV - Series B	2017-11-10	Manish Gunwani [p] 2020-07-01
-12100	Nippon India Capital Protection Oriented Fund II - Plan A	2020-03-30	Anju Chhajer [p] 2020-03-01
+12100	Nippon India Capital Protection Oriented Fund II - Plan A	2020-03-30	Ashutosh Bhargava [p] 2023-01-01 | Anju Chhajer [p] 2020-03-01
 1045	Nippon India Conservative Hybrid Fund (Existing Number of Segregated Portfolios - 1)	2003-12-29	Sushil Budhia [] 2020-02-01 | Dhrumil Shah [c] 2021-09-01
 1260	Nippon India Consumption Fund	2004-09-30	Kinjal Desai [p] 2025-08-01
 351	Nippon India Corporate Bond Fund	2000-09-14	Vivek Sharma [p] 2020-02-01
@@ -1937,7 +1937,7 @@
 1486	Nippon India ELSS Tax Saver Fund	2005-09-21	Rupesh Patel [p] 2021-07-01 | Ritesh Rathod [c] 2024-08-01
 8676	Nippon India ETF BSE Sensex	2014-09-24	Himanshu Mange [p] 2023-12-23
 12008	Nippon India ETF BSE Sensex Next 50	2019-07-30	Himanshu Mange [p] 2023-12-23
-10574	Nippon India ETF Gold BeES	2007-03-08	Saif Mukadam [g] 2026-11-27
+10574	Nippon India ETF Gold BeES	2007-03-08	Saif Mukadam [p] 2026-11-27
 10579	Nippon India ETF Hang Seng BeES	2010-03-09	Kinjal Desai [c] 2018-05-01 | Vikash Agarwal [c] 2025-04-10
 6854	Nippon India ETF Nifty 100	2013-03-22	Himanshu Mange [p] 2023-12-23
 10568	Nippon India ETF Nifty 1D Rate Liquid BeES	2003-07-08	Vikash Agarwal [p] 2025-04-01
@@ -1956,7 +1956,7 @@
 10567	Nippon India ETF Nifty Next 50 Junior BeES	2003-02-21	Himanshu Mange [p] 2023-12-23
 10576	Nippon India ETF Nifty PSU Bank BeES	2007-10-25	Jitendra Tolani [p] 2025-02-01
 12213	Nippon India ETF Nifty SDL Apr 2026 Top 20 Equal Weight	2021-03-25	Vivek Sharma [p] 2021-03-31
-9276	Nippon India Equity Savings Fund (Number of Segregated Portfolios - 2)	2015-05-30	Dhrumil Shah [p] 2026-02-01 | Herin Visaria [p] 2025-03-01
+9276	Nippon India Equity Savings Fund (Number of Segregated Portfolios - 2)	2015-05-30	Sushil Budhia [p] 2020-02-01 | Dhrumil Shah [p] 2026-02-01 | Herin Visaria [p] 2025-03-01
 12099	Nippon India Fixed Horizon Fund - XLII - Series 4	2020-03-19	Amit Tripathi [p] 2020-03-19 | Anju Chhajer [c] 2022-11-14
 13227	Nippon India Fixed Horizon Fund - XLIV - Series 2	2022-11-25	Amit Tripathi [p] 2022-11-25 | Anju Chhajer [c] 2022-12-08
 11926	Nippon India Fixed Maturity Plan - XLI - Series 8	2019-04-26	Amit Tripathi [p] 2019-04-26
@@ -1971,7 +1971,7 @@
 1237	Nippon India Floating Interest Rates Fund	2004-08-27	Vikash Agarwal [p] 2024-09-01
 2061	Nippon India Focused Fund	2006-12-26	Vinay Sharma [p] 2018-05-01 | Rishit Parikh [c] 2024-08-01
 3848	Nippon India Gilt Fund	2008-08-22	Pranay Sinha [p] 2021-03-01
-139	Nippon India Growth Mid Cap Fund	1995-10-08	
+139	Nippon India Growth Mid Cap Fund	1995-10-08	Rupesh Patel [p] 2023-01-01
 14219	Nippon India Income Plus Arbitrage Active Fund of Fund	2025-06-17	Sushil Hari Prasad Budhia [p] 2025-06-17 | Vikash Agarwal [p] 2025-07-04
 14556	Nippon India Income Plus Arbitrage Omni Fund of Fund	2026-09-03	Sushil Hari Prasad Budhia [p] 2026-09-04 | Vikash Agarwal [p] 2026-09-04
 13758	Nippon India Innovation Fund	2023-08-28	Vinay Sharma [p] 2023-08-01 | Rishit Parikh [c] 2024-08-01
@@ -1988,7 +1988,7 @@
 142	Nippon India Medium to Long Term Fund	1998-01-01	Vivek Sharma [p] 2020-02-01
 1435	Nippon India Money Market Fund	2005-06-16	Vikash Agarwal [p] 2024-09-01
 12187	Nippon India Multi - Asset Omni FoF.	2021-02-08	Sushil Budhia [p] 2021-03-01 | Shirish Guthe [p] 2026-03-01 | Saif Mukadam [p] 2026-11-01
-12137	Nippon India Multi Asset Allocation Fund	2020-08-28	Saif Mukadam [p] 2026-11-01 | Sushil Budhia [g] 2021-03-01 | Kinjal Desai [p] 2020-08-01 | Amber Singhania [p] 2026-03-01
+12137	Nippon India Multi Asset Allocation Fund	2020-08-28	Vinay Sharma [p] 2026-01-01 | Saif Mukadam [p] 2026-11-01 | Sushil Budhia [g] 2021-03-01 | Kinjal Desai [p] 2020-08-01 | Amber Singhania [p] 2026-03-01
 1349	Nippon India Multi Cap Fund	2005-03-28	Sailesh Raj Bhan [p] 2005-03-01 | Yatin Matta [c] 2026-09-03
 14259	Nippon India Nifty 1D Rate Liquid ETF - Growth	2025-07-23	Vikash Agarwal [p] 2025-07-23 | Vivek Sharma [p] 2025-07-23
 13987	Nippon India Nifty 500 Equal Weight Index Fund	2024-09-10	Jitendra Tolani [p] 2025-02-01
@@ -2020,14 +2020,14 @@
 9097	Nippon India Retirement Fund- Income Generation Scheme	2015-02-11	Pranay Sinha [c] 2021-03-01 | Ritesh Rathod [c] 2026-01-01
 9096	Nippon India Retirement Fund- Wealth Creation Scheme	2015-02-11	Ritesh Rathod [p] 2026-01-01 | Pranay Sinha [p] 2021-03-01
 730	Nippon India Short Term Fund	2002-12-18	Vivek Sharma [c] 2020-02-01 | Sushil Budhia [c] 2021-03-01
-12693	Nippon India Silver ETF	2022-02-02	Saif Mukadam [g] 2026-11-27
+12693	Nippon India Silver ETF	2022-02-02	Saif Mukadam [p] 2026-11-27
 12694	Nippon India Silver ETF FOF	2022-02-02	Jitendra Tolani [p] 2025-02-01
 4761	Nippon India Small Cap Fund	2010-09-16	Samir Rachh [p] 2017-01-01
 12339	Nippon India Taiwan Equity Fund	2021-12-11	Kinjal Desai [p] 2021-12-01
 9329	Nippon India US Equity Opportunites Fund	2015-07-23	Kinjal Desai [p] 2018-05-01
 11228	Nippon India Ultra Short Term Fund	2001-12-07	Vivek Sharma [p] 2013-10-01
 4299	Nippon India Ultra Short to Short Term Fund	2007-03-20	Vivek Sharma [p] 2020-02-01
-1428	Nippon India Value Fund	2005-06-08	Meenakshi Dawar [p] 2018-05-01
+1428	Nippon India Value Fund	2005-06-08	Dhrumil Shah [p] 2023-01-01 | Meenakshi Dawar [p] 2018-05-01
 140	Nippon India Vision Large & Mid Cap Fund	1995-10-08	Aishwarya Agarwal [p] 2021-06-01
 14352	Old Bridge Arbitrage Fund	2025-11-13	Kenneth Joseph Andrade [p] 2025-11-13
 14433	Old Bridge Flexi Cap Fund	2026-03-02	Kenneth Joseph Andrade [p] 2026-03-02
@@ -2085,45 +2085,45 @@
 13087	Quantum Nifty 50 ETF FOF	2022-08-05	Hitendra Parekh [p] 2022-08-05
 13783	Quantum Small Cap Fund	2023-11-03	Chirag Mehta [p] 2023-11-03 | Abhilasha Satale [c] 2023-11-03
 1649	Quantum Value Fund	2006-03-13	George Thomas [c] 2022-04-01 | Christy Mathai [c] 2022-11-23
-11602	SBI 10 year Constant Maturity Gilt Fund (Formerly known as SBI Constant Maturity 10-Year Gilt Fund)	2001-01-10	
-11589	SBI Aggressive Hybrid Fund (Formerly known as SBI Equity Hybrid Fund)	1995-10-09	
-11608	SBI Arbitrage Fund (Formerly known as SBI Arbitrage Opportunities Fund)	2006-11-03	
-13929	SBI Automotive Opportunities Fund	2024-06-05	
-9176	SBI BSE 100 ETF	2015-03-18	
-14604	SBI BSE India Defence ETF	2026-10-26	
-14170	SBI BSE PSU Bank ETF Fund	2025-03-24	
-14169	SBI BSE PSU Bank Index Fund	2025-03-25	
-6846	SBI BSE Sensex Index Fund	2023-05-26	
-13654	SBI BSE Sensex Index Fund	2023-05-26	
-12287	SBI Balanced Advantage Fund	2021-08-31	
-14549	SBI Balanced Hybrid Fund	2026-08-31	
-9144	SBI Banking and Financial Services Fund	2015-02-26	
-7633	SBI Banking and PSU Debt Fund (Formerly known as SBI Banking and PSU Fund)	2009-10-09	
-12375	SBI CPSE Bond Plus SDL Sep 2026 50-50 Index Fund	2022-01-24	
-14468	SBI CRISIL IBX Financial Services 3-6 Months Debt Index Fund	2026-04-21	
-14467	SBI CRISIL IBX Financial Services 9-12 Months Debt Index Fund	2026-04-21	
-13175	SBI CRISIL IBX Gilt Index- April 2029 Fund	2022-10-04	
-13169	SBI CRISIL IBX Gilt Index- June 2036 Fund	2022-10-04	
-14506	SBI CRISIL IBX SDL Index - June 2034 Index Fund	2026-07-15	
-13176	SBI CRISIL IBX SDL Index- Sept 2027 Fund	2022-10-04	
-14481	SBI CRISIL-IBX 10:90 GILT + SDL INDEX - DEC 2029 INDEX FUND	2026-05-26	
+11602	SBI 10 year Constant Maturity Gilt Fund (Formerly known as SBI Constant Maturity 10-Year Gilt Fund)	2001-01-10	Sudhir Agarwal [p] 2025-07-01
+11589	SBI Aggressive Hybrid Fund (Formerly known as SBI Equity Hybrid Fund)	1995-10-09	R Srinivasan [] 2012-01-13 | Rajeev Radhakrishnan [] 2023-11-01
+11608	SBI Arbitrage Fund (Formerly known as SBI Arbitrage Opportunities Fund)	2006-11-03	Neeraj Kumar - Equity [] 2024-01-31 | Ardhendu Bhattacharya [] 2024-12-27
+13929	SBI Automotive Opportunities Fund	2024-06-05	Tanmaya Desai [p] 2024-06-05
+9176	SBI BSE 100 ETF	2015-03-18	Raviprakash Sharma [] 2015-03-18
+14604	SBI BSE India Defence ETF	2026-10-26	Viral Chhadva [] 2026-10-13
+14170	SBI BSE PSU Bank ETF Fund	2025-03-24	Viral Chhadva [] 2025-03-17
+14169	SBI BSE PSU Bank Index Fund	2025-03-25	Viral Chhadva [] 2025-03-17
+6846	SBI BSE Sensex Index Fund	2023-05-26	Viral Chhadva [p] 2026-03-01
+13654	SBI BSE Sensex Index Fund	2023-05-26	Viral Chhadva [p] 2026-03-01
+12287	SBI Balanced Advantage Fund	2021-08-31	Dinesh Balachandran [] 2021-08-31 | Rajeev Radhakrishnan [d] 2021-08-30 | Mansi Sajeja [d] 2023-12-01
+14549	SBI Balanced Hybrid Fund	2026-08-31	Rajeev Radhakrishnan [d] 2025-08-31 | Tanmaya Desai [e] 2025-08-31
+9144	SBI Banking and Financial Services Fund	2015-02-26	Milind Agrawal [] 2019-08-01
+7633	SBI Banking and PSU Debt Fund (Formerly known as SBI Banking and PSU Fund)	2009-10-09	Ardhendu Bhattacharya [] 2023-12-01
+12375	SBI CPSE Bond Plus SDL Sep 2026 50-50 Index Fund	2022-01-24	Ranjana Gupta [] 2023-12-01
+14468	SBI CRISIL IBX Financial Services 3-6 Months Debt Index Fund	2026-04-21	Rajeev Radhakrishnan [p] 2026-04-21
+14467	SBI CRISIL IBX Financial Services 9-12 Months Debt Index Fund	2026-04-21	Rajeev Radhakrishnan [p] 2026-04-21
+13175	SBI CRISIL IBX Gilt Index- April 2029 Fund	2022-10-04	Ranjana Gupta [] 2023-12-01
+13169	SBI CRISIL IBX Gilt Index- June 2036 Fund	2022-10-04	Ranjana Gupta [] 2023-12-01
+14506	SBI CRISIL IBX SDL Index - June 2034 Index Fund	2026-07-15	Rajeev Radhakrishnan [] 2026-07-15
+13176	SBI CRISIL IBX SDL Index- Sept 2027 Fund	2022-10-04	Ranjana Gupta [] 2023-12-01
+14481	SBI CRISIL-IBX 10:90 GILT + SDL INDEX - DEC 2029 INDEX FUND	2026-05-26	Rajeev Radhakrishnan [p] 2026-05-26
 11825	SBI Capital Protection Oriented Fund -Series A (Plan 1)	2019-03-08	
 11855	SBI Capital Protection Oriented Fund -Series A (Plan 2)	2019-03-28	
-11951	SBI Capital Protection Oriented Fund -Series A (Plan 3)	2019-05-23	
-11973	SBI Capital Protection Oriented Fund -Series A (Plan 4)	2019-06-25	
+11951	SBI Capital Protection Oriented Fund -Series A (Plan 3)	2019-05-23	Rajeev Radhakrishnan [d] 2019-05-23 | Ranjana Gupta [d] 2021-06-30 | Nidhi Chawla [p] 2022-01-01
+11973	SBI Capital Protection Oriented Fund -Series A (Plan 4)	2019-06-25	Rajeev Radhakrishnan [d] 2019-06-25 | Ranjana Gupta [d] 2021-06-30 | Nidhi Chawla [p] 2022-01-01
 12022	SBI Capital Protection Oriented Fund -Series A (Plan 5)	2019-09-13	
-12025	SBI Capital Protection Oriented Fund -Series A (Plan 6)	2019-10-04	
+12025	SBI Capital Protection Oriented Fund -Series A (Plan 6)	2019-10-04	Rajeev Radhakrishnan [d] 2019-10-04 | Ranjana Gupta [d] 2021-06-30 | Nidhi Chawla [p] 2022-01-01
 12076	SBI Capital Protection Oriented Fund -Series A (Plan 7)	2020-02-11	
 12097	SBI Capital Protection Oriented Fund -Series A (Plan 8)	2020-03-24	
-12146	SBI Children's Fund - Investment Plan (Formerly known as SBI Magnum Children's Benefit Fund - Investment Plan)	2020-09-29	
-575	SBI Children's Fund - Savings Plan (Formerly known as SBI Magnum Children's Benefit Fund - Savings Plan)	2002-02-21	
-11603	SBI Comma Fund	2005-08-08	
-11599	SBI Conservative Hybrid Fund	2001-04-09	
-259	SBI Consumption Opportunities Fund	1999-07-05	
-11591	SBI Contra Fund	1999-07-05	
-11765	SBI Corporate Bond Fund	2019-02-01	
-11597	SBI Credit Risk Fund	2014-07-17	
-11560	SBI Debt Fund Series C - 27 (391 Days)	2018-10-25	
+12146	SBI Children's Fund - Investment Plan (Formerly known as SBI Magnum Children's Benefit Fund - Investment Plan)	2020-09-29	Lokesh Mallya [] 2025-07-01 | R Srinivasan [] 2020-09-08
+575	SBI Children's Fund - Savings Plan (Formerly known as SBI Magnum Children's Benefit Fund - Savings Plan)	2002-02-21	Lokesh Mallya [] 2025-07-01
+11603	SBI Comma Fund	2005-08-08	Dinesh Balachandran [] 2024-06-01
+11599	SBI Conservative Hybrid Fund	2001-04-09	Mansi Sajeja [] 2021-06-30 | Saurabh Pant [] 2022-01-01
+259	SBI Consumption Opportunities Fund	1999-07-05	Ashit Desai [] 2024-04-02
+11591	SBI Contra Fund	1999-07-05	Dinesh Balachandran [] 2018-05-05
+11765	SBI Corporate Bond Fund	2019-02-01	Rajeev Radhakrishnan [] 2019-02-01 | Ardhendu Bhattacharya [] 2023-12-01
+11597	SBI Credit Risk Fund	2014-07-17	Lokesh Mallya [] 2017-02-01
+11560	SBI Debt Fund Series C - 27 (391 Days)	2018-10-25	Ranjana Gupta [d] 2019-03-28
 11620	SBI Debt Fund Series C - 28 (386 Days)	2018-11-19	
 11646	SBI Debt Fund Series C - 30 (385 Days)	2018-12-03	
 11667	SBI Debt Fund Series C - 32 (380 Days)	2018-12-13	
@@ -2133,22 +2133,22 @@
 11760	SBI Debt Fund Series C - 38 (389 Days)	2019-01-23	
 11776	SBI Debt Fund Series C - 40 (1177 Days)	2019-01-30	
 11782	SBI Debt Fund Series C - 41 (1178 Days)	2019-02-05	
-11791	SBI Debt Fund Series C - 43 (384 Days)	2019-02-14	
+11791	SBI Debt Fund Series C - 43 (384 Days)	2019-02-14	Ranjana Gupta [d] 2019-03-28
 11832	SBI Debt Fund Series C - 46 (376 Days)	2019-03-06	
 11846	SBI Debt Fund Series C - 48 (385 Days)	2019-03-14	
 11867	SBI Debt Fund Series C - 49 (390 Days)	2019-03-20	
 11887	SBI Debt Fund Series C - 50 (383 Days)	2019-03-28	
-11816	SBI Debt Fund Series?C - 44 (378 Days)	2019-02-21	
-13572	SBI Dividend Yield Fund	2023-03-14	
-9193	SBI Dynamic Asset Allocation Active FoF	2025-09-15	
-14299	SBI Dynamic Asset Allocation Active FoF	2025-09-15	
-11596	SBI Dynamic Term Fund (Formerly known as SBI Dynamic Bond Fund)	2004-02-09	
-11587	SBI ELSS Tax Saver Fund (formerly known as SBI Long Term Equity Fund)	1993-03-31	
-693	SBI ESG Exclusionary Strategy Fund	1991-01-01	
-13866	SBI Energy Opportunities Fund	2024-02-26	
-11843	SBI Equity Minimum Variance Fund	2019-03-19	
-9285	SBI Equity Savings Fund	2015-05-27	
-11905	SBI Fixed Maturity Plan (FMP) - Series 1 (3668 Days)	2019-03-28	
+11816	SBI Debt Fund Series?C - 44 (378 Days)	2019-02-21	Ranjana Gupta [d] 2019-03-28
+13572	SBI Dividend Yield Fund	2023-03-14	Nidhi Chawla [] 2026-01-01
+9193	SBI Dynamic Asset Allocation Active FoF	2025-09-15	Ardhendu Bhattacharya [d] 2025-09-15 | Nidhi Chawla [p] 2025-09-15
+14299	SBI Dynamic Asset Allocation Active FoF	2025-09-15	Ardhendu Bhattacharya [d] 2025-09-15 | Nidhi Chawla [p] 2025-09-15
+11596	SBI Dynamic Term Fund (Formerly known as SBI Dynamic Bond Fund)	2004-02-09	Sudhir Agarwal [] 2025-07-01
+11587	SBI ELSS Tax Saver Fund (formerly known as SBI Long Term Equity Fund)	1993-03-31	Milind Agrawal [p] 2026-01-01
+693	SBI ESG Exclusionary Strategy Fund	1991-01-01	Rohit Shimpi [p] 2021-01-01
+13866	SBI Energy Opportunities Fund	2024-02-26	Raj Gandhi [p] 2024-02-26
+11843	SBI Equity Minimum Variance Fund	2019-03-19	Sukanya Ghosh [] 2026-03-01
+9285	SBI Equity Savings Fund	2015-05-27	Neeraj Kumar - Arbitrage [] 2015-05-27 | Nidhi Chawla [] 2022-01-01 | Vandna Soni [] 2024-01-01 | Mohit Jain [p] 2025-05-15
+11905	SBI Fixed Maturity Plan (FMP) - Series 1 (3668 Days)	2019-03-28	Mohit Jain - Foreign Securities [] 2019-03-26 | Mohit Jain - Foreign Securities [] 2019-03-26 | Mohit Jain - Foreign Securities [] 2019-03-26
 11985	SBI Fixed Maturity Plan (FMP) - Series 10 (1178 Days)	2019-07-02	
 11990	SBI Fixed Maturity Plan (FMP) - Series 11 (1178 Days)	2019-07-09	
 11995	SBI Fixed Maturity Plan (FMP) - Series 12 (1179 Days)	2019-07-16	
@@ -2169,33 +2169,33 @@
 12048	SBI Fixed Maturity Plan (FMP) - Series 26 (1112 Days)	2019-12-04	
 12063	SBI Fixed Maturity Plan (FMP) - Series 27 (1203 Days)	2020-01-09	
 11934	SBI Fixed Maturity Plan (FMP) - Series 3 (1179 Days)	2019-04-23	
-12103	SBI Fixed Maturity Plan (FMP) - Series 31 (1160 Days)	2020-03-16	
+12103	SBI Fixed Maturity Plan (FMP) - Series 31 (1160 Days)	2020-03-16	Ranjana Gupta [d] 2020-03-16
 12118	SBI Fixed Maturity Plan (FMP) - Series 33 (1128 Days)	2020-04-28	
-12119	SBI Fixed Maturity Plan (FMP) - Series 34 (3682 Days)	2020-04-29	
+12119	SBI Fixed Maturity Plan (FMP) - Series 34 (3682 Days)	2020-04-29	Mohit Jain - Foreign Securities [] 2020-04-23 | Mohit Jain - Foreign Securities [] 2020-04-23
 12241	SBI Fixed Maturity Plan (FMP) - Series 43 (1616 Days)	2021-04-29	
-12264	SBI Fixed Maturity Plan (FMP) - Series 46 (1850 Days)	2021-07-07	
-12290	SBI Fixed Maturity Plan (FMP) - Series 49 (1823 Days)	2021-08-24	
-12299	SBI Fixed Maturity Plan (FMP) - Series 50 (1843 Days)	2021-09-07	
-12304	SBI Fixed Maturity Plan (FMP) - Series 51 (1846Days)	2021-09-16	
-12310	SBI Fixed Maturity Plan (FMP) - Series 52 (1848 Days)	2021-09-28	
-12326	SBI Fixed Maturity Plan (FMP) - Series 53 (1839 Days)	2021-10-25	
-12336	SBI Fixed Maturity Plan (FMP) - Series 54 (1842 Days)	2021-11-08	
-12343	SBI Fixed Maturity Plan (FMP) - Series 55 (1849 Days)	2021-11-23	
+12264	SBI Fixed Maturity Plan (FMP) - Series 46 (1850 Days)	2021-07-07	Mohit Jain - Foreign Securities [] 2021-07-02 | Mohit Jain - Foreign Securities [] 2021-07-02
+12290	SBI Fixed Maturity Plan (FMP) - Series 49 (1823 Days)	2021-08-24	Mohit Jain - Foreign Securities [] 2021-08-18 | Mohit Jain - Foreign Securities [] 2021-08-18
+12299	SBI Fixed Maturity Plan (FMP) - Series 50 (1843 Days)	2021-09-07	Mohit Jain - Foreign Securities [] 2021-09-02 | Mohit Jain - Foreign Securities [] 2021-09-02
+12304	SBI Fixed Maturity Plan (FMP) - Series 51 (1846Days)	2021-09-16	Mohit Jain - Foreign Securities [] 2021-09-14 | Mohit Jain - Foreign Securities [] 2021-09-14
+12310	SBI Fixed Maturity Plan (FMP) - Series 52 (1848 Days)	2021-09-28	Mohit Jain - Foreign Securities [] 2021-09-24
+12326	SBI Fixed Maturity Plan (FMP) - Series 53 (1839 Days)	2021-10-25	Mohit Jain - Foreign Securities [] 2021-10-19
+12336	SBI Fixed Maturity Plan (FMP) - Series 54 (1842 Days)	2021-11-08	Mohit Jain - Foreign Securities [] 2021-11-01
+12343	SBI Fixed Maturity Plan (FMP) - Series 55 (1849 Days)	2021-11-23	Mohit Jain - Foreign Securities [] 2021-11-16
 11953	SBI Fixed Maturity Plan (FMP) - Series 6 (3668 Days)	2019-05-16	
-12723	SBI Fixed Maturity Plan (FMP) - Series 60 (1878 Days)	2022-02-15	
-12750	SBI Fixed Maturity Plan (FMP) - Series 61 (1927 Days)	2022-03-22	
+12723	SBI Fixed Maturity Plan (FMP) - Series 60 (1878 Days)	2022-02-15	Mohit Jain - Foreign Securities [] 2022-02-09
+12750	SBI Fixed Maturity Plan (FMP) - Series 61 (1927 Days)	2022-03-22	Mohit Jain - Foreign Securities [] 2022-03-15
 13080	SBI Fixed Maturity Plan (FMP) - Series 62 (191 Days)	2022-03-30	
 13136	SBI Fixed Maturity Plan (FMP) - Series 63 (372 Days)	2022-08-23	
 13144	SBI Fixed Maturity Plan (FMP) - Series 64 (1169 Days)	2022-08-30	
 13147	SBI Fixed Maturity Plan (FMP) - Series 65 (367 Days)	2022-09-06	
-13103	SBI Fixed Maturity Plan (FMP) - Series 67(1467 Days)	2022-07-29	
+13103	SBI Fixed Maturity Plan (FMP) - Series 67(1467 Days)	2022-07-29	Mohit Jain - Foreign Securities [] 2022-07-21
 13159	SBI Fixed Maturity Plan (FMP) - Series 68 (1302 Days)	2022-09-22	
-13202	SBI Fixed Maturity Plan (FMP) - Series 69 (367 Days)	2022-11-01	
+13202	SBI Fixed Maturity Plan (FMP) - Series 69 (367 Days)	2022-11-01	Ranjana Gupta [d] 2022-11-01 | Ranjana Gupta [d] 2022-11-01
 11964	SBI Fixed Maturity Plan (FMP) - Series 7 (1175 Days)	2019-05-23	
 13515	SBI Fixed Maturity Plan (FMP) - Series 74 (1243 Days)	2023-01-03	
-13536	SBI Fixed Maturity Plan (FMP) - Series 76 (1221 Days)	2023-01-24	
+13536	SBI Fixed Maturity Plan (FMP) - Series 76 (1221 Days)	2023-01-24	Mohit Jain - Foreign Securities [] 2023-01-18
 13565	SBI Fixed Maturity Plan (FMP) - Series 78 (1170 Days)	2023-02-21	
-13592	SBI Fixed Maturity Plan (FMP) - Series 79 (1130 Days)	2023-03-14	
+13592	SBI Fixed Maturity Plan (FMP) - Series 79 (1130 Days)	2023-03-14	Mohit Jain - Foreign Securities [] 2023-03-09
 11966	SBI Fixed Maturity Plan (FMP) - Series 8 (1178 Days)	2019-06-04	
 13609	SBI Fixed Maturity Plan (FMP) - Series 80 (366 Days)	2023-03-21	
 13615	SBI Fixed Maturity Plan (FMP) - Series 81 (1157 Days)	2023-03-29	
@@ -2203,101 +2203,101 @@
 11979	SBI Fixed Maturity Plan (FMP) - Series 9 (1178 Days)	2019-06-25	
 13831	SBI Fixed Maturity Plan (FMP) - Series 91 (90 Days)	2023-12-29	
 13861	SBI Fixed Maturity Plan (FMP) - Series 92 (91 Days)	2024-02-06	
-12710	SBI Fixed Maturity Plan (FMP) ? Series 59 (1618 Days)	2022-01-31	
+12710	SBI Fixed Maturity Plan (FMP) ? Series 59 (1618 Days)	2022-01-31	Mohit Jain - Foreign Securities [] 2022-01-27
 12085	SBI Fixed Maturity Plan (FMP) Series 28 (1163 Days)	2020-02-18	
-12114	SBI Fixed Maturity Plan (FMP) Series 32 (1140 Days)	2020-04-17	
+12114	SBI Fixed Maturity Plan (FMP) Series 32 (1140 Days)	2020-04-17	Ranjana Gupta [d] 2020-04-17
 12221	SBI Fixed Maturity Plan (FMP)- Series 41 (1498 Days)	2021-03-25	
-12224	SBI Fixed Maturity Plan (FMP)- Series 42 (1857 Days)	2021-03-30	
-12248	SBI Fixed Maturity Plan (FMP)- Series 44 (1855 Days)	2021-06-02	
-12255	SBI Fixed Maturity Plan (FMP)- Series 45 (1840 Days)	2021-06-17	
+12224	SBI Fixed Maturity Plan (FMP)- Series 42 (1857 Days)	2021-03-30	Mohit Jain - Foreign Securities [] 2021-03-25 | Mohit Jain - Foreign Securities [] 2021-03-25
+12248	SBI Fixed Maturity Plan (FMP)- Series 44 (1855 Days)	2021-06-02	Mohit Jain - Foreign Securities [] 2021-05-24 | Mohit Jain - Foreign Securities [] 2021-05-24
+12255	SBI Fixed Maturity Plan (FMP)- Series 45 (1840 Days)	2021-06-17	Mohit Jain - Foreign Securities [] 2021-06-14 | Mohit Jain - Foreign Securities [] 2021-06-14
 12274	SBI Fixed Maturity Plan (FMP)- Series 47 (1434 Days)	2021-07-23	
 12282	SBI Fixed Maturity Plan (FMP)- Series 48 (1458 Days)	2021-08-04	
 12361	SBI Fixed Maturity Plan (FMP)- Series 56 (1232 Days)	2021-12-16	
 12363	SBI Fixed Maturity Plan (FMP)- Series 57 (1835 Days)	2021-12-13	
-12370	SBI Fixed Maturity Plan (FMP)- Series 58 (1842 Days)	2022-01-05	
+12370	SBI Fixed Maturity Plan (FMP)- Series 58 (1842 Days)	2022-01-05	Mohit Jain - Foreign Securities [] 2021-12-30
 13085	SBI Fixed Maturity Plan (FMP)- Series 66 (1361 Days)	2022-07-19	
 13220	SBI Fixed Maturity Plan (FMP)- Series 71 (364 Days)	2022-11-17	
-13229	SBI Fixed Maturity Plan (FMP)- Series 72 (1239 Days)	2022-11-22	
-13244	SBI Fixed Maturity Plan (FMP)- Series 73 (1226 Days)	2022-12-08	
+13229	SBI Fixed Maturity Plan (FMP)- Series 72 (1239 Days)	2022-11-22	Mohit Jain - Foreign Securities [] 2022-11-17
+13244	SBI Fixed Maturity Plan (FMP)- Series 73 (1226 Days)	2022-12-08	Mohit Jain - Foreign Securities [] 2022-11-28
 13520	SBI Fixed Maturity Plan (FMP)- Series 75 (366 Days)	2023-01-10	
 13552	SBI Fixed Maturity Plan (FMP)- Series 77 (366 Days)	2023-02-14	
-11605	SBI Flexicap Fund	2005-09-29	
-12158	SBI Floating Interest Rates Fund (Formerly known as SBI Floating Rate Debt Fund)	2020-10-27	
-11598	SBI Focused Fund	2004-09-17	
-11604	SBI Gilt Fund (Formerly known as SBI Magnum Gilt Fund)	2000-12-30	
+11605	SBI Flexicap Fund	2005-09-29	Anup Upadhyay [p] 2024-12-01
+12158	SBI Floating Interest Rates Fund (Formerly known as SBI Floating Rate Debt Fund)	2020-10-27	Ardhendu Bhattacharya [] 2021-06-30 | Rajeev Radhakrishnan [] 2020-10-27
+11598	SBI Focused Fund	2004-09-17	R Srinivasan [] 2019-05-11
+11604	SBI Gilt Fund (Formerly known as SBI Magnum Gilt Fund)	2000-12-30	Sudhir Agarwal [] 2025-07-01
 4352	SBI Gold ETF	2009-05-18	
-5636	SBI Gold Fund	2011-09-12	
-11590	SBI Healthcare Opportunities Fund	1999-07-05	
-14189	SBI Income Plus Arbitrage Active FOF	2025-05-02	
-11609	SBI Infrastructure Fund	2007-07-06	
-13968	SBI Innovative Opportunities Fund	2024-08-20	
-1421	SBI Large & Midcap Fund	1993-02-28	
-11586	SBI Large & Midcap Fund	1993-02-28	
-11607	SBI Large Cap Fund (Formerly known as SBI Bluechip Fund)	2006-02-14	
+5636	SBI Gold Fund	2011-09-12	Viral Chhadva [p] 2026-03-01
+11590	SBI Healthcare Opportunities Fund	1999-07-05	Tanmaya Desai [] 2011-06-27
+14189	SBI Income Plus Arbitrage Active FOF	2025-05-02	Ardhendu Bhattacharya [] 2025-04-23
+11609	SBI Infrastructure Fund	2007-07-06	Bhavin Vithlani [] 2022-01-01
+13968	SBI Innovative Opportunities Fund	2024-08-20	Vivek Gedda [] 2025-08-01
+1421	SBI Large & Midcap Fund	1993-02-28	Saurabh Pant [] 2016-09-09
+11586	SBI Large & Midcap Fund	1993-02-28	Saurabh Pant [] 2016-09-09
+11607	SBI Large Cap Fund (Formerly known as SBI Bluechip Fund)	2006-02-14	Saurabh Pant [] 2024-04-01
 2344	SBI Liquid Fund	2007-03-22	
-11595	SBI Liquid Fund	2007-03-22	
+11595	SBI Liquid Fund	2007-03-22	Rajeev Radhakrishnan [d] 2023-12-01
 8980	SBI Long Term Advantage Fund - Series I	2015-02-04	
 9063	SBI Long Term Advantage Fund - Series II	2015-03-25	
-9533	SBI Long Term Advantage Fund - Series III	2016-03-31	
-10680	SBI Long Term Advantage Fund - Series IV	2017-03-31	
-10990	SBI Long Term Advantage Fund - Series V	2018-03-27	
-11172	SBI Long Term Advantage Fund - Series VI	2018-07-17	
-13505	SBI Long Term Fund (Formerly known as SBI Long Duration Fund)	2022-12-21	
-11588	SBI MNC Fund (formerly known as SBI Magnum global fund)	1994-09-30	
-11594	SBI Medium Term Fund (Formerly known as SBI Medium Duration Fund)	2003-11-12	
-254	SBI Medium to Long Term Fund (Formerly known as SBI Medium to Long Duration Fund)	1998-11-25	
-11601	SBI Midcap Fund	2005-03-29	
-11612	SBI Money Market Fund (Formerly known as SBI Savings Fund)	2004-07-19	
-11606	SBI Multi Asset Allocation Fund	2005-12-21	
-12725	SBI Multicap Fund	2022-03-08	
-13797	SBI NIFTY 1D Rate Liquid ETF - IDCW	2023-10-27	
-14480	SBI NIFTY G-SEC JUL 2031 INDEX FUND	2026-05-26	
-10434	SBI Nifty 10 yr Benchmark G-Sec ETF	2016-06-09	
-14285	SBI Nifty 1D Rate Liquid ETF - Growth	2025-08-08	
-14206	SBI Nifty 200 Quality 30 Index Fund	2025-06-05	
-9357	SBI Nifty 50 ETF Formerly known as (SBI ETF Nifty 50)	2015-07-22	
-14008	SBI Nifty 500 Index Fund	2024-09-30	
-9173	SBI Nifty Bank ETF	2015-03-18	
-14111	SBI Nifty Bank Index Fund	2025-02-06	
-12263	SBI Nifty Consumption ETF	2021-07-22	
-12157	SBI Nifty IT ETF	2020-10-19	
-14128	SBI Nifty IT Index Fund	2025-02-21	
-11592	SBI Nifty Index Fund	2002-01-17	
-14041	SBI Nifty India Consumption Index Fund	2024-10-30	
-14458	SBI Nifty Midcap 150 ETF	2026-03-30	
-13167	SBI Nifty Midcap 150 Index Fund	2022-10-03	
-14435	SBI Nifty Midcap 150 Momentum 50 ETF	2026-03-02	
-14523	SBI Nifty Midcap 150 Momentum 50 ETF FOF	2026-08-07	
-9175	SBI Nifty Next 50 ETF	2015-03-18	
-12242	SBI Nifty Next 50 Index Fund	2021-05-19	
-12156	SBI Nifty Private Bank ETF	2020-10-19	
-14476	SBI Nifty Smallcap 250 ETF	2026-05-20	
-13168	SBI Nifty Smallcap 250 Index Fund	2022-10-03	
-14256	SBI Nifty100 Low Volatility 30 Index Fund	2025-07-28	
-14242	SBI Nifty200 Momentum 30 Index Fund	2025-07-09	
-14477	SBI Nifty200 Value 30 ETF	2026-05-20	
-11647	SBI Nifty200 Value 30 ETF FOF	2026-10-07	
-14580	SBI Nifty200 Value 30 ETF FOF	2026-10-07	
-13854	SBI Nifty50 Equal Weight Index Fund	2024-01-31	
-13959	SBI Nifty50 Equal Weight Index Fund	2024-01-31	
-11593	SBI Overnight Fund	2002-10-01	
-4675	SBI PSU Fund	2010-07-07	
-14413	SBI Quality Fund	2026-02-17	
-14081	SBI Quant Fund	2024-12-26	
-12188	SBI Retirement Benefit Fund - Aggressive Hybrid Plan	2021-02-10	
-12266	SBI Retirement Benefit Fund - Conservative Hybrid Plan	2021-02-10	
-12267	SBI Retirement Benefit Fund - Conservative Plan	2021-02-10	
-12265	SBI Retirement Benefit Fund Aggressive Plan	2021-02-10	
+9533	SBI Long Term Advantage Fund - Series III	2016-03-31	R Srinivasan [] 2016-09-09 | R Srinivasan [] 2016-09-09 | R Srinivasan [] 2016-09-09
+10680	SBI Long Term Advantage Fund - Series IV	2017-03-31	R Srinivasan [] 2016-12-30
+10990	SBI Long Term Advantage Fund - Series V	2018-03-27	Mohan Lal [] 2024-05-01
+11172	SBI Long Term Advantage Fund - Series VI	2018-07-17	Anup Upadhyay [] 2018-04-11 | Nidhi Chawla [] 2025-08-01
+13505	SBI Long Term Fund (Formerly known as SBI Long Duration Fund)	2022-12-21	Ardhendu Bhattacharya [] 2025-07-01
+11588	SBI MNC Fund (formerly known as SBI Magnum global fund)	1994-09-30	Tanmaya Desai [] 2024-04-01
+11594	SBI Medium Term Fund (Formerly known as SBI Medium Duration Fund)	2003-11-12	Lokesh Mallya [] 2023-12-01 | Mohit Jain [] 2023-12-01
+254	SBI Medium to Long Term Fund (Formerly known as SBI Medium to Long Duration Fund)	1998-11-25	Mohit Jain [] 2025-07-01
+11601	SBI Midcap Fund	2005-03-29	Bhavin Vithlani [] 2024-04-01
+11612	SBI Money Market Fund (Formerly known as SBI Savings Fund)	2004-07-19	Rajeev Radhakrishnan [] 2023-12-01
+11606	SBI Multi Asset Allocation Fund	2005-12-21	Mansi Sajeja [] 2024-02-12 | Dinesh Balachandran [] 2024-02-12 | Vandna Soni [] 2024-02-12
+12725	SBI Multicap Fund	2022-03-08	Ruchit Mehta [p] 2026-06-01
+13797	SBI NIFTY 1D Rate Liquid ETF - IDCW	2023-10-27	Jignesh Shah [p] 2025-08-08
+14480	SBI NIFTY G-SEC JUL 2031 INDEX FUND	2026-05-26	Rajeev Radhakrishnan [p] 2026-05-26
+10434	SBI Nifty 10 yr Benchmark G-Sec ETF	2016-06-09	Ardhendu Bhattacharya [] 2023-12-01
+14285	SBI Nifty 1D Rate Liquid ETF - Growth	2025-08-08	Jignesh Shah [p] 2025-08-12
+14206	SBI Nifty 200 Quality 30 Index Fund	2025-06-05	Viral Chhadva [p] 2025-05-30
+9357	SBI Nifty 50 ETF Formerly known as (SBI ETF Nifty 50)	2015-07-22	Raviprakash Sharma [p] 2015-07-22
+14008	SBI Nifty 500 Index Fund	2024-09-30	Viral Chhadva [] 2024-09-30
+9173	SBI Nifty Bank ETF	2015-03-18	Viral Chhadva [p] 2026-03-01
+14111	SBI Nifty Bank Index Fund	2025-02-06	Viral Chhadva [p] 2026-03-01
+12263	SBI Nifty Consumption ETF	2021-07-22	Viral Chhadva [p] 2026-03-01
+12157	SBI Nifty IT ETF	2020-10-19	Viral Chhadva [p] 2026-03-01
+14128	SBI Nifty IT Index Fund	2025-02-21	Viral Chhadva [p] 2026-03-01
+11592	SBI Nifty Index Fund	2002-01-17	Viral Chhadva [p] 2026-03-01
+14041	SBI Nifty India Consumption Index Fund	2024-10-30	Viral Chhadva [p] 2026-03-01
+14458	SBI Nifty Midcap 150 ETF	2026-03-30	Viral Chhadva [p] 2026-03-30
+13167	SBI Nifty Midcap 150 Index Fund	2022-10-03	Viral Chhadva [p] 2026-03-01
+14435	SBI Nifty Midcap 150 Momentum 50 ETF	2026-03-02	Viral Chhadva [p] 2026-03-05
+14523	SBI Nifty Midcap 150 Momentum 50 ETF FOF	2026-08-07	Viral Chhadva [] 2026-07-27
+9175	SBI Nifty Next 50 ETF	2015-03-18	Viral Chhadva [p] 2026-03-01
+12242	SBI Nifty Next 50 Index Fund	2021-05-19	Raviprakash Sharma [] 2015-03-20
+12156	SBI Nifty Private Bank ETF	2020-10-19	Viral Chhadva [p] 2026-03-01
+14476	SBI Nifty Smallcap 250 ETF	2026-05-20	Viral Chhadva [p] 2026-05-20
+13168	SBI Nifty Smallcap 250 Index Fund	2022-10-03	Viral Chhadva [p] 2026-03-01
+14256	SBI Nifty100 Low Volatility 30 Index Fund	2025-07-28	Viral Chhadva [p] 2025-07-31
+14242	SBI Nifty200 Momentum 30 Index Fund	2025-07-09	Viral Chhadva [] 2025-07-15
+14477	SBI Nifty200 Value 30 ETF	2026-05-20	Viral Chhadva [p] 2026-05-20
+11647	SBI Nifty200 Value 30 ETF FOF	2026-10-07	Viral Chhadva [] 2026-10-07
+14580	SBI Nifty200 Value 30 ETF FOF	2026-10-07	Viral Chhadva [] 2026-10-07
+13854	SBI Nifty50 Equal Weight Index Fund	2024-01-31	Viral Chhadva [p] 2024-01-31
+13959	SBI Nifty50 Equal Weight Index Fund	2024-01-31	Viral Chhadva [p] 2024-01-31
+11593	SBI Overnight Fund	2002-10-01	Ranjana Gupta [] 2024-12-27
+4675	SBI PSU Fund	2010-07-07	Rohit Shimpi [] 2024-06-01
+14413	SBI Quality Fund	2026-02-17	Anup Upadhyay [p] 2026-02-23
+14081	SBI Quant Fund	2024-12-26	Sukanya Ghosh [] 2024-12-26
+12188	SBI Retirement Benefit Fund - Aggressive Hybrid Plan	2021-02-10	Ardhendu Bhattacharya [] 2021-06-30 | Rohit Shimpi [] 2021-10-01
+12266	SBI Retirement Benefit Fund - Conservative Hybrid Plan	2021-02-10	Ardhendu Bhattacharya [] 2021-06-30 | Rohit Shimpi [] 2021-10-01
+12267	SBI Retirement Benefit Fund - Conservative Plan	2021-02-10	Ardhendu Bhattacharya [] 2021-06-30 | Rohit Shimpi [] 2021-10-01
+12265	SBI Retirement Benefit Fund Aggressive Plan	2021-02-10	Ardhendu Bhattacharya [] 2021-06-30 | Rohit Shimpi [] 2021-10-01
 11476	SBI S & P BSE Sensex Next 50 ETF Formerly known as (SBI ETF Sensex Next 50)	2018-09-25	
-11611	SBI Short Term Fund (Formerly known as SBI Short Term Debt Fund)	2007-07-27	
+11611	SBI Short Term Fund (Formerly known as SBI Short Term Debt Fund)	2007-07-27	Mansi Sajeja [] 2023-12-01
 13950	SBI Silver ETF	2024-07-03	
-13954	SBI Silver ETF Fund of Fund	2024-07-11	
-7632	SBI Small Cap Fund	2009-09-09	
+13954	SBI Silver ETF Fund of Fund	2024-07-11	Viral Chhadva [p] 2026-03-01
+7632	SBI Small Cap Fund	2009-09-09	R Srinivasan [] 2013-11-16
 7780	SBI Tax Advantage Fund - Series III	2014-03-28	
-257	SBI Technology Opportunities Fund	1999-07-05	
-12203	SBI US Specific Equity Active FoF	2021-03-22	
-11600	SBI Ultra Short Term Fund (Formerly known as SBI Ultra Short Duration Fund)	1999-05-21	
-11610	SBI Ultra Short to Short Term Fund (Formerly known as SBI Low Duration Fund)	2007-07-27	
+257	SBI Technology Opportunities Fund	1999-07-05	Vivek Gedda [] 2024-04-01
+12203	SBI US Specific Equity Active FoF	2021-03-22	Rohit Shimpi [p] 2025-02-01
+11600	SBI Ultra Short Term Fund (Formerly known as SBI Ultra Short Duration Fund)	1999-05-21	Sudhir Agarwal [] 2025-05-15
+11610	SBI Ultra Short to Short Term Fund (Formerly known as SBI Low Duration Fund)	2007-07-27	Sudhir Agarwal [] 2025-05-15
 13650	Samco Active Momentum Fund	2023-07-05	Umeshkumar Mehta [] 2023-08-01 | Nirali Bhansali [p] 2025-02-19 | Dhawal Dhanani [p] 2023-07-05 | Vishal Shinde [p] 2026-07-01
 14064	Samco Arbitrage Fund	2024-11-27	Umeshkumar Mehta [] 2024-11-27 | Nirali Bhansali [p] 2025-02-19 | Dhawal Dhanani [p] 2024-11-27 | Vishal Shinde [p] 2026-07-01 | Manish Naiya [p] 2026-08-01
 13802	Samco Dynamic Asset Allocation Fund	2023-12-28	Umeshkumar Mehta [] 2023-12-28 | Nirali Bhansali [p] 2025-02-19 | Dhawal Dhanani [p] 2023-12-28 | Vishal Shinde [p] 2026-07-01
@@ -2313,16 +2313,16 @@
 14308	Samco Small Cap Fund	2025-12-04	Umeshkumar Mehta [] 2025-12-04 | Nirali Bhansali [p] 2025-12-04 | Dhawal Dhanani [p] 2025-12-04 | Vishal Shinde [p] 2026-07-01
 13909	Samco Special Opportunities Fund	2024-06-06	Umeshkumar Mehta [] 2024-06-06 | Nirali Bhansali [p] 2025-02-19 | Dhawal Dhanani [p] 2024-06-06 | Vishal Shinde [p] 2026-07-01
 7674	Shriram Aggressive Hybrid Fund	2013-11-29	Prateek Nigudkar [c] 2025-08-07 | Ketankumar Shah [c] 2026-11-06 | Amit Modani [c] 2025-11-01 | Utssav Paressh Modi [c] 2026-11-11
-11976	Shriram Balanced Advantage Fund	2019-07-05	
-11684	Shriram ELSS Tax Saver Fund	2019-01-25	Ketankumar Shah and Mr. Prateek Nigudkar [c] 2026-11-06
-11473	Shriram Flexi Cap Fund	2018-09-28	Ketankumar Shah and Mr. Prateek Nigudkar [c] 2026-11-06
+11976	Shriram Balanced Advantage Fund	2019-07-05	Prateek Nigudkar [c] 2025-08-07 | Ketankumar Shah [c] 2026-11-06 | Amit Modani [c] 2025-11-01 | Utssav Paressh Modi [c] 2026-11-11
+11684	Shriram ELSS Tax Saver Fund	2019-01-25	Ketankumar Shah [c] 2026-11-06 | Prateek Nigudkar [c] 2025-08-07
+11473	Shriram Flexi Cap Fund	2018-09-28	Ketankumar Shah [c] 2026-11-06 | Prateek Nigudkar [c] 2025-08-07
 14572	Shriram Gold ETF Passive FOF	2026-09-28	Surjeet Kumar Singh [p] 2026-09-28
-14048	Shriram Liquid Fund	2024-11-14	Amit Modani and Mr. Utssav Paressh Modi [c] 2025-11-01
-14402	Shriram Money Market Fund	2026-01-27	Amit Modani and Mr. Utssav Paressh Modi [c] 2026-01-27
-13764	Shriram Multi Asset Allocation Fund	2023-09-08	
-14059	Shriram Multi Sector Rotation Fund	2024-12-09	Ketankumar Shah and Mr. Prateek Nigudkar [c] 2026-11-06
-13956	Shriram Nifty 1D Rate Liquid ETF	2024-07-05	Amit Modani and Mr. Utssav Paressh Modi [c] 2025-11-01
-13134	Shriram Overnight Fund	2022-08-26	Amit Modani and Mr. Utssav Paressh Modi [c] 2025-11-01
+14048	Shriram Liquid Fund	2024-11-14	Amit Modani [c] 2025-11-01 | Utssav Paressh Modi [c] 2026-11-11
+14402	Shriram Money Market Fund	2026-01-27	Amit Modani [c] 2026-01-27 | Utssav Paressh Modi [c] 2026-11-11
+13764	Shriram Multi Asset Allocation Fund	2023-09-08	Prateek Nigudkar [c] 2025-08-07 | Ketankumar Shah [c] 2026-11-06 | Amit Modani [c] 2025-11-01 | Utssav Paressh Modi [c] 2026-11-11
+14059	Shriram Multi Sector Rotation Fund	2024-12-09	Ketankumar Shah [c] 2026-11-06 | Prateek Nigudkar [c] 2025-08-07
+13956	Shriram Nifty 1D Rate Liquid ETF	2024-07-05	Amit Modani [c] 2025-11-01 | Utssav Paressh Modi [c] 2026-11-11
+13134	Shriram Overnight Fund	2022-08-26	Amit Modani [c] 2025-11-01 | Utssav Paressh Modi [c] 2026-11-11
 12508	Sundaram Aggressive Hybrid Fund	2000-01-01	Bharath S [c] 2021-12-31 | Clyton Richard Fernandes [c] 2021-12-31 | Kumaresh Ramakrishnan [c] 2021-12-31 | Shalav Saket [o] 2021-12-31
 12072	Sundaram Arbitrage Fund	2016-04-01	Rohit Seksaria [c] 2021-12-31 | Ashish Aggarwal [c] 2021-12-31 | Dwijendra Srivastava [c] 2021-12-31
 12485	Sundaram Arbitrage Fund	2016-04-01	Rohit Seksaria [c] 2021-12-31 | Kumaresh Ramakrishnan [c] 2021-12-31
@@ -2391,25 +2391,25 @@
 13184	TATA Nifty Midcap 150 Momentum 50 Index Fund	2022-10-20	Nitin Sharma [p] 2025-07-01 | Rakesh Prajapati [c] 2024-12-20
 14314	THE WEALTH COMPANY ARBITRAGE FUND	2025-10-14	Aparna Shanker [p] 2025-10-14 | Rouhak Shah [p] 2025-10-14 | Neeraj Jain [d] 2025-12-12
 14315	THE WEALTH COMPANY ETHICAL FUND	2025-10-14	Aparna Shanker [p] 2025-10-14 | Saloni Kapadia [c] 2026-01-01
-14287	TRUSTMF Arbitrage Fund	2025-08-28	
-12184	TRUSTMF Banking & PSU Fund	2021-02-01	Jalpan Shah & Mr. Neeraj Jain [c] 2024-06-11
-13531	TRUSTMF Corporate Bond Fund	2023-01-20	
-13610	TRUSTMF Fixed Maturity Plan - Series II (1196 Days)	2023-03-31	Jalpan Shah & Ms. Shradhanjali Panda [c] 2024-06-11
-13908	TRUSTMF Flexi Cap Fund	2024-04-26	
-14496	TRUSTMF Large & Mid Cap Fund	2026-07-24	
-12223	TRUSTMF Liquid Fund	2021-04-23	
-14427	TRUSTMF Midcap Fund	2026-03-20	
-13117	TRUSTMF Money Market Fund	2022-08-17	
-14234	TRUSTMF Multi Cap Fund	2025-07-21	
-12704	TRUSTMF Overnight Fund	2022-01-19	
-12273	TRUSTMF Short Term Fund	2021-08-06	
-14019	TRUSTMF Small Cap Fund	2024-11-04	
+14287	TRUSTMF Arbitrage Fund	2025-08-28	Mihir Vora [c] 2025-08-28 | Bhavin Hemani [c] 2026-07-11
+12184	TRUSTMF Banking & PSU Fund	2021-02-01	Jalpan Shah [c] 2024-06-11 | Neeraj Jain [c] 2024-04-11
+13531	TRUSTMF Corporate Bond Fund	2023-01-20	Jalpan Shah [c] 2024-06-11 | Shradhanjali Panda [c] 2025-10-01
+13610	TRUSTMF Fixed Maturity Plan - Series II (1196 Days)	2023-03-31	Jalpan Shah [c] 2024-06-11 | Shradhanjali Panda [c] 2025-10-01
+13908	TRUSTMF Flexi Cap Fund	2024-04-26	Mihir Vora [c] 2024-04-26 | Saurabh Kataria [c] 2026-04-24 | Aakash Manghani [c] 2024-04-26
+14496	TRUSTMF Large & Mid Cap Fund	2026-07-24	Mihir Vora [c] 2026-07-24 | Saurabh Kataria [c] 2026-07-24 | Aakash Manghani [c] 2026-07-24
+12223	TRUSTMF Liquid Fund	2021-04-23	Jalpan Shah [c] 2024-06-11 | Shradhanjali Panda [c] 2025-10-01
+14427	TRUSTMF Midcap Fund	2026-03-20	Mihir Vora [c] 2026-03-20 | Saurabh Kataria [c] 2026-04-24 | Aakash Manghani [c] 2026-03-20
+13117	TRUSTMF Money Market Fund	2022-08-17	Jalpan Shah [c] 2024-06-11 | Shradhanjali Panda [c] 2025-10-01
+14234	TRUSTMF Multi Cap Fund	2025-07-21	Mihir Vora [c] 2025-07-21 | Saurabh Kataria [c] 2026-04-24 | Aakash Manghani [c] 2025-07-21
+12704	TRUSTMF Overnight Fund	2022-01-19	Jalpan Shah [c] 2024-06-11 | Shradhanjali Panda [c] 2025-10-01
+12273	TRUSTMF Short Term Fund	2021-08-06	Jalpan Shah [c] 2024-06-11 | Shradhanjali Panda [c] 2025-10-01
+14019	TRUSTMF Small Cap Fund	2024-11-04	Mihir Vora [c] 2024-11-04 | Saurabh Kataria [c] 2026-04-24 | Aakash Manghani [c] 2024-11-04
 464	Tata Aggressive Hybrid Fund	1995-10-08	Satish Chandra Mishra [p] 2019-11-01 | Murthy Nagarajan [p] 2017-04-01 | Amit Somani [c] 2026-06-01
 11663	Tata Arbitrage Fund	2018-12-18	Sailesh Jain [p] 2018-12-10
 14378	Tata BSE Multicap Consumption 50:30:20 Index Fund	2025-12-29	Nitin Sharma [p] 2025-12-29 | Rakesh Prajapati [c] 2025-12-29
-14166	Tata BSE Quality Index Fund	2025-04-03	
-14076	Tata BSE Select Business Groups Index Fund		
-6757	Tata BSE Sensex Index Fund	2003-02-25	
+14166	Tata BSE Quality Index Fund	2025-04-03	Nitin Sharma [p] 2025-07-01 | Rakesh Prajapati [c] 2025-07-01
+14076	Tata BSE Select Business Groups Index Fund		Nitin Sharma [p] 2025-07-01 | Rakesh Prajapati [c] 2024-12-20
+6757	Tata BSE Sensex Index Fund	2003-02-25	Nitin Sharma [p] 2025-07-01 | Rakesh Prajapati [c] 2024-12-20
 11731	Tata Balanced Advantage Fund	2019-01-28	Rahul Singh [p] 2019-01-09 | Sailesh Jain [p] 2019-01-09 | Murthy Nagarajan [p] 2026-06-01 | Amit Somani [c] 2026-06-01
 9491	Tata Banking & Financial Services Fund	2015-12-28	Kapil Malhotra [p] 2025-10-31
 12023	Tata Banking & PSU Debt FUnd	2019-10-10	Amit Somani [p] 2019-10-10
@@ -2448,25 +2448,25 @@
 6743	Tata Mid Cap Fund	2004-03-31	Satish Chandra Mishra [p] 2021-03-09
 6763	Tata Money Market Fund	1998-08-30	Amit Somani [p] 2013-10-16 | Harsh Dave [c] 2026-06-01
 12084	Tata Multi Asset Allocation Fund	2020-03-04	Rahul Singh [p] 2020-03-12 | Murthy Nagarajan [p] 2020-03-12 | Sailesh Jain [p] 2020-03-12 | Amit Somani [c] 2026-06-01 | Tapan Patel [p] 2023-08-11
-11679	Tata Nifty 50 Exchange Traded Fund	2019-01-01	
-754	Tata Nifty 50 Index Fund	2003-02-25	
-13910	Tata Nifty 500 Multicap India Manufacturing 50-30-20 Index Fund		
-13904	Tata Nifty Auto Index Fund		
-14023	Tata Nifty Capital Markets Index Fund		
+11679	Tata Nifty 50 Exchange Traded Fund	2019-01-01	Nitin Sharma [p] 2025-07-01 | Rakesh Prajapati [c] 2024-12-20
+754	Tata Nifty 50 Index Fund	2003-02-25	Nitin Sharma [p] 2025-07-01 | Rakesh Prajapati [c] 2024-12-20
+13910	Tata Nifty 500 Multicap India Manufacturing 50-30-20 Index Fund		Nitin Sharma [p] 2025-07-01 | Rakesh Prajapati [c] 2024-12-20
+13904	Tata Nifty Auto Index Fund		Nitin Sharma [p] 2025-07-01 | Rakesh Prajapati [c] 2024-12-20
+14023	Tata Nifty Capital Markets Index Fund		Nitin Sharma [p] 2025-07-01 | Rakesh Prajapati [c] 2024-12-20
 14660	Tata Nifty Energy Index Fund	2026-12-30	Nitin Bharat Sharma [p] 2026-12-30
-13907	Tata Nifty Financial Services Index Fund		
-13075	Tata Nifty India Digital ETF Fund of Fund	2022-04-13	
-12744	Tata Nifty India Digital Exchange Traded Fund	2022-03-31	
-13957	Tata Nifty India Tourism Index Fund		
+13907	Tata Nifty Financial Services Index Fund		Nitin Sharma [p] 2025-07-01 | Rakesh Prajapati [c] 2024-12-20
+13075	Tata Nifty India Digital ETF Fund of Fund	2022-04-13	Nitin Sharma [p] 2025-07-01 | Rakesh Prajapati [c] 2024-12-20
+12744	Tata Nifty India Digital Exchange Traded Fund	2022-03-31	Nitin Sharma [p] 2025-07-01 | Rakesh Prajapati [c] 2024-12-20
+13957	Tata Nifty India Tourism Index Fund		Nitin Sharma [p] 2025-07-01 | Rakesh Prajapati [c] 2024-12-20
 14653	Tata Nifty Metal Index Fund	2026-12-30	Nitin Bharat Sharma [p] 2026-12-30
-13905	Tata Nifty MidSmall Healthcare Index Fund		
+13905	Tata Nifty MidSmall Healthcare Index Fund		Nitin Sharma [p] 2025-07-01 | Rakesh Prajapati [c] 2024-12-20
 14214	Tata Nifty Midcap 150 Index Fund		Nitin Sharma [p] 2025-07-01 | Rakesh Prajapati [c] 
 14304	Tata Nifty Next 50 Index Fund		Nitin Sharma [p]  | Rakesh Prajapati [c] 
-12015	Tata Nifty Private Bank Exchange Traded Fund	2019-08-30	
-13906	Tata Nifty Realty Index Fund		
+12015	Tata Nifty Private Bank Exchange Traded Fund	2019-08-30	Nitin Sharma [p] 2025-07-01 | Rakesh Prajapati [c] 2024-12-20
+13906	Tata Nifty Realty Index Fund		Nitin Sharma [p] 2025-07-01 | Rakesh Prajapati [c] 2024-12-20
 13073	Tata Nifty SDL Plus AAA PSU Bond Dec 2027 60 40 Index Fund	2022-03-30	Murthy Nagarajan [p] 2026-06-01 | Amit Somani [c] 2022-03-25
-13986	Tata Nifty200 Alpha 30 Index Fund		
-13911	Tata Nifty500 Multicap Infrastructure 50:30:20 Index Fund		
+13986	Tata Nifty200 Alpha 30 Index Fund		Nitin Sharma [p] 2025-07-01 | Rakesh Prajapati [c] 2024-12-20
+13911	Tata Nifty500 Multicap Infrastructure 50:30:20 Index Fund		Nitin Sharma [p] 2025-07-01 | Rakesh Prajapati [c] 2024-12-20
 11906	Tata Overnight Fund	2019-03-26	Jennifer Karkaria [p] 2026-06-01 | Vijay Kerkar [c] 2026-06-01
 12062	Tata Quant Fund	2020-01-22	Sailesh Jain [p] 2020-01-28
 9495	Tata Resources & Energy Fund	2015-12-28	Satish Chandra Mishra [p] 2021-03-09
@@ -2499,52 +2499,52 @@
 14357	The Wealth Company Multi Asset Alocation Fund	2025-12-09	Aparna Shanker [p] 2025-12-09 | Umesh Sharma [d] 2025-12-09 | Neeraj Jain [d] 2026-11-09 | Niranjan Das [g] 2026-01-01
 14560	The Wealth Company Multi Cap Fund	2026-09-17	Chinmay Sathe [p] 2026-09-17
 14445	The Wealth Company Small Cap Fund	2026-03-25	Aparna Shanker [p] 2026-03-25 | Chinmay Sathe [e] 2026-07-09
-2754	UTI - FIIF Annual Interval Plan II	2007-08-06	Not Applicablel [] 
-2682	UTI - FIIF Monthly Interval Plan I	2007-06-20	Deepesh Agarwal [o] 2018-07-01
-2767	UTI - FIIF Quarterly Interval Plan III	2007-08-14	
-12104	UTI - Fixed Term Income Fund Series XXXIII-I (1135 Days)	2020-03-16	
-1189	UTI - Gilt Fund	2002-01-21	
+2754	UTI - FIIF Annual Interval Plan II	2007-08-06	Sunil Patil [p] 2014-08-01 | Not Applicablel [] 
+2682	UTI - FIIF Monthly Interval Plan I	2007-06-20	Sunil Patil [p] 2014-08-01 | Deepesh Agarwal [o] 2018-07-01
+2767	UTI - FIIF Quarterly Interval Plan III	2007-08-14	Sunil Patil [p] 2014-08-01
+12104	UTI - Fixed Term Income Fund Series XXXIII-I (1135 Days)	2020-03-16	Sunil Patil [p] 2020-03-01
+1189	UTI - Gilt Fund	2002-01-21	Pankaj Pathak [p] 2025-04-08
 2788	UTI - India Consumer Fund	2007-07-30	Vicky Punjabi [p] 2025-06-16
-807	UTI - Master Equity Plan Unit Scheme	1986-10-15	
-11199	UTI - Nifty Next 50 Index Fund	2018-06-28	Ayush Jain [c] 2018-07-02 | Lokesh Kulthia [c] 2026-06-19
-339	UTI - Overnight Fund	2003-11-24	
-13092	UTI 10 year Constant Maturity Gilt Fund	2022-08-01	
-295	UTI Aggressive Hybrid Fund	1995-01-02	Jaydeep Bhowal [d] 2025-11-03
-2691	UTI Annual Interval Fund - I	2007-08-19	
-2870	UTI Annual Interval Fund – II	2007-09-14	
-1832	UTI Arbitrage Fund	2006-06-22	Monish Lotia [e] 2020-12-01 | Amit Sharma [d] 2026-09-01
-13653	UTI BSE Housing Index Fund	2023-06-07	Ayush Jain [c] 2023-06-07 | Lokesh Kulthia [c] 2026-06-19
-14564	UTI BSE India Sector Leaders Exchange Traded Fund	2026-09-15	Ayush Jain [c] 2026-09-15 | Lokesh Kulthia [c] 2026-09-15
-14565	UTI BSE India Sector Leaders Index Fund	2026-09-17	Ayush Jain [c] 2026-09-17 | Lokesh Kulthia [c] 2026-09-17
-12724	UTI BSE Low Volatility Index Fund	2022-03-03	Ayush Jain [c] 2022-05-02 | Lokesh Kulthia [c] 2026-06-19
-9399	UTI BSE Sensex ETF	2015-09-01	Ayush Jain [c] 2022-05-02 | Lokesh Kulthia [c] 2026-06-19
-12707	UTI BSE Sensex Index Fund	2022-01-31	Ayush Jain [c] 2022-05-02 | Lokesh Kulthia [c] 2026-06-19
-11796	UTI BSE Sensex Next 50 Exchange Traded Fund	2019-03-08	Ayush Jain [c] 2019-03-08 | Lokesh Kulthia [c] 2026-06-19
+807	UTI - Master Equity Plan Unit Scheme	1986-10-15	Karthikraj Lakshmanan [p] 2022-09-01
+11199	UTI - Nifty Next 50 Index Fund	2018-06-28	Sharwan Kumar Goyal [p] 2018-07-02 | Ayush Jain [c] 2018-07-02 | Lokesh Kulthia [c] 2026-06-19
+339	UTI - Overnight Fund	2003-11-24	Jaydeep Bhowal [p] 2025-01-21
+13092	UTI 10 year Constant Maturity Gilt Fund	2022-08-01	Jaydeep Bhowal [p] 2024-10-01
+295	UTI Aggressive Hybrid Fund	1995-01-02	V Srivatsa [e] 2009-11-01 | Jaydeep Bhowal [d] 2025-11-03
+2691	UTI Annual Interval Fund - I	2007-08-19	Amit Sharma [p] 2025-11-03
+2870	UTI Annual Interval Fund – II	2007-09-14	Sunil Patil [p] 2014-08-01
+1832	UTI Arbitrage Fund	2006-06-22	Sharwan Kumar Goyal [e] 2020-12-01 | Monish Lotia [e] 2026-09-01 | Amit Sharma [d] 2018-07-01
+13653	UTI BSE Housing Index Fund	2023-06-07	Sharwan Kumar Goyal [p] 2023-06-07 | Ayush Jain [c] 2023-06-07 | Lokesh Kulthia [c] 2026-06-19
+14564	UTI BSE India Sector Leaders Exchange Traded Fund	2026-09-15	Sharwan Kumar Goyal [p] 2026-09-15 | Ayush Jain [c] 2026-09-15 | Lokesh Kulthia [c] 2026-09-15
+14565	UTI BSE India Sector Leaders Index Fund	2026-09-17	Sharwan Kumar Goyal [p] 2026-09-17 | Ayush Jain [c] 2026-09-17 | Lokesh Kulthia [c] 2026-09-17
+12724	UTI BSE Low Volatility Index Fund	2022-03-03	Sharwan Kumar Goyal [p] 2022-03-01 | Ayush Jain [c] 2022-05-02 | Lokesh Kulthia [c] 2026-06-19
+9399	UTI BSE Sensex ETF	2015-09-01	Sharwan Kumar Goyal [p] 2018-07-01 | Ayush Jain [c] 2022-05-02 | Lokesh Kulthia [c] 2026-06-19
+12707	UTI BSE Sensex Index Fund	2022-01-31	Sharwan Kumar Goyal [p] 2022-03-01 | Ayush Jain [c] 2022-05-02 | Lokesh Kulthia [c] 2026-06-19
+11796	UTI BSE Sensex Next 50 Exchange Traded Fund	2019-03-08	Sharwan Kumar Goyal [p] 2019-03-08 | Ayush Jain [c] 2019-03-08 | Lokesh Kulthia [c] 2026-06-19
 13680	UTI Balanced Advantage Fund	2023-08-10	Quot [c] 2023-08-10 | Equity [c] 2023-08-10 | Sachin Trivedi [c] 2023-08-10 | Debt [c] 2023-08-10 | Anurag Mittal [c] 2023-08-10
-14555	UTI Balanced Hybrid Fund	2026-09-02	Kamal Gada [e] 2026-09-02 | Anurag Mittal [d] 2026-09-02
-7893	UTI Banking & PSU Debt Fund	2014-02-03	
-1134	UTI Banking and Financial Services Fund	2004-04-07	
-13511	UTI CRISIL SDL MATURITY JUNE 2027 INDEX FUND	2023-01-11	
-13498	UTI CRISIL SDL Maturity April 2033 Index Fund	2022-12-21	
+14555	UTI Balanced Hybrid Fund	2026-09-02	Ajay Tyagi [e] 2026-09-02 | Kamal Gada [e] 2026-09-02 | Anurag Mittal [d] 2026-09-02
+7893	UTI Banking & PSU Debt Fund	2014-02-03	Anurag Mittal [p] 2021-12-01
+1134	UTI Banking and Financial Services Fund	2004-04-07	Bhavesh Kanani [p] 2026-01-12
+13511	UTI CRISIL SDL MATURITY JUNE 2027 INDEX FUND	2023-01-11	Jaydeep Bhowal [p] 2025-11-03
+13498	UTI CRISIL SDL Maturity April 2033 Index Fund	2022-12-21	Jaydeep Bhowal [p] 2025-11-03
 10563	UTI Capital Protection Oriented Scheme Series VIII - IV (1996 Days)	2016-11-09	Sunil Patil [d] 2022-11-16 | V. Srivatsa [e] 2022-11-16
-1076	UTI Children&apos;s Equity Fund	2008-01-30	
-285	UTI Children&apos;s Hybrid Fund	1993-07-12	Sachin Trivedi [e] 2025-06-16
-1192	UTI Conservative Hybrid Fund	2003-12-16	Jaydeep Bhowal [d] 2023-04-17
-11373	UTI Corporate Bond Fund	2018-08-08	
-6610	UTI Credit Risk Fund	2012-11-19	
+1076	UTI Children&apos;s Equity Fund	2008-01-30	Sachin Trivedi [p] 2025-06-16
+285	UTI Children&apos;s Hybrid Fund	1993-07-12	Anurag Mittal [d] 2025-11-03 | Sachin Trivedi [e] 2025-06-16
+1192	UTI Conservative Hybrid Fund	2003-12-16	Amit Premchandani [e] 2022-01-01 | Jaydeep Bhowal [d] 2023-04-17
+11373	UTI Corporate Bond Fund	2018-08-08	Anurag Mittal [p] 2021-12-01
+6610	UTI Credit Risk Fund	2012-11-19	Anurag Mittal [p] 2026-07-21
 12027	UTI Credit Risk Fund	2012-11-19	Ritesh Nambiar [p] 2015-07-15 | Kamal Gada [o] 2022-07-18
 12094	UTI Credit Risk Fund	2012-11-19	Ritesh Nambiar [p] 2015-07-15 | Kamal Gada [o] 2022-07-18
 12107	UTI Credit Risk Fund	2012-11-19	Ritesh Nambiar [p] 2015-07-15 | Kamal Gada [o] 2022-07-18
 12129	UTI Credit Risk Fund	2012-11-19	Ritesh Nambiar [p] 2015-07-15 | Kamal Gada [o] 2022-07-18
-1424	UTI Dividend Yield Fund	2005-06-01	
+1424	UTI Dividend Yield Fund	2005-06-01	Amit Premchandani [p] 2022-11-16
 10713	UTI Dual Advantage Fixed Term Fund Series IV - IV (1997 Days)	2017-02-28	Sunil Patil [d] 2022-02-17 | V. Srivatsa [e] 2022-02-17
-4729	UTI Dynamic Term Fund	2010-06-16	
+4729	UTI Dynamic Term Fund	2010-06-16	Pankaj Pathak [p] 2025-04-08
 343	UTI ELSS Tax Saver Fund	1999-12-15	
-11397	UTI Equity Savings Fund	2018-08-30	V Srivatsa [e] 2018-08-01
-13207	UTI FIXED TERM INCOME FUND – SERIES XXXV – I (1260 DAYS)	2022-11-14	
-13241	UTI FIXED TERM INCOME FUND – SERIES XXXV – II (1223 DAYS)	2022-12-09	
-13534	UTI FIXED TERM INCOME FUND – SERIES XXXV – III (1176 DAYS)	2023-01-25	
-13574	UTI FIXED TERM INCOME FUND – SERIES XXXVI – I (1574 DAYS)	2023-02-28	
+11397	UTI Equity Savings Fund	2018-08-30	Anurag Mittal [d] 2026-02-27 | V Srivatsa [e] 2018-08-01
+13207	UTI FIXED TERM INCOME FUND – SERIES XXXV – I (1260 DAYS)	2022-11-14	Jaydeep Bhowal [p] 2025-11-03
+13241	UTI FIXED TERM INCOME FUND – SERIES XXXV – II (1223 DAYS)	2022-12-09	Jaydeep Bhowal [p] 2025-11-03
+13534	UTI FIXED TERM INCOME FUND – SERIES XXXV – III (1176 DAYS)	2023-01-25	Jaydeep Bhowal [p] 2025-11-03
+13574	UTI FIXED TERM INCOME FUND – SERIES XXXVI – I (1574 DAYS)	2023-02-28	Jaydeep Bhowal [p] 2025-11-03
 14615	UTI Financial Services Debt Fund	2026-11-03	Amit Sharma [p] 2026-11-03
 2994	UTI Fixed Income Interval Fund - I - Half Yearly Interval Plan- Retail Option	2007-11-15	Sunil Patil [p] 2014-08-01 | Deepesh Agarwal [o] 2018-07-01
 3071	UTI Fixed Income Interval Fund - II - Half Yearly Interval Plan- Retail Option	2007-11-19	Sunil Patil [p] 2014-08-01 | Deepesh Agarwal [o] 2018-07-01
@@ -2573,71 +2573,71 @@
 11965	UTI Fixed Term Income Fund Series XXXI - XV (1099 days)	2019-06-04	Sunil Patil [p] 2022-06-19
 11974	UTI Fixed Term Income Fund Series XXXII - I (1126 days)	2019-06-19	Sunil Patil [p] 2022-06-19
 11978	UTI Fixed Term Income Fund Series XXXII - II (1111 days)	2019-07-04	Sunil Patil [p] 2022-07-19
-273	UTI Flexi Cap Fund.	1992-08-01	Kamal Gada [c] 2025-04-08 | Akash Shah [c] 2026-01-12
-11545	UTI Floating Interest Rates Fund	2018-10-30	
-12277	UTI Focused Fund (30 stocks)	2021-08-25	
-13177	UTI GOLD ETF FUND OF FUND	2022-10-28	Ayush Jain [c] 2022-11-01 | Lokesh Kulthia [c] 2026-06-19
+273	UTI Flexi Cap Fund.	1992-08-01	Ajay Tyagi [p] 2016-01-01 | Kamal Gada [c] 2025-04-08 | Akash Shah [c] 2026-01-12
+11545	UTI Floating Interest Rates Fund	2018-10-30	Pankaj Pathak [p] 2025-04-08
+12277	UTI Focused Fund (30 stocks)	2021-08-25	Vishal Chopda [p] 2022-05-02
+13177	UTI GOLD ETF FUND OF FUND	2022-10-28	Sharwan Kumar Goyal [p] 2022-11-01 | Ayush Jain [c] 2022-11-01 | Lokesh Kulthia [c] 2026-06-19
 2399	UTI Gold Exchange Traded Fund	2007-03-01	Niranjan Das [p] 2022-02-22
-2422	UTI Gold Exchange Traded Fund	2007-03-05	Ayush Jain [c] 2025-05-01 | Lokesh Kulthia [c] 2026-06-19
-338	UTI Healthcare Fund	1999-06-28	
+2422	UTI Gold Exchange Traded Fund	2007-03-05	Sharwan Kumar Goyal [p] 2025-05-01 | Ayush Jain [c] 2025-05-01 | Lokesh Kulthia [c] 2026-06-19
+338	UTI Healthcare Fund	1999-06-28	Kamal Gada [p] 2022-05-02
 14172	UTI Income Plus Arbitrage Active Fund of Fund	2025-04-04	Anurag Mittal [p] 2025-04-04
 1132	UTI Infrastructure Fund	2004-04-07	Deepesh Agarwal [p] 2025-06-16
-13775	UTI Innovation Fund	2023-10-13	
-279	UTI Large & Mid Cap Fund	2009-05-20	
-264	UTI Large Cap Fund	1986-10-15	
-1130	UTI Large Cap Fund	1986-10-15	
-880	UTI Liquid Fund	2003-06-23	
-13584	UTI Long Term Fund	2023-03-17	
-324	UTI MNC Fund	2007-04-18	
-9259	UTI Medium Term Fund	2015-03-31	
-325	UTI Medium to Long Term Fund	1998-05-04	
-1131	UTI Mid Cap Fund	2004-04-27	
-316	UTI Money Market Fund	1997-04-23	Amit Sharma [c] 2017-07-01
-4279	UTI Multi Asset Allocation Fund	2008-11-19	Lokesh Kulthia [g] 2026-06-19 | Jaydeep Bhowal [d] 2024-10-01
+13775	UTI Innovation Fund	2023-10-13	Nitin Jain [p] 2024-10-01
+279	UTI Large & Mid Cap Fund	2009-05-20	V Srivatsa [p] 2017-05-01
+264	UTI Large Cap Fund	1986-10-15	Karthikraj Lakshmanan [p] 2022-12-01
+1130	UTI Large Cap Fund	1986-10-15	Karthikraj Lakshmanan [p] 2022-12-01
+880	UTI Liquid Fund	2003-06-23	Amit Sharma [p] 2017-07-01
+13584	UTI Long Term Fund	2023-03-17	Pankaj Pathak [p] 2025-11-03
+324	UTI MNC Fund	2007-04-18	Karthikraj Lakshmanan [p] 2022-11-16
+9259	UTI Medium Term Fund	2015-03-31	Anurag Mittal [p] 2026-07-21
+325	UTI Medium to Long Term Fund	1998-05-04	Amit Sharma [p] 2025-11-03
+1131	UTI Mid Cap Fund	2004-04-27	Vishal Chopda [p] 2025-06-16
+316	UTI Money Market Fund	1997-04-23	Anurag Mittal [p] 2021-12-01 | Amit Sharma [c] 2017-07-01
+4279	UTI Multi Asset Allocation Fund	2008-11-19	Sharwan Kumar Goyal [g] 2021-11-01 | Lokesh Kulthia [g] 2026-06-19 | Jaydeep Bhowal [d] 2024-10-01
 14192	UTI Multi Cap Fund	2025-05-16	Dikshit Mittal [p] 2026-12-09
 13853	UTI NIFTY 10 yr BENCHMARK G-SEC ETF	2024-01-29	Jaydeep Bhowal [p] 2024-01-29
 13852	UTI NIFTY 5 yr BENCHMARK G-SEC ETF	2024-01-29	Jaydeep Bhowal [p] 2024-01-29
-14062	UTI NIFTY ALPHA LOW-VOLATILITY 30 INDEX FUND	2024-11-28	Ayush Jain [c] 2024-11-28 | Lokesh Kulthia [c] 2026-06-19
-14116	UTI NIFTY INDIA MANUFACTURING INDEX FUND	2025-02-13	Ayush Jain [c] 2025-02-13 | Lokesh Kulthia [c] 2026-06-19
-13763	UTI NIFTY MIDCAP 150 EXCHANGE TRADED FUND	2023-08-30	Ayush Jain [c] 2023-08-30 | Lokesh Kulthia [c] 
-14063	UTI NIFTY MIDCAP 150 INDEX FUND	2024-11-28	Ayush Jain [c] 2024-11-28 | Lokesh Kulthia [c] 2026-06-19
-14117	UTI NIFTY MIDSMALLCAP 400 MOMENTUM QUALITY 100 INDEX FUND	2025-02-13	Ayush Jain [c] 2025-02-13 | Lokesh Kulthia [c] 2026-06-19
-13998	UTI NIFTY PRIVATE BANK INDEX FUND	2024-09-20	Ayush Jain [c] 2024-09-19 | Lokesh Kulthia [c] 2026-06-19
-13996	UTI NIFTY200 QUALITY 30 INDEX FUND	2024-09-20	Ayush Jain [c] 2024-09-19 | Lokesh Kulthia [c] 2026-06-19
+14062	UTI NIFTY ALPHA LOW-VOLATILITY 30 INDEX FUND	2024-11-28	Sharwan Kumar Goyal [p] 2024-11-28 | Ayush Jain [c] 2024-11-28 | Lokesh Kulthia [c] 2026-06-19
+14116	UTI NIFTY INDIA MANUFACTURING INDEX FUND	2025-02-13	Sharwan Kumar Goyal [p] 2025-02-13 | Ayush Jain [c] 2025-02-13 | Lokesh Kulthia [c] 2026-06-19
+13763	UTI NIFTY MIDCAP 150 EXCHANGE TRADED FUND	2023-08-30	Sharwan Kumar Goyal [p] 2023-08-30 | Ayush Jain [c] 2023-08-30 | Lokesh Kulthia [c] 
+14063	UTI NIFTY MIDCAP 150 INDEX FUND	2024-11-28	Sharwan Kumar Goyal [p] 2024-11-28 | Ayush Jain [c] 2024-11-28 | Lokesh Kulthia [c] 2026-06-19
+14117	UTI NIFTY MIDSMALLCAP 400 MOMENTUM QUALITY 100 INDEX FUND	2025-02-13	Sharwan Kumar Goyal [p] 2025-02-13 | Ayush Jain [c] 2025-02-13 | Lokesh Kulthia [c] 2026-06-19
+13998	UTI NIFTY PRIVATE BANK INDEX FUND	2024-09-20	Sharwan Kumar Goyal [p] 2024-09-19 | Ayush Jain [c] 2024-09-19 | Lokesh Kulthia [c] 2026-06-19
+13996	UTI NIFTY200 QUALITY 30 INDEX FUND	2024-09-20	Sharwan Kumar Goyal [p] 2024-09-19 | Ayush Jain [c] 2024-09-19 | Lokesh Kulthia [c] 2026-06-19
 14505	UTI Nifty 1D Rate Liquid ETF - Growth	2026-07-16	Jaydeep Bhowal [p] 2026-07-16
-12190	UTI Nifty 200 Momentum 30 Index Fund	2021-03-10	Ayush Jain [c] 2022-05-02 | Lokesh Kulthia [c] 2026-06-19
-9398	UTI Nifty 50 ETF	2015-09-01	Ayush Jain [c] 2022-05-02 | Lokesh Kulthia [c] 2026-06-19
-13652	UTI Nifty 50 Equal Weight Index Fund	2023-06-07	Ayush Jain [c] 2023-06-07 | Lokesh Kulthia [c] 2026-06-19
-345	UTI Nifty 50 Index Fund	2000-04-06	Ayush Jain [c] 2022-05-02 | Lokesh Kulthia [c] 2026-06-19
-14547	UTI Nifty 500 Exchange Traded Fund	2026-08-25	Ayush Jain [c] 2026-08-25 | Lokesh Kulthia [c] 2026-08-25
-14548	UTI Nifty 500 Index Fund	2026-08-27	Ayush Jain [c] 2026-08-27 | Lokesh Kulthia [c] 2026-08-27
-13644	UTI Nifty 500 Value 50 Index Fund	2023-05-10	Ayush Jain [c] 2023-05-10 | Lokesh Kulthia [c] 
-12098	UTI Nifty Bank ETF	2020-09-01	Ayush Jain [c] 2022-05-02 | Lokesh Kulthia [c] 2026-06-19
-13847	UTI Nifty IT ETF	2024-01-25	Ayush Jain [c] 2024-01-25 | Lokesh Kulthia [c] 
-14611	UTI Nifty India New Age Consumption Index Fund	2026-11-11	Ayush Jain [c] 2026-11-11 | Lokesh Kulthia [c] 2026-11-11
-13069	UTI Nifty Midcap 150 Quality 50 Index Fund	2022-04-11	Ayush Jain [c] 2022-05-02 | Lokesh Kulthia [c] 2026-06-19
-10898	UTI Nifty Next 50 Exchange Traded Fund	2017-08-04	Ayush Jain [c] 2022-05-02 | Lokesh Kulthia [c] 2026-06-19
-13575	UTI Nifty SDL Plus AAA PSU Bond APR 2028 75:25 Index Fund	2023-03-03	
-13540	UTI Nifty SDL Plus AAA PSU Bond Apr 2026 75:25 Index Fund	2023-02-10	
-14420	UTI Nifty500 Shariah Index Fund	2026-02-23	Ayush Jain [c] 2026-02-23 | Lokesh Kulthia [c] 2026-06-19
-14096	UTI Quant Fund	2025-01-21	Lokesh Kulthia [c] 2026-06-19
-2645	UTI Quarterly Interval Fund - I	2007-06-14	
-3818	UTI Quarterly Interval Fund - II	2008-07-31	
-3924	UTI Quarterly Interval Fund - III	2008-08-27	
-293	UTI Retirement Fund	1994-12-26	V Srivatsa [e] 2009-11-01
+12190	UTI Nifty 200 Momentum 30 Index Fund	2021-03-10	Sharwan Kumar Goyal [p] 2022-03-01 | Ayush Jain [c] 2022-05-02 | Lokesh Kulthia [c] 2026-06-19
+9398	UTI Nifty 50 ETF	2015-09-01	Sharwan Kumar Goyal [p] 2018-07-01 | Ayush Jain [c] 2022-05-02 | Lokesh Kulthia [c] 2026-06-19
+13652	UTI Nifty 50 Equal Weight Index Fund	2023-06-07	Sharwan Kumar Goyal [p] 2023-06-07 | Ayush Jain [c] 2023-06-07 | Lokesh Kulthia [c] 2026-06-19
+345	UTI Nifty 50 Index Fund	2000-04-06	Sharwan Kumar Goyal [p] 2018-07-01 | Ayush Jain [c] 2022-05-02 | Lokesh Kulthia [c] 2026-06-19
+14547	UTI Nifty 500 Exchange Traded Fund	2026-08-25	Sharwan Kumar Goyal [p] 2026-08-25 | Ayush Jain [c] 2026-08-25 | Lokesh Kulthia [c] 2026-08-25
+14548	UTI Nifty 500 Index Fund	2026-08-27	Sharwan Kumar Goyal [p] 2026-08-27 | Ayush Jain [c] 2026-08-27 | Lokesh Kulthia [c] 2026-08-27
+13644	UTI Nifty 500 Value 50 Index Fund	2023-05-10	Sharwan Kumar Goyal [p] 2023-05-10 | Ayush Jain [c] 2023-05-10 | Lokesh Kulthia [c] 
+12098	UTI Nifty Bank ETF	2020-09-01	Sharwan Kumar Goyal [p] 2020-09-01 | Ayush Jain [c] 2022-05-02 | Lokesh Kulthia [c] 2026-06-19
+13847	UTI Nifty IT ETF	2024-01-25	Sharwan Kumar Goyal [p] 2024-01-25 | Ayush Jain [c] 2024-01-25 | Lokesh Kulthia [c] 
+14611	UTI Nifty India New Age Consumption Index Fund	2026-11-11	Sharwan Kumar Goyal [p] 2026-11-11 | Ayush Jain [c] 2026-11-11 | Lokesh Kulthia [c] 2026-11-11
+13069	UTI Nifty Midcap 150 Quality 50 Index Fund	2022-04-11	Sharwan Kumar Goyal [p] 2022-04-11 | Ayush Jain [c] 2022-05-02 | Lokesh Kulthia [c] 2026-06-19
+10898	UTI Nifty Next 50 Exchange Traded Fund	2017-08-04	Sharwan Kumar Goyal [p] 2017-08-01 | Ayush Jain [c] 2022-05-02 | Lokesh Kulthia [c] 2026-06-19
+13575	UTI Nifty SDL Plus AAA PSU Bond APR 2028 75:25 Index Fund	2023-03-03	Jaydeep Bhowal [p] 2025-11-03
+13540	UTI Nifty SDL Plus AAA PSU Bond Apr 2026 75:25 Index Fund	2023-02-10	Jaydeep Bhowal [p] 2025-11-03
+14420	UTI Nifty500 Shariah Index Fund	2026-02-23	Sharwan Kumar Goyal [p] 2026-02-23 | Ayush Jain [c] 2026-02-23 | Lokesh Kulthia [c] 2026-06-19
+14096	UTI Quant Fund	2025-01-21	Sharwan Kumar Goyal [p] 2025-01-21 | Lokesh Kulthia [c] 2026-06-19
+2645	UTI Quarterly Interval Fund - I	2007-06-14	Sunil Patil [p] 2014-08-01
+3818	UTI Quarterly Interval Fund - II	2008-07-31	Sunil Patil [p] 2014-08-01
+3924	UTI Quarterly Interval Fund - III	2008-08-27	Sunil Patil [p] 2014-08-01
+293	UTI Retirement Fund	1994-12-26	Anurag Mittal [d] 2025-11-03 | V Srivatsa [e] 2009-11-01
 11837	UTI S BSE Sensex Next 50 Exchange Traded Fund	2019-03-08	Sharwan Kumar Goyal [p] 2019-02-01 | Ayush Jain [c] 2022-05-02
-2772	UTI Short Term Fund	2003-08-29	
-13641	UTI Silver ETF Fund of Fund	2023-04-21	Ayush Jain [c] 2023-04-21 | Lokesh Kulthia [c] 2026-06-19
-13640	UTI Silver Exchange Traded Fund	2023-04-17	Ayush Jain [c] 2025-05-01 | Lokesh Kulthia [c] 2026-06-19
-12175	UTI Small Cap Fund	2020-12-22	
-1133	UTI Transportation and Logistics Fund	2008-04-11	
-1191	UTI Ultra Short Term Fund	2003-08-29	
-1194	UTI Ultra Short to Short Term Fund	1999-07-12	
-261	UTI Unit Linked Insurance Plan		Ajay Tyagi [e] 2014-12-01 | Kamal Gada [e] 2025-04-08 | Akash Shah [e] 2026-01-12
-1449	UTI Value Fund	2005-07-20	
-14147	Unifi Dynamic Asset Allocation Fund	2025-03-13	Saravanan VN ( CIO [p] 2025-03-13 | Aejas Lakhani [p] 2025-03-13 | Karthik Srinivas [d] 2025-03-13
-14203	Unifi Flexi Cap Fund	2025-06-06	Saravanan VN ( CIO [p] 2025-06-06 | Aejas Lakhani [p] 2025-06-06 | Karthik Srinivas [d] 2025-06-06 | Aman Reddy Kakani [o] 2025-06-06
-14211	Unifi Liquid Fund	2025-06-11	Saravanan VN ( CIO [p] 2025-06-11 | Karthik Srinivas [p] 2025-06-11
+2772	UTI Short Term Fund	2003-08-29	Anurag Mittal [p] 2026-07-21
+13641	UTI Silver ETF Fund of Fund	2023-04-21	Sharwan Kumar Goyal [p] 2023-04-21 | Ayush Jain [c] 2023-04-21 | Lokesh Kulthia [c] 2026-06-19
+13640	UTI Silver Exchange Traded Fund	2023-04-17	Sharwan Kumar Goyal [p] 2025-05-01 | Ayush Jain [c] 2025-05-01 | Lokesh Kulthia [c] 2026-06-19
+12175	UTI Small Cap Fund	2020-12-22	Nitin Jain [p] 2024-10-01
+1133	UTI Transportation and Logistics Fund	2008-04-11	Sachin Dinesh Trivedi [p] 2016-09-01
+1191	UTI Ultra Short Term Fund	2003-08-29	Anurag Mittal [p] 2026-07-21
+1194	UTI Ultra Short to Short Term Fund	1999-07-12	Anurag Mittal [p] 2021-12-01
+261	UTI Unit Linked Insurance Plan		Anurag Mittal [d] 2025-11-03 | Ajay Tyagi [e] 2014-12-01 | Kamal Gada [e] 2025-04-08 | Akash Shah [e] 2026-01-12
+1449	UTI Value Fund	2005-07-20	Amit Premchandani [p] 2022-01-08
+14147	Unifi Dynamic Asset Allocation Fund	2025-03-13	Saravanan VN [p] 2025-03-13 | Aejas Lakhani [p] 2025-03-13 | Karthik Srinivas [d] 2025-03-13
+14203	Unifi Flexi Cap Fund	2025-06-06	Saravanan VN [p] 2025-06-06 | Aejas Lakhani [p] 2025-06-06 | Karthik Srinivas [d] 2025-06-06 | Aman Reddy Kakani [o] 2025-06-06
+14211	Unifi Liquid Fund	2025-06-11	Saravanan VN [p] 2025-06-11 | Karthik Srinivas [p] 2025-06-11
 14070	Union Active Momentum Fund	2024-12-19	Gaurav Chopra [c] 2024-12-19 | Pratit Vajani [c] 2026-12-15
 12169	Union Aggressive Hybrid Fund	2020-12-18	Pratit Vajani [c] 2026-12-15 | Vinod Malviya [c] 2024-11-01 | Parijat Agrawal [c] 2020-12-18
 11778	Union Arbitrage Fund	2019-02-20	Vishal Thakker [c] 2019-02-20 | Devesh Thacker [c] 2019-02-20

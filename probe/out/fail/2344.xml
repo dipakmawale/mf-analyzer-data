@@ -1,0 +1,298 @@
+<SchemeSummaryDocument>
+  <Fund_Name>SBI Liquid Fund</Fund_Name>
+  <Options_Names>
+    <SchemeCode>072D</SchemeCode>
+    <OptionsNames>Regular Plan - IDCW</OptionsNames>
+    <AMFICode>F105275</AMFICode>
+    <ISIN> null</ISIN>
+    <SchemeCode>072F</SchemeCode>
+    <OptionsNames>Regular Plan - IDCW</OptionsNames>
+    <AMFICode>F105279</AMFICode>
+    <ISIN> null</ISIN>
+    <SchemeCode>072G</SchemeCode>
+    <OptionsNames>Regular Plan - Growth</OptionsNames>
+    <AMFICode>F105274</AMFICode>
+    <ISIN> null</ISIN>
+    <SchemeCode>072SD</SchemeCode>
+    <OptionsNames>Regular Plan - IDCW</OptionsNames>
+    <AMFICode>F105281</AMFICode>
+    <ISIN> null</ISIN>
+    <SchemeCode>072SF</SchemeCode>
+    <OptionsNames>Regular Plan - IDCW</OptionsNames>
+    <AMFICode>F105283</AMFICode>
+    <ISIN> null</ISIN>
+    <SchemeCode>072SG</SchemeCode>
+    <OptionsNames>Regular Plan - Growth</OptionsNames>
+    <AMFICode>F105280</AMFICode>
+    <ISIN> null</ISIN>
+    <SchemeCode>072SW</SchemeCode>
+    <OptionsNames>Regular Plan - IDCW</OptionsNames>
+    <AMFICode>F105282</AMFICode>
+    <ISIN> null</ISIN>
+    <SchemeCode>072W</SchemeCode>
+    <OptionsNames>Regular Plan - IDCW</OptionsNames>
+    <AMFICode>F105278</AMFICode>
+    <ISIN> null</ISIN>
+    <SchemeCode>72SG</SchemeCode>
+    <OptionsNames>Regular Plan - Growth</OptionsNames>
+    <AMFICode>105280</AMFICode>
+    <ISIN>INF200K01MA1</ISIN>
+    <SchemeCode>72D</SchemeCode>
+    <OptionsNames>Regular Plan - IDCW</OptionsNames>
+    <AMFICode>105275</AMFICode>
+    <ISIN>INF200K01LR7</ISIN>
+    <SchemeCode>72F</SchemeCode>
+    <OptionsNames>Regular Plan - IDCW</OptionsNames>
+    <AMFICode>105279</AMFICode>
+    <ISIN>INF200K01LT3</ISIN>
+    <SchemeCode>72G</SchemeCode>
+    <OptionsNames>Regular Plan - Growth</OptionsNames>
+    <AMFICode>105274</AMFICode>
+    <ISIN>INF200K01LU1</ISIN>
+    <SchemeCode>72W</SchemeCode>
+    <OptionsNames>Regular Plan - IDCW</OptionsNames>
+    <AMFICode>105278</AMFICode>
+    <ISIN>INF200K01LW7</ISIN>
+    <SchemeCode>72SD</SchemeCode>
+    <OptionsNames>Regular Plan - IDCW</OptionsNames>
+    <AMFICode>105281</AMFICode>
+    <ISIN>INF200K01LX5</ISIN>
+    <SchemeCode>72SW</SchemeCode>
+    <OptionsNames>Regular Plan - IDCW</OptionsNames>
+    <AMFICode>105282</AMFICode>
+    <ISIN>INF200K01MC7</ISIN>
+    <SchemeCode>72SF</SchemeCode>
+    <OptionsNames>Regular Plan - IDCW</OptionsNames>
+    <AMFICode>105283</AMFICode>
+    <ISIN>INF200K01LZ0</ISIN>
+    <SchemeCode>D72SD</SchemeCode>
+    <OptionsNames>Direct Plan - IDCW</OptionsNames>
+    <AMFICode>119805</AMFICode>
+    <ISIN>INF200K01UQ0</ISIN>
+    <SchemeCode>D72SW</SchemeCode>
+    <OptionsNames>Direct Plan - IDCW</OptionsNames>
+    <AMFICode>119799</AMFICode>
+    <ISIN>INF200K01UV0</ISIN>
+    <SchemeCode>D72SF</SchemeCode>
+    <OptionsNames>Direct Plan - IDCW</OptionsNames>
+    <AMFICode>119804</AMFICode>
+    <ISIN>INF200K01US6</ISIN>
+    <SchemeCode>D72SG</SchemeCode>
+    <OptionsNames>Direct Plan - Growth</OptionsNames>
+    <AMFICode>119800</AMFICode>
+    <ISIN>INF200K01UT4</ISIN>
+  </Options_Names>
+  <Fund_Type>An open-ended Liquid Scheme  </Fund_Type>
+  <Riskometer_At_the_time_of_Launch>Moderate</Riskometer_At_the_time_of_Launch>
+  <Riskometer_as_on_Date>LOW to MODERATE</Riskometer_as_on_Date>
+  <Category_as_Per_SEBI_Categorization_Circular>DEBT</Category_as_Per_SEBI_Categorization_Circular>
+  <Potential_Risk_Class_as_on_Date>B-I</Potential_Risk_Class_as_on_Date>
+  <Description_Objective_of_the_scheme>The investment objective of the scheme is to generate long term capital appreciation by investing predominantly in equity and equity related securities of companies across sectors and market capitalizations. The scheme will also invest in debt and money market instruments with an endeavour to generate income.\r\nHowever, there is no guarantee or assurance that the investment objective of the scheme will be achieved.</Description_Objective_of_the_scheme>
+  <Stated_Asset_Allocation1>
+    <Instruments>Debt instruments (including Debt derivatives) and Money Market instruments with a residual maturity upto 91 Days only</Instruments>
+    <IndicativeAllocation>0%-100%</IndicativeAllocation>
+    <RiskProfile>Low</RiskProfile>
+    <Instruments>Securitized Debt with a residual maturity upto 91 Days only</Instruments>
+    <IndicativeAllocation>0%-20%</IndicativeAllocation>
+    <RiskProfile>Medium to High</RiskProfile>
+  </Stated_Asset_Allocation1>
+  <Stated_Asset_Allocation2 />
+  <Face_Value>1000.0000</Face_Value>
+  <NFO_Open_Date>21-Mar-2007</NFO_Open_Date>
+  <NFO_Close_date>21-Mar-2007</NFO_Close_date>
+  <Allotment_Date>22-Mar-2007</Allotment_Date>
+  <Reopen_Date>22-Mar-2007</Reopen_Date>
+  <Maturity_Date_For_closed_end_funds> null,</Maturity_Date_For_closed_end_funds>
+  <Benchmark_Tier_1>Crisil Liquid Fund Index</Benchmark_Tier_1>
+  <Benchmark_Tier_2>NA</Benchmark_Tier_2>
+  <Fund_Manager_1>
+    <Name>Mr. R. Arun</Name>
+    <FundManagerType> null,</FundManagerType>
+    <FundManagerFromDate>05-May-2018</FundManagerFromDate>
+    <Name>Mr. Rajeev Radhakrishnan</Name>
+    <FundManagerType>CIO Fixed Income</FundManagerType>
+    <FundManagerFromDate>01-Dec-2023</FundManagerFromDate>
+  </Fund_Manager_1>
+  <Annual_Expense_Stated_maximum>Direct Plan 0.18</Annual_Expense_Stated_maximum>
+  <Exit_Load_if_applicable>&lt;table border=\1\ cellpadding=\0\ cellspacing=\0\ style=\width576px;\ width=\576\&gt;\r\n\t&lt;tbody&gt;\r\n\t\t&lt;tr&gt;\r\n\t\t\t&lt;td style=\width142px;\&gt;\r\n\t\t\t\t&lt;p&gt;\r\n\t\t\t\t\t&lt;strong&gt;Investor exit upon subscription&lt;/strong&gt;&lt;/p&gt;\r\n\t\t\t&lt;/td&gt;\r\n\t\t\t&lt;td style=\width170px;\&gt;\r\n\t\t\t\t&lt;p&gt;\r\n\t\t\t\t\t&lt;strong&gt;Exit Load as a % of redemption proceeds&lt;/strong&gt;&lt;/p&gt;\r\n\t\t\t&lt;/td&gt;\r\n\t\t&lt;/tr&gt;\r\n\t\t&lt;tr&gt;\r\n\t\t\t&lt;td style=\width142px;\&gt;\r\n\t\t\t\t&lt;p&gt;\r\n\t\t\t\t\tDay 1&lt;/p&gt;\r\n\t\t\t&lt;/td&gt;\r\n\t\t\t&lt;td style=\width170px;\&gt;\r\n\t\t\t\t&lt;p&gt;\r\n\t\t\t\t\t0.0070%&lt;/p&gt;\r\n\t\t\t&lt;/td&gt;\r\n\t\t&lt;/tr&gt;\r\n\t\t&lt;tr&gt;\r\n\t\t\t&lt;td style=\width142px;\&gt;\r\n\t\t\t\t&lt;p&gt;\r\n\t\t\t\t\tDay 2&lt;/p&gt;\r\n\t\t\t&lt;/td&gt;\r\n\t\t\t&lt;td style=\width170px;\&gt;\r\n\t\t\t\t&lt;p&gt;\r\n\t\t\t\t\t0.0065%&lt;/p&gt;\r\n\t\t\t&lt;/td&gt;\r\n\t\t&lt;/tr&gt;\r\n\t\t&lt;tr&gt;\r\n\t\t\t&lt;td style=\width142px;\&gt;\r\n\t\t\t\t&lt;p&gt;\r\n\t\t\t\t\tDay 3&lt;/p&gt;\r\n\t\t\t&lt;/td&gt;\r\n\t\t\t&lt;td style=\width170px;\&gt;\r\n\t\t\t\t&lt;p&gt;\r\n\t\t\t\t\t0.0060%&lt;/p&gt;\r\n\t\t\t&lt;/td&gt;\r\n\t\t&lt;/tr&gt;\r\n\t\t&lt;tr&gt;\r\n\t\t\t&lt;td style=\width142px;\&gt;\r\n\t\t\t\t&lt;p&gt;\r\n\t\t\t\t\tDay 4&lt;/p&gt;\r\n\t\t\t&lt;/td&gt;\r\n\t\t\t&lt;td style=\width170px;\&gt;\r\n\t\t\t\t&lt;p&gt;\r\n\t\t\t\t\t0.0055%&lt;/p&gt;\r\n\t\t\t&lt;/td&gt;\r\n\t\t&lt;/tr&gt;\r\n\t\t&lt;tr&gt;\r\n\t\t\t&lt;td style=\width142px;\&gt;\r\n\t\t\t\t&lt;p&gt;\r\n\t\t\t\t\tDay 5&lt;/p&gt;\r\n\t\t\t&lt;/td&gt;\r\n\t\t\t&lt;td style=\width170px;\&gt;\r\n\t\t\t\t&lt;p&gt;\r\n\t\t\t\t\t0.0050%&lt;/p&gt;\r\n\t\t\t&lt;/td&gt;\r\n\t\t&lt;/tr&gt;\r\n\t\t&lt;tr&gt;\r\n\t\t\t&lt;td style=\width142px;\&gt;\r\n\t\t\t\t&lt;p&gt;\r\n\t\t\t\t\tDay 6&lt;/p&gt;\r\n\t\t\t&lt;/td&gt;\r\n\t\t\t&lt;td style=\width170px;\&gt;\r\n\t\t\t\t&lt;p&gt;\r\n\t\t\t\t\t0.0045%&lt;/p&gt;\r\n\t\t\t&lt;/td&gt;\r\n\t\t&lt;/tr&gt;\r\n\t\t&lt;tr&gt;\r\n\t\t\t&lt;td style=\width142px;\&gt;\r\n\t\t\t\t&lt;p&gt;\r\n\t\t\t\t\tDay 7 onwards&lt;/p&gt;\r\n\t\t\t&lt;/td&gt;\r\n\t\t\t&lt;td style=\width170px;\&gt;\r\n\t\t\t\t&lt;p&gt;\r\n\t\t\t\t\t0.0000%&lt;/p&gt;\r\n\t\t\t&lt;/td&gt;\r\n\t\t&lt;/tr&gt;\r\n\t&lt;/tbody&gt;\r\n&lt;/table&gt;\r\n&lt;p&gt;\r\n\t&amp;nbsp;&lt;/p&gt;\r\n</Exit_Load_if_applicable>
+  <Custodian>SBI-SG Global Securities Services Pvt. Ltd</Custodian>
+  <Auditor>Chokshi &amp; Chokshi LLP</Auditor>
+  <Registrar>CAMS</Registrar>
+  <RTA_Code_To_be_phased_out>D72SD; D72SW; D72FD; 72SG; D72WD; 72SD; 72D; 72F; 72W; D72SG; 72G; 72SF; D72SF; 72SW</RTA_Code_To_be_phased_out>
+  <Listing_Details>No</Listing_Details>
+  <ISINs> null,</ISINs>
+  <AMFI_Codes_To_be_phased_out> null,</AMFI_Codes_To_be_phased_out>
+  <SEBI_Codes>SBIM/O/D/LIF/03/11/0021</SEBI_Codes>
+  <Minimum_Application_Amount>Rs.500.00</Minimum_Application_Amount>
+  <Minimum_Application_Amount_in_multiples_of_Rs>Rs.1</Minimum_Application_Amount_in_multiples_of_Rs>
+  <Minimum_Additional_Amount>Rs.500.00</Minimum_Additional_Amount>
+  <Minimum_Additional_Amount_in_multiples_of_Rs>Rs.1</Minimum_Additional_Amount_in_multiples_of_Rs>
+  <Minimum_Redemption__Amount_in_Rs>Rs.500.00</Minimum_Redemption__Amount_in_Rs>
+  <Minimum_Redemption_Amount_in_Units>NA</Minimum_Redemption_Amount_in_Units>
+  <Minimum_Balance_Amount_if_applicable>NA</Minimum_Balance_Amount_if_applicable>
+  <Minimum_Balance_Amount_in_Units_if_applicable>NA</Minimum_Balance_Amount_in_Units_if_applicable>
+  <Max_Investment_Amount>NA</Max_Investment_Amount>
+  <Minimum_Switch_Amount_if_applicable>Rs.0.00</Minimum_Switch_Amount_if_applicable>
+  <Minimum_Switch_Units>NA</Minimum_Switch_Units>
+  <Switch_Multiple_Amount_if_applicable>NA</Switch_Multiple_Amount_if_applicable>
+  <Switch_Multiple_Units_if_applicable>NA</Switch_Multiple_Units_if_applicable>
+  <Max_Switch_Amount>NA</Max_Switch_Amount>
+  <Max_Switch_Units_if_applicable>NA</Max_Switch_Units_if_applicable>
+  <Swing_Pricing_if_applicable>Yes</Swing_Pricing_if_applicable>
+  <Side_pocketing_if_applicable>Yes</Side_pocketing_if_applicable>
+  <Frequency>
+    <Frequency> null,</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <Frequency> null,</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <Frequency> null,</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <Frequency> null,</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <Frequency>Weekly</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <Frequency>Monthly</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <Frequency>Quarterly</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <Frequency>Weekly</Frequency>
+    <TransactionType>STP</TransactionType>
+    <Frequency>Monthly</Frequency>
+    <TransactionType>STP</TransactionType>
+    <Frequency>Quarterly</Frequency>
+    <TransactionType>STP</TransactionType>
+    <Frequency>Monthly</Frequency>
+    <TransactionType>SWP</TransactionType>
+    <Frequency>Quarterly</Frequency>
+    <TransactionType>SWP</TransactionType>
+  </Frequency>
+  <Minimum_amount>
+    <Frequency> null,</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <MinimumAmount>Rs.500.00</MinimumAmount>
+    <Frequency> null,</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <MinimumAmount>Rs.500.00</MinimumAmount>
+    <Frequency> null,</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <MinimumAmount>Rs.1000.00</MinimumAmount>
+    <Frequency> null,</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <MinimumAmount>Rs.1000.00</MinimumAmount>
+    <Frequency>Weekly</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <MinimumAmount>Rs.500.00</MinimumAmount>
+    <Frequency>Monthly</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <MinimumAmount>Rs.500.00</MinimumAmount>
+    <Frequency>Quarterly</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <MinimumAmount>Rs.6000.00</MinimumAmount>
+    <Frequency>Weekly</Frequency>
+    <TransactionType>STP</TransactionType>
+    <MinimumAmount>Rs.2000.00</MinimumAmount>
+    <Frequency>Monthly</Frequency>
+    <TransactionType>STP</TransactionType>
+    <MinimumAmount>Rs.2000.00</MinimumAmount>
+    <Frequency>Quarterly</Frequency>
+    <TransactionType>STP</TransactionType>
+    <MinimumAmount>Rs.6000.00</MinimumAmount>
+    <Frequency>Monthly</Frequency>
+    <TransactionType>SWP</TransactionType>
+    <MinimumAmount>Rs.500.00</MinimumAmount>
+    <Frequency>Quarterly</Frequency>
+    <TransactionType>SWP</TransactionType>
+    <MinimumAmount>Rs.500.00</MinimumAmount>
+  </Minimum_amount>
+  <In_multiple_of>
+    <Frequency> null,</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <MultipleOf>Rs.1</MultipleOf>
+    <Frequency> null,</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <MultipleOf>Rs.1</MultipleOf>
+    <Frequency> null,</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <MultipleOf>Rs.1</MultipleOf>
+    <Frequency> null,</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <MultipleOf>Rs.1</MultipleOf>
+    <Frequency>Weekly</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <MultipleOf>Rs.1</MultipleOf>
+    <Frequency>Monthly</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <MultipleOf>Rs.1</MultipleOf>
+    <Frequency>Quarterly</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <MultipleOf>Rs.1</MultipleOf>
+    <Frequency>Weekly</Frequency>
+    <TransactionType>STP</TransactionType>
+    <MultipleOf>Rs.1</MultipleOf>
+    <Frequency>Monthly</Frequency>
+    <TransactionType>STP</TransactionType>
+    <MultipleOf>Rs.1</MultipleOf>
+    <Frequency>Quarterly</Frequency>
+    <TransactionType>STP</TransactionType>
+    <MultipleOf>Rs.1</MultipleOf>
+    <Frequency>Monthly</Frequency>
+    <TransactionType>SWP</TransactionType>
+    <MultipleOf>Rs.1</MultipleOf>
+    <Frequency>Quarterly</Frequency>
+    <TransactionType>SWP</TransactionType>
+    <MultipleOf>Rs.1</MultipleOf>
+  </In_multiple_of>
+  <Minimum_Instalments>
+    <MinimumInstalments> 12 installments for Minimum SIP of Rs 500.00</MinimumInstalments>
+    <MinimumInstalments> 12 installments for Minimum SIP of Rs 500.00</MinimumInstalments>
+    <MinimumInstalments> 6 installments for Minimum SIP of Rs 1000.00</MinimumInstalments>
+    <MinimumInstalments> 6 installments for Minimum SIP of Rs 1000.00</MinimumInstalments>
+    <MinimumInstalments>Weekly 12 installments for Minimum SIP of Rs 500.00</MinimumInstalments>
+    <MinimumInstalments>Monthly 12 installments for Minimum SIP of Rs 500.00</MinimumInstalments>
+    <MinimumInstalments>Quarterly 2 installments for Minimum SIP of Rs 6000.00</MinimumInstalments>
+    <MinimumInstalments>Weekly 6 installments for Minimum STP of Rs 2000.00</MinimumInstalments>
+    <MinimumInstalments>Monthly 6 installments for Minimum STP of Rs 2000.00</MinimumInstalments>
+    <MinimumInstalments>Quarterly 2 installments for Minimum STP of Rs 6000.00</MinimumInstalments>
+    <MinimumInstalments>Monthly 1 installments for Minimum SWP of Rs 500.00</MinimumInstalments>
+    <MinimumInstalments>Quarterly 1 installments for Minimum SWP of Rs 500.00</MinimumInstalments>
+  </Minimum_Instalments>
+  <Dates>
+    <Frequency> null,</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <AllowedDates> Any Day</AllowedDates>
+    <Frequency> null,</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <AllowedDates> Any Day</AllowedDates>
+    <Frequency> null,</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <AllowedDates> Any Day</AllowedDates>
+    <Frequency> null,</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <AllowedDates> Any Day</AllowedDates>
+    <Frequency>Weekly</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <AllowedDates>Weekly  1, 8, 15, 22</AllowedDates>
+    <Frequency>Monthly</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <AllowedDates>Monthly Any Day</AllowedDates>
+    <Frequency>Quarterly</Frequency>
+    <TransactionType>SIP</TransactionType>
+    <AllowedDates>Quarterly Any Day</AllowedDates>
+    <Frequency>Weekly</Frequency>
+    <TransactionType>STP</TransactionType>
+    <AllowedDates>Weekly  1, 8, 15, 22</AllowedDates>
+    <Frequency>Monthly</Frequency>
+    <TransactionType>STP</TransactionType>
+    <AllowedDates>Monthly Any Day</AllowedDates>
+    <Frequency>Quarterly</Frequency>
+    <TransactionType>STP</TransactionType>
+    <AllowedDates>Quarterly Any Day</AllowedDates>
+    <Frequency>Monthly</Frequency>
+    <TransactionType>SWP</TransactionType>
+    <AllowedDates>Monthly Any Day</AllowedDates>
+    <Frequency>Quarterly</Frequency>
+    <TransactionType>SWP</TransactionType>
+    <AllowedDates>Quarterly Any Day</AllowedDates>
+  </Dates>
+  <Maximum_Amount_if_any> null</Maximum_Amount_if_any>
+</SchemeSummaryDocument>

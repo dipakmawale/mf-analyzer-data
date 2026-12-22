@@ -1,0 +1,305 @@
+<?xml version="1.0" standalone="yes"?>
+<Summary>
+  <Summary>
+    <Fields>1</Fields>
+    <Scheme_Summary_Document>Fund Name</Scheme_Summary_Document>
+    <F3>BHARAT Bond FOF - April 2023</F3>
+  </Summary>
+  <Summary>
+    <Fields>2</Fields>
+    <Scheme_Summary_Document>Option Name (Regular/Direct)</Scheme_Summary_Document>
+    <F3>Regular Plan &amp; Direct Plan
+ Growth
+ Income Distribution cum Capital Withdrawal (IDCW)
+- Payout of Income Distribution cum Capital Withdrawal (IDCW)
+- Reinvestment of Income Distribution cum Capital Withdrawal (IDCW)
+</F3>
+  </Summary>
+  <Summary>
+    <Fields>3</Fields>
+    <Scheme_Summary_Document>Fund Type</Scheme_Summary_Document>
+    <F3>Debt Fund</F3>
+  </Summary>
+  <Summary>
+    <Fields>4</Fields>
+    <Scheme_Summary_Document>Riskometer (At the time of Launch)</Scheme_Summary_Document>
+    <F3>Low to Moderate Risk</F3>
+  </Summary>
+  <Summary>
+    <Fields>5</Fields>
+    <Scheme_Summary_Document>Riskometer (As on date)</Scheme_Summary_Document>
+    <F3>Low Risk</F3>
+  </Summary>
+  <Summary>
+    <Fields>6</Fields>
+    <Scheme_Summary_Document>Category as per SEBI Categorization Circular</Scheme_Summary_Document>
+    <F3>Fund of Fund - Domestic</F3>
+  </Summary>
+  <Summary>
+    <Fields>7</Fields>
+    <Scheme_Summary_Document>Potential Risk Class (as on date)</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>8</Fields>
+    <Scheme_Summary_Document>Description, Objective of the scheme</Scheme_Summary_Document>
+    <F3>BHARAT Bond FOF – April 2023 is a fund of funds scheme with the primary objective to generate returns by investing in units of BHARAT Bond ETF – April 2023.
+However, there is no assurance that the investment objective of the Scheme will be realized.</F3>
+  </Summary>
+  <Summary>
+    <Fields>9</Fields>
+    <Scheme_Summary_Document>Stated Asset Allocation</Scheme_Summary_Document>
+    <F3>1. Units of BHARAT Bond ETF – April 2023 - 95-100%
+2. Government Securities maturing on or before maturity date of
+the Scheme, TREPS and REPO in government bonds - 0-5%</F3>
+  </Summary>
+  <Summary>
+    <Fields>10</Fields>
+    <Scheme_Summary_Document>Face Value</Scheme_Summary_Document>
+    <F3>Rs. 10/-</F3>
+  </Summary>
+  <Summary>
+    <Fields>11</Fields>
+    <Scheme_Summary_Document>NFO Open Date</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>12</Fields>
+    <Scheme_Summary_Document>NFO Close Date</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>13</Fields>
+    <Scheme_Summary_Document>Allotment Date</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>14</Fields>
+    <Scheme_Summary_Document>Reopen Date</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>15</Fields>
+    <Scheme_Summary_Document>Maturity Date (For close-end funds)</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>16</Fields>
+    <Scheme_Summary_Document>Benchmark (Tier 1)</Scheme_Summary_Document>
+    <F3>Nifty BHARAT Bond Index – April 2023</F3>
+  </Summary>
+  <Summary>
+    <Fields>17</Fields>
+    <Scheme_Summary_Document>Benchmark (Tier 2)</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>18</Fields>
+    <Scheme_Summary_Document>Fund Manager 1 - Name</Scheme_Summary_Document>
+    <F3>Mr. Dhawal Dalal</F3>
+  </Summary>
+  <Summary>
+    <Fields>19</Fields>
+    <Scheme_Summary_Document>Fund Manager 1 - Type (Primary/Comanage/Description)</Scheme_Summary_Document>
+    <F3>Co-Manage</F3>
+  </Summary>
+  <Summary>
+    <Fields>20</Fields>
+    <Scheme_Summary_Document>Fund Manager 1 - From Date</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>21</Fields>
+    <Scheme_Summary_Document>Fund Manager 2 - Name</Scheme_Summary_Document>
+    <F3>Mr. Rahul Dedhia</F3>
+  </Summary>
+  <Summary>
+    <Fields>22</Fields>
+    <Scheme_Summary_Document>Fund Manager 2 - Type (Primary/Comanage/Description)</Scheme_Summary_Document>
+    <F3>Co-Manage</F3>
+  </Summary>
+  <Summary>
+    <Fields>23</Fields>
+    <Scheme_Summary_Document>Fund Manager 2 - From Date</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>24</Fields>
+    <Scheme_Summary_Document>Fund Manager 3 - Name</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>25</Fields>
+    <Scheme_Summary_Document>Fund Manager 3 - Type (Primary/Comanage/Description)</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>26</Fields>
+    <Scheme_Summary_Document>Fund Manager 3 - From Date</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>27</Fields>
+    <Scheme_Summary_Document>Annual Expense (Stated Maximum)</Scheme_Summary_Document>
+    <F3>Regular Plan - 0.06%, Direct Plan - 0.06%</F3>
+  </Summary>
+  <Summary>
+    <Fields>28</Fields>
+    <Scheme_Summary_Document>Exit Load (if applicable)</Scheme_Summary_Document>
+    <F3>Yes</F3>
+  </Summary>
+  <Summary>
+    <Fields>29</Fields>
+    <Scheme_Summary_Document>Custodian</Scheme_Summary_Document>
+    <F3>Standard Chartered</F3>
+  </Summary>
+  <Summary>
+    <Fields>30</Fields>
+    <Scheme_Summary_Document>Auditor</Scheme_Summary_Document>
+    <F3>BSR &amp; Associates LLP</F3>
+  </Summary>
+  <Summary>
+    <Fields>31</Fields>
+    <Scheme_Summary_Document>Registrar</Scheme_Summary_Document>
+    <F3>KFIN Technologies Pvt Ltd</F3>
+  </Summary>
+  <Summary>
+    <Fields>32</Fields>
+    <Scheme_Summary_Document>RTA Code (To be phased out)</Scheme_Summary_Document>
+    <F3>FFD1 - BHARAT Bond FOF - April 2023 - Direct Plan Growth
+FFD2 - BHARAT Bond FOF - April 2023 Direct Plan - IDCW
+FFRD - BHARAT Bond FOF - April 2023 Regular Plan IDCW
+FFRG - BHARAT Bond FOF - April 2023 Regular Plan Growth</F3>
+  </Summary>
+  <Summary>
+    <Fields>33</Fields>
+    <Scheme_Summary_Document>Listing Details</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>34</Fields>
+    <Scheme_Summary_Document>ISINs</Scheme_Summary_Document>
+    <F3>INF754K01KS3 - BHARAT Bond FOF - April 2023 - Direct Plan Growth
+INF754K01KT1 - BHARAT Bond FOF - April 2023 Direct Plan - IDCW
+INF754K01KQ7 - BHARAT Bond FOF - April 2023 Regular Plan IDCW
+INF754K01KP9 - BHARAT Bond FOF - April 2023 Regular Plan Growth</F3>
+  </Summary>
+  <Summary>
+    <Fields>35</Fields>
+    <Scheme_Summary_Document>AMFI Codes (To be phased out)</Scheme_Summary_Document>
+    <F3>147851 - BHARAT Bond FOF - April 2023 - Direct Plan Growth
+147852 - BHARAT Bond FOF - April 2023 Direct Plan - IDCW
+147853 - BHARAT Bond FOF - April 2023 Regular Plan IDCW
+147850 - BHARAT Bond FOF - April 2023 Regular Plan Growth</F3>
+  </Summary>
+  <Summary>
+    <Fields>36</Fields>
+    <Scheme_Summary_Document>SEBI Codes</Scheme_Summary_Document>
+    <F3>EDEL/O/O/FOD/19/12/0027</F3>
+  </Summary>
+  <Summary />
+  <Summary>
+    <Fields>1</Fields>
+    <Scheme_Summary_Document>Minimum Application Amount</Scheme_Summary_Document>
+    <F3>Rs. 1000/-</F3>
+  </Summary>
+  <Summary>
+    <Fields>2</Fields>
+    <Scheme_Summary_Document>Minimum Application Amount in multiple of Rs.</Scheme_Summary_Document>
+    <F3>Re. 1/-</F3>
+  </Summary>
+  <Summary>
+    <Fields>3</Fields>
+    <Scheme_Summary_Document>Minimum Additional Amount</Scheme_Summary_Document>
+    <F3>Rs. 500/-</F3>
+  </Summary>
+  <Summary>
+    <Fields>4</Fields>
+    <Scheme_Summary_Document>Minimum Additional Amount in multiple of Rs.</Scheme_Summary_Document>
+    <F3>Re. 1/-</F3>
+  </Summary>
+  <Summary>
+    <Fields>5</Fields>
+    <Scheme_Summary_Document>Minimum Redemption Amount in Rs.</Scheme_Summary_Document>
+    <F3>Rs. 500/-</F3>
+  </Summary>
+  <Summary>
+    <Fields>6</Fields>
+    <Scheme_Summary_Document>Minimum Redemption Amount in Units</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>7</Fields>
+    <Scheme_Summary_Document>Minimum Balance Amount (if applicable)</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary>
+    <Fields>8</Fields>
+    <Scheme_Summary_Document>Minimum Balance Amount in Units (if applicable)</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary>
+    <Fields>9</Fields>
+    <Scheme_Summary_Document>Max Investment Amount</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary>
+    <Fields>10</Fields>
+    <Scheme_Summary_Document>Minimum Switch Amount (if applicable)</Scheme_Summary_Document>
+    <F3>Rs. 5000/-</F3>
+  </Summary>
+  <Summary>
+    <Fields>11</Fields>
+    <Scheme_Summary_Document>Minimum Switch Units</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>12</Fields>
+    <Scheme_Summary_Document>Switch Multiple Amount (if applicable)</Scheme_Summary_Document>
+    <F3>Re. 1/-</F3>
+  </Summary>
+  <Summary>
+    <Fields>13</Fields>
+    <Scheme_Summary_Document>Switch Multiple Units (if applicable)</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>14</Fields>
+    <Scheme_Summary_Document>Max Switch Amount</Scheme_Summary_Document>
+    <F3>Rs.999,99,99,999</F3>
+  </Summary>
+  <Summary>
+    <Fields>15</Fields>
+    <Scheme_Summary_Document>Max Switch Units (if applicable)</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary>
+    <Fields>16</Fields>
+    <Scheme_Summary_Document>Swing Pricing (if applicable)</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary>
+    <Fields>17</Fields>
+    <Scheme_Summary_Document>Side-pocketing (if applicable)</Scheme_Summary_Document>
+    <F3>NA</F3>
+  </Summary>
+  <Summary />
+  <Summary>
+    <Fields>1</Fields>
+    <Scheme_Summary_Document>Frequency</Scheme_Summary_Document>
+    <F3>Daily</F3>
+    <F4>Weekly</F4>
+    <F5>Fortnightly</F5>
+    <F6>Monthly </F6>
+    <F7>Quarterly</F7>
+  </Summary>
+  <Summary>
+    <Fields>2</Fields>
+    <Scheme_Summary_Document>Minimum Amount</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>3</Fields>
+    <Scheme_Summary_Document>In multiple of</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>4</Fields>
+    <Scheme_Summary_Document>Minimum Instalments</Scheme_Summary_Document>
+  </Summary>
+  <Summary>
+    <Fields>5</Fields>
+    <Scheme_Summary_Document>Dates</Scheme_Summary_Document>
+    <F3>01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27</F3>
+    <F4>7,14,21,28</F4>
+    <F5>10,25</F5>
+    <F6>01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27</F6>
+    <F7>01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27</F7>
+  </Summary>
+  <Summary>
+    <Fields>6</Fields>
+    <Scheme_Summary_Document>Maximum Amount (if any)</Scheme_Summary_Document>
+  </Summary>
+</Summary>
