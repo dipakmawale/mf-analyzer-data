@@ -81,7 +81,9 @@
   .mgl li:last-child { border-bottom: 0; } .mgl .who { font-weight: 600; color: var(--navy); } .mgl .who.co { font-weight: 400; color: var(--fg); }
   .mgl .rl { color: var(--muted); font-size: 12px; margin-left: 6px; } .mgl .since { color: #374151; white-space: nowrap; text-align: right; }
   .mgn { font-size: 13px; color: #374151; margin: 10px 0 0; } .mgsrc { font-size: 11px; color: var(--muted); margin: 8px 0 0; }
-  .rsub { display: block; font-size: 10.5px; color: var(--muted); font-weight: 400; }
+  .rsub { display: block; font-size: 10.5px; color: var(--muted); font-weight: 400; white-space: normal; line-height: 1.25; }
+  td.wrapc { white-space: normal; min-width: 96px; }
+  @media (max-width: 480px) { .rett th, .rett td { padding: 6px 4px; } .rett td.wrapc { min-width: 74px; } .rett .q { min-width: 26px; } }
   .recon { font-size: 13px; padding: 10px 12px; border-radius: 8px; }
   .recon.warn { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--rust); color: var(--fg); }
   .issues { margin: 8px 0 0; padding-left: 20px; font-size: 13px; color: #374151; }
@@ -223,7 +225,7 @@
   <div class="two">
     <div class="card">
       <h2>Returns</h2>
-      <table><thead><tr><th>Period</th><th>Fund</th><th>Category</th><th>Index</th><th>Rank</th><th>Quartile</th></tr></thead><tbody id="ret"></tbody></table>
+      <div class="scroll"><table class="rett"><thead><tr><th>Period</th><th>Fund</th><th>Category</th><th>Index</th><th>Rank</th><th>Quartile</th></tr></thead><tbody id="ret"></tbody></table></div>
     </div>
     <div class="card">
       <h2>Trailing returns</h2>
@@ -427,7 +429,7 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
       const before = i >= 4 && r[11][i] !== null && MFX.newer(r[26], i === 4 ? 3 : 5);
       cells.forEach((t, k) => {
         const td = document.createElement('td');
-        if (k === 0 && before) { td.append(t, Object.assign(document.createElement('span'), { className: 'rsub', textContent: MFX.beforeText(r[26], i === 4 ? 3 : 5) + ' before the current manager' })); }
+        if (k === 0 && before) { td.className = 'wrapc'; td.append(t, Object.assign(document.createElement('span'), { className: 'rsub', textContent: MFX.beforeText(r[26], i === 4 ? 3 : 5) + ' before the current manager' })); }
         else if (k === 5 && t !== '–') { const s = document.createElement('span'); s.className = 'q q' + r[16][i]; s.textContent = t; td.appendChild(s); }
         else td.textContent = t;
         if (k === 1) { td.className = 'f'; tone(td, r[11][i]); }
@@ -507,7 +509,7 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     [m.lead, ...m.others].forEach((f, i) => {
       const li = document.createElement('li'), a = document.createElement('div'), b = document.createElement('div');
       const w = Object.assign(document.createElement('span'), { className: 'who' + (i ? ' co' : ''), textContent: f.n });
-      const rl = i ? f.role : (['Primary', 'Co-manager', ''].includes(f.role) ? 'Lead' : 'Lead · ' + f.role);
+      const rl = i ? (f.r === 'p' ? 'Joint lead' : f.role) : (['Primary', 'Co-manager', ''].includes(f.role) ? 'Lead' : 'Lead · ' + f.role);
       a.append(w); if (rl) a.append(Object.assign(document.createElement('span'), { className: 'rl', textContent: rl }));
       b.className = 'since'; b.textContent = f.s ? 'since ' + MFX.mon(f.s) + ' · ' + MFX.ten(f.mo) : 'start date not filed';
       li.append(a, b); ul.append(li);
@@ -549,7 +551,7 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     }
     el.replaceChildren();
     const data = z.v.map((v, i) => ({ q: z.q[i], v })).filter((d) => d.v != null);
-    const w = Math.max(300, el.clientWidth), h = 200, m = { t: 8, r: 6, b: 24, l: 62 };
+    const w = Math.max(300, el.clientWidth), h = 200, m = { t: 8, r: 18, b: 24, l: 62 };
     const x = d3.scaleBand().domain(z.q).range([m.l, w - m.r]).padding(0.2);
     const y = d3.scaleLinear().domain([0, d3.max(data, (d) => d.v)]).nice().range([h - m.b, m.t]);
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h);

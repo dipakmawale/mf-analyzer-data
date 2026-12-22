@@ -450,6 +450,6 @@
   }
 
   function refresh() { try { index(window.MFAPP.D()); render(); } catch (e) { console.error(e); } }
-  window.MFEX = { refresh, ask, _test: { parse: (q) => { const s = parse(q); return JSON.parse(JSON.stringify(s, (k, v) => (v === Infinity ? 'all' : v))); }, state: () => S, topRows: () => topRows(), launches: () => launches(), nfos: () => nfos() } };
+  window.MFEX = { refresh, ask, _test: { parse: (q) => { const s = parse(q); return JSON.parse(JSON.stringify(s, (k, v) => (v === Infinity ? 'all' : v))); }, state: () => S, small: (v) => { showSmall = !!v; }, topRows: () => topRows(), launches: () => launches(), nfos: () => nfos() } };
   refresh();
 })();

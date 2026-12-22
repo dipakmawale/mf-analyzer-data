@@ -493,6 +493,46 @@ def refresh(history_dir, today=None, force=False, threads=8):
 
 
 # ------------------------------------------------------------------ to the page
+ROLE_ONLY = re.compile(r"^(debt|equity|overseas|foreign|commodit\w*|arbitrage|portion|component|investments?|securities|fund|manager|primary|co|and|for|the|\s)+$", re.I)
+
+
+def tidy(fms):
+    """Split names written together ("A & Mr. B"), and drop role words read as names ("Debt Portion")."""
+    out, seen = [], set()
+    for f in fms:
+        parts = [p for p in re.split(r"\s*(?:&|;|\band\b)\s*", f["n"]) if p.strip()]
+        names = [clean_name(p) for p in parts]
+        names = [n for n in names if n and not ROLE_ONLY.match(n)]
+        hint = " ".join(p for p in parts if ROLE_ONLY.match(p.strip()))
+        for n in names or ([f["n"]] if not ROLE_ONLY.match(f["n"]) else []):
+            k = key_name(n)
+            if k in seen: continue
+            seen.add(k)
+            out.append(dict(f, n=n, r=f["r"] or role_of(hint)))
+    return out
+
+
+def _toks(name):
+    t = re.sub(r"\(.*?\)|formerly.*$|erstwhile.*$", " ", (name or "").lower())
+    t = t.replace("&", " and ").replace("s and p", " ")
+    stop = {"fund", "the", "of", "and", "plan", "scheme", "india", "s", "p", "bse", "nse", "mutual", "a"}
+    return [w for w in re.findall(r"[a-z0-9]+", t) if w not in stop]
+
+
+def _words(name):
+    return set(_toks(name))
+
+
+def same_scheme(a, b):
+    """Do two scheme names plausibly name the same scheme? (guards against ISINs filed under the wrong scheme).
+    Leading words both share (the fund house, "Nifty", ...) are left out, so only the distinguishing part counts."""
+    x, y = _toks(a), _toks(b)
+    i = 0
+    while i < min(len(x), len(y)) and x[i] == y[i]: i += 1
+    x, y = set(x[i:]), set(y[i:])
+    if not x or not y: return True
+    return len(x & y) / min(len(x), len(y)) >= 0.5
+
 def lead_order(fms, asset_class):
     """Lead manager first: the primary one for the fund's main asset, then others by start date."""
     def main_ok(f):

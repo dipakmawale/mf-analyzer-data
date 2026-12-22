@@ -12,9 +12,16 @@ This repository updates itself every night. It needs no daily attention.
 
 1. Downloads any missing daily NAV files from AMFI. If AMFI can't be reached, it uses the public archive at github.com/captn3m0/historical-mf-data instead. New files are saved in `history/`.
 2. Recalculates returns (1M to 5Y), category medians, ranks and quartiles, index-fund benchmarks, volatility, max drawdown, Sharpe ratio and rolling consistency for every plan (`pipeline/mfpipe.py`).
-3. Publishes the analyzer page, `data/latest.json`, `data/manifest.json` and the Excel workbook to the site above.
+3. Reads fund size and fund managers (below) and adds them to the data.
+4. Publishes the analyzer page, `data/latest.json`, `data/manifest.json` and the Excel workbook to the site above.
 
 Any copy of the HTML file, wherever it was shared, reads `data/manifest.json` when it opens. If the site has newer data, the copy downloads it. Its **Download Excel** button fetches the latest workbook from the site.
+
+## Fund size and fund managers
+
+- **Fund size:** AMFI's quarterly average assets (AAUM) of every plan, added up for each scheme. The last 21 quarters are kept in `history/aaum/` (one small file per quarter); a new quarter is fetched once AMFI publishes it, about 10 days after the quarter ends. Code: `pipeline/fundsize.py`. The "returns vs new money" split is an estimate: each quarter's growth in assets minus what the fund's own NAV change explains.
+- **Fund managers:** read once a week from the Scheme Summary Document each fund house files with AMFI (`portal.amfiindia.com/spages/SSD_<id>.xml`): names, primary or co-manager, and the date each started. Only the parsed result is stored, in `history/managers/current.json`; `history/managers/changes.json` records any change in a scheme's managers from Dec 2026 onwards. The document ids come from AMFI's scheme lists, with the public list at github.com/captn3m0/india-mutual-funds-info as a fallback. Code: `pipeline/managers.py`. Some filings lag behind the fund house's monthly factsheet, so a very recent change can show a few weeks late.
+- "Tenure" and the "new manager" marks use the longest-serving manager of the fund's main assets, so a new lead joining a long-serving co-manager is not shown as a new team.
 
 ## Explore funds
 

@@ -539,8 +539,15 @@ def build(history_dir, out_dir, today=None):
     if nfo is not None: print(f"Open NFOs: {len(nfo)}")
 
     # ---- fund size (AMFI quarterly average AUM) and fund managers (AMFI scheme summary documents)
-    size = sizes(history_dir, today, M, {k: qsum[k] / qn[k] for k in qsum})
-    mgr = manager_data(history_dir, today, M)
+    # neither may ever stop the site from being published: on any error the page simply shows "not available"
+    try:
+        size = sizes(history_dir, today, M, {k: qsum[k] / qn[k] for k in qsum})
+    except Exception as e:
+        import traceback; traceback.print_exc(); print(f"  ! fund size skipped: {type(e).__name__}: {e}"); size = None
+    try:
+        mgr = manager_data(history_dir, today, M)
+    except Exception as e:
+        import traceback; traceback.print_exc(); print(f"  ! fund managers skipped: {type(e).__name__}: {e}"); mgr = None
 
     ctx = dict(M=M, me=me, cme=cme, T=Tts, cy_cols=cy_cols, cy_labels=cy_labels, rf3=rf3, nfo=nfo,
                nfo_day=master_day.isoformat() if master_day else None, size=size, mgr=mgr)
@@ -613,25 +620,47 @@ def manager_data(history_dir, today, M):
             if x: by_isin[x] = code
     codes = set(int(c) for c in M.index)
     sid_of = M["sid"].to_dict()
+    name_of = M.groupby("sid")["scheme"].first().to_dict()
+    compact = lambda n: "".join(managers._toks(n))
+    import difflib
+    close = lambda a, b: bool(a) and bool(b) and (a == b or difflib.SequenceMatcher(None, a, b).ratio() >= 0.85)
+    by_name, by_house = {}, {}
+    for sid, nm in name_of.items():
+        by_name.setdefault(compact(nm), sid); by_house.setdefault((nm.split() or [""])[0].lower(), []).append(sid)
     ac_of = M.groupby("sid")["asset_class"].first().to_dict()
-    best = {}        # sid -> (matched plans, doc)
+    best = {}        # sid -> (named like the scheme, matched plans, doc)
+    skipped = []     # documents whose identifiers point at a differently named scheme
     for k, doc in cur.get("schemes", {}).items():
         if not doc.get("fms"): continue
         hit = {int(c) for c in doc.get("codes", []) if int(c) in codes} | {by_isin[i] for i in doc.get("isins", []) if i in by_isin}
-        if not hit: continue
         sids = collections.Counter(sid_of[c] for c in hit)
-        sid, n = sids.most_common(1)[0]
-        if n > best.get(sid, (0, None))[0]: best[sid] = (n, doc)
+        dn = compact(doc.get("name"))
+        if sids:
+            sid, n = sids.most_common(1)[0]
+            ok = close(dn, compact(name_of[sid])) or managers.same_scheme(doc.get("name"), name_of[sid])
+            # the identifiers point at one scheme while the name is another scheme's: the filing contradicts itself,
+            # and we can't tell which half is wrong, so the document is not used
+            house = ((doc.get("name") or "").split() or [""])[0].lower()
+            if not ok and any(o != sid and close(dn, compact(name_of[o])) for o in by_house.get(house, ())):
+                skipped.append((doc.get("name"), name_of[sid])); continue
+        elif dn in by_name:
+            sid, n, ok = by_name[dn], 1, True      # no usable identifiers: match by name
+        else:
+            continue
+        # several documents for one scheme (a merged scheme's old document, say): the one named like it wins, then the most plans
+        if (ok, n) > best.get(sid, (False, 0, None))[:2]: best[sid] = (ok, n, doc)
     out, docsid = {}, {}
-    for sid, (n, doc) in best.items():
-        fms = managers.lead_order(doc["fms"], ac_of.get(sid, ""))
+    for sid, (ok, n, doc) in best.items():
+        fms = managers.lead_order(managers.tidy(doc["fms"]), ac_of.get(sid, ""))
         out[_sid_int(sid)] = [[f["n"], f["r"], f["s"]] for f in fms[:8]]
         docsid[int(doc["id"])] = _sid_int(sid)
     chg = {}
     for c in changes:
         s = docsid.get(int(c["id"]))
         if s: chg.setdefault(s, []).append([c["seen"], c["before"], c["after"]])
-    print(f"Fund managers: {len(out)} schemes matched (data from {cur.get('fetched')}); {len(chg)} with a recorded change")
+    print(f"Fund managers: {len(out)} schemes matched (data from {cur.get('fetched')}); {len(chg)} with a recorded change; "
+          f"{len(skipped)} documents skipped (identifiers of another scheme)")
+    for a, b in skipped[:40]: print(f"    skipped: {a} -> {b}")
     return dict(fetched=cur.get("fetched"), mg=out, chg=chg)
 
 # ---------------------------------------------------------------- outputs
