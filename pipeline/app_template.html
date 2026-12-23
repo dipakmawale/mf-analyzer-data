@@ -777,6 +777,10 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
 
   // ---------- self-update: newer data from the published site, cached in this browser
   function valid(x) { return x && typeof x.asof === 'string' && Array.isArray(x.rows) && x.rows.length > 1000 && Array.isArray(x.months) && x.dict && x.series; }
+  // data made by an older version of the site lacks parts this page shows (fund size, managers, risk, history):
+  // such data is not taken in, so a newer copy of the page never loses its own sections
+  const NEEDS = ['size', 'mgr', 'risk', 'hist'];
+  const complete = (x) => NEEDS.every((k) => k in x);
   function swap(data, how) {
     const keep = cur ? cur[0] : 118955;
     index(data); fillHouses();
@@ -803,7 +807,7 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     n.hidden = false;
   }
   async function update() {
-    try { const c = await IDB.get('data'); if (valid(c) && c.asof > D.asof) swap(c, 'saved update'); } catch (e) {}
+    try { const c = await IDB.get('data'); if (valid(c) && complete(c) && c.asof > D.asof) swap(c, 'saved update'); } catch (e) {}
     let man;
     try {
       const r = await fetch(REMOTE + 'data/manifest.json?t=' + Date.now(), { cache: 'no-store' });
@@ -817,6 +821,7 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
       const r = await fetch(REMOTE + man.data + '?v=' + encodeURIComponent(man.asof), { cache: 'no-store' });
       const data = await r.json();
       if (!valid(data)) throw new Error('bad data');
+      if (!complete(data)) { status('ok', 'NAV data: ' + fmtDay(D.asof) + ' · the site\'s ' + fmtDay(man.asof) + ' data is from an older version of the page, so this copy keeps its own'); return; }
       swap(data, 'updated just now');
       try { await IDB.set('data', data); } catch (e) {}
     } catch (e) { status('off', 'NAV data: ' + fmtDay(D.asof) + ' · update failed, showing saved data'); }
