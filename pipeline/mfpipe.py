@@ -648,6 +648,8 @@ def year_history(M, ML, MLc, MR, Tts, rf_m):
         cols.append(r.where(first <= dec(y - 1)))
     cols.append((M["nav_T"] / row(dec(Tts.year - 1)) - 1).where(first <= dec(Tts.year - 1)))
     RET = pd.concat(cols, axis=1); RET.columns = labels
+    # NAV at each year-end (last trading day of December), and the latest NAV for this year
+    NAV = pd.concat([row(dec(y)).where(first <= dec(y)) for y in years] + [M["nav_T"]], axis=1); NAV.columns = labels
     RANK = pd.DataFrame(np.nan, index=RET.index, columns=labels)
     med, cnt = {}, {}
     for g, codes in groups.items():
@@ -668,7 +670,7 @@ def year_history(M, ML, MLc, MR, Tts, rf_m):
     for c, v in now.items(): STARS.at[c, labels[-1]] = v
     M["rating"] = pd.Series(now).reindex(M.index)
     print(f"History: {labels[0]} to {labels[-1]}; rated now {len(now)} plans (as of {MR.index[-1]:%d %b %Y}); by year: {', '.join(rated)}", flush=True)
-    return dict(labels=labels, RET=RET, RANK=RANK, STARS=STARS, med=med, n=cnt, asof=f"{MR.index[-1]:%Y-%m-%d}")
+    return dict(labels=labels, RET=RET, RANK=RANK, STARS=STARS, NAV=NAV, med=med, n=cnt, asof=f"{MR.index[-1]:%Y-%m-%d}")
 
 
 def index_years(IXM, labels, Tts):
@@ -900,7 +902,8 @@ def app_data(ctx):
                                        None if v[3] is None else round(v[3], 2), None if v[4] is None else round(v[4], 2), r4(v[5])]
     def hist_of(c):
         if not H or c not in peer_set: return None
-        return [[r4(x) for x in H["RET"].loc[c].values], [ii(x) for x in H["RANK"].loc[c].values], [ii(x) for x in H["STARS"].loc[c].values]]
+        return [[r4(x) for x in H["RET"].loc[c].values], [ii(x) for x in H["RANK"].loc[c].values], [ii(x) for x in H["STARS"].loc[c].values],
+                [None if pd.isna(x) else round(float(x), 4) for x in H["NAV"].loc[c].values]]
     rows = []
     for _, r in M.iterrows():
         rows.append([int(r.code), idx["fund_house"][r.fund_house], r.scheme, r.plan_name, idx["plan"][r.plan], idx["option"][r.option],

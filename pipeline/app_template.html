@@ -541,18 +541,20 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     const row = (lab, cells, cls) => { const tr = mk('tr', '', cls); tr.append(mk('td', lab), ...cells.map((c, i) => { const td = mk('td', c); if (i === last) td.classList.add('cur'); return td; })); return tr; };
     const neg = (tr, vals) => { vals.forEach((v, i) => { if (v != null && v < 0) tr.children[i + 1].classList.add('neg'); }); return tr; };
     const q = L.map((_, i) => (h[1][i] && n[i] >= 4 ? Math.min(4, Math.ceil(4 * h[1][i] / n[i])) : null));
+    const nav = h[3] || [];
     const rows = [
       row('Rating', h[2].map((v) => (v == null ? '–' : (() => { const e = starEl(v); e.className = 'stars'; return e; })()))),
+      row('NAV (₹)', L.map((_, i) => (nav[i] == null ? '–' : nav[i].toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })))),
       row('Quartile', q.map((v) => (v == null ? '–' : mk('span', 'Q' + v, 'q q' + v)))),
       neg(row('Fund return %', h[0].map(pc), 'fr'), h[0]),
-      neg(row('Category %', L.map((_, i) => pc(med[i]))), med),
       neg(row('Index %', L.map((_, i) => pc(ph ? ph[0][i] : null))), ph ? ph[0] : []),
+      neg(row('Category %', L.map((_, i) => pc(med[i]))), med),
       row('Rank in category', L.map((_, i) => (h[1][i] ? h[1][i] + '/' + n[i] : '–'))),
       row('Corpus (₹ Cr)', L.map((_, i) => { const v = corpus(i); return v == null ? '–' : Math.round(v).toLocaleString('en-IN'); })),
     ];
     tab.replaceChildren(mk('thead', head), (() => { const b = document.createElement('tbody'); b.append(...rows); return b; })());
     const w = $('h-wrap'); requestAnimationFrame(() => { w.scrollLeft = w.scrollWidth; });
-    note.textContent = `Calendar-year returns (${L[last]} to ${fmtDay(D.asof)}). Rank and quartile among ${D.dict.plan[r[4]] || ''} Growth funds in the category that year. Rating at each year-end, and now as of ${MFX.mon(H.asof)}; it needs 3 years of history. Corpus = October–December average; this year: latest quarter.` + (IX ? ` Index = ${IX.label}.` : px ? ` Index = ${px[3].replace(/ - Direct Plan.*| - Growth.*|\s+-\s+Direct.*/i, '')} (an index fund).` : '');
+    note.textContent = `Calendar-year returns (${L[last]} to ${fmtDay(D.asof)}). NAV at each year-end; this year: latest. Rank and quartile among ${D.dict.plan[r[4]] || ''} Growth funds in the category that year. Rating at each year-end, and now as of ${MFX.mon(H.asof)}; it needs 3 years of history. Corpus = October–December average; this year: latest quarter.` + (IX ? ` Index = ${IX.label}.` : px ? ` Index = ${px[3].replace(/ - Direct Plan.*| - Growth.*|\s+-\s+Direct.*/i, '')} (an index fund).` : '');
   }
   function riskTable(r) {
     const tab = $('risk-tab'), k = r[31], RS = D.risk, note = $('risk-note');
@@ -563,10 +565,11 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     const f = [(v) => (v == null ? '–' : (v * 100).toFixed(2)), (v) => (v == null ? '–' : v.toFixed(2)), (v) => (v == null ? '–' : v.toFixed(2)),
       (v) => (v == null ? '–' : v.toFixed(2)), (v) => (v == null ? '–' : v.toFixed(2)), (v) => (v == null ? '–' : (v * 100).toFixed(2))];
     const labs = ['Standard deviation (%)', 'Sharpe ratio', 'Sortino ratio', 'Beta', 'R-squared', 'Alpha (% a year)'];
+    const order = [0, 1, 3, 4, 2, 5];   // Value Research's order: SD, Sharpe, Beta, R-squared, Sortino, Alpha
     const mk = (tag, txt) => { const e = document.createElement(tag); e.textContent = txt; return e; };
     const head = mk('tr', ''); head.append(mk('th', ''), mk('th', 'Fund'), mk('th', 'Index'), mk('th', 'Category'));
     const body = document.createElement('tbody');
-    labs.forEach((l, j) => { const tr = mk('tr', ''); tr.append(mk('td', l), mk('td', f[j](k[j])), mk('td', j >= 3 ? '–' : f[j](ik ? ik[j] : null)), mk('td', f[j](ck[j]))); tr.children[1].className = 'f'; body.append(tr); });
+    order.forEach((j) => { const l = labs[j]; const tr = mk('tr', ''); tr.append(mk('td', l), mk('td', f[j](k[j])), mk('td', j >= 3 ? '–' : f[j](ik ? ik[j] : null)), mk('td', f[j](ck[j]))); tr.children[1].className = 'f'; body.append(tr); });
     const th = document.createElement('thead'); th.append(head); tab.replaceChildren(th, body);
     const b = RS.bench && RS.bench[r[26]];
     note.textContent = 'Monthly returns; risk-free rate 5.5% (SBI 46–179 day deposits). Sortino uses the months below that rate. Beta, R-squared and alpha are measured against the index. '
