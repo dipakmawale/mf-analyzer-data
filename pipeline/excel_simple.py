@@ -1,18 +1,47 @@
-"""Builds the 'India MF Analyzer - Simple' workbook from the pipeline results."""
+"""Builds the 'India MF Analyzer - Simple' workbook from the pipeline results (v4.2 layout: fund size, managers,
+rating, 10-year History table and chart, and Risk measures, as on the page)."""
 import math, datetime as dt
 import numpy as np, pandas as pd
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter as L
 from openpyxl.worksheet.datavalidation import DataValidation
-from openpyxl.chart import LineChart, BarChart, Reference
+from openpyxl.chart import LineChart, BarChart, Reference, Series
 from openpyxl.chart.label import DataLabelList
 from openpyxl.chart.marker import DataPoint
 from openpyxl.formatting.rule import CellIsRule
 
+MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+ROLE = {'p': 'Primary', 'c': 'Co-manager', 'e': 'Equity', 'd': 'Debt', 'o': 'Overseas', 'g': 'Commodities', 'a': 'Arbitrage', '': ''}
+
+
+def _months(a, b):
+    y1, m1, d1 = map(int, a.split('-')); y2, m2, d2 = map(int, b.split('-'))
+    return (y2 - y1) * 12 + (m2 - m1) - (1 if d2 < d1 else 0)
+
+
+def _mon(iso): y, m = iso.split('-')[:2]; return f"{MON3[int(m) - 1]} {y}"
+def _qlab(q): y, m = map(int, q.split('-')); return f"{MON3[m - 3]}–{MON3[m - 1]} {y}"
+def _qshort(q): y, m = map(int, q.split('-')); return f"{MON3[m - 1]} {str(y)[2:]}"
+def _ten(mo):
+    if mo is None or mo < 0: return ''
+    y, m = divmod(mo, 12)
+    return (f"{y} {'yr' if y == 1 else 'yrs'}" + (f" {m} mo" if m else '')) if y else f"{m or 1} mo"
+def _pct(v): return '–' if v is None else ('+' if v > 0 else '') + f"{v * 100:.1f}%"
+def _inr(n):
+    """1,10,925: Indian digit grouping."""
+    s = str(abs(int(n))); head, tail = s[:-3], s[-3:]
+    while len(head) > 2: tail = head[-2:] + ',' + tail; head = head[:-2]
+    return ('-' if n < 0 else '') + (head + ',' + tail if head else tail)
+def _cr(v):
+    if v is None: return '–'
+    return '₹' + (_inr(round(v)) if v >= 100 else f"{v:.0f}" if v >= 10 else f"{v:.1f}") + ' Cr'
+
+
 def build_excel(ctx, out):
-    M = ctx["M"].copy(); me = ctx["me"]; cme = ctx["cme"]; T = ctx["T"]
+    M = ctx["M"].copy(); T = ctx["T"]
     CYC = ctx["cy_cols"]; CYL = ctx["cy_labels"]
+    H, R, SZ, MG, IXM = ctx.get("H"), ctx.get("R"), ctx.get("size"), ctx.get("mgr"), ctx.get("IXM")
     NAVY='0B1F3A'; AMBER='F5A623'; GREY='F4F6F9'; LINE='D9DEE7'; MUTED='6B7280'; RUST='A8432A'; Q2='5B6E8C'; Q3='DCE2EA'
     F=lambda **k: Font(name='Arial',**k)
     def nz(v):
@@ -22,46 +51,129 @@ def build_excel(ctx, out):
         if isinstance(v,np.integer): return int(v)
         return v
     M['code']=M.index; M.index.name=None
+    M['sidn']=M['sid'].map(lambda s: int(str(s)[1:]))
     pord={'Direct':0,'Regular':1}
     M=M.sort_values(['fund_house','sid','plan','option','code'],key=lambda s: s.map(pord).fillna(2) if s.name=='plan' else (s.astype(str).str.upper() if s.name in('fund_house','sid','option') else s))
     M['plan_disp']=M['plan_name']
     d=M.duplicated(['sid','plan_disp'],keep=False); M.loc[d,'plan_disp']=M.loc[d,'plan_disp']+' ['+M.loc[d,'code'].astype(str)+']'
+    peer_set = set(M.code[M.is_growth & ~M.stale & ~M.segregated])
+
+    # ---------- month-end prices over 10 years (as on the page): growth plans and index funds 10 years, others 5
+    ML = ctx.get("ML")
+    if ML is None: ML = ctx["me"]
+    ML = ML.iloc[-121:]
+    MLd = ML.ffill(limit=2).where(ML.index.values[:, None] <= ML.apply(lambda c: c.last_valid_index()).values[None, :])
+    months = list(MLd.index[:-1]) + [T]
+    NMO = len(months)
+    full = set(M.code[M.is_growth & ~M.stale]) | set(int(c) for c in M.proxy_code.dropna())
+    five = max(0, NMO - 61)
+    MRd = MLd.pct_change(fill_method=None)
+    catp = {}
+    for g, dg in M[M.is_growth & ~M.stale & ~M.segregated].groupby('group'):
+        cols_ = [c for c in dg.code if c in MRd.columns]
+        med = MRd[cols_].median(axis=1, skipna=True); med[MRd[cols_].notna().sum(axis=1) < 3] = np.nan
+        st = med.first_valid_index()
+        if st is None: continue
+        cp = (1 + med.fillna(0)).cumprod(); i = list(MLd.index).index(st); cp.iloc[:max(0, i - 1)] = np.nan
+        catp[g] = cp
+
+    # ---------- per-plan extras: rating, risk, fund size, managers, history
+    have = set(R["have"]) if R else set()
+    import indices
+    M['index_key'] = [('IDX:' + n) if isinstance(n, str) and n in have else None for n in M.get('index_name', pd.Series(index=M.index))]
+    RK = R["risk"] if R else {}
+    for j, k in enumerate(['r_sd', 'r_sharpe', 'r_sortino', 'r_beta', 'r_r2', 'r_alpha']):
+        M[k] = [nz((RK.get(c) or [None] * 6)[j]) for c in M.code]
+    # fund size (scheme level)
+    q = SZ["q"] if SZ and SZ.get("sz") else []
+    def size_of(sid):
+        v = SZ["sz"].get(sid) if q else None
+        if not v or v[-1] is None: return None
+        n, now = len(v), v[-1]
+        ch = lambda k: (now / v[n - 1 - k] - 1) if n - 1 - k >= 0 and v[n - 1 - k] else None
+        return dict(now=now, v=v, y1=ch(4), y5=ch(20), split=(SZ.get("split") or {}).get(sid))
+    sizes = {s: size_of(s) for s in M.sidn.unique()}
+    M['corpus'] = M.sidn.map(lambda s: sizes[s]['now'] if sizes[s] else None)
+    M['corpus_1y'] = M.sidn.map(lambda s: sizes[s]['y1'] if sizes[s] else None)
+    M['corpus_5y'] = M.sidn.map(lambda s: sizes[s]['y5'] if sizes[s] else None)
+    # managers (as the page's MFX.mgr)
+    asof = f"{T:%Y-%m-%d}"; m0 = f"{months[0]:%Y-%m-%d}"
+    launch = M[M.slaunch.map(lambda x: isinstance(x, str))].groupby('sidn').slaunch.min().to_dict()
+    def mgr_of(sid):
+        lst = (MG or {}).get("mg", {}).get(sid) if MG else None
+        if not lst: return None
+        fm = [dict(n=n, r=r, s=s, mo=_months(s, asof) if s else None, role=ROLE.get(r, '')) for n, r, s in lst]
+        lead = fm[0]; Ls = launch.get(sid)
+        main = [f for f in fm if f['s'] and f['r'] not in ('o', 'g', 'a') and (f['r'] != 'd' or lead['r'] == 'd')]
+        first = min(main, key=lambda f: f['s']) if main else (lead if lead['s'] else None)
+        since = first['s'] if first else None
+        after = (_months(Ls, since) > 6 if Ls else since > m0) if since else False
+        mo = _months(since, asof) if since else None
+        return dict(lead=lead, others=fm[1:], since=since, mo=mo, new=bool(after and mo is not None and mo < 12), all=fm)
+    mgrs = {s: mgr_of(s) for s in M.sidn.unique()}
+    M['mgr_lead'] = M.sidn.map(lambda s: mgrs[s]['lead']['n'] if mgrs[s] else None)
+    M['mgr_since'] = M.sidn.map(lambda s: dt.date.fromisoformat(mgrs[s]['lead']['s']) if mgrs[s] and mgrs[s]['lead']['s'] else None)
+    M['mgr_years'] = M.sidn.map(lambda s: round(mgrs[s]['lead']['mo'] / 12, 1) if mgrs[s] and mgrs[s]['lead']['mo'] is not None else None)
+    M['mgr_team'] = M.sidn.map(lambda s: len(mgrs[s]['all']) if mgrs[s] else None)
+    M['mgr_new'] = M.sidn.map(lambda s: ('Yes' if mgrs[s]['new'] else 'No') if mgrs[s] else None)
+    def rating_note(r):
+        if pd.notna(r.get('rating')): return 'risk-adjusted, 3 & 5 yrs' + (f" · {_mon(H['asof'])}" if H else '')
+        if not (r.is_growth or r.option == 'ETF units'): return 'shown for Growth plans'
+        g = str(r.group)
+        return 'needs 3 years and 10 peers' if g.split(' | ')[0] in ('Equity', 'Hybrid') and not any(k in g for k in ('Sectoral', 'Thematic', 'Arbitrage')) else 'equity and hybrid funds only'
+    M['rating_note'] = [rating_note(r) for _, r in M.iterrows()]
+    M['size_sub'] = [(f"{_pct(sizes[s]['y1'])} in 1 year · " if sizes[s]['y1'] is not None else '') + 'avg ' + _qlab(q[-1]) if sizes[s] else 'Not published yet' for s in M.sidn]
+    def mgr_sub(s):
+        m = mgrs[s]
+        if not m: return ''
+        l = m['lead']
+        return (f"since {_mon(l['s'])} · {_ten(l['mo'])}" if l['s'] else 'start date not filed') + (f" · +{len(m['others'])} in team" if m['others'] else '') + (' · New manager' if m['new'] else '')
+    M['mgr_sub'] = M.sidn.map(mgr_sub)
+
     wb=Workbook()
-    # ---------- Data sheet (hidden)
+    # ---------- Data sheet
     wd=wb.active; wd.title='Master_Data'
     cols=['code','sid','fund_house','scheme','plan_disp','plan','option','hsub','group','nav_T','proxy_code','proxy_name']
     P=['1M','3M','6M','1Y','3Y','5Y']
     for p in P: cols+=[p,f'{p}_cat_med',f'{p}_proxy',f'{p}_rank',f'{p}_n']
     for p in CYC: cols+=[p,f'{p}_cat_med']
-    cols+=['vol','mdd','sharpe','roll_beat','gap3Y','3Y_q']
+    cols+=['vol','mdd','sharpe','roll_beat','gap3Y','3Y_q',
+           'rating','r_sd','r_sharpe','r_beta','r_r2','r_sortino','r_alpha',
+           'corpus','corpus_1y','corpus_5y','mgr_lead','mgr_since','mgr_years','mgr_team','mgr_new',
+           'sidn','index_key','rating_note','size_sub','mgr_sub']
     wd.append(cols)
     for _,r in M.iterrows():
         row=[]
         for k in cols:
             v=nz(r[k])
-            if k in('proxy_code',) and v is not None: v=int(v)
+            if k in('proxy_code','rating','mgr_team') and v is not None: v=int(v)
             if k.endswith(('_rank','_n','_q')) and v is not None: v=int(v)
             row.append(v)
         wd.append(row)
     NM=len(M)+1
     C={k:L(i+1) for i,k in enumerate(cols)}
-    # first month index
     fi=[]
     for c in M['code']:
-        s=me[c] if c in me.columns else None
+        s=MLd[c] if c in MLd.columns else None
+        if s is not None and c not in full: s = s.where(np.arange(NMO) >= five)
         fi.append(int(np.argmax(s.notna().values))+1 if s is not None and s.notna().any() else 1)
     fcol=len(cols)+1; wd.cell(1,fcol,'firstidx'); C['firstidx']=L(fcol)
     for i,v in enumerate(fi,2): wd.cell(i,fcol,v)
-    # ---------- NAV sheet (hidden)
-    wn=wb.create_sheet('NAV_History'); months=list(me.index)
+    # ---------- NAV sheet (hidden): month-end NAVs, 10 years for growth plans and index funds; category indices below
+    wn=wb.create_sheet('NAV_History')
     wn.append(['code']+[m.date() for m in months])
     for c in M['code']:
-        s=me[c] if c in me.columns else pd.Series(index=me.index,dtype=float)
-        wn.append([int(c)]+[round(float(v),4) if pd.notna(v) else None for v in s.values])
-    NN=len(M)+1; LC=L(len(months)+1)
+        s=MLd[c] if c in MLd.columns else pd.Series(index=MLd.index,dtype=float)
+        vals=s.values.copy()
+        if c not in full: vals[:five]=np.nan
+        wn.append([int(c)]+[round(float(v),4) if pd.notna(v) else None for v in vals])
+    for n in sorted(have):
+        s=IXM[n].reindex(MLd.index)
+        wn.append(['IDX:'+n]+[round(float(v),2) if pd.notna(v) else None for v in s.values])
+    NN=wn.max_row; LC=L(NMO+1)
     wc=wb.create_sheet('Cat'); wc.append(['group']+[m.date() for m in months])
-    for g in sorted(cme.columns): wc.append([g]+[round(float(v),6) if pd.notna(v) else None for v in cme[g].values])
-    NC=len(cme.columns)+1
+    for g in sorted(catp): wc.append([g]+[round(float(v),6) if pd.notna(v) else None for v in catp[g].values])
+    NC=len(catp)+1
     # ---------- Peers (top 10 per group by 3Y, else 1Y)
     wpe=wb.create_sheet('Peers'); wpe.append(['group','scheme','return','basis'])
     peer=M[M.is_growth & ~M.stale & ~M.segregated]
@@ -70,6 +182,80 @@ def build_excel(ctx, out):
         top=dg.dropna(subset=[key]).sort_values(key,ascending=False).head(10)
         for _,r in top.iterrows(): wpe.append([g,r.scheme[:45],float(r[key]),key])
     NP=wpe.max_row
+    # ---------- History (hidden): the page's History table for each growth plan
+    labels = H["labels"] if H else []
+    wh=wb.create_sheet('Hist')
+    HK=['ret','rank','n','stars','nav','idx','med','corpus']
+    wh.append(['code']+[f'{k} {l}' for k in HK for l in labels])
+    yq = SZ.get("yq") if SZ else None
+    def corpus_years(sid):
+        ys = SZ["y"].get(sid) if SZ else None
+        if not ys or not yq: return [None]*len(labels)
+        want = [f"{l[:4]}-12" for l in labels[:-1]] + [yq[-1]]
+        return [ys[yq.index(w)] if w in yq else None for w in want]
+    if H:
+        for _,r in M[M.code.isin(peer_set)].iterrows():
+            c=r.code; g=r.group
+            inm = r['index_name'] if 'index_name' in r.index else None
+            ix = H["idx"].get(inm) if isinstance(inm,str) and inm in have else None
+            if ix is None and pd.notna(r.proxy_code) and int(r.proxy_code) in peer_set:
+                ix=[nz(x) for x in H["RET"].loc[int(r.proxy_code)].values]
+            row=[int(c)]+[nz(x) for x in H["RET"].loc[c].values]+[nz(x) for x in H["RANK"].loc[c].values]+list(H["n"].get(g) or [None]*len(labels)) \
+                +[nz(x) for x in H["STARS"].loc[c].values]+[nz(x) for x in H["NAV"].loc[c].values]+list(ix or [None]*len(labels)) \
+                +list(H["med"].get(g) or [None]*len(labels))+corpus_years(r.sidn)
+            nl=len(labels)
+            for b_ in (1,2,3):                       # rank, funds ranked, stars: whole numbers
+                for j in range(nl):
+                    v=row[1+b_*nl+j]
+                    if v is not None and v==v: row[1+b_*nl+j]=int(v)
+            wh.append(row)
+    NH=wh.max_row
+    # ---------- Risk (hidden): fund, index and category
+    wr=wb.create_sheet('Risk')
+    wr.append(['code','sd','sharpe','sortino','beta','r2','alpha','i_sd','i_sharpe','i_sortino','c_sd','c_sharpe','c_sortino','c_beta','c_r2','c_alpha','note'])
+    if R:
+        for _,r in M.iterrows():
+            c=r.code; v=RK.get(c)
+            if not v: continue
+            ik=None; note='No index is available for this fund.'
+            b=R["bench"].get(r.sidn)
+            if isinstance(r.index_key,str):
+                n=r.index_key[4:]; ik=R["idx_risk"].get(n); note=f"Index: {indices.SHOW.get(n,n)}, the category's index."
+            elif pd.notna(r.proxy_code) and int(r.proxy_code)!=c:
+                ik=RK.get(int(r.proxy_code))
+                nm=str(r.proxy_name or '')
+                for cut in (' - Direct Plan',' - Growth','- Direct Plan'): nm=nm.split(cut)[0]
+                note=f"Index: {nm.strip()}" + (f", an index fund standing in for the fund's benchmark, {b}." if b else ", the category's index fund.")
+            elif b: note=f"No index is available for this fund (benchmark: {b})."
+            cat=(R["cat"].get(r.group) or [None]*6)
+            wr.append([int(c)]+[nz(x) for x in v]+[nz(x) for x in (ik or [None]*3)[:3]]+[nz(x) for x in cat]
+                      +[note+' Category = average of the funds in the same category and plan.'])
+    NR=wr.max_row
+    # ---------- Sizes (hidden, by scheme): 21 quarters and the page's lines
+    wz=wb.create_sheet('Sizes'); wz.append(['sid']+q+['line','split'])
+    for s,z in sizes.items():
+        if not z: continue
+        line=f"{_cr(z['now'])} average in {_qlab(q[-1])}"+(f" · {_pct(z['y1'])} in 1 year" if z['y1'] is not None else '')+(f" · {_pct(z['y5'])} in 5 years" if z['y5'] is not None else '')
+        sp=''
+        if z['split']:
+            mk,fl,i0=z['split']; start=z['v'][i0]
+            if start is not None:
+                grow=z['now']-start; since='Over 5 years' if i0==0 else 'Since '+_qlab(q[i0])
+                sp=(f"{since}, the fund {'grew by' if grow>=0 else 'shrank by'} {_cr(abs(grow))}: about {_cr(abs(mk))}"
+                    f"{' from returns and ' if mk>=0 else ' lost to falling prices and '}{_cr(abs(fl))}"
+                    f"{' from new money put in.' if fl>=0 else ' taken out by investors.'}")
+        wz.append([int(s)]+list(z['v'])+[line,sp])
+    NZ=wz.max_row
+    # ---------- Managers (hidden, by scheme): up to 6 names with role, start and tenure
+    wm=wb.create_sheet('Managers'); wm.append(['sid']+[f'{k}{i+1}' for i in range(6) for k in ('name','role','since','for')])
+    for s,m in mgrs.items():
+        if not m: continue
+        row=[int(s)]
+        for i,f in enumerate(m['all'][:6]):
+            rl=('Lead' if f['role'] in ('Primary','Co-manager','') else 'Lead · '+f['role']) if i==0 else ('Joint lead' if f['r']=='p' else f['role'])
+            row+=[f['n'],rl,dt.date.fromisoformat(f['s']) if f['s'] else None,_ten(f['mo']) if f['s'] else 'start date not filed']
+        wm.append(row)
+    NG=wm.max_row
     # ---------- Lists
     wl=wb.create_sheet('Lists')
     fh=sorted(M.fund_house.unique(),key=str.upper)
@@ -84,6 +270,7 @@ def build_excel(ctx, out):
     NL=len(sch)+1
     # ---------- Calc (hidden helpers)
     k=wb.create_sheet('Calc')
+    def V(key,row='Calc!$B$6'): return f"INDEX(Master_Data!${C[key]}:${C[key]},{row})"
     k['A1'],k['B1']='house start',f"=MATCH(Analyzer!$C$4,Lists!$C$2:$C${NL},0)"
     k['A2'],k['B2']='house count',f"=COUNTIF(Lists!$C$2:$C${NL},Analyzer!$C$4)"
     k['A3'],k['B3']='scheme row',f"=IFERROR(B1+MATCH(Analyzer!$C$5,OFFSET(Lists!$D$2,B1-1,0,B2,1),0)-1,B1)"
@@ -93,93 +280,116 @@ def build_excel(ctx, out):
     k['A7'],k['B7']='code',"=INDEX(Master_Data!$A:$A,B6)"
     k['A8'],k['B8']='nav row',f"=MATCH(B7,NAV_History!$A$1:$A${NN},0)"
     k['A9'],k['B9']='cat row',f"=IFERROR(MATCH(INDEX(Master_Data!${C['group']}:${C['group']},B6),Cat!$A$1:$A${NC},0),0)"
-    k['A10'],k['B10']='proxy row',f"=IFERROR(MATCH(INDEX(Master_Data!${C['proxy_code']}:${C['proxy_code']},B6),NAV_History!$A$1:$A${NN},0),0)"
+    k['A10'],k['B10']='index row',(f"=IFERROR(MATCH({V('index_key')},NAV_History!$A$1:$A${NN},0),IFERROR(IF({V('proxy_code')}=B7,0,"
+                                    f"MATCH({V('proxy_code')},NAV_History!$A$1:$A${NN},0)),0))")
     k['A11'],k['B11']='first idx',f"=MAX(1,INDEX(Master_Data!${C['firstidx']}:${C['firstidx']},B6))"
     k['A12'],k['B12']='peer start',f"=IFERROR(MATCH(INDEX(Master_Data!${C['group']}:${C['group']},B6),Peers!$A$1:$A${NP},0),0)"
-    k['A13'],k['B13']='proxy label','=IF(B10=0,"No index proxy","Index: "&SUBSTITUTE(SUBSTITUTE(INDEX(Master_Data!$'+C['proxy_name']+':$'+C['proxy_name']+',B6)," - Direct Plan",""),"- Direct Plan",""))'
-    def V(key,row='Calc!$B$6'): return f"INDEX(Master_Data!${C[key]}:${C[key]},{row})"
-    # monthly helper rows from 20
-    k['A19'],k['B19'],k['C19'],k['D19'],k['E19'],k['F19']='Month','Fund','Category','=B13','Fund drawdown','Category drawdown'
+    k['A13'],k['B13']='index label','=IF(B10=0,"Index",IF(LEFT('+V('index_key')+',4)="IDX:",'+V('proxy_name')+',SUBSTITUTE(SUBSTITUTE('+V('proxy_name')+'," - Direct Plan",""),"- Direct Plan","")))'
+    k['A14'],k['B14']='hist row',f"=IFERROR(MATCH(B7,Hist!$A$1:$A${NH},0),0)"
+    k['A15'],k['B15']='risk row',f"=IFERROR(MATCH(B7,Risk!$A$1:$A${NR},0),0)"
+    k['A16'],k['B16']='size row',f"=IFERROR(MATCH({V('sidn')},Sizes!$A$1:$A${NZ},0),0)"
+    k['A17'],k['B17']='manager row',f"=IFERROR(MATCH({V('sidn')},Managers!$A$1:$A${NG},0),0)"
+    # monthly helper rows from 20: growth of 10,000 over 10 years (fund, category, index), drawdowns over the last 5
+    k['A19'],k['B19'],k['C19'],k['D19'],k['E19'],k['F19']='Month','Fund','Category','=B13','Fund','Category'
+    DS=20+max(0,NMO-61)
     for i,m in enumerate(months):
         r=20+i; col=i+2
         k[f'A{r}']=m.date(); k[f'A{r}'].number_format='mmm-yy'
         nav=f"INDEX(NAV_History!$A$1:${LC}${NN},$B$8,{col})"; navb=f"INDEX(NAV_History!$A$1:${LC}${NN},$B$8,$B$11+1)"
         cat=f"INDEX(Cat!$A$1:${LC}${NC},$B$9,{col})"; catb=f"INDEX(Cat!$A$1:${LC}${NC},$B$9,$B$11+1)"
         px=f"INDEX(NAV_History!$A$1:${LC}${NN},$B$10,{col})"; pxb=f"INDEX(NAV_History!$A$1:${LC}${NN},$B$10,$B$11+1)"
-        k[f'B{r}']=f"=IF({i+1}<$B$11,10000,IFERROR(IF({nav}=0,10000,10000*{nav}/{navb}),10000))"
-        k[f'C{r}']=f"=IF(OR($B$9=0,{i+1}<$B$11),10000,IFERROR(10000*{cat}/{catb},10000))"
-        k[f'D{r}']=f"=IF(OR($B$10=0,{i+1}<$B$11),10000,IFERROR(IF({px}=0,10000,10000*{px}/{pxb}),10000))"
-        k[f'E{r}']=f"=B{r}/MAX($B$20:B{r})-1"; k[f'F{r}']=f"=C{r}/MAX($C$20:C{r})-1"
-    LM=20+len(months)-1
+        k[f'B{r}']=f"=IF({i+1}<$B$11,NA(),IFERROR(IF(ISNUMBER({nav}),10000*{nav}/{navb},NA()),NA()))"
+        k[f'C{r}']=f"=IF(OR($B$9=0,{i+1}<$B$11),NA(),IFERROR(IF(ISNUMBER({cat}),10000*{cat}/{catb},NA()),NA()))"
+        k[f'D{r}']=f"=IF(OR($B$10=0,{i+1}<$B$11),NA(),IFERROR(IF(AND(ISNUMBER({px}),ISNUMBER({pxb})),10000*{px}/{pxb},NA()),NA()))"
+        if r>=DS:
+            k[f'G{r}']=f'=IF(ISNUMBER(B{r}),B{r},"")'; k[f'H{r}']=f'=IF(ISNUMBER(C{r}),C{r},"")'
+            k[f'E{r}']=f"=IF(ISNUMBER(G{r}),G{r}/MAX(G${DS}:G{r})-1,NA())"; k[f'F{r}']=f"=IF(ISNUMBER(H{r}),H{r}/MAX(H${DS}:H{r})-1,NA())"
+    LM=20+NMO-1
     # trailing return helper
-    k['H19'],k['I19'],k['J19'],k['K19']='Period','Fund','Category','Index'
+    k['J19'],k['K19'],k['L19'],k['M19']='Period','Fund','Category','Index'
     for i,(lab,p) in enumerate([('1M','1M'),('3M','3M'),('6M','6M'),('1Y','1Y'),('3Y*','3Y'),('5Y*','5Y')]):
-        r=20+i; k[f'H{r}']=lab
-        for c_,key in [('I',p),('J',f'{p}_cat_med'),('K',f'{p}_proxy')]:
-            k[f'{c_}{r}']=f'=IF(ISNUMBER({V(key)}),{V(key)},0)'
-    # calendar helper
-    k['M19'],k['N19'],k['O19']='Year','Fund','Category'
-    for i,(lab,p) in enumerate(zip(CYL,CYC)):
-        r=20+i; k[f'M{r}']=lab
-        k[f'N{r}']=f'=IF(ISNUMBER({V(p)}),{V(p)},0)'; k[f'O{r}']=f'=IF(ISNUMBER({V(p+"_cat_med")}),{V(p+"_cat_med")},0)'
+        r=20+i; k[f'J{r}']=lab
+        for c_,key in [('K',p),('L',f'{p}_cat_med'),('M',f'{p}_proxy')]:
+            k[f'{c_}{r}']=f'=IF(ISNUMBER({V(key)}),{V(key)},0)'; k[f'{c_}{r}'].number_format='0.0%'
+    # fund size helper (21 quarters)
+    k['O19'],k['P19']='Quarter','Fund size (₹ Cr)'
+    for i,qq in enumerate(q):
+        r=20+i; k[f'O{r}']=_qshort(qq)
+        k[f'P{r}']=f'=IF($B$16=0,NA(),IF(ISNUMBER(INDEX(Sizes!${L(i+2)}:${L(i+2)},$B$16)),INDEX(Sizes!${L(i+2)}:${L(i+2)},$B$16),NA()))'
+    QL=20+len(q)-1
     # peers helper (10 + this fund)
     k['Q19'],k['R19']='Fund','Return'
     for i in range(10):
         r=20+i
         k[f'Q{r}']=f'=IF($B$12=0,"",IF(INDEX(Peers!$A$1:$A${NP},$B$12+{i})=INDEX(Master_Data!${C["group"]}:${C["group"]},$B$6),INDEX(Peers!$B$1:$B${NP},$B$12+{i}),""))'
-        k[f'R{r}']=f'=IF(Q{r}="",0,INDEX(Peers!$C$1:$C${NP},$B$12+{i}))'
+        k[f'R{r}']=f'=IF(Q{r}="",0,INDEX(Peers!$C$1:$C${NP},$B$12+{i}))'; k[f'R{r}'].number_format='0.0%'
     k['Q30']='► THIS FUND'
     k['R30']=f'=IFERROR(IF(INDEX(Peers!$D$1:$D${NP},MAX(1,$B$12))="3Y",IF(ISNUMBER({V("3Y")}),{V("3Y")},0),IF(ISNUMBER({V("1Y")}),{V("1Y")},0)),0)'
     k['T19']='Peer basis'; k['T20']=f'=IF($B$12=0,"1Y",INDEX(Peers!$D$1:$D${NP},$B$12))'
-    for r in range(20,31):
-        for c_ in 'IJKNOR': k[f'{c_}{r}'].number_format='0.0%'
+
     # ---------- Analyzer
     a=wb.create_sheet('Analyzer',0); a.sheet_view.showGridLines=False; a.sheet_view.zoomScale=90
+    COLS=[L(i) for i in range(2,16)]                   # B..O: 7 tiles of 2 columns
     a.column_dimensions['A'].width=2
-    for c in 'BCDEFGHIJKLM': a.column_dimensions[c].width=12.5
-    a.column_dimensions['N'].width=2
+    for c in COLS: a.column_dimensions[c].width=10.3
+    a.column_dimensions['B'].width=16
+    a.column_dimensions['P'].width=2
+    thin=Side(style='thin',color=LINE); hdr=PatternFill('solid',fgColor=NAVY)
+    def sect(cell,text): a[cell]=text; a[cell].font=F(bold=True,size=13,color=NAVY)
+    def note(cell,text,merge=None,h=None):
+        a[cell]=text; a[cell].font=F(size=8,color=MUTED); a[cell].alignment=Alignment(wrap_text=True,vertical='top')
+        if merge: a.merge_cells(f'{cell}:{merge}')
+        if h: a.row_dimensions[a[cell].row].height=h
+    def headrow(r,items,start=2):
+        for j,h_ in enumerate(items):
+            c=a.cell(r,start+j,h_); c.font=F(bold=True,size=9,color='FFFFFF'); c.fill=hdr; c.alignment=Alignment(horizontal='center' if j else 'left',vertical='center')
     a['B2']='Mutual Fund Analyzer'; a['B2'].font=F(bold=True,size=20,color=NAVY)
-    a['K2']=f'NAV data: {T:%d-%b-%Y}'; a['K2'].font=F(size=9,color=MUTED); a['K2'].alignment=Alignment(horizontal='right'); a.merge_cells('K2:M2')
-    thin=Side(style='thin',color=LINE)
+    a['L2']=f'NAV data: {T:%d-%b-%Y}'; a['L2'].font=F(size=9,color=MUTED); a['L2'].alignment=Alignment(horizontal='right'); a.merge_cells('L2:O2')
     inp=PatternFill('solid',fgColor='EEF1F5')
     dflt=(M[M.code==118955] if (M.code==118955).any() else M).iloc[0]; dsch=sch[sch.sid==dflt.sid].iloc[0]
     for r,lab,val in [(4,'Fund house',dflt.fund_house),(5,'Scheme',dsch.disp),(6,'Plan',dflt.plan_disp)]:
         a[f'B{r}']=lab; a[f'B{r}'].font=F(size=10,color=MUTED); a[f'B{r}'].alignment=Alignment(vertical='center')
-        a.merge_cells(f'C{r}:M{r}'); a[f'C{r}']=val; a[f'C{r}'].font=F(size=11,bold=True,color=NAVY); a[f'C{r}'].fill=inp
+        a.merge_cells(f'C{r}:O{r}'); a[f'C{r}']=val; a[f'C{r}'].font=F(size=11,bold=True,color=NAVY); a[f'C{r}'].fill=inp
         a[f'C{r}'].alignment=Alignment(vertical='center',indent=1)
-        for c in 'CDEFGHIJKLM': a[f'{c}{r}'].border=Border(top=thin,bottom=thin,left=thin if c=='C' else None,right=thin if c=='M' else None)
+        for c in COLS[1:]: a[f'{c}{r}'].border=Border(top=thin,bottom=thin,left=thin if c=='C' else None,right=thin if c=='O' else None)
         a.row_dimensions[r].height=22
     dv1=DataValidation(type='list',formula1=f"=Lists!$A$2:$A${len(fh)+1}"); dv2=DataValidation(type='list',formula1="=OFFSET(Lists!$D$2,Calc!$B$1-1,0,Calc!$B$2,1)")
     dv3=DataValidation(type='list',formula1=f"=OFFSET(Master_Data!${C['plan_disp']}$1,Calc!$B$4-1,0,Calc!$B$5,1)")
     for dv,c in [(dv1,'C4'),(dv2,'C5'),(dv3,'C6')]: a.add_data_validation(dv); dv.add(c)
-    # KPI tiles: 2 rows x 6 tiles (2 cols each)
-    tiles=[[('NAV (₹)',f'={V("nav_T")}','#,##0.00'),('1Y return',f'={V("1Y")}','0.0%;-0.0%'),('3Y CAGR',f'={V("3Y")}','0.0%;-0.0%'),('5Y CAGR',f'={V("5Y")}','0.0%;-0.0%'),
-            ('3Y rank',f'=IF(ISNUMBER({V("3Y_rank")}),{V("3Y_rank")}&" / "&{V("3Y_n")},IF(ISNUMBER({V("1Y_rank")}),{V("1Y_rank")}&" / "&{V("1Y_n")}&" (1Y)","–"))',None),('Sharpe',f'={V("sharpe")}','0.00')],
-           [('Category',f'={V("hsub")}',None),('Volatility',f'={V("vol")}','0.0%'),('Max drawdown',f'={V("mdd")}','0.0%;-0.0%'),('Beats category*',f'={V("roll_beat")}','0%'),
-            ('Direct vs Regular',f'={V("gap3Y")}','+0.00%;-0.00%'),('Plan',f'={V("plan")}&" · "&{V("option")}',None)]]
+    # KPI tiles: 2 rows x 7 (label, value, small line), as on the page
+    size_v=V('corpus')
+    tiles=[[('NAV (₹)',f'={V("nav_T")}','#,##0.00',None),('1Y return',f'={V("1Y")}','0.0%;-0.0%',None),('3Y CAGR',f'={V("3Y")}','0.0%;-0.0%',None),
+            ('5Y CAGR',f'={V("5Y")}','0.0%;-0.0%',None),
+            ('3Y rank',f'=IF(ISNUMBER({V("3Y_rank")}),{V("3Y_rank")}&" / "&{V("3Y_n")},IF(ISNUMBER({V("1Y_rank")}),{V("1Y_rank")}&" / "&{V("1Y_n")}&" (1Y)","–"))',None,None),
+            ('Sharpe',f'={V("sharpe")}','0.00',None),('Category',f'={V("hsub")}',None,None)],
+           [('Fund Size (Corpus)',f'=IF(ISNUMBER({size_v}),IF({size_v}>=100000,"₹"&TEXT({size_v}/100000,"0.00")&" L Cr","₹"&TEXT({size_v},"#,##0")&" Cr"),"–")',None,f'={V("size_sub")}'),
+            ('Fund manager',f'=IF({V("mgr_lead")}="","–",{V("mgr_lead")})',None,f'={V("mgr_sub")}'),
+            ('Volatility',f'={V("vol")}','0.0%',None),('Max drawdown',f'={V("mdd")}','0.0%;-0.0%',None),('Beats category*',f'={V("roll_beat")}','0%',None),
+            ('Direct vs Regular (3Y)',f'={V("gap3Y")}','+0.00%;-0.00%',None),
+            ('Rating',f'=IF(ISNUMBER({V("rating")}),REPT("★",{V("rating")})&REPT("☆",5-{V("rating")}),"Not rated")',None,f'={V("rating_note")}')]]
     tf=PatternFill('solid',fgColor=GREY)
+    TXT=('Category','Fund manager','Fund Size (Corpus)','3Y rank')
     for ri,row in enumerate(tiles):
-        lr=8+ri*3; vr=lr+1
-        for ti,(lab,fm,fmt) in enumerate(row):
+        lr=8+ri*4; vr=lr+1; sr=lr+2
+        for ti,(lab,fm,fmt,sub) in enumerate(row):
             c1=L(2+ti*2); c2=L(3+ti*2)
-            a.merge_cells(f'{c1}{lr}:{c2}{lr}'); a.merge_cells(f'{c1}{vr}:{c2}{vr}')
+            for rr in (lr,vr,sr): a.merge_cells(f'{c1}{rr}:{c2}{rr}')
             a[f'{c1}{lr}']=lab; a[f'{c1}{lr}'].font=F(size=9,color=MUTED); a[f'{c1}{lr}'].alignment=Alignment(horizontal='center',vertical='bottom')
-            txt_tile = lab in ('Category','Plan')
-            a[f'{c1}{vr}']=f'=IF({fm[1:]}="","–",{fm[1:]})' if not fmt else f'=IFERROR(IF(ISNUMBER({fm[1:]}),{fm[1:]},"–"),"–")'
-            a[f'{c1}{vr}'].font=F(size=10 if txt_tile else 16,bold=True,color=NAVY); a[f'{c1}{vr}'].alignment=Alignment(horizontal='center',vertical='center',wrap_text=True,shrink_to_fit=txt_tile)
+            body=fm[1:]
+            a[f'{c1}{vr}']=(f'=IFERROR(IF(ISNUMBER({body}),{body},"–"),"–")' if fmt else f'=IF({body}="","–",{body})')
+            small=lab in ('Category','Fund manager')
+            a[f'{c1}{vr}'].font=F(size=10 if small else 13 if lab in ('Fund Size (Corpus)','Rating','3Y rank') else 16,bold=True,color=AMBER if lab=='Rating' else NAVY)
+            a[f'{c1}{vr}'].alignment=Alignment(horizontal='center',vertical='center',wrap_text=True,shrink_to_fit=small)
             if fmt: a[f'{c1}{vr}'].number_format=fmt
+            if sub: a[f'{c1}{sr}']=sub; a[f'{c1}{sr}'].font=F(size=7,color=MUTED); a[f'{c1}{sr}'].alignment=Alignment(horizontal='center',vertical='top',wrap_text=True,shrink_to_fit=True)
             for c in (c1,c2):
-                for rr in (lr,vr): a[f'{c}{rr}'].fill=tf
-            a.row_dimensions[lr].height=18; a.row_dimensions[vr].height=30
-        for c in 'BCDEFGHIJKLM': a[f'{c}{lr+2}'].fill=PatternFill(fill_type=None)
-    # colour returns tiles
-    for cell in ['D9','F9','H9','F12']:
+                for rr in (lr,vr,sr): a[f'{c}{rr}'].fill=tf
+        a.row_dimensions[lr].height=18; a.row_dimensions[vr].height=30; a.row_dimensions[sr].height=22
+    for cell in ['D9','F9','H9','H13']:
         a.conditional_formatting.add(cell,CellIsRule(operator='lessThan',formula=['0'],font=Font(name='Arial',bold=True,size=16,color=RUST)))
     # returns table
-    hdr=PatternFill('solid',fgColor=NAVY)
-    r0=15
-    for j,h in enumerate(['Period','Fund','Category','Index','Rank','Quartile']):
-        c=a.cell(r0,2+j,h); c.font=F(bold=True,size=9,color='FFFFFF'); c.fill=hdr; c.alignment=Alignment(horizontal='center')
+    r0=17
+    headrow(r0,['Period','Fund','Category','Index','Rank','Quartile'])
     for i,(lab,p) in enumerate([('1 month','1M'),('3 months','3M'),('6 months','6M'),('1 year','1Y'),('3 years*','3Y'),('5 years*','5Y')]):
         r=r0+1+i; a[f'B{r}']=lab
         a[f'C{r}']=f'=IF(ISNUMBER({V(p)}),{V(p)},"–")'
@@ -191,53 +401,124 @@ def build_excel(ctx, out):
             a[f'{c}{r}'].font=F(size=10,bold=(c=='C')); a[f'{c}{r}'].border=Border(bottom=thin)
             if c!='B': a[f'{c}{r}'].alignment=Alignment(horizontal='center')
         for c in 'CDE': a[f'{c}{r}'].number_format='0.0%;-0.0%'
-    rng=f'C{r0+1}:E{r0+6}'
-    a.conditional_formatting.add(rng,CellIsRule(operator='lessThan',formula=['0'],font=Font(name='Arial',color=RUST)))
-    qr=f'G{r0+1}:G{r0+6}'
-    for q,fl,cl in (('Q1',NAVY,'FFFFFF'),('Q2',Q2,'FFFFFF'),('Q3',Q3,NAVY)):
-        a.conditional_formatting.add(qr,CellIsRule(operator='equal',formula=[f'"{q}"'],fill=PatternFill('solid',fgColor=fl),font=Font(name='Arial',bold=True,color=cl)))
-    rs_=Side(style='thin',color=RUST)
-    a.conditional_formatting.add(qr,CellIsRule(operator='equal',formula=['"Q4"'],font=Font(name='Arial',bold=True,color=RUST),border=Border(left=rs_,right=rs_,top=rs_,bottom=rs_)))
-    a[f'B{r0+7}']='* annualised   Index = matching index fund   Beats category = share of rolling 1Y periods above category median'; a[f'B{r0+7}'].font=F(size=8,color=MUTED)
+    a.conditional_formatting.add(f'C{r0+1}:E{r0+6}',CellIsRule(operator='lessThan',formula=['0'],font=Font(name='Arial',color=RUST)))
+    def quart(rng_):
+        for qv,fl,cl in (('Q1',NAVY,'FFFFFF'),('Q2',Q2,'FFFFFF'),('Q3',Q3,NAVY)):
+            a.conditional_formatting.add(rng_,CellIsRule(operator='equal',formula=[f'"{qv}"'],fill=PatternFill('solid',fgColor=fl),font=Font(name='Arial',bold=True,color=cl)))
+        rs_=Side(style='thin',color=RUST)
+        a.conditional_formatting.add(rng_,CellIsRule(operator='equal',formula=['"Q4"'],font=Font(name='Arial',bold=True,color=RUST),border=Border(left=rs_,right=rs_,top=rs_,bottom=rs_)))
+    quart(f'G{r0+1}:G{r0+6}')
+    note(f'B{r0+7}','* annualised   Index = the category\'s total-return index, else a matching index fund   Beats category = share of rolling 1Y periods above category median','G26',h=24)
     # charts
     def style_line(ch):
         ch.roundedCorners=False; ch.legend.position='b'; ch.legend.overlay=False
         ch.x_axis.delete=False; ch.y_axis.delete=False; ch.plotVisOnly=False
         ch.y_axis.majorGridlines.spPr=None
-    def low(ch):
-        ch.x_axis.tickLblPos='low'
-    def ttl(ch,t):
-        ch.title=t; ch.title.overlay=False
+    def low(ch): ch.x_axis.tickLblPos='low'
+    def ttl(ch,t): ch.title=t; ch.title.overlay=False
     cols3=[NAVY,AMBER,'9AA5B1']
-    # 1 trailing returns bar (right of table)
-    b1=BarChart(); b1.type='col'; ttl(b1,'Trailing returns'); b1.height=7.2; b1.width=13.8
-    b1.add_data(Reference(k,min_col=9,max_col=11,min_row=19,max_row=25),titles_from_data=True); b1.set_categories(Reference(k,min_col=8,min_row=20,max_row=25))
+    b1=BarChart(); b1.type='col'; ttl(b1,'Trailing returns'); b1.height=6.6; b1.width=14.6
+    b1.add_data(Reference(k,min_col=11,max_col=13,min_row=19,max_row=25),titles_from_data=True); b1.set_categories(Reference(k,min_col=10,min_row=20,max_row=25))
     b1.y_axis.number_format='0%'; style_line(b1); b1.gapWidth=60
     for s,cl in zip(b1.series,cols3): s.graphicalProperties.solidFill=cl; s.graphicalProperties.line.solidFill=cl
-    low(b1); a.add_chart(b1,'H14')
-    # 2 growth line full width
-    g=LineChart(); ttl(g,'Growth of ₹10,000'); g.height=8.5; g.width=29
+    low(b1); a.add_chart(b1,'I16')
+    # ---- Fund manager and Fund Size (Corpus)
+    m0r=30
+    sect(f'B{m0r}','Fund manager'); sect(f'I{m0r}','Fund Size (Corpus)')
+    headrow(m0r+1,['Manager','','','Role','','Since','Tenure'])
+    a.merge_cells(f'B{m0r+1}:D{m0r+1}'); a.merge_cells(f'E{m0r+1}:F{m0r+1}')
+    for i in range(6):
+        r=m0r+2+i; base=2+i*4
+        g_=lambda off: f'INDEX(Managers!${L(base+off)}:${L(base+off)},Calc!$B$17)'
+        a[f'B{r}']=f'=IF(Calc!$B$17=0,IF({i}=0,"Not available yet",""),IF({g_(0)}="","",{g_(0)}))'; a.merge_cells(f'B{r}:D{r}')
+        a[f'E{r}']=f'=IF(Calc!$B$17=0,"",IF({g_(1)}="","",{g_(1)}))'; a.merge_cells(f'E{r}:F{r}')
+        a[f'G{r}']=f'=IF(Calc!$B$17=0,"",IF(ISNUMBER({g_(2)}),{g_(2)},""))'; a[f'G{r}'].number_format='mmm yyyy'
+        a[f'H{r}']=f'=IF(Calc!$B$17=0,"",IF({g_(3)}="","",{g_(3)}))'
+        for c in 'BCDEFGH': a[f'{c}{r}'].border=Border(bottom=thin); a[f'{c}{r}'].font=F(size=10,bold=(c=='B' and i==0))
+        for c in 'GH': a[f'{c}{r}'].alignment=Alignment(horizontal='right')
+    note(f'B{m0r+8}',f"As filed by the fund house with AMFI (scheme summary document){', read '+pd.Timestamp(MG['fetched']).strftime('%d %b %Y') if MG and MG.get('fetched') else ''}. "
+         "New manager = the current team joined less than a year ago and someone else ran the fund before.",f'H{m0r+9}',h=22)
+    a[f'I{m0r+1}']='=IF(Calc!$B$16=0,"Not published by AMFI yet",INDEX(Sizes!$'+L(len(q)+2)+':$'+L(len(q)+2)+',Calc!$B$16))'
+    a[f'I{m0r+1}'].font=F(size=10,bold=True,color=NAVY); a.merge_cells(f'I{m0r+1}:O{m0r+1}')
+    a[f'I{m0r+2}']='=IF(Calc!$B$16=0,"",INDEX(Sizes!$'+L(len(q)+3)+':$'+L(len(q)+3)+',Calc!$B$16))'
+    a[f'I{m0r+2}'].font=F(size=9,color=MUTED); a[f'I{m0r+2}'].alignment=Alignment(wrap_text=True,vertical='top'); a.merge_cells(f'I{m0r+2}:O{m0r+3}')
+    a.row_dimensions[m0r+2].height=16; a.row_dimensions[m0r+3].height=16
+    zb=BarChart(); zb.type='col'; zb.height=6.2; zb.width=14.6; zb.roundedCorners=False; zb.legend=None
+    zb.add_data(Reference(k,min_col=16,min_row=19,max_row=QL),titles_from_data=True); zb.set_categories(Reference(k,min_col=15,min_row=20,max_row=QL))
+    zb.y_axis.number_format='#,##0'; zb.x_axis.delete=False; zb.y_axis.delete=False; zb.y_axis.majorGridlines.spPr=None; zb.gapWidth=40
+    zb.series[0].graphicalProperties.solidFill=NAVY; zb.series[0].graphicalProperties.line.solidFill=NAVY
+    zb.x_axis.tickLblSkip=4; low(zb)
+    a.add_chart(zb,f'I{m0r+4}')
+    note(f'I{m0r+17}','AMFI\'s quarterly average assets of the whole scheme (all plans), ₹ crore.',f'O{m0r+17}')
+    # ---- History: chart and table
+    h0=m0r+19
+    sect(f'B{h0}','History')
+    g=LineChart(); ttl(g,'Growth of ₹10,000 over 10 years'); g.height=8.2; g.width=29.4
     g.add_data(Reference(k,min_col=2,max_col=4,min_row=19,max_row=LM),titles_from_data=True); g.set_categories(Reference(k,min_col=1,min_row=20,max_row=LM))
     g.y_axis.number_format='#,##0'; g.x_axis.number_format='mmm-yy'; style_line(g)
     for s,cl,wdt in zip(g.series,cols3,[28000,22000,16000]):
         s.graphicalProperties.line.solidFill=cl; s.graphicalProperties.line.width=wdt; s.smooth=False
     g.series[2].graphicalProperties.line.dashStyle='dash'
-    low(g); a.add_chart(g,'B30')
-    # 3 calendar years
-    b2=BarChart(); b2.type='col'; ttl(b2,'Calendar-year returns'); b2.height=7.5; b2.width=14.3
-    b2.add_data(Reference(k,min_col=14,max_col=15,min_row=19,max_row=24),titles_from_data=True); b2.set_categories(Reference(k,min_col=13,min_row=20,max_row=24))
-    b2.y_axis.number_format='0%'; style_line(b2); b2.gapWidth=60
-    for s,cl in zip(b2.series,cols3): s.graphicalProperties.solidFill=cl; s.graphicalProperties.line.solidFill=cl
-    low(b2); a.add_chart(b2,'B48')
-    # 4 drawdown
-    dd=LineChart(); ttl(dd,'Drawdown from peak'); dd.height=7.5; dd.width=14.3
-    dd.add_data(Reference(k,min_col=5,max_col=6,min_row=19,max_row=LM),titles_from_data=True); dd.set_categories(Reference(k,min_col=1,min_row=20,max_row=LM))
-    dd.y_axis.number_format='0%'; dd.x_axis.number_format='mmm-yy'; style_line(dd)
+    g.x_axis.tickLblSkip=12; low(g); a.add_chart(g,f'B{h0+1}')
+    t0=h0+18
+    headrow(t0,['Year']+[l.replace(' YTD',' (YTD)') for l in labels])
+    a.cell(t0,2+len(labels)).fill=PatternFill('solid',fgColor='1F3A63')
+    hcol=lambda key,j: L(2+HK.index(key)*len(labels)+j)
+    HG=lambda key,j: f'INDEX(Hist!${hcol(key,j)}:${hcol(key,j)},Calc!$B$14)'
+    hrows=['Rating','NAV (₹)','Quartile','Fund return %','Index %','Category %','Rank in category','Corpus (₹ Cr)']
+    for kk,lab in enumerate(hrows):
+        r=t0+1+kk; a.cell(r,2,lab).font=F(size=10,bold=lab=='Fund return %')
+        for j in range(len(labels)):
+            c=a.cell(r,3+j)
+            ok=lambda key: f'AND(Calc!$B$14>0,ISNUMBER({HG(key,j)}))'
+            c.value={'Rating':f'=IF({ok("stars")},REPT("★",{HG("stars",j)})&REPT("☆",5-{HG("stars",j)}),"–")',
+                     'NAV (₹)':f'=IF({ok("nav")},{HG("nav",j)},"–")',
+                     'Quartile':f'=IF(AND({ok("rank")},N({HG("n",j)})>=4),"Q"&MIN(4,ROUNDUP(4*{HG("rank",j)}/{HG("n",j)},0)),"–")',
+                     'Fund return %':f'=IF({ok("ret")},{HG("ret",j)},"–")',
+                     'Index %':f'=IF({ok("idx")},{HG("idx",j)},"–")',
+                     'Category %':f'=IF({ok("med")},{HG("med",j)},"–")',
+                     'Rank in category':f'=IF({ok("rank")},{HG("rank",j)}&"/"&{HG("n",j)},"–")',
+                     'Corpus (₹ Cr)':f'=IF({ok("corpus")},{HG("corpus",j)},"–")'}[lab]
+            c.number_format={'NAV (₹)':'#,##0.00','Corpus (₹ Cr)':'#,##0','Fund return %':'0.0%;-0.0%','Index %':'0.0%;-0.0%','Category %':'0.0%;-0.0%'}.get(lab,'General')
+            c.font=F(size=10,bold=lab=='Fund return %',color=AMBER if lab=='Rating' else '000000'); c.alignment=Alignment(horizontal='right')
+            if j==len(labels)-1: c.fill=tf
+        for c in range(2,3+len(labels)): a.cell(r,c).border=Border(bottom=thin)
+    a.conditional_formatting.add(f'C{t0+4}:L{t0+6}',CellIsRule(operator='lessThan',formula=['0'],font=Font(name='Arial',color=RUST)))
+    quart(f'C{t0+3}:L{t0+3}')
+    k['V1']='Year-by-year history is shown for Growth plans. Pick the Growth option of this fund to see it.'
+    k['V2']=(f"Calendar-year returns ({labels[-1] if labels else ''} to {T:%d %b %Y}). NAV at each year-end; this year: latest. Rank and quartile among the Growth funds "
+             f"in the same category and plan (Direct or Regular) that year. Rating at each year-end, and now as of {_mon(H['asof']) if H else ''}, by Value Research's published method; "
+             "it needs 3 years of history. Corpus = October–December average; this year: latest quarter. Index = ")
+    note(f'B{t0+9}','=IF(Calc!$B$14=0,Calc!$V$1,Calc!$V$2&IF(Calc!$B$10=0,"none available for this fund",Calc!$B$13)&".")',f'O{t0+10}',h=22)
+    # ---- Risk measures and drawdown
+    k0=t0+13
+    sect(f'B{k0}',f"Risk measures · 3 years to {pd.Timestamp(R['asof']):%d %b %Y}" if R else 'Risk measures')
+    headrow(k0+1,['Measure','','Fund','Index','Category']); a.merge_cells(f'B{k0+1}:C{k0+1}')
+    RG=lambda col: f'INDEX(Risk!${col}:${col},Calc!$B$15)'
+    meas=[('Standard deviation (%)','B','H','K','0.00%'),('Sharpe ratio','C','I','L','0.00'),('Beta','E',None,'N','0.00'),
+          ('R-squared','F',None,'O','0.00'),('Sortino ratio','D','J','M','0.00'),('Alpha (% a year)','G',None,'P','0.00%')]
+    for kk,(lab,fc,ic,cc,fmt) in enumerate(meas):
+        r=k0+2+kk; a[f'B{r}']=lab; a.merge_cells(f'B{r}:C{r}')
+        a[f'D{r}']=f'=IF(AND(Calc!$B$15>0,ISNUMBER({RG(fc)})),{RG(fc)},"–")'
+        a[f'E{r}']=f'=IF(AND(Calc!$B$15>0,ISNUMBER({RG(ic)})),{RG(ic)},"–")' if ic else '–'
+        a[f'F{r}']=f'=IF(AND(Calc!$B$15>0,ISNUMBER({RG(cc)})),{RG(cc)},"–")'
+        for c in 'BCDEF':
+            a[f'{c}{r}'].border=Border(bottom=thin); a[f'{c}{r}'].font=F(size=10,bold=c=='D')
+            if c in 'DEF': a[f'{c}{r}'].number_format=fmt; a[f'{c}{r}'].alignment=Alignment(horizontal='right')
+    note(f'B{k0+8}','=IF(Calc!$B$15=0,"Needs 36 months of history.","Monthly returns; risk-free rate 5.5% (SBI 46–179 day deposits). Sortino uses the months below that rate. '
+         'Beta, R-squared and alpha are measured against the index. "&INDEX(Risk!$Q:$Q,Calc!$B$15))',f'G{k0+11}',h=24)
+    dd=LineChart(); ttl(dd,'Drawdown from peak (5 years)'); dd.height=7.4; dd.width=14.6; dd.roundedCorners=False
+    for col,nm in ((5,'Fund'),(6,'Category')):
+        dd.series.append(Series(Reference(k,min_col=col,min_row=DS,max_row=LM),title=nm))
+    dd.set_categories(Reference(k,min_col=1,min_row=DS,max_row=LM))
+    dd.y_axis.number_format='0%'; dd.x_axis.number_format='mmm-yy'; dd.legend.position='b'; dd.legend.overlay=False
+    dd.x_axis.delete=False; dd.y_axis.delete=False; dd.y_axis.majorGridlines.spPr=None; dd.x_axis.tickLblSkip=12
     for s,cl in zip(dd.series,cols3): s.graphicalProperties.line.solidFill=cl; s.smooth=False
     dd.series[0].graphicalProperties.line.width=22000
-    low(dd); a.add_chart(dd,'H48')
-    # 5 peers horizontal bar
-    pb=BarChart(); pb.type='bar'; ttl(pb,'Category leaders vs this fund'); pb.height=10; pb.width=29
+    low(dd); a.add_chart(dd,f'I{k0}')
+    # ---- Category leaders
+    p0=k0+17
+    pb=BarChart(); pb.type='bar'; ttl(pb,'Category leaders vs this fund'); pb.height=10; pb.width=29.4
     pb.add_data(Reference(k,min_col=18,min_row=19,max_row=30),titles_from_data=True); pb.set_categories(Reference(k,min_col=17,min_row=20,max_row=30))
     pb.y_axis.number_format='0%'; style_line(pb); pb.legend=None; pb.gapWidth=40
     pb.x_axis.scaling.orientation='maxMin'
@@ -245,14 +526,17 @@ def build_excel(ctx, out):
     dp=DataPoint(idx=10); dp.graphicalProperties.solidFill=AMBER; pb.series[0].dPt.append(dp)
     pb.dataLabels=DataLabelList(); pb.dataLabels.showVal=True; pb.dataLabels.showSerName=False; pb.dataLabels.showCatName=False; pb.dataLabels.showLegendKey=False; pb.dataLabels.numFmt='0.0%'; pb.dataLabels.position='outEnd'
     pb.x_axis.tickLblSkip=1
-    a.add_chart(pb,'B64')
-    a['B85']='=IF(Calc!$T$20="3Y","Leaders ranked by 3-year CAGR (same category and plan type, Growth options)","Leaders ranked by 1-year return (same category and plan type, Growth options)")'
-    a['B85'].font=F(size=8,color=MUTED)
+    a.add_chart(pb,f'B{p0}')
+    a[f'B{p0+21}']='=IF(Calc!$T$20="3Y","Leaders ranked by 3-year CAGR (same category and plan type, Growth options)","Leaders ranked by 1-year return (same category and plan type, Growth options)")'
+    a[f'B{p0+21}'].font=F(size=8,color=MUTED)
     a.freeze_panes='A7'
-    for n in ['Cat','Peers','Lists','Calc']: wb[n].sheet_state='hidden'
+    for n in ['Cat','Peers','Lists','Calc','Hist','Risk','Sizes','Managers']: wb[n].sheet_state='hidden'
     # ---- make Master Data readable
-    LBL={'code':'AMFI Code','sid':'Scheme ID','fund_house':'Fund House','scheme':'Scheme','plan_disp':'Plan / Option','plan':'Plan','option':'Option','hsub':'Category','group':'Peer Group','nav_T':f'NAV (₹) {T:%d-%b-%Y}','proxy_code':'Index Fund Code','proxy_name':'Index Fund (benchmark)',
-     'vol':'Volatility','mdd':'Max Drawdown','sharpe':'Sharpe','roll_beat':'Beats Category (rolling 1Y)','gap3Y':'Direct vs Regular 3Y','3Y_q':'3Y Quartile','firstidx':'(helper)'}
+    LBL={'code':'AMFI Code','sid':'Scheme ID','fund_house':'Fund House','scheme':'Scheme','plan_disp':'Plan / Option','plan':'Plan','option':'Option','hsub':'Category','group':'Peer Group','nav_T':f'NAV (₹) {T:%d-%b-%Y}','proxy_code':'Index Fund Code','proxy_name':'Index (benchmark)',
+     'vol':'Volatility','mdd':'Max Drawdown','sharpe':'Sharpe','roll_beat':'Beats Category (rolling 1Y)','gap3Y':'Direct vs Regular 3Y','3Y_q':'3Y Quartile','firstidx':'(helper)',
+     'rating':'Rating (stars)','r_sd':'Std Deviation (3Y)','r_sharpe':'Sharpe (3Y, monthly)','r_beta':'Beta (3Y)','r_r2':'R-squared (3Y)','r_sortino':'Sortino (3Y)','r_alpha':'Alpha (3Y, a year)',
+     'corpus':f"Fund Size (Corpus, ₹ Cr) {_qlab(q[-1]) if q else ''}",'corpus_1y':'Fund Size change 1Y','corpus_5y':'Fund Size change 5Y','mgr_lead':'Lead Manager','mgr_since':'Lead Since',
+     'mgr_years':'Lead Manager Years','mgr_team':'Managers in Team','mgr_new':'New Manager (<1 yr)','sidn':'(helper)','index_key':'(helper)','rating_note':'(helper)','size_sub':'(helper)','mgr_sub':'(helper)'}
     for p in P: LBL.update({p:f'Return {p}',f'{p}_cat_med':f'{p} Category',f'{p}_proxy':f'{p} Index',f'{p}_rank':f'{p} Rank',f'{p}_n':f'{p} Peers'})
     for p,l in zip(CYC,CYL): LBL.update({p:f'{l} Return',f'{p}_cat_med':f'{l} Category'})
     HF2=PatternFill('solid',fgColor=NAVY)
@@ -260,20 +544,22 @@ def build_excel(ctx, out):
     for j,key in enumerate(allcols,1):
         c=wd.cell(1,j); c.value=LBL.get(key,key); c.font=F(bold=True,size=9,color='FFFFFF'); c.fill=HF2; c.alignment=Alignment(wrap_text=True,vertical='center')
         fmt=None
-        if key in P or key.endswith(('_cat_med','_proxy')) or key in CYC or key in ('vol','mdd','gap3Y'): fmt='0.0%'
+        if key in P or key.endswith(('_cat_med','_proxy')) or key in CYC or key in ('vol','mdd','gap3Y','r_sd','r_alpha','corpus_1y','corpus_5y'): fmt='0.0%'
         elif key=='roll_beat': fmt='0%'
-        elif key=='sharpe': fmt='0.00'
+        elif key in ('sharpe','r_sharpe','r_beta','r_r2','r_sortino'): fmt='0.00'
         elif key=='nav_T': fmt='#,##0.00'
+        elif key=='corpus': fmt='#,##0'
+        elif key=='mgr_since': fmt='mmm yyyy'
         if fmt:
             for rr in range(2,NM+1): wd.cell(rr,j).number_format=fmt
-        wd.column_dimensions[L(j)].width={'fund_house':26,'scheme':40,'plan_disp':55,'hsub':26,'group':38,'proxy_name':42}.get(key,10)
+        wd.column_dimensions[L(j)].width={'fund_house':26,'scheme':40,'plan_disp':55,'hsub':26,'group':38,'proxy_name':42,'mgr_lead':24,'corpus':13}.get(key,10)
     wd.row_dimensions[1].height=36; wd.freeze_panes='F2'; wd.auto_filter.ref=f"A1:{L(len(allcols))}{NM}"
-    for key in ('sid','group','proxy_code','firstidx'): wd.column_dimensions[C[key]].hidden=True
+    for key in ('sid','group','proxy_code','firstidx','sidn','index_key','rating_note','size_sub','mgr_sub'): wd.column_dimensions[C[key] if key in C else C['firstidx']].hidden=True
     for row in wd.iter_rows(min_row=2,max_row=NM):
         for c in row: c.font=F(size=9)
     wn['A1'].value='AMFI Code'
     for c in wn[1]: c.font=F(bold=True,size=9,color='FFFFFF'); c.fill=HF2
-    for cc in range(2,len(months)+2): wn.cell(1,cc).number_format='mmm-yy'; wn.column_dimensions[L(cc)].width=9
+    for cc in range(2,NMO+2): wn.cell(1,cc).number_format='mmm-yy'; wn.column_dimensions[L(cc)].width=9
     wn.freeze_panes='B2'
     wd.sheet_properties.tabColor=AMBER; wn.sheet_properties.tabColor=AMBER
     a.sheet_properties.tabColor=NAVY
