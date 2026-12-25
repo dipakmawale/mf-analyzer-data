@@ -91,7 +91,9 @@
   .mgl { list-style: none; margin: 0; padding: 0; } .mgl li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
   .mgl li:last-child { border-bottom: 0; } .mgl .who { font-weight: 600; color: var(--navy); } .mgl .who.co { font-weight: 400; color: var(--fg); }
   .mgl .rl { color: var(--muted); font-size: 12px; margin-left: 6px; } .mgl .since { color: #374151; white-space: nowrap; text-align: right; }
-  .mgn { font-size: 13px; color: #374151; margin: 10px 0 0; } .mgsrc { font-size: 11px; color: var(--muted); margin: 8px 0 0; }
+  .mgn { font-size: 13px; color: #374151; margin: 10px 0 0; } .mgh { font-size: 12px; font-weight: 600; color: var(--navy); margin: 14px 0 4px; text-transform: uppercase; letter-spacing: .04em; }
+  .mgl.past li { color: #4b5563; } .mgd { color: var(--muted); font-size: 12px; margin-left: 8px; white-space: nowrap; }
+  #h-tab tr.lm td { font-size: 11.5px; white-space: normal; line-height: 1.25; } #h-tab tr.lm td.chg { color: #b45309; font-weight: 600; } .mgsrc { font-size: 11px; color: var(--muted); margin: 8px 0 0; }
   .rsub { display: block; font-size: 10.5px; color: var(--muted); font-weight: 400; white-space: normal; line-height: 1.25; }
   td.wrapc { white-space: normal; min-width: 96px; }
   @media (max-width: 480px) { .rett th, .rett td { padding: 6px 4px; } .rett td.wrapc { min-width: 74px; } .rett .q { min-width: 26px; } }
@@ -552,9 +554,16 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
       row('Rank in category', L.map((_, i) => (h[1][i] ? h[1][i] + '/' + n[i] : '–'))),
       row('Corpus (₹ Cr)', L.map((_, i) => { const v = corpus(i); return v == null ? '–' : Math.round(v).toLocaleString('en-IN'); })),
     ];
+    const pl = D.mgr && D.mgr.pl ? D.mgr.pl[r[26]] : null;
+    if (pl && pl.y.some((x) => x)) {           // who was lead at each year-end (this year: today)
+      const tr = row('Lead manager', pl.y.map((x) => x || '–'), 'lm');
+      let prev = null;
+      pl.y.forEach((x, i) => { const td = tr.children[i + 1]; if (x && prev && x !== prev) { td.classList.add('chg'); td.title = 'New lead manager: took over from ' + prev; } if (x) prev = x; });
+      rows.push(tr);
+    }
     tab.replaceChildren(mk('thead', head), (() => { const b = document.createElement('tbody'); b.append(...rows); return b; })());
     const w = $('h-wrap'); requestAnimationFrame(() => { w.scrollLeft = w.scrollWidth; });
-    note.textContent = `Calendar-year returns (${L[last]} to ${fmtDay(D.asof)}). NAV at each year-end; this year: latest. Rank and quartile among ${D.dict.plan[r[4]] || ''} Growth funds in the category that year. Rating at each year-end, and now as of ${MFX.mon(H.asof)}; it needs 3 years of history. Corpus = October–December average; this year: latest quarter.` + (IX ? ` Index = ${IX.label}.` : px ? ` Index = ${px[3].replace(/ - Direct Plan.*| - Growth.*|\s+-\s+Direct.*/i, '')} (an index fund).` : '');
+    note.textContent = `Calendar-year returns (${L[last]} to ${fmtDay(D.asof)}). NAV at each year-end; this year: latest. Rank and quartile among ${D.dict.plan[r[4]] || ''} Growth funds in the category that year. Rating at each year-end, and now as of ${MFX.mon(H.asof)}; it needs 3 years of history. Corpus = October–December average; this year: latest quarter.` + (pl ? ' Lead manager at each year-end, from the fund house\'s factsheets; a dash where no factsheet was found.' : '') + (IX ? ` Index = ${IX.label}.` : px ? ` Index = ${px[3].replace(/ - Direct Plan.*| - Growth.*|\s+-\s+Direct.*/i, '')} (an index fund).` : '');
   }
   function riskTable(r) {
     const tab = $('risk-tab'), k = r[31], RS = D.risk, note = $('risk-note');
@@ -605,7 +614,19 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
       kids.push(P_('mgn', t));
     }
     m.changes.slice(-3).forEach((c) => kids.push(P_('mgn', 'Change seen ' + MFX.mon(c[0]) + ': ' + c[1].join(', ') + ' → ' + c[2].join(', '))));
-    kids.push(P_('mgsrc', 'As filed by the fund house with AMFI' + (m.fetched ? ', read ' + fmtDay(m.fetched) : '') + '. Changes are recorded from Dec 2026 onwards.'));
+    const pl = D.mgr && D.mgr.pl ? D.mgr.pl[r[26]] : null;
+    if (pl && pl.e.length) {                    // earlier lead managers, newest first, from the fund house's factsheets
+      kids.push(P_('mgh', 'Earlier lead managers'));
+      const ul2 = document.createElement('ul'); ul2.className = 'mgl past';
+      pl.e.forEach(([n, a, b, fa, ta]) => {
+        const li = document.createElement('li'), x = document.createElement('span'), y = document.createElement('span');
+        x.textContent = n;
+        y.textContent = (a ? (fa ? 'by ' : '') + MFX.mon(a) : '') + ' – ' + (b ? (ta ? 'at least ' : '') + MFX.mon(b) : '');
+        y.className = 'mgd'; li.append(x, y); ul2.append(li);
+      });
+      kids.push(ul2);
+    }
+    kids.push(P_('mgsrc', 'As filed by the fund house with AMFI' + (m.fetched ? ', read ' + fmtDay(m.fetched) : '') + '.' + (pl && pl.e.length ? ' Earlier lead managers: from the fund house\'s year-end factsheets ("by" and "at least" mark dates read from a factsheet rather than a start date).' : '') + ' Changes are recorded from Dec 2026 onwards.'));
     box.replaceChildren(...kids);
   }
 
@@ -764,6 +785,10 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     before(sid, years) { const m = MFX.mgr(sid); return m && m.mo != null && m.tookOver && m.mo < years * 12 ? 1 - m.mo / (years * 12) : 0; },
     beforeText(sid, years) { const b = MFX.before(sid, years); return b > 0.5 ? 'mostly' : b > 0 ? 'partly' : ''; },
     newer(sid, years) { const m = MFX.mgr(sid); return !!(m && m.mo != null && m.tookOver && m.mo < years * 12); },
+    earlier(sid) {   // the lead before today's, from the factsheet backfill: { n, to, approx }
+      const p = D.mgr && D.mgr.pl ? D.mgr.pl[sid] : null, e = p && p.e[0];
+      return e ? { n: e[0], from: e[1], to: e[2], approx: !!e[4] } : null;
+    },
     badge(text, title) { const b = document.createElement('span'); b.className = 'nm'; b.textContent = text; if (title) b.title = title; return b; },
   };
   window.MFX = MFX;
@@ -783,7 +808,7 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
   // data made by an older version of the site lacks parts this page shows (fund size, managers, risk, history):
   // such data is not taken in, so a newer copy of the page never loses its own sections
   const NEEDS = ['size', 'mgr', 'risk', 'hist'];
-  const complete = (x) => NEEDS.every((k) => k in x);
+  const complete = (x) => NEEDS.every((k) => k in x) && !!(x.mgr && 'pl' in x.mgr);   // v4.3: earlier lead managers too
   function swap(data, how) {
     const keep = cur ? cur[0] : 118955;
     index(data); fillHouses();

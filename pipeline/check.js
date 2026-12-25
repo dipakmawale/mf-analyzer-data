@@ -810,8 +810,10 @@
     const bits = [rsShort(h.value), catShort(f.g.cat)];
     if (z) bits.push(`corpus ${X.cr(z.now)}`);
     if (m && m.mo != null) bits.push(`managers ${X.ten(m.mo).replace(/ (\d+) mo$/, '')}`);
+    const e = X && X.earlier ? X.earlier(sid) : null;
+    if (e && X.newer(sid, 3)) bits.push(`before: ${e.n}`);
     const d = el('div', { class: 'hs', text: bits.join(' · ') });
-    if (X && X.newer(sid, 1)) d.append(X.badge('New manager', `Current managers since ${X.mon(m.since)}`));
+    if (X && X.newer(sid, 1)) d.append(X.badge('New manager', `Current managers since ${X.mon(m.since)}` + (e ? `; before them: ${e.n}` : '')));
     return d;
   }
   const MGR_YEARS = [1, 1, 1, 1, 3, 5];   // a manager "newer than the ranking period" (at least a year)
@@ -894,14 +896,16 @@
     for (const t of [...$('pc-line').querySelectorAll('li')].map((n) => n.textContent)) row([[t, S.text]]);
     r++;
     row([['Returns (CAGR, % a year)', S.title]], 20);
-    row(['Fund', ...PERIODS, '3Y rank', 'Out of', 'Fund Size (Corpus, ₹ Cr)', 'Lead manager', 'Lead since', 'Team since'].map((h, j) => [h, j === 0 || j > 9 ? S.head : S.headN]), 24);
+    row(['Fund', ...PERIODS, '3Y rank', 'Out of', 'Fund Size (Corpus, ₹ Cr)', 'Lead manager', 'Lead since', 'Team since', 'Previous lead manager'].map((h, j) => [h, j === 0 || j > 9 ? S.head : S.headN]), 24);
     row([["Today's mix", S.btext], ...rets(X.mix, true)]); row([['Same mix of category averages', S.text], ...rets(X.cat)]); row([['Nifty 50 index fund', S.text], ...rets(X.nifty)]);
     const hs = C.live.slice().sort((a, b) => b.value - a.value);
     const MX = window.MFX;
     for (const h of hs) {
       const f = X.cmp.get(keyOf(h)), z = f && MX ? MX.size(f.r[26]) : null, m = f && MX ? MX.mgr(f.r[26]) : null;
+      const pe = f && MX && MX.earlier ? MX.earlier(f.r[26]) : null;
       row([[h.s.name, S.btext], ...(f ? rets(f.r[11]) : PERIODS.map(() => ['', S.text])), [f && f.rank[4] ? f.rank[4].rank : null, S.int], [f && f.rank[4] ? f.rank[4].of : null, S.int],
-        [z ? Math.round(z.now) : null, S.int], [m ? m.lead.n : '', S.text], [m && m.lead.s ? MX.mon(m.lead.s) : '', S.text], [m && m.since ? MX.mon(m.since) : '', S.text]]);
+        [z ? Math.round(z.now) : null, S.int], [m ? m.lead.n : '', S.text], [m && m.lead.s ? MX.mon(m.lead.s) : '', S.text], [m && m.since ? MX.mon(m.since) : '', S.text],
+        [pe ? pe.n + (pe.to ? ` (until ${pe.approx ? 'at least ' : ''}${MX.mon(pe.to)})` : '') : '', S.text]]);
     }
     for (const h of hs) {
       const f = X.cmp.get(keyOf(h)); if (!f) continue;
@@ -915,8 +919,8 @@
     }
     r++; row([["All returns are CAGR (yearly rate), including 1M to 6M, which swing widely over short periods. Funds' own returns, not your return on them. Not investment advice.", S.note]]);
     x = x.replace(/<sheetData>[\s\S]*<\/sheetData>|<sheetData\/>/, `<sheetData>${out.join('')}</sheetData>`)
-      .replace(/<dimension ref="[^"]*"\/>/, `<dimension ref="A1:M${r}"/>`).replace(/<pane [^>]*\/>/, '').replace(/<selection [^>]*\/>/g, '');
-    const widths = [56, 10, 10, 10, 10, 10, 10, 9, 8, 15, 24, 12, 12];
+      .replace(/<dimension ref="[^"]*"\/>/, `<dimension ref="A1:N${r}"/>`).replace(/<pane [^>]*\/>/, '').replace(/<selection [^>]*\/>/g, '');
+    const widths = [56, 10, 10, 10, 10, 10, 10, 9, 8, 15, 24, 12, 12, 34];
     x = x.replace(/<cols>[\s\S]*?<\/cols>/, '').replace('<sheetData>', `<cols>${widths.map((w, j) => `<col min="${j + 1}" max="${j + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>`);
     zip.file(p, x);
     const wb = await zip.file('xl/workbook.xml').async('string');

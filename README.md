@@ -50,3 +50,12 @@ An earlier My Portfolio tab, removed on 16 Dec 2026, is kept on the branch `arch
 - **To run it immediately:** Actions → Daily update → Run workflow.
 
 Data: AMFI daily NAV reports. The analysis describes past performance and is not investment advice.
+
+
+## Earlier lead managers (v4.3)
+
+AMFI's scheme summary documents name only today's managers. Earlier lead managers come from a one-off read of the
+fund houses' own monthly factsheets (one per fund house per year-end, 2016-2025), kept as text on the `factsheet-data`
+branch (never merged). `pipeline/pastmgr.py` finds manager names on each scheme's page; `probe/mgr/tools/build_past.py`
+turns them into a lead-manager chain per scheme, saved in `history/managers/past.json`. The nightly run joins that chain
+to today's lead from AMFI, so later changes extend it. A year-end with no factsheet shows a dash rather than a guess.

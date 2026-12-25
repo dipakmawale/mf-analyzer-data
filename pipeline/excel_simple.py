@@ -38,6 +38,15 @@ def _cr(v):
     return '₹' + (_inr(round(v)) if v >= 100 else f"{v:.0f}" if v >= 10 else f"{v:.1f}") + ' Cr'
 
 
+def _lead_on(ch, day):
+    """Same as mfpipe.lead_on: who was lead on ISO date `day` (chain newest first)."""
+    for i, (n, start, end, f, l) in enumerate(ch):
+        lo = start or (f + "-01" if f else None)
+        if not lo or day < lo: continue
+        if i == 0 or (end and day < end) or (not end and l and day <= l + "-31"): return n
+    return None
+
+
 def build_excel(ctx, out):
     M = ctx["M"].copy(); T = ctx["T"]
     CYC = ctx["cy_cols"]; CYL = ctx["cy_labels"]
@@ -185,7 +194,9 @@ def build_excel(ctx, out):
     # ---------- History (hidden): the page's History table for each growth plan
     labels = H["labels"] if H else []
     wh=wb.create_sheet('Hist')
-    HK=['ret','rank','n','stars','nav','idx','med','corpus']
+    HK=['ret','rank','n','stars','nav','idx','med','corpus','lead']
+    PL=(MG or {}).get("pl") or {}
+    ldays=[f"{l[:4]}-12-31" for l in labels[:-1]]+[f"{T:%Y-%m-%d}"]
     wh.append(['code']+[f'{k} {l}' for k in HK for l in labels])
     yq = SZ.get("yq") if SZ else None
     def corpus_years(sid):
@@ -202,7 +213,8 @@ def build_excel(ctx, out):
                 ix=[nz(x) for x in H["RET"].loc[int(r.proxy_code)].values]
             row=[int(c)]+[nz(x) for x in H["RET"].loc[c].values]+[nz(x) for x in H["RANK"].loc[c].values]+list(H["n"].get(g) or [None]*len(labels)) \
                 +[nz(x) for x in H["STARS"].loc[c].values]+[nz(x) for x in H["NAV"].loc[c].values]+list(ix or [None]*len(labels)) \
-                +list(H["med"].get(g) or [None]*len(labels))+corpus_years(r.sidn)
+                +list(H["med"].get(g) or [None]*len(labels))+corpus_years(r.sidn) \
+                +([_lead_on(PL[r.sidn], d) for d in ldays] if r.sidn in PL else [None]*len(labels))
             nl=len(labels)
             for b_ in (1,2,3):                       # rank, funds ranked, stars: whole numbers
                 for j in range(nl):
@@ -247,13 +259,23 @@ def build_excel(ctx, out):
         wz.append([int(s)]+list(z['v'])+[line,sp])
     NZ=wz.max_row
     # ---------- Managers (hidden, by scheme): up to 6 names with role, start and tenure
-    wm=wb.create_sheet('Managers'); wm.append(['sid']+[f'{k}{i+1}' for i in range(6) for k in ('name','role','since','for')])
+    wm=wb.create_sheet('Managers'); wm.append(['sid']+[f'{k}{i+1}' for i in range(6) for k in ('name','role','since','for')]+['earlier'])
+    def earlier_text(s):
+        ch=PL.get(s) or []
+        parts=[]
+        for n,a,b,f,l in ch[1:5]:
+            fr=_mon(a) if a else (f"by {_mon(f+'-01')}" if f else '')
+            to=_mon(b) if b else (f"at least {_mon(l+'-01')}" if l else '')
+            parts.append(f"{n} ({fr} – {to})")
+        return ('Earlier lead managers: '+'; '.join(parts)+'.') if parts else ''
+    PL=(MG or {}).get("pl") or {}
     for s,m in mgrs.items():
         if not m: continue
         row=[int(s)]
         for i,f in enumerate(m['all'][:6]):
             rl=('Lead' if f['role'] in ('Primary','Co-manager','') else 'Lead · '+f['role']) if i==0 else ('Joint lead' if f['r']=='p' else f['role'])
             row+=[f['n'],rl,dt.date.fromisoformat(f['s']) if f['s'] else None,_ten(f['mo']) if f['s'] else 'start date not filed']
+        row+=[None]*(25-len(row))+[earlier_text(s)]
         wm.append(row)
     NG=wm.max_row
     # ---------- Lists
@@ -436,8 +458,12 @@ def build_excel(ctx, out):
         a[f'H{r}']=f'=IF(Calc!$B$17=0,"",IF({g_(3)}="","",{g_(3)}))'
         for c in 'BCDEFGH': a[f'{c}{r}'].border=Border(bottom=thin); a[f'{c}{r}'].font=F(size=10,bold=(c=='B' and i==0))
         for c in 'GH': a[f'{c}{r}'].alignment=Alignment(horizontal='right')
-    note(f'B{m0r+8}',f"As filed by the fund house with AMFI (scheme summary document){', read '+pd.Timestamp(MG['fetched']).strftime('%d %b %Y') if MG and MG.get('fetched') else ''}. "
-         "New manager = the current team joined less than a year ago and someone else ran the fund before.",f'H{m0r+9}',h=22)
+    a[f'B{m0r+8}']='=IF(Calc!$B$17=0,"",INDEX(Managers!$Z:$Z,Calc!$B$17))'
+    a[f'B{m0r+8}'].font=F(size=9,color='374151'); a[f'B{m0r+8}'].alignment=Alignment(wrap_text=True,vertical='top'); a.merge_cells(f'B{m0r+8}:H{m0r+9}')
+    a.row_dimensions[m0r+8].height=16; a.row_dimensions[m0r+9].height=16
+    note(f'B{m0r+10}',f"As filed by the fund house with AMFI (scheme summary document){', read '+pd.Timestamp(MG['fetched']).strftime('%d %b %Y') if MG and MG.get('fetched') else ''}. "
+         "New manager = the current team joined less than a year ago and someone else ran the fund before. "
+         "Earlier lead managers: from the fund house's year-end factsheets.",f'H{m0r+11}',h=22)
     a[f'I{m0r+1}']='=IF(Calc!$B$16=0,"Not published by AMFI yet",INDEX(Sizes!$'+L(len(q)+2)+':$'+L(len(q)+2)+',Calc!$B$16))'
     a[f'I{m0r+1}'].font=F(size=10,bold=True,color=NAVY); a.merge_cells(f'I{m0r+1}:O{m0r+1}')
     a[f'I{m0r+2}']='=IF(Calc!$B$16=0,"",INDEX(Sizes!$'+L(len(q)+3)+':$'+L(len(q)+3)+',Calc!$B$16))'
@@ -465,7 +491,7 @@ def build_excel(ctx, out):
     a.cell(t0,2+len(labels)).fill=PatternFill('solid',fgColor='1F3A63')
     hcol=lambda key,j: L(2+HK.index(key)*len(labels)+j)
     HG=lambda key,j: f'INDEX(Hist!${hcol(key,j)}:${hcol(key,j)},Calc!$B$14)'
-    hrows=['Rating','NAV (₹)','Quartile','Fund return %','Index %','Category %','Rank in category','Corpus (₹ Cr)']
+    hrows=['Rating','NAV (₹)','Quartile','Fund return %','Index %','Category %','Rank in category','Corpus (₹ Cr)','Lead manager']
     for kk,lab in enumerate(hrows):
         r=t0+1+kk; a.cell(r,2,lab).font=F(size=10,bold=lab=='Fund return %')
         for j in range(len(labels)):
@@ -478,9 +504,11 @@ def build_excel(ctx, out):
                      'Index %':f'=IF({ok("idx")},{HG("idx",j)},"–")',
                      'Category %':f'=IF({ok("med")},{HG("med",j)},"–")',
                      'Rank in category':f'=IF({ok("rank")},{HG("rank",j)}&"/"&{HG("n",j)},"–")',
-                     'Corpus (₹ Cr)':f'=IF({ok("corpus")},{HG("corpus",j)},"–")'}[lab]
+                     'Corpus (₹ Cr)':f'=IF({ok("corpus")},{HG("corpus",j)},"–")',
+                     'Lead manager':f'=IF(Calc!$B$14=0,"–",IF({HG("lead",j)}="","–",{HG("lead",j)}))'}[lab]
             c.number_format={'NAV (₹)':'#,##0.00','Corpus (₹ Cr)':'#,##0','Fund return %':'0.0%;-0.0%','Index %':'0.0%;-0.0%','Category %':'0.0%;-0.0%'}.get(lab,'General')
-            c.font=F(size=10,bold=lab=='Fund return %',color=AMBER if lab=='Rating' else '000000'); c.alignment=Alignment(horizontal='right')
+            c.font=F(size=8 if lab=='Lead manager' else 10,bold=lab=='Fund return %',color=AMBER if lab=='Rating' else '000000')
+            c.alignment=Alignment(horizontal='right',wrap_text=lab=='Lead manager',vertical='center')
             if j==len(labels)-1: c.fill=tf
         for c in range(2,3+len(labels)): a.cell(r,c).border=Border(bottom=thin)
     a.conditional_formatting.add(f'C{t0+4}:L{t0+6}',CellIsRule(operator='lessThan',formula=['0'],font=Font(name='Arial',color=RUST)))
@@ -488,10 +516,10 @@ def build_excel(ctx, out):
     k['V1']='Year-by-year history is shown for Growth plans. Pick the Growth option of this fund to see it.'
     k['V2']=(f"Calendar-year returns ({labels[-1] if labels else ''} to {T:%d %b %Y}). NAV at each year-end; this year: latest. Rank and quartile among the Growth funds "
              f"in the same category and plan (Direct or Regular) that year. Rating at each year-end, and now as of {_mon(H['asof']) if H else ''}, by Value Research's published method; "
-             "it needs 3 years of history. Corpus = October–December average; this year: latest quarter. Index = ")
-    note(f'B{t0+9}','=IF(Calc!$B$14=0,Calc!$V$1,Calc!$V$2&IF(Calc!$B$10=0,"none available for this fund",Calc!$B$13)&".")',f'O{t0+10}',h=22)
+             "it needs 3 years of history. Corpus = October–December average; this year: latest quarter. Lead manager at each year-end from the fund house's factsheets. Index = ")
+    note(f'B{t0+10}','=IF(Calc!$B$14=0,Calc!$V$1,Calc!$V$2&IF(Calc!$B$10=0,"none available for this fund",Calc!$B$13)&".")',f'O{t0+11}',h=22)
     # ---- Risk measures and drawdown
-    k0=t0+13
+    k0=t0+14
     sect(f'B{k0}',f"Risk measures · 3 years to {pd.Timestamp(R['asof']):%d %b %Y}" if R else 'Risk measures')
     headrow(k0+1,['Measure','','Fund','Index','Category']); a.merge_cells(f'B{k0+1}:C{k0+1}')
     RG=lambda col: f'INDEX(Risk!${col}:${col},Calc!$B$15)'

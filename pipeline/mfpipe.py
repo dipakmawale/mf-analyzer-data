@@ -869,7 +869,46 @@ def manager_data(history_dir, today, M):
     print(f"Fund managers: {len(out)} schemes matched (data from {cur.get('fetched')}); {len(chg)} with a recorded change; "
           f"{len(skipped)} documents skipped (identifiers of another scheme)")
     for a, b in skipped[:40]: print(f"    skipped: {a} -> {b}")
-    return dict(fetched=cur.get("fetched"), mg=out, chg=chg, bench=bench)
+    pl = past_leads(history_dir, M, out)
+    return dict(fetched=cur.get("fetched"), mg=out, chg=chg, bench=bench, pl=pl)
+
+
+def past_leads(history_dir, M, today):
+    """Lead managers over time per scheme: the factsheet backfill (history/managers/past.json, read once from fund houses'
+    year-end factsheets) joined to today's lead from AMFI's documents. Newest first: [name, start, end, seen_first, seen_last]."""
+    p = os.path.join(history_dir, "managers", "past.json")
+    if not os.path.exists(p): return {}
+    try:
+        import pastmgr
+        past = json.load(open(p))["schemes"]
+    except Exception as e:
+        print(f"  ! earlier managers not read ({type(e).__name__}: {e})"); return {}
+    sid_of = {int(c): _sid_int(s) for c, s in M["sid"].items()}
+    out = {}
+    for code, v in past.items():
+        s = sid_of.get(int(code))
+        if s is None or not v.get("leads"): continue
+        ch = [dict(x) for x in v["leads"]]
+        now = (today.get(s) or [None])[0]
+        if now:
+            same = pastmgr.same_person(pastmgr.norm(now[0]), pastmgr.norm(ch[0]["n"]))
+            if same:
+                ch[0]["n"] = now[0]; ch[0]["start"] = now[2] or ch[0]["start"]
+            else:                                   # the lead changed after the backfill: today's lead goes first
+                ch[0]["end"] = ch[0].get("end") or now[2]; ch[0]["open"] = False
+                ch.insert(0, dict(n=now[0], start=now[2], end=None, seen=None, open=True))
+        out[s] = [[x["n"], x.get("start"), x.get("end"), *(x.get("seen") or [None, None])] for x in ch]
+    print(f"Earlier lead managers: {len(out)} schemes have a lead-manager history, {sum(len(v) > 1 for v in out.values())} with an earlier lead")
+    return out
+
+
+def lead_on(ch, day):
+    """Who was lead on ISO date `day` (ch newest first), or None when the factsheets don't say."""
+    for i, (n, start, end, f, l) in enumerate(ch):
+        lo = start or (f + "-01" if f else None)
+        if not lo or day < lo: continue
+        if i == 0 or (end and day < end) or (not end and l and day <= l + "-31"): return n
+    return None
 
 # ---------------------------------------------------------------- outputs
 def r4(x):
@@ -963,11 +1002,19 @@ def app_data(ctx):
         idx = {n: dict(label=indices.SHOW.get(n, n), path=path(IX10[n]), ret=(H or {}).get("idx", {}).get(n),
                        risk=[r4(v[0]), *(None if x is None else round(float(x), 2) for x in v[1:3])] if (v := R["idx_risk"].get(n)) else None)
                for n in R["have"]}
+    mg = ctx.get("mgr")
+    if mg and mg.get("pl") and hist:
+        days = [f"{l[:4]}-12-31" for l in hist["labels"][:-1]] + [f"{T:%Y-%m-%d}"]
+        mg = dict(mg)
+        mg["pl"] = {s: dict(y=[lead_on(ch, d) for d in days],
+                            e=[[n, start or (f and f + "-01"), end or (l and l + "-28"), 0 if start else 1, 0 if end else 1]
+                               for n, start, end, f, l in ch[1:]])
+                    for s, ch in mg["pl"].items()}
     return dict(asof=f"{T:%Y-%m-%d}", generated=dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 months=[f"{d:%Y-%m-%d}" for d in mdates], cy=ctx["cy_labels"], hist=hist, risk=risk, idx=idx,
                 dict={"house": dicts["fund_house"], "cat": dicts["hsub"], "group": dicts["group"], "plan": dicts["plan"], "option": dicts["option"]},
                 rows=rows, series=series, catpath=cat, nfo=ctx.get("nfo"), nfo_day=ctx.get("nfo_day"),
-                size=ctx.get("size"), mgr=ctx.get("mgr"))
+                size=ctx.get("size"), mgr=mg)
 
 EXCEL_NAME = "India-MF-Analyzer-Simple.xlsx"
 
