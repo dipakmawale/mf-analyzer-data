@@ -1,0 +1,67 @@
+[
+ {
+  "target": "2016",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2017",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2018",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2019",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2020",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2021",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2022",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2023",
+  "as_of": "2023-10",
+  "url": "https://iiflmf.com/sites/amc/360%20ONE%20MF_Factsheet_Sep23.pdf?__sta=vhg.hhksexVT_jesqnk%7CJBQI&__stm_medium=email&__stm_source=smartech",
+  "ts": "20231109131505",
+  "src": "archive",
+  "pages": 15,
+  "mgr_hits": 18,
+  "file": "2023-10"
+ },
+ {
+  "target": "2024",
+  "as_of": "2024-10",
+  "url": "https://archive.iiflmf.com/sites/mf/files/2024-11/360ONE-MF-factsheet-November2024.pdf",
+  "ts": "20260314083802",
+  "src": "site",
+  "pages": 15,
+  "mgr_hits": 39,
+  "file": "2024-10"
+ },
+ {
+  "target": "2025",
+  "missing": true,
+  "tried": 2
+ },
+ {
+  "target": "latest",
+  "missing": true,
+  "tried": 0
+ }
+]

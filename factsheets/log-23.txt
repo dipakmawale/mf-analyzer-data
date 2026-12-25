@@ -1,0 +1,19 @@
+LIC archive candidates 167
+  2016: site pages=23 mgr=18 as_of=(2016, 8) ok=False sheet%20-%20September%2020162016September9191516-09-December-2016-1270813718.pdf
+  2016: site pages=23 mgr=19 as_of=(2016, 12) ok=True Archive_files/IDBI%20Factsheet%20-%20January%202017-13-January-2017-24176956.pdf
+  2017: site pages=32 mgr=32 as_of=(2017, 11) ok=True wnloads/monthly_fact_sheet/2017-2018/12/1513060368-LIC-MF-Factsheet-Dec-2017.pdf
+  2018: site pages=31 mgr=36 as_of=(2018, 11) ok=True BI_Archive_files/Factsheet%20-%20December%202018-13-December-2018-1860657395.pdf
+  2019: site pages=31 mgr=36 as_of=(2019, 11) ok=True https://www.licmf.com/assets/IDBI_Archive_files/FactsheetDec2019-341059304.pdf
+  2020: site pages=40 mgr=45 as_of=(2020, 11) ok=True m/assets/downloads/monthly_fact_sheet/2020-2021/12/LIC-MF-Factsheet-Dec-2020.pdf
+  2021: site pages=44 mgr=44 as_of=(2021, 11) ok=True m/assets/downloads/monthly_fact_sheet/2021-2022/12/LIC-MF-Factsheet-Dec-2021.pdf
+  2022: site pages=48 mgr=51 as_of=(2022, 12) ok=True onthly_fact_sheet/2022-2023/01/lic-mf-factsheet-31st-december-2022-345212436.pdf
+  2023: site pages=76 mgr=90 as_of=(2023, 7) ok=False onthly_fact_sheet/2023-2024/01/lic-mf-factsheet-31st-december-2023-125143640.pdf
+  2023: site pages=76 mgr=90 as_of=(2023, 7) ok=False downloads/monthly_fact_sheet/2023-2024/02/lic-mf-factsheet-31st-January-2024.pdf
+  2023: site pages=76 mgr=90 as_of=(2023, 7) ok=False ownloads/monthly_fact_sheet/2023-2024/12/LIC-MF-Factsheet-30th-November-2023.pdf
+  2023: site pages=76 mgr=90 as_of=(2023, 7) ok=False monthly_fact_sheet/2023-2024/11/lic-mf-factsheet-31st-october-2023-397919818.pdf
+  2023: site pages=80 mgr=93 as_of=(2024, 3) ok=True s/monthly_fact_sheet/2024-2025/04/lic-mf-factsheet-31st-march-2024-997507968.pdf
+  2024: site pages=88 mgr=86 as_of=(2026, 1) ok=False monthly_fact_sheet/2025-2026/02/lic-mf-factsheet-31st-January-2025-787913413.pdf
+  2024: site pages=84 mgr=75 as_of=(2025, 1) ok=True monthly_fact_sheet/2024-2025/02/lic-mf-factsheet-31st-january-2025-307839491.pdf
+  2025: site pages=88 mgr=86 as_of=(2025, 11) ok=True onthly_fact_sheet/2025-2026/12/lic-mf-factsheet-30th-november-2025-654048948.pdf
+  latest: site pages=88 mgr=76 as_of=(2026, 9) ok=True wnloads/monthly_fact_sheet/2026-2027/10/lic-mf-factsheet-30th-September-2026.pdf
+LIC done 11 / 11 1.1 min

@@ -1,0 +1,41 @@
+Edelweiss archive candidates 160
+  2016: site pages=56 mgr=114 as_of=(2016, 12) ok=True weissmf.com/Files/downloads/FACTSHEETS/2016/Dec/Edelweiss_Factsheet-Dec_2016.pdf
+  2017: archive pages=40 mgr=98 as_of=None ok=True tp://edelweissmf.com:80/pdf/downloads/Edelweiss%20Factsheet%20-%20Jan%202018.pdf
+  2018: archive pages=1 mgr=0 as_of=None ok=False estorInsights/penned-by-the-CEO/Factsheet%20-%20Feb%202019_Radhika%20Article.pdf
+  2018: archive pages=1 mgr=0 as_of=None ok=False f.com:80/InvestorInsights/penned-by-the-CEO/Factsheet%20-%20September%202018.pdf
+  2019: site pages=1 mgr=0 as_of=(2023, 4) ok=False mf.com/Files/Insigths/PannedByCeo/pdf/FactsheetArticle_DEC2019_BharatBondETF.pdf
+  2019: site pages=1 mgr=0 as_of=(2017, 2) ok=False weissmf.com/Files/Insigths/PannedByCeo/pdf/Factsheet_Sept2019_RadhikaArticle.pdf
+  2020: site pages=54 mgr=112 as_of=(2023, 4) ok=False ownloads/FACTSHEETS/FACTSHEETS/2020/Dec/Published/Edelwiess_Factsheet_Nov_20.pdf
+  2020: site pages=1 mgr=3 as_of=(2020, 11) ok=False /Published/Edelwiess_Equity_Savings_Fund_Factsheet_Nov_20_11122020_082225_PM.pdf
+  2020: site pages=1 mgr=3 as_of=(2020, 10) ok=False v/Published/Edelweiss_Greater_China_Equity_Off-Shore_Fund_13112020_065232_PM.pdf
+  2020: site pages=48 mgr=109 as_of=(2023, 4) ok=False 021/Mar/Published/Edelweiss_MF_Factsheet_Feb_2021_revised_10032021_035605_PM.pdf
+  2020: site pages=50 mgr=107 as_of=(2023, 4) ok=False SHEETS/2020/Oct/Published/Edelweiss_Factsheet_October2020_14102020_103428_AM.pdf
+  2020: site pages=1 mgr=3 as_of=(2020, 9) ok=False et/2020/Oct/Published/Greater_China_Equity_Off-Shore_Fund_19102020_122632_PM.pdf
+  2020: site pages=1 mgr=3 as_of=(2020, 8) ok=False heet/2020/Sep/Published/US_Technology_Equity_Fund_of_Fund_11092020_081039_PM.pdf
+  2021: site pages=54 mgr=121 as_of=(2023, 4) ok=False Nov/Published/Edelweiss_MF_Factsheet_October_2021_revised_11112021_040608_PM.pdf
+  2021: site pages=63 mgr=126 as_of=(2022, 3) ok=True SHEETS/2022/Apr/published/Edelweiss_Factsheet_MF_Mar_2022_11042022_094909_AM.pdf
+  2022: site pages=1 mgr=3 as_of=(2022, 11) ok=False eater_China_Equity_Off_-Shore_Fund_December_%20MF_%202022_09122022_040214_PM.pdf
+  2022: site pages=74 mgr=168 as_of=(2023, 4) ok=False TS/2023/Jan/Published/Edelweiss_Factsheet_January_MF_2023_11012023_104330_AM.pdf
+  2022: site pages=1 mgr=3 as_of=(2022, 12) ok=False t_Greater_China_Equity_Off_-Shore_Fund_January_%20MF_2023_10012023_075517_PM.pdf
+  2022: site pages=1 mgr=3 as_of=(2022, 10) ok=False eater_China_Equity_Off_-Shore_Fund_November_%20MF_%202022_11112022_110152_AM.pdf
+  2022: site pages=74 mgr=160 as_of=(2025, 4) ok=False b/Published/Edelweiss_Factsheet_February_MF_2023revised02_10022023_035234_PM.pdf
+  2022: site pages=63 mgr=151 as_of=(2025, 4) ok=False TS/2022/Oct/published/Edelwiess_Factsheet_October_MF_2022_11102022_024745_PM.pdf
+  2022: site pages=1 mgr=3 as_of=(2022, 9) ok=False d/Edelwiess_Greater_China_Equity_Off_-Shore_Fund_Oct_2022_11102022_052514_PM.pdf
+  2022: site pages=65 mgr=148 as_of=(2023, 4) ok=False SHEETS/2022/Sep/published/Edelweiss_MF_Factsheet-Sep_2022_09092022_063709_PM.pdf
+  2023: site pages=1 mgr=3 as_of=(2023, 12) ok=False lished/Edelweiss_Greater_China_Equity_Fund_January%202024_10012024_072813_PM.pdf
+  2023: site pages=75 mgr=174 as_of=(2025, 4) ok=False EETS/2023/Nov/published/Edelweiss_Factsheet_November_2023_09112023_055742_PM.pdf
+  2023: site pages=77 mgr=173 as_of=(2025, 4) ok=False 4/Mar/Published/Edelweiss_Factsheet_March_2024_revised_01_22032024_114357_AM.pdf
+  2023: site pages=73 mgr=167 as_of=(2025, 4) ok=False 023/Sep/published/Edelweiss_MF_Factsheet_-_September_2023_11092023_035404_PM.pdf
+  2024: site pages=87 mgr=195 as_of=(2025, 4) ok=False ETS/2024/Dec/Published/Edelweiss_MF_December_2024_revised_10122024_014442_PM.pdf
+  2024: site pages=1 mgr=3 as_of=(2024, 11) ok=False published/Edelweiss_Balanced_Advantage_Fund_December_2024_18122024_064847_PM.pdf
+  2024: site pages=93 mgr=197 as_of=(2025, 4) ok=False SHEETS/2025/Jan/Published/Edelweiss%20MF%20January%202025_14012025_024641_PM.pdf
+  2024: site pages=93 mgr=197 as_of=(2025, 4) ok=False TS/2025/Jan/published/Edelweiss_Factsheet_MF_January_2025_08012025_053645_PM.pdf
+  2024: site pages=85 mgr=191 as_of=(2025, 4) ok=False ETS/2024/Nov/Published/Edelweiss_MF_November_2024_revised_11112024_031734_PM.pdf
+  2024: site pages=1 mgr=3 as_of=(2025, 1) ok=False b/published/Edelweiss_Greater_China_Equity_Off_Shore_Fund_18022025_090126_PM.pdf
+  2024: site pages=1 mgr=3 as_of=(2025, 2) ok=False s_CRISIL_IBX_5050_Gilt_Plus_SDL_Short_Duration_Index_Fund_21032025_035712_PM.pdf
+  2024: site pages=1 mgr=3 as_of=(2025, 2) ok=False elweiss_CRISIL_IBX_5050_Gilt_Plus_SDL_Apr_2037_Index_Fund_21032025_033720_PM.pdf
+  2025: site pages=1 mgr=0 as_of=(2025, 12) ok=False iles/Insigths/viewpoint/EMF_Factor_Investing_Outlook_2026_01012026_060107_PM.pdf
+  2025: site pages=1 mgr=3 as_of=(2025, 10) ok=False /Nov/published/Edelweiss_Gold_and_Silver_ETF_Fund_of_Fund_15112025_060133_PM.pdf
+  2025: site pages=93 mgr=214 as_of=(2025, 9) ok=True TS/2025/Oct/published/Edelweiss_MF_Factsheet_October_2025_11102025_013055_PM.pdf
+  latest: site pages=303 mgr=450 as_of=(2026, 10) ok=True oads/FACTSHEETS/FACTSHEETS/Edelweiss_Factsheet__November_2026_13112026161651.pdf
+Edelweiss done 5 / 11 2.4 min

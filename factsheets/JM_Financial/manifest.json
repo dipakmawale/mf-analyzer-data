@@ -1,0 +1,67 @@
+[
+ {
+  "target": "2016",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2017",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2018",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2019",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2020",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2021",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2022",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2023",
+  "as_of": "2023-10",
+  "url": "https://www.jmfinancialmf.com/CMS/downloads/Factsheet/Factsheet/Factsheet%20November%202023%20.pdf",
+  "ts": "20240809230721",
+  "src": "site",
+  "pages": 48,
+  "mgr_hits": 102,
+  "file": "2023-10"
+ },
+ {
+  "target": "2024",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2025",
+  "as_of": "2025-09",
+  "url": "https://www.jmfinancialmf.com/CMS/downloads/Factsheet/Factsheet/Fact%20Sheet%20October%202025.pdf",
+  "ts": "20251107113207",
+  "src": "site",
+  "pages": 54,
+  "mgr_hits": 148,
+  "file": "2025-09"
+ },
+ {
+  "target": "latest",
+  "missing": true,
+  "tried": 0
+ }
+]

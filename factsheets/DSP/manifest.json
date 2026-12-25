@@ -1,0 +1,82 @@
+[
+ {
+  "target": "2016",
+  "missing": true,
+  "tried": 12
+ },
+ {
+  "target": "2017",
+  "missing": true,
+  "tried": 12
+ },
+ {
+  "target": "2018",
+  "missing": true,
+  "tried": 12
+ },
+ {
+  "target": "2019",
+  "missing": true,
+  "tried": 12
+ },
+ {
+  "target": "2020",
+  "missing": true,
+  "tried": 15
+ },
+ {
+  "target": "2021",
+  "missing": true,
+  "tried": 20
+ },
+ {
+  "target": "2022",
+  "as_of": "2022-10",
+  "url": "https://www.dspim.com/downloads/dsp_october-22.pdf",
+  "ts": "20221223020012",
+  "src": "site",
+  "pages": 102,
+  "mgr_hits": 135,
+  "file": "2022-10"
+ },
+ {
+  "target": "2023",
+  "as_of": "2024-01",
+  "url": "https://www.dspim.com/media/pages/downloads/2687643f60-1723479178/dsp-factsheet-january_2024.pdf",
+  "ts": "20250110155736",
+  "src": "site",
+  "pages": 123,
+  "mgr_hits": 163,
+  "file": "2024-01"
+ },
+ {
+  "target": "2024",
+  "as_of": "2024-12",
+  "url": "https://www.dspim.com/media/pages/downloads/d3a9ea7eed-1736531938/dsp-factsheet-december_2024.pdf",
+  "ts": "20250717102235",
+  "src": "site",
+  "pages": 135,
+  "mgr_hits": 171,
+  "file": "2024-12"
+ },
+ {
+  "target": "2025",
+  "as_of": "2025-12",
+  "url": "https://www.dspim.com/media/pages/downloads/97822b1a18-1768402887/dsp-factsheet-december-2025.pdf",
+  "ts": "20260508135638",
+  "src": "site",
+  "pages": 161,
+  "mgr_hits": 252,
+  "file": "2025-12"
+ },
+ {
+  "target": "latest",
+  "as_of": "2026-08",
+  "url": "https://www.dspim.com/downloads/sid-dsp-financial-services-sectoral-debt-fund.pdf",
+  "ts": "20260918201604",
+  "src": "site",
+  "pages": 120,
+  "mgr_hits": 18,
+  "file": "2026-08"
+ }
+]

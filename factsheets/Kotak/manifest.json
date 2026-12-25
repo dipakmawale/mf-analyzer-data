@@ -1,0 +1,77 @@
+[
+ {
+  "target": "2016",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2017",
+  "as_of": "2018-01",
+  "url": "https://assetmanagement.kotak.com/documents/19/5939129/Factsheet%20January%202018.pdf",
+  "ts": "20191223202558",
+  "src": "archive",
+  "pages": 62,
+  "mgr_hits": 79,
+  "file": "2018-01"
+ },
+ {
+  "target": "2018",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2019",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2020",
+  "missing": true,
+  "tried": 1
+ },
+ {
+  "target": "2021",
+  "as_of": "2021-12",
+  "url": "https://www.kotakmf.com/factsheet/December-2021/Kotak%20December%202021.pdf",
+  "ts": "20220118084327",
+  "src": "archive",
+  "pages": 82,
+  "mgr_hits": 116,
+  "file": "2021-12"
+ },
+ {
+  "target": "2022",
+  "missing": true,
+  "tried": 1
+ },
+ {
+  "target": "2023",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2024",
+  "missing": true,
+  "tried": 1
+ },
+ {
+  "target": "2025",
+  "as_of": "2025-12",
+  "url": "https://www.kotakmf.com/factsheet/December-2025/Kotak%20MF%20Factsheet%20December%202025.pdf",
+  "ts": "20260109125734",
+  "src": "archive",
+  "pages": 177,
+  "mgr_hits": 270,
+  "file": "2025-12"
+ },
+ {
+  "target": "latest",
+  "as_of": "2026-08",
+  "url": "https://www.kotakmf.com/factsheet/August_2026/Kotak%20MF%20Factsheet%20August%202026.pdf",
+  "ts": "20261028162349",
+  "src": "archive",
+  "pages": 191,
+  "mgr_hits": 279,
+  "file": "2026-08"
+ }
+]

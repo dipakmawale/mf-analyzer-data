@@ -1,0 +1,82 @@
+[
+ {
+  "target": "2016",
+  "missing": true,
+  "tried": 7
+ },
+ {
+  "target": "2017",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2018",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2019",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2020",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2021",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2022",
+  "as_of": "2022-12",
+  "url": "https://amc.ppfas.com/downloads/factsheet/2022/ppfas-mf-factsheet-for-december-2022.pdf?10012023=",
+  "ts": "20260704074534",
+  "src": "site",
+  "pages": 17,
+  "mgr_hits": 22,
+  "file": "2022-12"
+ },
+ {
+  "target": "2023",
+  "as_of": "2023-12",
+  "url": "https://amc.ppfas.com/downloads/factsheet/2023/ppfas-mf-factsheet-for-December-2023.pdf?10012024=",
+  "ts": "20260928114255",
+  "src": "site",
+  "pages": 20,
+  "mgr_hits": 32,
+  "file": "2023-12"
+ },
+ {
+  "target": "2024",
+  "as_of": "2024-12",
+  "url": "https://amc.ppfas.com/downloads/factsheet/2024/ppfas-mf-factsheet-for-December-2024.pdf?09012025_1=",
+  "ts": "20260722183350",
+  "src": "site",
+  "pages": 24,
+  "mgr_hits": 39,
+  "file": "2024-12"
+ },
+ {
+  "target": "2025",
+  "as_of": "2025-12",
+  "url": "https://amc.ppfas.com/downloads/factsheet/2025/ppfas-mf-factsheet-for-December-2025.pdf?09012026=",
+  "ts": "20260308012215",
+  "src": "site",
+  "pages": 27,
+  "mgr_hits": 36,
+  "file": "2025-12"
+ },
+ {
+  "target": "latest",
+  "as_of": "2026-09",
+  "url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-September-2026.pdf",
+  "ts": "20261009083450",
+  "src": "site",
+  "pages": 32,
+  "mgr_hits": 46,
+  "file": "2026-09"
+ }
+]

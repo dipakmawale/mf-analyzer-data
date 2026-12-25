@@ -1,0 +1,102 @@
+[
+ {
+  "target": "2016",
+  "as_of": "2016-11",
+  "url": "https://www.assetmanagement.hsbc.co.in/assets/documents/mutual-funds/en/d8d32f41-3822-4455-9642-6f0ea3d75f4f/the-asset-factsheet-december-2016.pdf",
+  "ts": "20220327042819",
+  "src": "archive",
+  "pages": 42,
+  "mgr_hits": 62,
+  "file": "2016-11"
+ },
+ {
+  "target": "2017",
+  "as_of": "2017-12",
+  "url": "https://www.assetmanagement.hsbc.co.in/assets/documents/mutual-funds/en/ffc45dff-b9ce-43a6-9d05-2776600ef862/the-asset-factsheet-december-2017.pdf",
+  "ts": "20220327042702",
+  "src": "archive",
+  "pages": 42,
+  "mgr_hits": 80,
+  "file": "2017-12"
+ },
+ {
+  "target": "2018",
+  "as_of": "2018-12",
+  "url": "https://www.assetmanagement.hsbc.co.in/assets/documents/mutual-funds/en/194f3bca-bef4-4ae5-aa7c-8848b12c2668/the-asset-factsheet-december-2018.pdf",
+  "ts": "20220327043726",
+  "src": "archive",
+  "pages": 43,
+  "mgr_hits": 76,
+  "file": "2018-12"
+ },
+ {
+  "target": "2019",
+  "as_of": "2019-12",
+  "url": "https://www.assetmanagement.hsbc.co.in/assets/documents/mutual-funds/en/9cf0dce9-2610-4f6c-92cd-29df847bbf8b/the-asset-factsheet-december-2019.pdf",
+  "ts": "20220327042720",
+  "src": "archive",
+  "pages": 36,
+  "mgr_hits": 64,
+  "file": "2019-12"
+ },
+ {
+  "target": "2020",
+  "as_of": "2020-12",
+  "url": "https://www.assetmanagement.hsbc.co.in/assets/documents/mutual-funds/en/a2dd0b49-015f-47ae-9c0f-935c5814644b/the-asset-factsheet-december-2020.pdf",
+  "ts": "20220327042725",
+  "src": "site",
+  "pages": 38,
+  "mgr_hits": 70,
+  "file": "2020-12"
+ },
+ {
+  "target": "2021",
+  "as_of": "2021-12",
+  "url": "https://www.assetmanagement.hsbc.co.in/assets/documents/mutual-funds/en/c32d7e40-2024-4b5c-b240-dee994e2a42a/the-asset-factsheet-dec-2021.pdf",
+  "ts": "20250811063627",
+  "src": "site",
+  "pages": 48,
+  "mgr_hits": 96,
+  "file": "2021-12"
+ },
+ {
+  "target": "2022",
+  "as_of": null,
+  "url": "https://www.assetmanagement.hsbc.co.in/assets/documents/mutual-funds/en/2abcc69b-f2db-4ff3-8a36-c808e676fbba/the-asset-factsheet-dec-2022.pdf",
+  "ts": "20240704010328",
+  "src": "site",
+  "pages": 82,
+  "mgr_hits": 80,
+  "file": "2022-12"
+ },
+ {
+  "target": "2023",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2024",
+  "as_of": "2024-11",
+  "url": "https://www.assetmanagement.hsbc.co.in/-/media/files/attachments/india/mutual-funds/factsheet/the-asset-december-2024.pdf",
+  "ts": "20250123061616",
+  "src": "site",
+  "pages": 83,
+  "mgr_hits": 204,
+  "file": "2024-11"
+ },
+ {
+  "target": "2025",
+  "as_of": "2025-09",
+  "url": "https://www.assetmanagement.hsbc.co.in/-/media/Files/attachments/india/mutual-funds/factsheet/the-asset-september-2025.pdf",
+  "ts": "20251014140115",
+  "src": "site",
+  "pages": 88,
+  "mgr_hits": 190,
+  "file": "2025-09"
+ },
+ {
+  "target": "latest",
+  "missing": true,
+  "tried": 4
+ }
+]

@@ -1,0 +1,34 @@
+Motilal Oswal archive candidates 505
+  2016: site pages=13 mgr=29 as_of=(2016, 10) ok=False otilal-mf/downloads/mf/factsheet/2016/nov/70f4d-1046281913factsheet-november.pdf
+  2016: archive pages=13 mgr=29 as_of=(2016, 10) ok=False /www.motilaloswalmf.com:80/Pdf/Products/equity/1046281913Factsheet.-november.pdf
+  2016: archive pages=14 mgr=28 as_of=(2016, 3) ok=False http://www.motilaloswalmf.com/Pdf/Products/equity/2129204877MF-Factsheet.pdf
+  2016: site pages=14 mgr=31 as_of=(2017, 3) ok=False swalmf.com/CMS/assets/uploads/Documents/13826-1663376362factsheet-march-2017.pdf
+  2017: site pages=14 mgr=25 as_of=(2018, 1) ok=False loswalmf.com/CMS/assets/uploads/Documents/08c93-1038017379factsheet-jan-2018.pdf
+  2017: site pages=20 mgr=23 as_of=(2017, 11) ok=True /dam/motilal-mf/downloads/mf/factsheet/2017/nov/2f3bc-19008791revised-final-.pdf
+  2018: site pages=15 mgr=30 as_of=(2018, 3) ok=False laloswalmf.com/CMS/assets/uploads/Documents/3119a-924851797factsheet-dec2018.pdf
+  2018: site pages=16 mgr=32 as_of=(2018, 3) ok=False aloswalmf.com/CMS/assets/uploads/Documents/d79bf-670458331factsheet-jan-2019.pdf
+  2018: archive pages=16 mgr=32 as_of=(2018, 3) ok=False tps://www.motilaloswalmf.com/Pdf/Products/equity/569068763Factsheet-Jan-2019.pdf
+  2018: site pages=18 mgr=31 as_of=(2018, 11) ok=True aloswalmf.com/CMS/assets/uploads/Documents/e5013-634028120factsheet-nov-2018.pdf
+  2019: site pages=22 mgr=33 as_of=(2019, 12) ok=True aloswalmf.com/CMS/assets/uploads/Documents/e06f0-840939671factsheet-dec-2019.pdf
+  2020: site pages=29 mgr=48 as_of=(2020, 7) ok=False lmf.com/CMS/assets/uploads/Documents/33ce6-most-factsheet-31st-december-2020.pdf
+  2020: site pages=26 mgr=45 as_of=(2020, 7) ok=False ownloads/mf/factsheet/2020/dec/87126-1723743983most-factsheet-november_final.pdf
+  2020: archive pages=29 mgr=48 as_of=(2020, 7) ok=False tilaloswalmf.com/Pdf/Products/equity/1783667277Most-Factsheet-December_Final.pdf
+  2020: archive pages=26 mgr=43 as_of=(2020, 7) ok=False ://www.motilaloswalmf.com/Pdf/Products/equity/1965613268Most-Factsheet_final.pdf
+  2020: archive pages=22 mgr=37 as_of=(2020, 7) ok=False aloswalmf.com/Pdf/Products/equity/1777334689Most-Factsheet-_Final_14-09-2020.pdf
+  2020: site pages=26 mgr=43 as_of=(2020, 7) ok=False ilal-mf/downloads/mf/factsheet/2020/oct/022bf-1965613268most-factsheet_final.pdf
+  2020: site pages=28 mgr=48 as_of=(2020, 7) ok=False mf/downloads/mf/factsheet/2021/mar/1fb4c-1066891599most-factsheet-16-03-2021.pdf
+  2020: archive pages=28 mgr=48 as_of=(2020, 7) ok=False www.motilaloswalmf.com/Pdf/Products/equity/29457794Most-Factsheet-17-02-2021.pdf
+  2021: site pages=34 mgr=64 as_of=(2020, 7) ok=False lmf.com/CMS/assets/uploads/Documents/14371-most-factsheet-31st-december-2021.pdf
+  2021: site pages=37 mgr=66 as_of=(2020, 7) ok=False aloswalmf.com/CMS/assets/uploads/Documents/67927-most-factsheet-january-2022.pdf
+  2021: site pages=34 mgr=64 as_of=(2020, 7) ok=False loads/Documents/2b7e5-1210107055most-factsheet-30th-november-2021_compressed.pdf
+  2021: site pages=39 mgr=68 as_of=(2020, 7) ok=False f/downloads/mf/factsheet/2022/mar/58948-most-factsheet-28th-february-2022-1-.pdf
+  2021: site pages=39 mgr=68 as_of=(2020, 7) ok=False .com/CMS/assets/uploads/Documents/58948-most-factsheet-28th-february-2022-1-.pdf
+  2021: site pages=34 mgr=64 as_of=(2020, 7) ok=False MS/assets/uploads/Documents/9fddd-2135890071most-factsheet-31st-october-2021.pdf
+  pdf error https://www.motilaloswalmf.com/Pdf/Products/equity/2135890071Most-Factsheet-31st-October-2021.pdf Failed to load document (PDFium: Data format error).
+  2021: site pages=44 mgr=70 as_of=(2022, 3) ok=True swalmf.com/CMS/assets/uploads/Documents/6c0d9-most-factsheet-31st-march-2022.pdf
+  2022: site pages=55 mgr=91 as_of=(2022, 12) ok=True lmf.com/CMS/assets/uploads/Documents/02fd7-most-factsheet-31st-december-2022.pdf
+  2023: site pages=62 mgr=107 as_of=(2023, 12) ok=True loswalmf.com/CMS/assets/uploads/Documents/5c714-most-factsheet-december-2023.pdf
+  2024: site pages=66 mgr=84 as_of=(2024, 12) ok=True a9-most-factsheet-december-2024-passive-002-.pdf?_gl=1*19ek632*_up*MQ..*_gs*MQ..
+  2025: site pages=90 mgr=127 as_of=(2025, 12) ok=True ost-factsheet-december-2025-passive.pdf?_gl=1%2Aue04iq%2A_up%2AMQ..%2A_gs%2AMQ..
+  latest: site pages=99 mgr=134 as_of=(2026, 9) ok=True al-mf/downloads/mf/factsheet/2026/oct/Factsheet%20September%202026%20Passive.pdf
+Motilal Oswal done 9 / 11 8.5 min

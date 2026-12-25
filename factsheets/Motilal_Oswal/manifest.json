@@ -1,0 +1,102 @@
+[
+ {
+  "target": "2016",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2017",
+  "as_of": "2017-11",
+  "url": "https://www.motilaloswalmf.com/content/dam/motilal-mf/downloads/mf/factsheet/2017/nov/2f3bc-19008791revised-final-.pdf",
+  "ts": "20260819203335",
+  "src": "site",
+  "pages": 20,
+  "mgr_hits": 23,
+  "file": "2017-11"
+ },
+ {
+  "target": "2018",
+  "as_of": "2018-11",
+  "url": "https://www.motilaloswalmf.com/CMS/assets/uploads/Documents/e5013-634028120factsheet-nov-2018.pdf",
+  "ts": "20230105075711",
+  "src": "site",
+  "pages": 18,
+  "mgr_hits": 31,
+  "file": "2018-11"
+ },
+ {
+  "target": "2019",
+  "as_of": "2019-12",
+  "url": "https://www.motilaloswalmf.com/CMS/assets/uploads/Documents/e06f0-840939671factsheet-dec-2019.pdf",
+  "ts": "20230105075707",
+  "src": "site",
+  "pages": 22,
+  "mgr_hits": 33,
+  "file": "2019-12"
+ },
+ {
+  "target": "2020",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2021",
+  "as_of": "2022-03",
+  "url": "https://www.motilaloswalmf.com/CMS/assets/uploads/Documents/6c0d9-most-factsheet-31st-march-2022.pdf",
+  "ts": "20230105075650",
+  "src": "site",
+  "pages": 44,
+  "mgr_hits": 70,
+  "file": "2022-03"
+ },
+ {
+  "target": "2022",
+  "as_of": "2022-12",
+  "url": "https://www.motilaloswalmf.com/CMS/assets/uploads/Documents/02fd7-most-factsheet-31st-december-2022.pdf",
+  "ts": "20230201103504",
+  "src": "site",
+  "pages": 55,
+  "mgr_hits": 91,
+  "file": "2022-12"
+ },
+ {
+  "target": "2023",
+  "as_of": "2023-12",
+  "url": "https://www.motilaloswalmf.com/CMS/assets/uploads/Documents/5c714-most-factsheet-december-2023.pdf",
+  "ts": "20240204002419",
+  "src": "site",
+  "pages": 62,
+  "mgr_hits": 107,
+  "file": "2023-12"
+ },
+ {
+  "target": "2024",
+  "as_of": "2024-12",
+  "url": "https://www.motilaloswalmf.com/CMS/assets/uploads/Documents/0cca9-most-factsheet-december-2024-passive-002-.pdf?_gl=1*19ek632*_up*MQ..*_gs*MQ..",
+  "ts": "20250216161153",
+  "src": "site",
+  "pages": 66,
+  "mgr_hits": 84,
+  "file": "2024-12"
+ },
+ {
+  "target": "2025",
+  "as_of": "2025-12",
+  "url": "https://www.motilaloswalmf.com/content/dam/motilal-mf/downloads/mf/factsheet/2026/jan/46e7a-most-factsheet-december-2025-passive.pdf?_gl=1%2Aue04iq%2A_up%2AMQ..%2A_gs%2AMQ..",
+  "ts": "20261211122443",
+  "src": "site",
+  "pages": 90,
+  "mgr_hits": 127,
+  "file": "2025-12"
+ },
+ {
+  "target": "latest",
+  "as_of": "2026-09",
+  "url": "https://www.motilaloswalmf.com/content/dam/motilal-mf/downloads/mf/factsheet/2026/oct/Factsheet%20September%202026%20Passive.pdf",
+  "ts": "20261028162834",
+  "src": "site",
+  "pages": 99,
+  "mgr_hits": 134,
+  "file": "2026-09"
+ }
+]

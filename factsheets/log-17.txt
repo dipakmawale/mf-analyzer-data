@@ -1,0 +1,10 @@
+Quant archive candidates 107
+  2019: site pages=25 mgr=15 as_of=(2020, 1) ok=True https://quantmutual.com/Admin/Factsheet/quant_Factsheet_Feb_2020.pdf
+  2020: site pages=36 mgr=16 as_of=(2020, 12) ok=True https://quantmutual.com/Admin/Factsheet/quant_Factsheet_January_2021.pdf
+  2021: site pages=35 mgr=16 as_of=(2021, 12) ok=True https://quantmutual.com/Admin/Factsheet/quant_Factsheet_Januay_2022.pdf
+  2022: site pages=40 mgr=19 as_of=(2022, 12) ok=True https://quantmutual.com/Admin/Factsheet/quant_Factsheet_January_2023.pdf
+  2023: site pages=47 mgr=27 as_of=None ok=True https://quantmutual.com/Admin/Factsheet/quant_Factsheet_December%202023.pdf
+  2024: site pages=75 mgr=30 as_of=(2024, 9) ok=True https://quantmutual.com/Admin/Factsheet/quant_Factsheet_December_2024.pdf
+  2025: site pages=80 mgr=32 as_of=(2025, 12) ok=True Netcore&utm_campaign=Factsheet+-+Dec+25+-+MFD&utm_medium=Email&utm_term=Campaign
+  latest: site pages=155 mgr=226 as_of=(2026, 10) ok=True https://www.quantmutual.com/Admin/Factsheet/quant_Factsheet_October_2026.pdf
+Quant done 8 / 11 0.9 min

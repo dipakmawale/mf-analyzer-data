@@ -1,0 +1,107 @@
+[
+ {
+  "target": "2016",
+  "as_of": "2016-12",
+  "url": "https://www.unionmf.com/docs/default-source/downloads/scheme-disclosures/factsheets/december-2016.pdf?sfvrsn=25aaafcf_3",
+  "ts": "20250922154611",
+  "src": "archive",
+  "pages": 24,
+  "mgr_hits": 34,
+  "file": "2016-12"
+ },
+ {
+  "target": "2017",
+  "as_of": "2017-12",
+  "url": "https://www.unionmf.com/docs/default-source/downloads/scheme-disclosures/factsheets/december-2017.pdf?sfvrsn=8cb9af09_3",
+  "ts": "20250922154310",
+  "src": "archive",
+  "pages": 28,
+  "mgr_hits": 32,
+  "file": "2017-12"
+ },
+ {
+  "target": "2018",
+  "as_of": "2018-12",
+  "url": "https://www.unionmf.com/docs/default-source/downloads/scheme-disclosures/factsheets/december-2018.pdf?sfvrsn=aae6717e_3",
+  "ts": "20250922154057",
+  "src": "archive",
+  "pages": 24,
+  "mgr_hits": 28,
+  "file": "2018-12"
+ },
+ {
+  "target": "2019",
+  "as_of": "2020-01",
+  "url": "https://www.unionmf.com/docs/default-source/downloads/scheme-disclosures/factsheets/january-2020.pdf?sfvrsn=7797ac05_3",
+  "ts": "20250922153906",
+  "src": "archive",
+  "pages": 32,
+  "mgr_hits": 32,
+  "file": "2020-01"
+ },
+ {
+  "target": "2020",
+  "as_of": "2020-12",
+  "url": "https://www.unionmf.com/docs/default-source/downloads/scheme-disclosures/factsheets/december-2020.pdf?sfvrsn=5ac91469_3",
+  "ts": "20250922153614",
+  "src": "archive",
+  "pages": 32,
+  "mgr_hits": 38,
+  "file": "2020-12"
+ },
+ {
+  "target": "2021",
+  "as_of": "2021-12",
+  "url": "https://www.unionmf.com/docs/default-source/downloads/scheme-disclosures/factsheets/december-2021.pdf?sfvrsn=e7b33383_3",
+  "ts": "20250922153418",
+  "src": "archive",
+  "pages": 40,
+  "mgr_hits": 47,
+  "file": "2021-12"
+ },
+ {
+  "target": "2022",
+  "as_of": "2022-11",
+  "url": "https://www.unionmf.com/docs/default-source/downloads/scheme-disclosures/factsheets/union-mf-factsheet_november-2022.pdf?sfvrsn=433a8ba0_5",
+  "ts": "20250922152402",
+  "src": "archive",
+  "pages": 44,
+  "mgr_hits": 50,
+  "file": "2022-11"
+ },
+ {
+  "target": "2023",
+  "as_of": "2023-12",
+  "url": "https://www.unionmf.com/docs/default-source/downloads/scheme-disclosures/factsheets/union-mf-factsheet_december-2023.pdf?sfvrsn=ae75243b_3",
+  "ts": "20250922152148",
+  "src": "archive",
+  "pages": 44,
+  "mgr_hits": 53,
+  "file": "2023-12"
+ },
+ {
+  "target": "2024",
+  "as_of": "2024-12",
+  "url": "https://www.unionmf.com/docs/default-source/downloads/scheme-disclosures/factsheets/factsheet---december-2024.pdf?sfvrsn=7032c112_5",
+  "ts": "20250922152110",
+  "src": "archive",
+  "pages": 48,
+  "mgr_hits": 63,
+  "file": "2024-12"
+ },
+ {
+  "target": "2025",
+  "as_of": "2025-09",
+  "url": "https://www.unionmf.com/docs/default-source/downloads/scheme-disclosures/factsheets/factsheet-september-2025.pdf?sfvrsn=c4258f3c_5",
+  "ts": "20251023104520",
+  "src": "archive",
+  "pages": 56,
+  "mgr_hits": 74,
+  "file": "2025-09"
+ },
+ {
+  "target": "latest",
+  "missing": true,
+  "tried": 0
+ }
+]

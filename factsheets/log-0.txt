@@ -1,0 +1,19 @@
+SBI archive candidates 621
+  pdf error https://www.sbimf.com/en-us/lists/schemefactsheets/december%202016.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://www.sbimf.com/en-us/lists/schemefactsheets/november%202016.pdf Failed to load document (PDFium: Data format error).
+  2016: site pages=65 mgr=53 as_of=(2016, 11) ok=True s/default-source/scheme-factsheets/all-sbimf-schemes-factsheet-november-2016.pdf
+  2017: archive pages=1 mgr=2 as_of=(2017, 12) ok=False ts/schemefactsheets/sbi%20etf%20bse%20100%20factsheet%20(january-2018-418-6).pdf
+  2019: archive pages=1 mgr=1 as_of=(2019, 12) ok=False efactsheets/sbi%20magnum%20multicap%20fund%20factsheet%20(january-2020-39-1).pdf
+  pdf error https://www.sbimf.com/en-us/lists/schemefactsheets/sbi%20focused%20equity%20fund%20factsheet%20(january-2021-25-1).pdf.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://www.sbimf.com/en-us/lists/schemefactsheets/sbi%20magnum%20comma%20fund%20factsheet%20(january-2021-37-1).pdf.pdf Failed to load document (PDFium: Data format error).
+  2020: archive pages=1 mgr=1 as_of=(2020, 12) ok=False s/schemefactsheets/sbi%20liquid%20fund%20factsheet%20(january-2021-19-3).pdf.pdf
+  2020: archive pages=1 mgr=2 as_of=(2020, 10) ok=False -us/lists/schemefactsheets/sbi-etf%20nifty%2050%20(november-2020-433-11).pdf.pdf
+  pdf error https://www.sbimf.com/en-us/lists/schemefactsheets/sbi%20small%20cap%20fund%20factsheet%20(october-2020-329-1).pdf Failed to load document (PDFium: Data format error).
+  2020: archive pages=1 mgr=1 as_of=(2020, 9) ok=False sbi%20dynamic%20asset%20allocation%20fund%20factsheet%20(october-2020-419-2).pdf
+  2021: archive pages=95 mgr=169 as_of=(2021, 11) ok=True sbimfmailer/efactsheet/efactsheet-dec-2021/SBI%20Factsheet%20December%202021.pdf
+  2022: archive pages=96 mgr=238 as_of=(2022, 11) ok=True sbimfmailer/efactsheet/efactsheet-dec-2022/SBI%20Factsheet%20December%202022.pdf
+  2023: site pages=103 mgr=314 as_of=(2024, 3) ok=True ce/scheme-factsheets/all-sbimf-schemes-factsheet-march-2024.pdf?sfvrsn=ba4a240_4
+  2024: site pages=107 mgr=328 as_of=(2024, 12) ok=True fault-source/scheme-factsheets/sbi-factsheet-december-2024.pdf?sfvrsn=b0582452_6
+  2025: site pages=108 mgr=202 as_of=(2025, 12) ok=True scheme-factsheets/all-sbimf-schemes-factsheet-january-2026.pdf?sfvrsn=13623cf6_4
+  latest: site pages=147 mgr=205 as_of=(2026, 9) ok=True /default-source/scheme-factsheets/all-sbimf-schemes-factsheet-september-2026.pdf
+SBI done 7 / 11 7.8 min

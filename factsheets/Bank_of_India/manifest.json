@@ -1,0 +1,107 @@
+[
+ {
+  "target": "2016",
+  "as_of": "2016-11",
+  "url": "https://www.boimf.in/docs/default-source/advisorcorner/marketing-materials/factsheet-november-2016.pdf?sfvrsn=9f4428d8_2",
+  "ts": "20250728180215",
+  "src": "site",
+  "pages": 28,
+  "mgr_hits": 25,
+  "file": "2016-11"
+ },
+ {
+  "target": "2017",
+  "as_of": "2017-11",
+  "url": "https://www.boimf.in/docs/default-source/investorcorner/factsheets/factsheet-november-2017.pdf?sfvrsn=71077bcd_8",
+  "ts": "20250731100146",
+  "src": "site",
+  "pages": 24,
+  "mgr_hits": 40,
+  "file": "2017-11"
+ },
+ {
+  "target": "2018",
+  "as_of": "2018-12",
+  "url": "https://www.boimf.in/docs/default-source/advisorcorner/downloads/marketing-materials/factsheet-december-2018.pdf?sfvrsn=67c7e3b2_4",
+  "ts": "20250728180215",
+  "src": "site",
+  "pages": 24,
+  "mgr_hits": 49,
+  "file": "2018-12"
+ },
+ {
+  "target": "2019",
+  "as_of": "2019-12",
+  "url": "https://www.boimf.in/docs/default-source/advisorcorner/downloads/marketing-materials/factsheet-december-2019.pdf?sfvrsn=44c5b50f_4",
+  "ts": "20250728180215",
+  "src": "site",
+  "pages": 28,
+  "mgr_hits": 53,
+  "file": "2019-12"
+ },
+ {
+  "target": "2020",
+  "as_of": "2021-01",
+  "url": "https://www.boimf.in/docs/default-source/investorcorner/factsheets/factsheet-january-2021.pdf?sfvrsn=34a24742_4",
+  "ts": "20250731100156",
+  "src": "site",
+  "pages": 28,
+  "mgr_hits": 53,
+  "file": "2021-01"
+ },
+ {
+  "target": "2021",
+  "as_of": "2021-12",
+  "url": "https://www.boimf.in/docs/default-source/advisorcorner/downloads/marketing-materials/factsheet-december-2021.pdf?sfvrsn=f27a9b45_4",
+  "ts": "20250728180215",
+  "src": "site",
+  "pages": 32,
+  "mgr_hits": 44,
+  "file": "2021-12"
+ },
+ {
+  "target": "2022",
+  "as_of": "2022-12",
+  "url": "https://www.boimf.in/docs/default-source/investorcorner/factsheets/factsheet-december-2022.pdf?sfvrsn=99bb43d4_4",
+  "ts": "20250731100156",
+  "src": "site",
+  "pages": 32,
+  "mgr_hits": 43,
+  "file": "2022-12"
+ },
+ {
+  "target": "2023",
+  "as_of": "2024-01",
+  "url": "https://www.boimf.in/docs/default-source/investorcorner/factsheets/factsheet-january-2024.pdf?sfvrsn=20de342d_6",
+  "ts": "20240717043646",
+  "src": "site",
+  "pages": 32,
+  "mgr_hits": 47,
+  "file": "2024-01"
+ },
+ {
+  "target": "2024",
+  "as_of": "2024-12",
+  "url": "http://www.boimf.in/docs/default-source/investorcorner/factsheets/factsheet-december-2024.pdf?sfvrsn=218800df_4",
+  "ts": "20250127170105",
+  "src": "site",
+  "pages": 40,
+  "mgr_hits": 56,
+  "file": "2024-12"
+ },
+ {
+  "target": "2025",
+  "as_of": "2025-10",
+  "url": "https://www.boimf.in/docs/default-source/investorcorner/factsheets/factsheet-october-2025-digital.pdf",
+  "ts": "20251222055420",
+  "src": "site",
+  "pages": 52,
+  "mgr_hits": 84,
+  "file": "2025-10"
+ },
+ {
+  "target": "latest",
+  "missing": true,
+  "tried": 2
+ }
+]

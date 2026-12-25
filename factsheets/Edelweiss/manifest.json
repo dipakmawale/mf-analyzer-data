@@ -1,0 +1,82 @@
+[
+ {
+  "target": "2016",
+  "as_of": "2016-12",
+  "url": "https://www.edelweissmf.com/Files/downloads/FACTSHEETS/2016/Dec/Edelweiss_Factsheet-Dec_2016.pdf",
+  "ts": "20211202010540",
+  "src": "site",
+  "pages": 56,
+  "mgr_hits": 114,
+  "file": "2016-12"
+ },
+ {
+  "target": "2017",
+  "as_of": null,
+  "url": "http://edelweissmf.com:80/pdf/downloads/Edelweiss%20Factsheet%20-%20Jan%202018.pdf",
+  "ts": "20180127070400",
+  "src": "archive",
+  "pages": 40,
+  "mgr_hits": 98,
+  "file": "2017-12"
+ },
+ {
+  "target": "2018",
+  "missing": true,
+  "tried": 3
+ },
+ {
+  "target": "2019",
+  "missing": true,
+  "tried": 2
+ },
+ {
+  "target": "2020",
+  "missing": true,
+  "tried": 7
+ },
+ {
+  "target": "2021",
+  "as_of": "2022-03",
+  "url": "https://www.edelweissmf.com/Files/downloads/FACTSHEETS/FACTSHEETS/2022/Apr/published/Edelweiss_Factsheet_MF_Mar_2022_11042022_094909_AM.pdf",
+  "ts": "20220627234908",
+  "src": "site",
+  "pages": 63,
+  "mgr_hits": 126,
+  "file": "2022-03"
+ },
+ {
+  "target": "2022",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2023",
+  "missing": true,
+  "tried": 4
+ },
+ {
+  "target": "2024",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2025",
+  "as_of": "2025-09",
+  "url": "https://www.edelweissmf.com/Files/downloads/FACTSHEETS/FACTSHEETS/2025/Oct/published/Edelweiss_MF_Factsheet_October_2025_11102025_013055_PM.pdf",
+  "ts": "20251205020405",
+  "src": "site",
+  "pages": 93,
+  "mgr_hits": 214,
+  "file": "2025-09"
+ },
+ {
+  "target": "latest",
+  "as_of": "2026-10",
+  "url": "https://www.edelweissmf.com/Files/MF/Downloads/FACTSHEETS/FACTSHEETS/Edelweiss_Factsheet__November_2026_13112026161651.pdf",
+  "ts": "20261209123842",
+  "src": "site",
+  "pages": 303,
+  "mgr_hits": 450,
+  "file": "2026-10"
+ }
+]

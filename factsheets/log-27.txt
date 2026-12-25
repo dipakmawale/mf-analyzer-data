@@ -1,0 +1,55 @@
+360 ONE archive candidates 447
+  2016: archive pages=9 mgr=6 as_of=(2016, 12) ok=False https://www.iiflmf.com/sites/mf/files/2017-08/Factsheet_December2016.pdf
+  2016: site pages=9 mgr=6 as_of=(2016, 12) ok=False https://archive.iiflmf.com/sites/mf/files/2017-08/Factsheet_December2016.pdf
+  pdf error https://iiflmf.com/international/sites/mf/files/2017-08/Factsheet_December2016.pdf Failed to load document (PDFium: Data format error).
+  2016: site pages=9 mgr=6 as_of=(2017, 1) ok=False ttps://archive.iiflmf.com/sites/mf/files/2017-08/Factsheet_%20January%202017.pdf
+  pdf error https://iiflmf.com/international/sites/mf/files/2017-08/Factsheet_%20January%202017.pdf Failed to load document (PDFium: Data format error).
+  2016: archive pages=9 mgr=6 as_of=(2016, 11) ok=False https://www.iiflmf.com/sites/mf/files/2017-08/Factsheet_November2016.pdf
+  2016: site pages=9 mgr=6 as_of=(2016, 11) ok=False https://archive.iiflmf.com/sites/mf/files/2017-08/Factsheet_November2016.pdf
+  2017: site pages=8 mgr=12 as_of=(2018, 1) ok=False /mf/files/2018-07/IIFLAMC-Mutual-Fund-Factsheet-December-2017-Web-Download_0.pdf
+  2017: archive pages=8 mgr=12 as_of=(2018, 1) ok=False https://iiflmf.com/sites/mf/files/2018-01/IIFL-MF-Factsheet-December-2017.pdf
+  pdf error https://iiflmf.com/international/sites/mf/files/2018-07/IIFLAMC-Mutual-Fund-Factsheet-December-2017-Web-Download_0.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://www.iiflmf.com/sites/mf/files/2018-07/IIFLAMC-Mutual-Fund-Factsheet-December-2017-Web-Download_0.pdf Failed to load document (PDFium: Data format error).
+  2017: site pages=10 mgr=12 as_of=(2018, 2) ok=False s/mf/files/2018-07/IIFLAMC-Mutual-Fund-Factsheet-January-2018-web-download_0.pdf
+  pdf error https://iiflmf.com/international/sites/mf/files/2018-07/IIFLAMC-Mutual-Fund-Factsheet-January-2018-web-download_0.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://www.iiflmf.com/sites/mf/files/2018-07/IIFLAMC-Mutual-Fund-Factsheet-January-2018-web-download_0.pdf Failed to load document (PDFium: Data format error).
+  2017: archive pages=9 mgr=12 as_of=(2017, 12) ok=False /mf/files/2018-07/IIFLAMC-Mutual-Fund-Factsheet-November-2017-web-download_0.pdf
+  2018: site pages=12 mgr=13 as_of=(2019, 1) ok=False ://archive.iiflmf.com/sites/mf/files/2020-03/IIFL-MF-Factsheet-December-2018.pdf
+  pdf error https://iiflmf.com/sites/mf/files/2020-03/IIFL-MF-Factsheet-December-2018.pdf Failed to load document (PDFium: Data format error).
+  2018: site pages=12 mgr=13 as_of=(2019, 2) ok=False s://archive.iiflmf.com/sites/mf/files/2020-03/IIFL-MF-Factsheet-January-2019.pdf
+  pdf error https://iiflmf.com/international/sites/mf/files/2020-03/IIFL-MF-Factsheet-January-2019.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://iiflmf.com/sites/mf/files/2020-03/IIFL-MF-Factsheet-January-2019.pdf Failed to load document (PDFium: Data format error).
+  2018: site pages=12 mgr=13 as_of=(2018, 12) ok=False ://archive.iiflmf.com/sites/mf/files/2020-03/IIFL-MF-Factsheet-November-2018.pdf
+  pdf error https://iiflmf.com/international/sites/mf/files/2020-03/IIFL-MF-Factsheet-November-2018.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://iiflmf.com/international/sites/mf/files/2020-03/IIFL-MF-Factsheet-December%202019.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://iiflmf.com/sites/mf/files/2020-03/IIFL-MF-Factsheet-December%202019.pdf Failed to load document (PDFium: Data format error).
+  2019: site pages=10 mgr=14 as_of=(2020, 2) ok=False s://archive.iiflmf.com/sites/mf/files/2020-03/IIFL-MF-Factsheet-January-2020.pdf
+  pdf error https://iiflmf.com/international/sites/mf/files/2020-03/IIFL-MF-Factsheet-January-2020.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://iiflmf.com/international/sites/mf/files/2020-03/IIFL-MF-Factsheet-November-2019.pdf Failed to load document (PDFium: Data format error).
+  2019: site pages=10 mgr=14 as_of=(2020, 3) ok=False .com/sites/mf/files/2020-03/IIFL-Mutual-Fund-Factsheet-February2020-11032020.pdf
+  2020: site pages=10 mgr=14 as_of=(2020, 12) ok=False .com/sites/mf/files/2020-12/IIFL-Mutual-Fund-Factsheet-December2020-22122020.pdf
+  pdf error https://iiflmf.com/sites/mf/files/2020-12/IIFL-Mutual-Fund-Factsheet-December2020-22122020.pdf Failed to load document (PDFium: Data format error).
+  2020: site pages=10 mgr=14 as_of=(2021, 1) ok=False f.com/sites/mf/files/2021-01/IIFL-Mutual-Fund-Factsheet-January2021-18012021.pdf
+  pdf error https://iiflmf.com/international/sites/mf/files/2021-01/IIFL-Mutual-Fund-Factsheet-January2021-18012021.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://iiflmf.com/sites/mf/files/2021-01/IIFL-Mutual-Fund-Factsheet-January2021-18012021.pdf Failed to load document (PDFium: Data format error).
+  2020: site pages=10 mgr=14 as_of=(2020, 11) ok=False .com/sites/mf/files/2020-11/IIFL-Mutual-Fund-Factsheet-November2020-23112020.pdf
+  pdf error https://iiflmf.com/international/sites/mf/files/2020-11/IIFL-Mutual-Fund-Factsheet-November2020-23112020.pdf Failed to load document (PDFium: Data format error).
+  2021: site pages=11 mgr=11 as_of=(2021, 12) ok=False .com/sites/mf/files/2021-12/IIFL-Mutual-Fund-Factsheet-December2021-14122021.pdf
+  pdf error https://iiflmf.com/international/sites/mf/files/2021-12/IIFL-Mutual-Fund-Factsheet-December2021-14122021.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://iiflmf.com/sites/mf/files/2021-12/IIFL-Mutual-Fund-Factsheet-December2021-14122021.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://iiflmf.com/international/sites/mf/files/2022-01/IIFL-Mutual-Fund-Factsheet-January2022-12012022.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://iiflmf.com/sites/mf/files/2022-01/IIFL-Mutual-Fund-Factsheet-January2022-12012022.pdf Failed to load document (PDFium: Data format error).
+  2021: site pages=10 mgr=10 as_of=(2021, 11) ok=False .com/sites/mf/files/2021-11/IIFL-Mutual-Fund-Factsheet-November2021-16112021.pdf
+  pdf error https://iiflmf.com/international/sites/mf/files/2021-11/IIFL-Mutual-Fund-Factsheet-November2021-16112021.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://iiflmf.com/sites/mf/files/2021-11/IIFL-Mutual-Fund-Factsheet-November2021-16112021.pdf Failed to load document (PDFium: Data format error).
+  2022: site pages=11 mgr=13 as_of=(2022, 12) ok=False .com/sites/mf/files/2022-12/IIFL-Mutual-Fund-Factsheet-December2022-09122022.pdf
+  pdf error https://iiflmf.com/sites/mf/files/2022-12/IIFL-Mutual-Fund-Factsheet-December2022-09122022.pdf Failed to load document (PDFium: Data format error).
+  2022: archive pages=12 mgr=14 as_of=(2023, 2) ok=False https://www.iiflmf.com/sites/mf/files/2023-02/IIFL-MF-Factsheet-January-2023.pdf
+  2022: site pages=12 mgr=14 as_of=(2023, 2) ok=False s://archive.iiflmf.com/sites/mf/files/2023-02/IIFL-MF-Factsheet-January-2023.pdf
+  pdf error https://iiflmf.com/international/sites/mf/files/2017-08/IIFL_Nifty_ETF_Dec2011fact_sheet.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://www.iiflmf.com/international/sites/mf/files/2023-01/IIFL-Mutual-Fund-Factsheet-January2023-10022023.pdf Failed to load document (PDFium: Data format error).
+  2023: archive pages=15 mgr=18 as_of=(2023, 10) ok=True 23.pdf?__sta=vhg.hhksexVT_jesqnk%7CJBQI&__stm_medium=email&__stm_source=smartech
+  2024: site pages=15 mgr=39 as_of=(2024, 10) ok=True //archive.iiflmf.com/sites/mf/files/2024-11/360ONE-MF-factsheet-November2024.pdf
+  2025: site pages=1 mgr=0 as_of=None ok=False //archive.iiflmf.com/sites/mf/files/2017-08/IIFL_Nifty_ETF_Nov2011fact_sheet.pdf
+  2025: site pages=1 mgr=0 as_of=None ok=False //archive.iiflmf.com/sites/mf/files/2017-08/IIFL_Nifty_ETF_Dec2011fact_sheet.pdf
+360 ONE done 2 / 11 35.8 min

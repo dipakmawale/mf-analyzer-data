@@ -1,0 +1,11 @@
+Kotak archive candidates 184
+  pdf error https://assetmanagement.kotak.com/documents/19/5939103/Factsheet%20December%202017.pdf Failed to load document (PDFium: Data format error).
+  2017: archive pages=62 mgr=79 as_of=(2018, 1) ok=True ://assetmanagement.kotak.com/documents/19/5939129/Factsheet%20January%202018.pdf
+  pdf error https://assetmanagement.kotak.com/documents/19/5939129/March%20Factsheet%202018.pdf Failed to load document (PDFium: Data format error).
+  2021: archive pages=82 mgr=116 as_of=(2021, 12) ok=True https://www.kotakmf.com/factsheet/December-2021/Kotak%20December%202021.pdf
+  pdf error https://www.kotakmf.com/factsheet/Oct-2022/October%20Factsheet%202022.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://www.kotakmf.com/factsheet/december-2024/Kotak%20MF%20Factsheet%20December%202024.pdf Failed to load document (PDFium: Data format error).
+  2025: archive pages=177 mgr=270 as_of=(2025, 12) ok=True kotakmf.com/factsheet/December-2025/Kotak%20MF%20Factsheet%20December%202025.pdf
+  latest: archive pages=4 mgr=3 as_of=(2025, 12) ok=False /KOTAK%20NIFTY%20SDL%20APR%202027%20TOP%2012%20EQUAL%20WEIGHT%20INDEX%20FUND.pdf
+  latest: archive pages=191 mgr=279 as_of=(2026, 8) ok=True www.kotakmf.com/factsheet/August_2026/Kotak%20MF%20Factsheet%20August%202026.pdf
+Kotak done 4 / 11 9.5 min

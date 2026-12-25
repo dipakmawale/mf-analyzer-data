@@ -1,0 +1,97 @@
+[
+ {
+  "target": "2016",
+  "as_of": "2016-10",
+  "url": "http://www.icicipruamc.com:80/docs/default-source/default-document-library/fund-factsheet-for-nov270000ff41026ea9a3af27f6b758f7d1.pdf?",
+  "ts": "20170110122021",
+  "src": "archive",
+  "pages": 131,
+  "mgr_hits": 223,
+  "file": "2016-10"
+ },
+ {
+  "target": "2017",
+  "as_of": "2017-10",
+  "url": "http://www.icicipruamc.com:80/docs/default-source/default-document-library/fund-factsheet-for-nov270002ff41026ea9a3af27f6b75bb8d4.pdf?sfvrsn=0",
+  "ts": "20180127033546",
+  "src": "archive",
+  "pages": 145,
+  "mgr_hits": 350,
+  "file": "2017-10"
+ },
+ {
+  "target": "2018",
+  "missing": true,
+  "tried": 6
+ },
+ {
+  "target": "2019",
+  "missing": true,
+  "tried": 4
+ },
+ {
+  "target": "2020",
+  "missing": true,
+  "tried": 11
+ },
+ {
+  "target": "2021",
+  "as_of": null,
+  "url": "https://www.icicipruamc.com/docs/default-source/documents/factsheet-and-portfolio/fund-factsheet-for-december980dda2adbc24c2b925faea5f50009b0.pdf?sfvrsn=307c1c24_10",
+  "ts": "20220326055655",
+  "src": "archive",
+  "pages": 155,
+  "mgr_hits": 336,
+  "file": "2021-12"
+ },
+ {
+  "target": "2022",
+  "as_of": null,
+  "url": "https://www.archive.icicipruamc.com/docs/default-source/documents/factsheet-and-portfolio/fund-factsheet-for-january-2023.pdf",
+  "ts": "20240704121603",
+  "src": "archive",
+  "pages": 138,
+  "mgr_hits": 317,
+  "file": "2022-12"
+ },
+ {
+  "target": "2023",
+  "as_of": "2024-01",
+  "url": "https://www.archive.icicipruamc.com/docs/default-source/documents/factsheet-and-portfolio/abridged-factsheet-january-2024.pdf",
+  "ts": "20240526094452",
+  "src": "archive",
+  "pages": 85,
+  "mgr_hits": 209,
+  "file": "2024-01"
+ },
+ {
+  "target": "2024",
+  "as_of": null,
+  "url": "http://www.icicipruamc.com/blob/knowledgecentre/factsheet-complete/Complete.pdf",
+  "ts": "20241125101126",
+  "src": "site",
+  "pages": 334,
+  "mgr_hits": 573,
+  "file": "2024-12"
+ },
+ {
+  "target": "2025",
+  "as_of": null,
+  "url": "https://digitalfactsheet.icicipruamc.com/fact/pdf/fund-factsheet-for-december-2025.pdf",
+  "ts": "20260306084450",
+  "src": "site",
+  "pages": 165,
+  "mgr_hits": 451,
+  "file": "2025-12"
+ },
+ {
+  "target": "latest",
+  "as_of": "2026-08",
+  "url": "https://www.icicipruamc.com/blob/downloads/Files/sif%20factsheets/iSIF%20Factsheet%20August%202026.pdf",
+  "ts": "20260916132741",
+  "src": "site",
+  "pages": 26,
+  "mgr_hits": 17,
+  "file": "2026-08"
+ }
+]

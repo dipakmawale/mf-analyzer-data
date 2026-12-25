@@ -1,0 +1,102 @@
+[
+ {
+  "target": "2016",
+  "as_of": "2016-10",
+  "url": "https://www.franklintempletonindia.com/download/en-in/fund-factsheets/25f3a259-1dda-4435-8819-52bca2dd11fb/factsheet-december-2016-ixahx9cr-en-in.pdf",
+  "ts": "20250825210911",
+  "src": "site",
+  "pages": 46,
+  "mgr_hits": 104,
+  "file": "2016-10"
+ },
+ {
+  "target": "2017",
+  "as_of": "2017-12",
+  "url": "https://www.franklintempletonindia.com/download/en-in/fund-factsheets/366b921d-b44a-4c2e-bc6a-84d5fad05244/Fact-Sheet-December-2017-jbnany6x-en-in.pdf",
+  "ts": "20250717102410",
+  "src": "site",
+  "pages": 52,
+  "mgr_hits": 96,
+  "file": "2017-12"
+ },
+ {
+  "target": "2018",
+  "as_of": "2018-12",
+  "url": "https://www.franklintempletonindia.com/download/en-in/fund-factsheets/0439b125-56d2-4cdf-a153-899c5cfffbd1/Factsheet_%20December2018-jqp9uwlh-en-in.pdf",
+  "ts": "20250817032038",
+  "src": "site",
+  "pages": 56,
+  "mgr_hits": 110,
+  "file": "2018-12"
+ },
+ {
+  "target": "2019",
+  "as_of": "2019-12",
+  "url": "https://www.franklintempletonindia.com/download/en-in/fund-factsheets/f20e3f57-8c96-4e3d-ac62-4cb80a7f51ae/Factsheet-December-2019-k4z78rjs-en-in.pdf",
+  "ts": "20250911202642",
+  "src": "site",
+  "pages": 60,
+  "mgr_hits": 117,
+  "file": "2019-12"
+ },
+ {
+  "target": "2020",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2021",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2022",
+  "as_of": "2022-11",
+  "url": "https://www.franklintempletonindia.com/download/en-in/fund-factsheets/b64ac1b6-c8c1-4883-8bb1-6fd20d77302b/Factsheet-as-on-Nov-30-2022_web.pdf",
+  "ts": "20221221124950",
+  "src": "site",
+  "pages": 64,
+  "mgr_hits": 160,
+  "file": "2022-11"
+ },
+ {
+  "target": "2023",
+  "as_of": "2024-01",
+  "url": "https://www.franklintempletonindia.com/download/en-in/fund-factsheets/854530d7-6e69-4ed6-89d2-71c66c1fa7e6/Factsheet-as-on-January-31-2024_web.pdf",
+  "ts": "20240419131306",
+  "src": "site",
+  "pages": 64,
+  "mgr_hits": 138,
+  "file": "2024-01"
+ },
+ {
+  "target": "2024",
+  "as_of": "2024-09",
+  "url": "https://www.franklintempletonindia.com/download/en-in/fund-factsheets/6ba6a865-3e0b-4028-bd92-7dead386eb62/Factsheet-as-on-September-30-2024.pdf",
+  "ts": "20241207025519",
+  "src": "site",
+  "pages": 68,
+  "mgr_hits": 142,
+  "file": "2024-09"
+ },
+ {
+  "target": "2025",
+  "as_of": "2025-12",
+  "url": "https://www.franklintempletonindia.com/download/en-in/fund-factsheets/af3fc3d9-7a3e-4d5b-8568-0a0b1799acec/Factsheet-as-on-December-31-2025_web.pdf",
+  "ts": "20260218094236",
+  "src": "site",
+  "pages": 88,
+  "mgr_hits": 263,
+  "file": "2025-12"
+ },
+ {
+  "target": "latest",
+  "as_of": null,
+  "url": "https://www.franklintempletonindia.com/download/en-in/fund-factsheets/c36617a5-1464-47a0-9215-898a283f7423/Factsheet-as-on-June-30-2026_web.pdf",
+  "ts": "20260814213629",
+  "src": "site",
+  "pages": 88,
+  "mgr_hits": 275,
+  "file": "latest"
+ }
+]

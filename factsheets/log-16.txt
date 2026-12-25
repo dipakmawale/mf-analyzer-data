@@ -1,0 +1,24 @@
+Franklin Templeton archive candidates 277
+  2016: site pages=46 mgr=104 as_of=(2016, 10) ok=True /25f3a259-1dda-4435-8819-52bca2dd11fb/factsheet-december-2016-ixahx9cr-en-in.pdf
+  2017: site pages=52 mgr=96 as_of=(2017, 12) ok=True 366b921d-b44a-4c2e-bc6a-84d5fad05244/Fact-Sheet-December-2017-jbnany6x-en-in.pdf
+  2018: site pages=56 mgr=110 as_of=(2018, 12) ok=True 439b125-56d2-4cdf-a153-899c5cfffbd1/Factsheet_%20December2018-jqp9uwlh-en-in.pdf
+  2019: site pages=60 mgr=117 as_of=(2019, 12) ok=True /f20e3f57-8c96-4e3d-ac62-4cb80a7f51ae/Factsheet-December-2019-k4z78rjs-en-in.pdf
+  2020: archive pages=1 mgr=1 as_of=(2021, 1) ok=False et/pdf/franklin-india-life-stage-fund-of-funds-50s-plus-plan-fact-sheet-ixahxdvt
+  2020: archive pages=1 mgr=3 as_of=(2020, 8) ok=False let/pdf/franklin-india-feeder-franklin-us-opportunities-fund-fact-sheet-islnfdpp
+  2020: archive pages=1 mgr=1 as_of=(2020, 7) ok=False om/downloadsServlet/pdf/franklin-india-ultra-short-bond-fund-fact-sheet-islnfdps
+  2020: archive pages=1 mgr=3 as_of=(2020, 10) ok=False india.com/downloadsServlet/pdf/franklin-india-overnight-fund-fact-sheet-jy1bfn7c
+  pdf error https://www.franklintempletonindia.com/downloadsServlet/pdf/fact-sheet-as-on-july-31-2020-kderoh24 Failed to load document (PDFium: Data format error).
+  pdf error https://www.franklintempletonindia.com/downloadsServlet/pdf/franklin-india-equity-advantage-fund-erstwhile-franklin-india-flexi-cap-fund-fact-sheet-kt6uq06h Failed to load document (PDFium: Data format error).
+  2022: site pages=64 mgr=160 as_of=(2022, 11) ok=True tsheets/b64ac1b6-c8c1-4883-8bb1-6fd20d77302b/Factsheet-as-on-Nov-30-2022_web.pdf
+  2023: site pages=8 mgr=3 as_of=(2023, 12) ok=False 659-48e4-8e87-2c60d3a4e42f/Weekly_Factsheet_Along_With_Long_15_December_2023.pdf
+  2023: site pages=8 mgr=3 as_of=(2023, 11) ok=False d6c-4c8c-9710-8cf6c16bea4e/Weekly_Factsheet_Along_With_Long_03_November_2023.pdf
+  2023: site pages=12 mgr=5 as_of=(2024, 2) ok=False fa0064-0804-4a17-8d13-ccf14fb84f4c/Weekly%20Factsheet_Normal_23%20Feb%202024.pdf
+  2023: site pages=64 mgr=138 as_of=(2024, 1) ok=True ets/854530d7-6e69-4ed6-89d2-71c66c1fa7e6/Factsheet-as-on-January-31-2024_web.pdf
+  2024: site pages=16 mgr=5 as_of=(2024, 12) ok=False 3a2ee1-14fb-4e42-869d-2a459402ac4d/Weekly%20Factsheet_Normal_13%20Dec%202024.pdf
+  2024: site pages=68 mgr=143 as_of=(2022, 12) ok=False www.franklintempletonindia.com/static/factsheet/Franklin%20Printable-Nov2024.pdf
+  2024: site pages=68 mgr=142 as_of=(2024, 9) ok=True heets/6ba6a865-3e0b-4028-bd92-7dead386eb62/Factsheet-as-on-September-30-2024.pdf
+  2025: site pages=88 mgr=263 as_of=(2025, 12) ok=True ts/af3fc3d9-7a3e-4d5b-8568-0a0b1799acec/Factsheet-as-on-December-31-2025_web.pdf
+  latest: site pages=64 mgr=138 as_of=(2020, 11) ok=False -27f2-4a64-8f8d-7b2f6cdc36af/factsheet-as-on-november-27-2020-kiliwa5a-en-in.pdf
+  latest: site pages=88 mgr=269 as_of=(2026, 2) ok=False ts/3f47a8dd-6479-4b49-b9ba-62ddba045698/Factsheet-as-on-February-27-2026_web.pdf
+  latest: site pages=88 mgr=275 as_of=None ok=True sheets/c36617a5-1464-47a0-9215-898a283f7423/Factsheet-as-on-June-30-2026_web.pdf
+Franklin Templeton done 9 / 11 3.6 min

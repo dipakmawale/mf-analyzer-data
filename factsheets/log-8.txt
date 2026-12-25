@@ -1,0 +1,25 @@
+Mirae Asset archive candidates 250
+  2017: archive pages=2 mgr=1 as_of=None ok=False tp://www.miraeassetmf.co.in:80/uploads/TermofWeek/Factors_Fixed_Income_Funds.pdf
+  2020: site pages=37 mgr=89 as_of=(2019, 7) ok=False .in/docs/default-source/fachsheet/mirae-factsheet-nov-2020.pdf?sfvrsn=d5d623f4_2
+  2020: site pages=37 mgr=89 as_of=(2019, 7) ok=False ww.miraeassetmf.co.in/docs/default-source/fachsheet/mirae-factsheet-nov-2020.pdf
+  2020: site pages=37 mgr=89 as_of=(2019, 7) ok=False .in/docs/default-source/fachsheet/mirae-factsheet-nov-2020.pdf?sfvrsn=2da217ba_2
+  2020: site pages=4 mgr=6 as_of=(2017, 3) ok=False iraeassetmf.co.in/docs/default-source/fachsheet/mutual_fund_factsheet_how_to.pdf
+  2021: site pages=34 mgr=3 as_of=(2010, 8) ok=False kim/kim_mirae-asset-nifty-india-manufacturing-etf-fof-form.pdf?sfvrsn=e7fee1b3_2
+  2021: site pages=34 mgr=3 as_of=(2010, 8) ok=False /application-form-kim/kim_mirae-asset-nifty-india-manufacturing-etf-fof-form.pdf
+  2021: site pages=91 mgr=20 as_of=(2021, 8) ok=False urce/sid/scheme-information-document_mirae-asset-nifty-india-manufacting-etf.pdf
+  2021: site pages=91 mgr=20 as_of=(2021, 8) ok=False formation-document_mirae-asset-nifty-india-manufacting-etf.pdf?sfvrsn=b21c620b_2
+  2021: site pages=26 mgr=3 as_of=(2021, 3) ok=False orm-kim/kim-mirae-asset-nifty-india-manufacturing-etf-form.pdf?sfvrsn=41023e30_2
+  2021: site pages=26 mgr=3 as_of=(2021, 3) ok=False urce/application-form-kim/kim-mirae-asset-nifty-india-manufacturing-etf-form.pdf
+  2021: site pages=43 mgr=3 as_of=(2022, 1) ok=False -manufacturing-etf-and-fof_nfo-presentation_for-circulation.pdf?sfvrsn=99babbc_2
+  2021: site pages=43 mgr=3 as_of=(2022, 1) ok=False asset-nifty-india-manufacturing-etf-and-fof_nfo-presentation_for-circulation.pdf
+  2022: site pages=85 mgr=204 as_of=(2022, 11) ok=True cs/default-source/fachsheet/mirae-asset-factsheet-dec-2022.pdf?sfvrsn=38972609_2
+  2023: site pages=109 mgr=240 as_of=(2023, 12) ok=True iraeassetmf.co.in/docs/default-source/fachsheet/mirae-factsheet-january-2024.pdf
+  2024: site pages=134 mgr=333 as_of=(2024, 11) ok=True raeassetmf.co.in/docs/default-source/fachsheet/mirae-factsheet-december-2024.pdf
+  2025: site pages=122 mgr=290 as_of=(2025, 12) ok=True ssetmf.co.in/docs/default-source/fachsheet/passive-factsheet---december-2025.pdf
+  latest: site pages=1 mgr=1 as_of=(2022, 8) ok=False fachsheet/factsheet_/nifty-sdl-jun-2027-index-fund-14092022.pdf?sfvrsn=b0be040_2
+  latest: site pages=1 mgr=1 as_of=(2022, 8) ok=False s/default-source/fachsheet/factsheet_/nifty-sdl-jun-2027-index-fund-14092022.pdf
+  latest: site pages=1 mgr=1 as_of=(2022, 7) ok=False e/fachsheet/factsheet_/nifty-sdl-jun-2027-index-fund-18-08.pdf?sfvrsn=c8096dce_2
+  latest: site pages=1 mgr=1 as_of=(2022, 7) ok=False docs/default-source/fachsheet/factsheet_/nifty-sdl-jun-2027-index-fund-18-08.pdf
+  latest: site pages=1 mgr=1 as_of=(2022, 5) ok=False efault-source/fachsheet/factsheet_/sdl-jun-2027-index-fund.pdf?sfvrsn=8b9d6711_2
+  latest: site pages=142 mgr=337 as_of=(2026, 9) ok=True setmf.co.in/docs/default-source/fachsheet/passive-factsheet---september-2026.pdf
+Mirae Asset done 5 / 11 2.0 min

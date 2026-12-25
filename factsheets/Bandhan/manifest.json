@@ -1,0 +1,62 @@
+[
+ {
+  "target": "2016",
+  "as_of": "2016-11",
+  "url": "https://www.idfcmf.com/uploads/131220161727IDFC-Factsheet-November-2016.pdf",
+  "ts": "20171122052030",
+  "src": "archive",
+  "pages": 59,
+  "mgr_hits": 105,
+  "file": "2016-11"
+ },
+ {
+  "target": "2017",
+  "missing": true,
+  "tried": 13
+ },
+ {
+  "target": "2018",
+  "missing": true,
+  "tried": 14
+ },
+ {
+  "target": "2019",
+  "missing": true,
+  "tried": 12
+ },
+ {
+  "target": "2020",
+  "missing": true,
+  "tried": 12
+ },
+ {
+  "target": "2021",
+  "missing": true,
+  "tried": 12
+ },
+ {
+  "target": "2022",
+  "missing": true,
+  "tried": 15
+ },
+ {
+  "target": "2023",
+  "missing": true,
+  "tried": 17
+ },
+ {
+  "target": "2024",
+  "missing": true,
+  "tried": 13
+ },
+ {
+  "target": "2025",
+  "missing": true,
+  "tried": 13
+ },
+ {
+  "target": "latest",
+  "missing": true,
+  "tried": 9
+ }
+]

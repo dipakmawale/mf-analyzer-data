@@ -1,0 +1,72 @@
+[
+ {
+  "target": "2016",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2017",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2018",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2019",
+  "as_of": "2019-10",
+  "url": "https://www.sundarammutual.com/uploaddir/consolidated_factsheet/Consolidated_Factsheet_10_2019_141119_142606.pdf",
+  "ts": "20191116233030",
+  "src": "site",
+  "pages": 54,
+  "mgr_hits": 49,
+  "file": "2019-10"
+ },
+ {
+  "target": "2020",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2021",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2022",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2023",
+  "missing": true,
+  "tried": 1
+ },
+ {
+  "target": "2024",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2025",
+  "as_of": "2025-11",
+  "url": "https://www.sundarammutual.com/uploaddir/consolidated_factsheet/Consolidated_Factsheet_11_2025_101225_112629.pdf",
+  "ts": "20251212180832",
+  "src": "site",
+  "pages": 75,
+  "mgr_hits": 48,
+  "file": "2025-11"
+ },
+ {
+  "target": "latest",
+  "as_of": "2026-07",
+  "url": "https://www.sundarammutual.com/uploaddir/consolidated_factsheet/Consolidated_Factsheet_7_2026_140726_121722.pdf",
+  "ts": "20260809064648",
+  "src": "site",
+  "pages": 75,
+  "mgr_hits": 49,
+  "file": "2026-07"
+ }
+]

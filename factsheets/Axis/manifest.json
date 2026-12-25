@@ -1,0 +1,72 @@
+[
+ {
+  "target": "2016",
+  "as_of": "2016-11",
+  "url": "https://transact.axismf.com/axisdownload/fact/2016/Factsheet%20November%202016.pdf",
+  "ts": "20210508020647",
+  "src": "archive",
+  "pages": 25,
+  "mgr_hits": 36,
+  "file": "2016-11"
+ },
+ {
+  "target": "2017",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2018",
+  "missing": true,
+  "tried": 6
+ },
+ {
+  "target": "2019",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2020",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2021",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2022",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2023",
+  "as_of": "2023-12",
+  "url": "https://www.axismf.com/cms/sites/default/files/pdf-factsheets/Axis%20Monthly%20Factsheet_With%20Direct%20Scheme_December-23.pdf",
+  "ts": "20240715012556",
+  "src": "archive",
+  "pages": 135,
+  "mgr_hits": 138,
+  "file": "2023-12"
+ },
+ {
+  "target": "2024",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2025",
+  "as_of": null,
+  "url": "https://www.axismf.com///cms/sites/default/files/pdf-factsheets/Axis%20Midcap.pdf",
+  "ts": "20260111174637",
+  "src": "archive",
+  "pages": 24,
+  "mgr_hits": 14,
+  "file": "2025-12"
+ },
+ {
+  "target": "latest",
+  "missing": true,
+  "tried": 6
+ }
+]

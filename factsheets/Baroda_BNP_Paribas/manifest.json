@@ -1,0 +1,82 @@
+[
+ {
+  "target": "2016",
+  "missing": true,
+  "tried": 3
+ },
+ {
+  "target": "2017",
+  "missing": true,
+  "tried": 1
+ },
+ {
+  "target": "2018",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2019",
+  "missing": true,
+  "tried": 3
+ },
+ {
+  "target": "2020",
+  "missing": true,
+  "tried": 0
+ },
+ {
+  "target": "2021",
+  "missing": true,
+  "tried": 5
+ },
+ {
+  "target": "2022",
+  "as_of": "2023-01",
+  "url": "https://www.barodabnpparibasmf.in/assets/download_documents/Baroda_BNPP_MF_Fund_Facts_January_2023_1751.pdf",
+  "ts": "20240703131315",
+  "src": "archive",
+  "pages": 56,
+  "mgr_hits": 60,
+  "file": "2023-01"
+ },
+ {
+  "target": "2023",
+  "as_of": "2024-01",
+  "url": "https://www.barodabnpparibasmf.in/assets/download_documents/BBNPP_MF_Fund_Facts_January_2024_5686.pdf",
+  "ts": "20240610040851",
+  "src": "archive",
+  "pages": 56,
+  "mgr_hits": 110,
+  "file": "2024-01"
+ },
+ {
+  "target": "2024",
+  "as_of": "2024-11",
+  "url": "https://www.barodabnpparibasmf.in/assets/download_documents/BBNPP_MF_Fund_Facts_November_2024_10018.pdf",
+  "ts": "20241211143435",
+  "src": "archive",
+  "pages": 60,
+  "mgr_hits": 128,
+  "file": "2024-11"
+ },
+ {
+  "target": "2025",
+  "as_of": "2026-02",
+  "url": "https://www.barodabnpparibasmf.in/assets/download_documents/BBNPP_MF_Fund_Facts_February_2026_17280.pdf",
+  "ts": "20260312130535",
+  "src": "archive",
+  "pages": 70,
+  "mgr_hits": 116,
+  "file": "2026-02"
+ },
+ {
+  "target": "latest",
+  "as_of": "2026-06",
+  "url": "https://www.barodabnpparibasmf.in/assets/download_documents/BBNPP_MF_Fund_Facts_June_2026_19016.pdf",
+  "ts": "20260814131034",
+  "src": "archive",
+  "pages": 74,
+  "mgr_hits": 156,
+  "file": "2026-06"
+ }
+]

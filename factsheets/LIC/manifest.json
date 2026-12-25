@@ -1,0 +1,112 @@
+[
+ {
+  "target": "2016",
+  "as_of": "2016-12",
+  "url": "https://www.licmf.com/assets/IDBI_Archive_files/IDBI%20Factsheet%20-%20January%202017-13-January-2017-24176956.pdf",
+  "ts": "20240913004158",
+  "src": "site",
+  "pages": 23,
+  "mgr_hits": 19,
+  "file": "2016-12"
+ },
+ {
+  "target": "2017",
+  "as_of": "2017-11",
+  "url": "https://www.licmf.com/assets/downloads/monthly_fact_sheet/2017-2018/12/1513060368-LIC-MF-Factsheet-Dec-2017.pdf",
+  "ts": "20190820081211",
+  "src": "site",
+  "pages": 32,
+  "mgr_hits": 32,
+  "file": "2017-11"
+ },
+ {
+  "target": "2018",
+  "as_of": "2018-11",
+  "url": "https://www.licmf.com/assets/IDBI_Archive_files/Factsheet%20-%20December%202018-13-December-2018-1860657395.pdf",
+  "ts": "20240527123512",
+  "src": "site",
+  "pages": 31,
+  "mgr_hits": 36,
+  "file": "2018-11"
+ },
+ {
+  "target": "2019",
+  "as_of": "2019-11",
+  "url": "https://www.licmf.com/assets/IDBI_Archive_files/FactsheetDec2019-341059304.pdf",
+  "ts": "20240913014613",
+  "src": "site",
+  "pages": 31,
+  "mgr_hits": 36,
+  "file": "2019-11"
+ },
+ {
+  "target": "2020",
+  "as_of": "2020-11",
+  "url": "https://www.licmf.com/assets/downloads/monthly_fact_sheet/2020-2021/12/LIC-MF-Factsheet-Dec-2020.pdf",
+  "ts": "20201210122854",
+  "src": "site",
+  "pages": 40,
+  "mgr_hits": 45,
+  "file": "2020-11"
+ },
+ {
+  "target": "2021",
+  "as_of": "2021-11",
+  "url": "https://www.licmf.com/assets/downloads/monthly_fact_sheet/2021-2022/12/LIC-MF-Factsheet-Dec-2021.pdf",
+  "ts": "20220121143105",
+  "src": "site",
+  "pages": 44,
+  "mgr_hits": 44,
+  "file": "2021-11"
+ },
+ {
+  "target": "2022",
+  "as_of": "2022-12",
+  "url": "https://www.licmf.com/assets/downloads/monthly_fact_sheet/2022-2023/01/lic-mf-factsheet-31st-december-2022-345212436.pdf",
+  "ts": "20230327031235",
+  "src": "site",
+  "pages": 48,
+  "mgr_hits": 51,
+  "file": "2022-12"
+ },
+ {
+  "target": "2023",
+  "as_of": "2024-03",
+  "url": "https://www.licmf.com/assets/downloads/monthly_fact_sheet/2024-2025/04/lic-mf-factsheet-31st-march-2024-997507968.pdf",
+  "ts": "20240526032808",
+  "src": "site",
+  "pages": 80,
+  "mgr_hits": 93,
+  "file": "2024-03"
+ },
+ {
+  "target": "2024",
+  "as_of": "2025-01",
+  "url": "https://www.licmf.com/assets/downloads/monthly_fact_sheet/2024-2025/02/lic-mf-factsheet-31st-january-2025-307839491.pdf",
+  "ts": "20251105155253",
+  "src": "site",
+  "pages": 84,
+  "mgr_hits": 75,
+  "file": "2025-01"
+ },
+ {
+  "target": "2025",
+  "as_of": "2025-11",
+  "url": "https://www.licmf.com/assets/downloads/monthly_fact_sheet/2025-2026/12/lic-mf-factsheet-30th-november-2025-654048948.pdf",
+  "ts": "20260512202208",
+  "src": "site",
+  "pages": 88,
+  "mgr_hits": 86,
+  "file": "2025-11"
+ },
+ {
+  "target": "latest",
+  "as_of": "2026-09",
+  "url": "https://www.licmf.com/assets/downloads/monthly_fact_sheet/2026-2027/10/lic-mf-factsheet-30th-September-2026.pdf",
+  "ts": "20261013214544",
+  "src": "site",
+  "pages": 88,
+  "mgr_hits": 76,
+  "file": "2026-09"
+ }
+]

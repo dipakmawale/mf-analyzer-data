@@ -1,0 +1,92 @@
+[
+ {
+  "target": "2016",
+  "as_of": "2016-12",
+  "url": "http://mutualfund.birlasunlife.com:80/MFUSFactsheetsAddendums/Empower-December-2016.pdf",
+  "ts": "20170215073834",
+  "src": "archive",
+  "pages": 102,
+  "mgr_hits": 192,
+  "file": "2016-12"
+ },
+ {
+  "target": "2017",
+  "as_of": null,
+  "url": "https://mutualfund.adityabirlacapital.com/-/media/bsl/files/resources/factsheets/2018/empower-february-2018.pdf",
+  "ts": null,
+  "src": "site",
+  "pages": 99,
+  "mgr_hits": 162,
+  "file": "2017-12"
+ },
+ {
+  "target": "2018",
+  "as_of": null,
+  "url": "https://mutualfund.adityabirlacapital.com/-/media/bsl/files/resources/factsheets/2018/empower-december-2018.pdf",
+  "ts": null,
+  "src": "site",
+  "pages": 96,
+  "mgr_hits": 142,
+  "file": "2018-12"
+ },
+ {
+  "target": "2019",
+  "as_of": null,
+  "url": "https://mutualfund.adityabirlacapital.com/-/media/bsl/files/resources/factsheets/2020/empower-january-2020.pdf",
+  "ts": null,
+  "src": "site",
+  "pages": 102,
+  "mgr_hits": 138,
+  "file": "2019-12"
+ },
+ {
+  "target": "2020",
+  "as_of": "2020-12",
+  "url": "https://mutualfund.adityabirlacapital.com/-/media/bsl/files/resources/factsheets/2020/december-2020-empower.pdf",
+  "ts": null,
+  "src": "site",
+  "pages": 104,
+  "mgr_hits": 147,
+  "file": "2020-12"
+ },
+ {
+  "target": "2021",
+  "as_of": "2021-12",
+  "url": "https://mutualfund.adityabirlacapital.com/-/media/bsl/files/resources/factsheets/2021/december-2021-empower.pdf",
+  "ts": null,
+  "src": "site",
+  "pages": 127,
+  "mgr_hits": 174,
+  "file": "2021-12"
+ },
+ {
+  "target": "2022",
+  "as_of": "2022-11",
+  "url": "https://mutualfund.adityabirlacapital.com/-/media/bsl/files/resources/factsheets/2022/empower-november-2022.pdf",
+  "ts": null,
+  "src": "site",
+  "pages": 155,
+  "mgr_hits": 213,
+  "file": "2022-11"
+ },
+ {
+  "target": "2023",
+  "missing": true,
+  "tried": 24
+ },
+ {
+  "target": "2024",
+  "missing": true,
+  "tried": 24
+ },
+ {
+  "target": "2025",
+  "missing": true,
+  "tried": 24
+ },
+ {
+  "target": "latest",
+  "missing": true,
+  "tried": 18
+ }
+]

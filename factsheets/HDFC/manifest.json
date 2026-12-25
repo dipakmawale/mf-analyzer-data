@@ -1,0 +1,92 @@
+[
+ {
+  "target": "2016",
+  "as_of": "2017-01",
+  "url": "http://hdfcfund.com/CMT/Upload/ArticleAttachments/HDFC-MF-Factsheet-January-2017.pdf",
+  "ts": "20170719215835",
+  "src": "archive",
+  "pages": 100,
+  "mgr_hits": 136,
+  "file": "2017-01"
+ },
+ {
+  "target": "2017",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2018",
+  "as_of": "2018-12",
+  "url": "https://files.hdfcfund.com/s3fs-public/2019-01/HDFC%20MF%20Factsheet-%20December%202018.pdf",
+  "ts": "20240618223500",
+  "src": "site",
+  "pages": 68,
+  "mgr_hits": 89,
+  "file": "2018-12"
+ },
+ {
+  "target": "2019",
+  "as_of": "2020-01",
+  "url": "https://files.hdfcfund.com/s3fs-public/2020-02/HDFC%20MF%20Factsheet%20-%20January%202020.pdf",
+  "ts": "20240215004313",
+  "src": "site",
+  "pages": 72,
+  "mgr_hits": 91,
+  "file": "2020-01"
+ },
+ {
+  "target": "2020",
+  "as_of": "2020-12",
+  "url": "https://files.hdfcfund.com/s3fs-public/2021-01/HDFC%20MF%20Factsheet%20-%20December%202020_2.pdf?_gl=1%2Adifln4%2A_gcl_au%2AMTc4NjY5OTk3Ni4xNzUzNzY0MzM5%2A_ga%2ANTc2NDA2ODE5LjE3NTM3NjQzMzk.%2A_ga_9LSHX42J16%2AczE3NTM3NjQzMzkkbzEkZzAkdDE3NTM3NjQzMzkkajYwJGwwJGgw%2A_ga_B8ZVKN0MJ4%2AczE3NTM3NjQzMzkkbzEkZzAkdDE3NTM3NjQzMzkkajYwJGwwJGgw",
+  "ts": "20250729054044",
+  "src": "site",
+  "pages": 84,
+  "mgr_hits": 94,
+  "file": "2020-12"
+ },
+ {
+  "target": "2021",
+  "as_of": "2021-12",
+  "url": "https://files.hdfcfund.com/s3fs-public/2022-01/HDFC%20MF%20Factsheet%20December%202021.pdf",
+  "ts": "20240616030005",
+  "src": "site",
+  "pages": 96,
+  "mgr_hits": 101,
+  "file": "2021-12"
+ },
+ {
+  "target": "2022",
+  "as_of": null,
+  "url": "https://files.hdfcfund.com/s3fs-public/2023-01/HDFC%20MF%20Yearbook%202023.pdf?utm_id=HDFC+MF+Yearbook+2023+webinar",
+  "ts": "20230117073659",
+  "src": "site",
+  "pages": 77,
+  "mgr_hits": 15,
+  "file": "2022-12"
+ },
+ {
+  "target": "2023",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2024",
+  "missing": true,
+  "tried": 8
+ },
+ {
+  "target": "2025",
+  "as_of": "2025-12",
+  "url": "https://files.hdfcfund.com/s3fs-public/2026-01/HDFC%20MF%20Factsheet%20-%20December%202025_0.pdf",
+  "ts": "20260123095318",
+  "src": "site",
+  "pages": 140,
+  "mgr_hits": 105,
+  "file": "2025-12"
+ },
+ {
+  "target": "latest",
+  "missing": true,
+  "tried": 6
+ }
+]

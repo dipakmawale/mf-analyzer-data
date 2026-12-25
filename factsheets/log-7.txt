@@ -1,0 +1,51 @@
+Axis archive candidates 541
+  pdf error https://transact.axismf.com/axisdownload/fact/2016/Factsheet%20-%20December%202016.pdf Failed to load document (PDFium: Data format error).
+  2016: archive pages=25 mgr=36 as_of=(2016, 11) ok=True tps://transact.axismf.com/axisdownload/fact/2016/Factsheet%20November%202016.pdf
+  pdf error https://transact.axismf.com/axisdownload/fact/2019/1/Axis%20Factsheet%20Jan%202019.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://transact.axismf.com/axisdownload/fact/2019/2/Axis%20Factsheet%20February%202019.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://transact.axismf.com/axisdownload/fact/2019/Axis%20Factsheet%20March%202019.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://transact.axismf.com/axisdownload/fact/2019/12/Axis%20Factsheet%20December%202019.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://transact.axismf.com/axisdownload/fact/2019/11/Axis%20MF%20Factsheet%20November%202019.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://transact.axismf.com/axisdownload/fact/2019/10/Axis%20Factsheet%20October%202019.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://www.axismf.com/cms/sites/default/files/pdf-factsheets/Axis%20MF%20Factsheet%20Dec%202020%20%282%29.pdf Failed to load document (PDFium: Data format error).
+  2020: archive pages=79 mgr=74 as_of=(2019, 10) ok=False ms/sites/default/files/pdf-factsheets/AXIS%20MF%20Factsheet%20-%20Jan%202021.pdf
+  2020: archive pages=10 mgr=0 as_of=(2021, 4) ok=False iles/pdf-factsheets/Union%20Budget%202021%20Highlights%20and%20Impact%20(10).pdf
+  2020: archive pages=10 mgr=0 as_of=(2021, 4) ok=False udgetHighlights-CPE&utm_campaign=M-Twitter-BudgetHighlights&utm_product=M-Budget
+  2020: archive pages=10 mgr=0 as_of=(2021, 4) ok=False nion%20Budget%202021%20Highlights%20and%20Impact%20(10).pdf?utm_product=M-Budget
+  2020: archive pages=5 mgr=1 as_of=(2020, 12) ok=False tter-FixedIncomeMarketOutlook&utm_product=M-FixedIncomeMarketOutlook-January2021
+  2020: archive pages=5 mgr=1 as_of=(2020, 12) ok=False es/pdf-factsheets/20210104004-Fixed%20Income%20Outlook%20Jan%202021-BROCHURE.pdf
+  2020: archive pages=7 mgr=15 as_of=(2020, 12) ok=False 0Outlook%20Jan%202021-BROCHURE.pdf?utm_product=M-EquityMarketOutlook-January2021
+  2021: archive pages=107 mgr=98 as_of=(2020, 2) ok=False om/cms/sites/default/files/pdf-factsheets/Axis%20MF%20Factsheet%20Dec%202021.pdf
+  2021: archive pages=19 mgr=3 as_of=(2021, 12) ok=False fault/files/pdf-factsheets/Annual%20Outlook%202022%20-%2029%20dec%2021%20new.pdf
+  2021: archive pages=19 mgr=3 as_of=(2021, 12) ok=False heets/Annual%20Outlook%202022%20-%2029%20dec%2021%20new.pdf?utm_product=M-AxisMF
+  2021: archive pages=19 mgr=3 as_of=(2021, 12) ok=False m_medium=M-Twitter-CPE&utm_campaign=M-Twitter-AnnualOutlook&utm_product=M-AxisMF
+  2021: archive pages=6 mgr=1 as_of=(2021, 11) ok=False ed%20Income%20Outlook%20December%202021-BROCHURE-.pdf?utm_product=M-December2021
+  2021: archive pages=6 mgr=1 as_of=(2021, 11) ok=False -factsheets/20211207012-Fixed%20Income%20Outlook%20December%202021-BROCHURE-.pdf
+  2021: archive pages=6 mgr=1 as_of=(2021, 11) ok=False yMarketOutlook-CPE&utm_campaign=M-EquityMarketOutlook&utm_product=M-December2021
+  2021: archive pages=8 mgr=16 as_of=(2021, 11) ok=False 7011-Equity%20Outlook%20December%202021-BROCHURE-.pdf?utm_product=M-December2021
+  2022: archive pages=2 mgr=0 as_of=None ok=False es/default/files/pdf-factsheets/Change%20of%20Bank%20Mandate%20-%20For%20SIP.pdf
+  pdf error https://www.axismf.com/cms/sites/default/files/pdf-factsheets/Axis%20CRISIL%20IBX%205050%20Gilt%20Plus%20SDL%20June%202028%20Index%20Fund-NFO%20Leaflet.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://www.axismf.com/cms/sites/default/files/pdf-factsheets/Axis_Passive_Factsheet_December.pdf Failed to load document (PDFium: Data format error).
+  2022: archive pages=2 mgr=1 as_of=(2023, 2) ok=False es/default/files/pdf-factsheets/Axis%20Business%20Cycle%20Fund%20NFO-LEAFLET.pdf
+  pdf error https://www.axismf.com/cms/sites/default/files/pdf-factsheets/Axis_Passive_Factsheet_Nov.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://www.axismf.com/cms/sites/default/files/pdf-factsheets/Axis%20Business%20Cycles%20Fund-%20NFO%20PPT.pdf Failed to load document (PDFium: Data format error).
+  pdf error https://www.axismf.com/cms/sites/default/files/pdf-factsheets/Axis%20Monthly%20Factsheet_With%20Direct%20Scheme-Dec-22.pdf Failed to load document (PDFium: Data format error).
+  2022: archive pages=8 mgr=1 as_of=(2022, 11) ok=False medium=M-Linkedin-CPE&utm_campaign=M-Linkedin-AnnualOutlook&utm_product=M-AxisMF
+  2023: archive pages=135 mgr=138 as_of=(2023, 12) ok=True pdf-factsheets/Axis%20Monthly%20Factsheet_With%20Direct%20Scheme_December-23.pdf
+  2024: archive pages=146 mgr=152 as_of=(2024, 7) ok=False s/sites/default/files/pdf-factsheets/Axis%20Fund%20Factsheet%20December-2024.pdf
+  2024: archive pages=26 mgr=1 as_of=(2025, 1) ok=False m/cms/sites/default/files/pdf-factsheets/Axis%20MF%20Annual%20Outlook%202025.pdf
+  2024: archive pages=55 mgr=59 as_of=(2024, 7) ok=False es/pdf-factsheets/Axis%20Monthly%20Passive%20Factsheet%20-%20December%202024.pdf
+  2024: archive pages=55 mgr=59 as_of=(2024, 7) ok=False es/pdf-factsheets/Axis%20Monthly%20Passive%20Factsheet%20-%20December%202024.pdf
+  2024: archive pages=146 mgr=152 as_of=(2024, 7) ok=False s/sites/default/files/pdf-factsheets/Axis%20Fund%20Factsheet%20December-2024.pdf
+  2024: archive pages=4 mgr=5 as_of=(2025, 1) ok=False les/pdf-factsheets/Equity%20Market%20Outlook%20and%20Review%20-%20Jan%202025.pdf
+  2024: archive pages=1 mgr=0 as_of=None ok=False tes/default/files/pdf-factsheets/Revalidation%20of%20Redemption%20and%20IDCW.pdf
+  2025: archive pages=3 mgr=2 as_of=(2028, 6) ok=False 0IBX%205050%20Gilt%20Plus%20SDL%20June%202028%20Index%20Fund-NFO%20Leaflet_0.pdf
+  2025: archive pages=5 mgr=5 as_of=(2025, 12) ok=False t/files/pdf-factsheets/Equity%20Market%20Outlook%20and%20Review%20DEC%202025.pdf
+  2025: archive pages=20 mgr=7 as_of=(2026, 3) ok=False s/default/files/pdf-factsheets/Axis%20Money%20Market%20Fund%20-%20Dec%202025.pdf
+  2025: archive pages=24 mgr=14 as_of=None ok=True ttps://www.axismf.com///cms/sites/default/files/pdf-factsheets/Axis%20Midcap.pdf
+  latest: archive pages=21 mgr=1 as_of=None ok=False %20AAA%20Bond%20Financial%20Services%20%E2%80%93%20Sep%202027%20Index%20Fund.pdf
+  latest: archive pages=20 mgr=1 as_of=None ok=False s%20CRISIL-IBX%20AAA%20NBFC%20Index%20-%20June%202027%20Fund%20-%20NFO%20PPT.pdf
+  latest: archive pages=3 mgr=5 as_of=(2027, 5) ok=False 0CRISIL%20IBX%20SDL%20May%202027%20Index%20Fund%20-%20(November%202024)%20DP.pdf
+  latest: site pages=171 mgr=175 as_of=(2024, 7) ok=False m/1/5/1423/1484/1487/2872/4655/Axis_Fund_Factsheet_September_2026_ab18df095e.pdf
+  pdf error https://www.axismf.com/cms/sites/default/files/pdf-factsheets/Axis%20Nifty%20SDL%20Sep%202026%20Index%20Fund%20-%20Leaflet.pdf Failed to load document (PDFium: Data format error).
+Axis done 3 / 11 17.8 min

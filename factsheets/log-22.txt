@@ -1,0 +1,13 @@
+Union archive candidates 183
+  2016: archive pages=24 mgr=34 as_of=(2016, 12) ok=True urce/downloads/scheme-disclosures/factsheets/december-2016.pdf?sfvrsn=25aaafcf_3
+  2017: archive pages=28 mgr=32 as_of=(2017, 12) ok=True urce/downloads/scheme-disclosures/factsheets/december-2017.pdf?sfvrsn=8cb9af09_3
+  2018: archive pages=24 mgr=28 as_of=(2018, 12) ok=True urce/downloads/scheme-disclosures/factsheets/december-2018.pdf?sfvrsn=aae6717e_3
+  2019: archive pages=32 mgr=32 as_of=(2020, 1) ok=True ource/downloads/scheme-disclosures/factsheets/january-2020.pdf?sfvrsn=7797ac05_3
+  2020: archive pages=32 mgr=38 as_of=(2020, 12) ok=True urce/downloads/scheme-disclosures/factsheets/december-2020.pdf?sfvrsn=5ac91469_3
+  2021: archive pages=40 mgr=47 as_of=(2021, 12) ok=True urce/downloads/scheme-disclosures/factsheets/december-2021.pdf?sfvrsn=e7b33383_3
+  2022: archive pages=44 mgr=50 as_of=(2022, 11) ok=True me-disclosures/factsheets/union-mf-factsheet_november-2022.pdf?sfvrsn=433a8ba0_5
+  2023: archive pages=44 mgr=53 as_of=(2023, 12) ok=True me-disclosures/factsheets/union-mf-factsheet_december-2023.pdf?sfvrsn=ae75243b_3
+  2024: archive pages=48 mgr=63 as_of=(2024, 12) ok=True ds/scheme-disclosures/factsheets/factsheet---december-2024.pdf?sfvrsn=7032c112_5
+  2025: archive pages=56 mgr=78 as_of=(2024, 6) ok=False wnloads/scheme-disclosures/factsheets/factsheet-march-2026.pdf?sfvrsn=3ddcc4de_5
+  2025: archive pages=56 mgr=74 as_of=(2025, 9) ok=True ads/scheme-disclosures/factsheets/factsheet-september-2025.pdf?sfvrsn=c4258f3c_5
+Union done 10 / 11 3.6 min

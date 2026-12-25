@@ -1,0 +1,112 @@
+[
+ {
+  "target": "2016",
+  "as_of": "2016-11",
+  "url": "https://mf.nipponindiaim.com/InvestorServices/FactsheetsDocuments/Fundamentals-December-2016.pdf",
+  "ts": "20220120191140",
+  "src": "site",
+  "pages": 72,
+  "mgr_hits": 168,
+  "file": "2016-11"
+ },
+ {
+  "target": "2017",
+  "as_of": "2017-11",
+  "url": "https://mf.nipponindiaim.com/InvestorServices/FactsheetsDocuments/Fundamentals-December-2017.pdf",
+  "ts": "20220120204728",
+  "src": "site",
+  "pages": 76,
+  "mgr_hits": 256,
+  "file": "2017-11"
+ },
+ {
+  "target": "2018",
+  "as_of": "2018-12",
+  "url": "https://mf.nipponindiaim.com/InvestorServices/FactsheetsDocuments/Fundamentals%20-%20December%202018.pdf",
+  "ts": "20220121010627",
+  "src": "site",
+  "pages": 80,
+  "mgr_hits": 285,
+  "file": "2018-12"
+ },
+ {
+  "target": "2019",
+  "as_of": "2019-12",
+  "url": "https://mf.nipponindiaim.com/InvestorServices/FactsheetsDocuments/Fundamentals-December-2019.pdf",
+  "ts": "20220120205957",
+  "src": "site",
+  "pages": 84,
+  "mgr_hits": 297,
+  "file": "2019-12"
+ },
+ {
+  "target": "2020",
+  "as_of": "2020-12",
+  "url": "https://mf.nipponindiaim.com/InvestorServices/FactsheetsDocuments/Fundamentals-December-2020/Nippon%20India%20MF%20Factsheet%20-%20December%202020.pdf",
+  "ts": "20260413202106",
+  "src": "site",
+  "pages": 96,
+  "mgr_hits": 328,
+  "file": "2020-12"
+ },
+ {
+  "target": "2021",
+  "as_of": "2021-12",
+  "url": "https://mf.nipponindiaim.com/InvestorServices/FactsheetsDocuments/Fundamentals-December-2021/Nippon%20India%20MF%20Factsheet%20-%20December-2021.pdf",
+  "ts": "20211213134145",
+  "src": "site",
+  "pages": 107,
+  "mgr_hits": 364,
+  "file": "2021-12"
+ },
+ {
+  "target": "2022",
+  "as_of": "2022-12",
+  "url": "https://mf.nipponindiaim.com/InvestorServices/FactsheetsDocuments/Fundamentals-December-2022/NipponIndia-MF-Factsheet-December-2022_Final.pdf",
+  "ts": "20260413195807",
+  "src": "site",
+  "pages": 115,
+  "mgr_hits": 400,
+  "file": "2022-12"
+ },
+ {
+  "target": "2023",
+  "as_of": "2023-10",
+  "url": "https://mf.nipponindiaim.com/InvestorServices/FactSheets/NippponIndia-Factsheet-December-2023.pdf",
+  "ts": "20240704124556",
+  "src": "site",
+  "pages": 121,
+  "mgr_hits": 412,
+  "file": "2023-10"
+ },
+ {
+  "target": "2024",
+  "as_of": "2024-11",
+  "url": "https://mf.nipponindiaim.com/InvestorServices/FactSheets/NipponIndia-Factsheet-December-2024.pdf",
+  "ts": "20250817200227",
+  "src": "site",
+  "pages": 139,
+  "mgr_hits": 474,
+  "file": "2024-11"
+ },
+ {
+  "target": "2025",
+  "as_of": "2025-10",
+  "url": "https://mf.nipponindiaim.com/InvestorServices/FactSheets/Nippon-FS-Dec-2025.pdf",
+  "ts": "20260413192621",
+  "src": "site",
+  "pages": 157,
+  "mgr_hits": 480,
+  "file": "2025-10"
+ },
+ {
+  "target": "latest",
+  "as_of": "2026-10",
+  "url": "https://mf.nipponindiaim.com/InvestorServices/FactSheetsDocuments/Nippon-FS-November-2026.pdf",
+  "ts": "20261203062215",
+  "src": "site",
+  "pages": 375,
+  "mgr_hits": 545,
+  "file": "2026-10"
+ }
+]

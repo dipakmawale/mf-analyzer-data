@@ -1,0 +1,23 @@
+Mahindra Manulife archive candidates 92
+  pdf error https://www.mahindramanulife.com/digital-factsheet/december-2022/PDF/Fund%20Performance%20Risko%20and%20PRC.pdf Failed to load document (PDFium: Data format error).
+  2022: archive pages=4 mgr=7 as_of=(2019, 7) ok=False fe.com/digital-factsheet/december-2022/PDF/Equity,Debt,Hybrid-FoF%20Snapshot.pdf
+  2022: archive pages=2 mgr=0 as_of=(2022, 12) ok=False www.mahindramanulife.com/digital-factsheet/december-2022/PDF/SIP-Performance.pdf
+  2022: archive pages=1 mgr=2 as_of=(2022, 12) ok=False -factsheet/december-2022/PDF/19_%20Mahindra%20Dynamic%20Bond%20Yojana%20Fund.pdf
+  2022: archive pages=1 mgr=4 as_of=(2022, 12) ok=False .com/digital-factsheet/december-2022/PDF/15_%20Mahindra%20Arbitrage%20Yojana.pdf
+  2022: archive pages=1 mgr=0 as_of=(2021, 6) ok=False https://www.mahindramanulife.com/digital-factsheet/december-2022/PDF/Risk.pdf
+  2022: archive pages=3 mgr=0 as_of=(2023, 2) ok=False www.mahindramanulife.com/digital-factsheet/february-2023/PDF/SIP-Performance.pdf
+  pdf error https://www.mahindramanulife.com/digital-factsheet/february-2023/PDF/Fund%20Performance%20Risko%20and%20PRC.pdf Failed to load document (PDFium: Data format error).
+  2023: archive pages=4 mgr=7 as_of=(2019, 7) ok=False ulife.com/digital-factsheet/january-2024/PDF/Equity_Debt_Hybrid_FoF_Snapshot.pdf
+  2023: archive pages=3 mgr=0 as_of=(2024, 2) ok=False www.mahindramanulife.com/digital-factsheet/february-2024/PDF/SIP-Performance.PDF
+  2023: archive pages=1 mgr=3 as_of=(2024, 2) ok=False m/digital-factsheet/february-2024/PDF/9_Mahindra%20Manulife%20Focused%20Fund.pdf
+  2024: archive pages=7 mgr=10 as_of=(2020, 12) ok=False m/digital-factsheet/december-2024/PDF/Fund%20Performance%20Risko%20and%20PRC.PDF
+  2024: archive pages=4 mgr=0 as_of=(2024, 12) ok=False www.mahindramanulife.com/digital-factsheet/december-2024/PDF/SIP-Performance.PDF
+  2024: archive pages=1 mgr=3 as_of=(2024, 12) ok=False m/digital-factsheet/december-2024/PDF/9_Mahindra%20Manulife%20Focused%20Fund.pdf
+  2024: archive pages=1 mgr=3 as_of=(2025, 1) ok=False om/digital-factsheet/january-2025/PDF/17_Mahindra%20Manulife%20Liquid%20Fund.pdf
+  2024: archive pages=1 mgr=0 as_of=(2024, 6) ok=False https://www.mahindramanulife.com/digital-factsheet/january-2025/PDF/Risk.pdf
+  pdf error https://www.mahindramanulife.com/digital-factsheet/november-2024/PDF/Fund%20Performance%20Risko%20and%20PRC.PDF Failed to load document (PDFium: Data format error).
+  2025: archive pages=8 mgr=15 as_of=(2020, 12) ok=False ulife.com/digital-factsheet/november-2025/PDF/Fund-Performance-Risko-and-PRC.pdf
+  2025: archive pages=4 mgr=15 as_of=(2025, 12) ok=False www.mahindramanulife.com/digital-factsheet/november-2025/PDF/SIP-Performance.pdf
+  2025: archive pages=1 mgr=6 as_of=(2025, 11) ok=False digital-factsheet/november-2025/PDF/18_Mahindra-Manulife-Equity-Savings-Fund.pdf
+  2025: archive pages=1 mgr=3 as_of=(2025, 11) ok=False ife.com/digital-factsheet/november-2025/PDF/17_Mahindra-Manulife-Liquid-Fund.pdf
+Mahindra Manulife done 0 / 11 17.9 min
