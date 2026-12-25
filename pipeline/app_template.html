@@ -440,7 +440,7 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     $('t-size-s').textContent = z ? (z.y1 != null ? fmtP(z.y1) + ' in 1 year · ' : '') + 'avg ' + MFX.qlab(z.q[z.q.length - 1]) : 'Not published yet';
     const tm = $('t-mgr'); tm.replaceChildren(mg ? mg.lead.n : '–');
     if (mg && MFX.newer(r[26], 1)) tm.append(MFX.badge('New manager', 'The current managers joined less than a year ago'));
-    $('t-mgr-s').textContent = mg ? (mg.lead.s ? 'since ' + MFX.mon(mg.lead.s) + ' · ' + MFX.ten(mg.lead.mo) : 'start date not filed') + (mg.others.length ? ' · +' + mg.others.length + ' in team' : '') : '';
+    $('t-mgr-s').textContent = mg ? (mg.lead.s ? 'since ' + MFX.mon(mg.lead.s) + ' (' + MFX.ten(mg.lead.mo) + ')' : 'start date not filed') : '';
 
     $('ret').replaceChildren(...P.map((p, i) => {
       const tr = document.createElement('tr');
@@ -595,7 +595,7 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
       const w = Object.assign(document.createElement('span'), { className: 'who' + (i ? ' co' : ''), textContent: f.n });
       const rl = i ? (f.r === 'p' ? 'Joint lead' : f.role) : (['Primary', 'Co-manager', ''].includes(f.role) ? 'Lead' : 'Lead · ' + f.role);
       a.append(w); if (rl) a.append(Object.assign(document.createElement('span'), { className: 'rl', textContent: rl }));
-      b.className = 'since'; b.textContent = f.s ? 'since ' + MFX.mon(f.s) + ' · ' + MFX.ten(f.mo) : 'start date not filed';
+      b.className = 'since'; b.textContent = f.s ? 'since ' + MFX.mon(f.s) + ' (' + MFX.ten(f.mo) + ')' : 'start date not filed';
       li.append(a, b); ul.append(li);
     });
     const kids = [ul];
@@ -884,5 +884,77 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
 <script>window.PDF_WORKER_SRC = /*__PDFWORKER__*/null; window.OCR_WORKER_SRC = /*__OCRWORKER__*/null; window.EX_XLSX_TEMPLATE = /*__EXXLSX__*/null;</script>
 <script>/*__CHECK__*/</script>
 <script>/*__EXPLORE__*/</script>
+<script>
+/* Plain-language explanations: hover (or tap) a dotted-underlined term in headings, tiles, column heads and row labels. */
+(function () {
+  const G = [
+    [/Standard deviation|Volatility/i, 'How much the fund\'s returns swing up and down, in % a year. Higher means a bumpier ride.'],
+    [/Sharpe/i, 'Return above a safe bank deposit for each unit of ups and downs. Higher is better: more reward for the risk taken.'],
+    [/Sortino/i, 'Like Sharpe, but it counts only the bad months (when the fund did worse than a safe deposit). Higher is better.'],
+    [/\bBeta\b/i, 'How much the fund moves when the market (its index) moves. 1 = moves with the market, 0.8 = about 20% less, above 1 = more.'],
+    [/R-squared/i, 'How closely the fund follows its index, from 0 to 1. Near 1, it moves almost like the index, so beta and alpha mean more.'],
+    [/\bAlpha\b/i, 'Extra return a year beyond what the market\'s moves explain. Above 0 = the manager added value; below 0 = fell short.'],
+    [/Risk measures/i, 'Numbers about how bumpy the fund\'s returns were over 3 years and how they relate to the market. Hover each one for its meaning.'],
+    [/drawdown/i, 'A fall from the fund\'s previous high, in %. Max drawdown is the worst such fall: what someone who bought at the top would have lost at the bottom.'],
+    [/Trailing returns/i, 'Returns counted back from the latest date: the last month, the last 3 months, and so on.'],
+    [/\bCAGR\b/i, 'Compound annual growth rate: the steady yearly return that turns the starting amount into today\'s. It lets you compare periods of different lengths.'],
+    [/\bNAV\b/i, 'Net Asset Value: the price of one unit of the fund, worked out at the end of each business day.'],
+    [/Quartile/i, 'Which quarter of its category the fund falls in: Q1 = top 25% of similar funds, Q4 = bottom 25%.'],
+    [/\bRank\b/i, 'Position among similar funds (same category and plan) by return; 1 is the best. "6 / 37" means 6th of 37 funds.'],
+    [/Beats category/i, 'How often the fund was ahead of the middle fund of its category, over rolling one-year periods. 70% = ahead 7 times out of 10.'],
+    [/Direct vs Regular/i, 'Direct plans pay no commission to a distributor, so they cost less each year and return more. This is the yearly gap between the two.'],
+    [/Fund Size|Corpus/i, 'The total money investors have in the fund (all its plans), in ₹ crore. 1 crore = 1,00,00,000.'],
+    [/\bRating\b/i, '1 to 5 stars for return against risk over 3 and 5 years, compared with similar funds (Value Research\'s published method). It describes the past, not the future.'],
+    [/Fund manager|Lead manager/i, 'The person who decides what the fund buys and sells. The lead manager has the main say.'],
+    [/Category leaders/i, 'The best-performing funds of the same type and plan, for comparison.'],
+    [/Category/i, 'Funds of the same type, e.g. Flexi Cap. The category figure is the middle fund\'s return: half the funds did better, half worse.'],
+    [/\bIndex\b/i, 'A market benchmark such as the Nifty 500, with dividends added back (total-return index). It shows what the market did on its own.'],
+    [/\bYTD\b/i, 'Year to date: from 31 December last year to the latest date.'],
+    [/\bXIRR\b/i, 'Your own yearly return, allowing for when each amount went in or came out.'],
+    [/\bELSS\b/i, 'Equity Linked Savings Scheme: a tax-saving equity fund whose units are locked in for 3 years.'],
+    [/\bIDCW\b/i, 'Income Distribution cum Capital Withdrawal (earlier called "dividend"): the fund pays out part of its value now and then. The Growth option keeps everything invested.'],
+    [/Today's mix/i, 'Your portfolio\'s return if you had held today\'s funds, in today\'s proportions, over each period.'],
+    [/Same mix of category averages/i, 'What the same split of money would have earned in the middle fund of each category.'],
+  ];
+  const SEL = 'th, .tile .k, .card h2, .hhead h2, #ret td:first-child, #h-tab td:first-child, #card-risk td:first-child, .mixgrp td:first-child';
+  const tip = document.createElement('div'); tip.id = 'gltip'; tip.setAttribute('role', 'tooltip'); tip.hidden = true;
+  const st = document.createElement('style');
+  st.textContent = '.gl{border-bottom:1px dotted currentColor;cursor:help}.gl:focus{outline:none}#gltip{position:fixed;z-index:9999;max-width:290px;background:#0B1F3A;color:#fff;font:400 12.5px/1.45 Inter,system-ui,sans-serif;padding:8px 10px;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.18);pointer-events:none;text-transform:none;letter-spacing:0;text-align:left;white-space:normal}';
+  document.head.append(st); document.body.append(tip);
+  function wrap(elm) {
+    if (elm.dataset.gl || elm.closest('#gltip, svg, button.fbtn')) return;
+    elm.dataset.gl = '1';
+    const tw = document.createTreeWalker(elm, NodeFilter.SHOW_TEXT);
+    const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+    for (const [rx, txt] of G) {
+      for (const n of nodes) {
+        const m = rx.exec(n.nodeValue); if (!m) continue;
+        const after = n.splitText(m.index); after.splitText(m[0].length);
+        const sp = document.createElement('span'); sp.className = 'gl'; sp.tabIndex = 0; sp.dataset.g = txt; sp.textContent = after.nodeValue;
+        after.replaceWith(sp); return;
+      }
+    }
+  }
+  const scan = (root) => { if (root.nodeType !== 1) return; if (root.matches(SEL)) wrap(root); root.querySelectorAll(SEL).forEach(wrap); };
+  let q = new Set(), t = 0;
+  new MutationObserver((ms) => { ms.forEach((m) => m.addedNodes.forEach((n) => q.add(n.nodeType === 3 ? n.parentNode : n))); if (!t) t = requestAnimationFrame(() => { t = 0; q.forEach((n) => n && scan(n)); q = new Set(); }); })
+    .observe(document.body, { childList: true, subtree: true });
+  scan(document.body);
+  let cur = null;
+  function show(sp) {
+    cur = sp; tip.textContent = sp.dataset.g; tip.hidden = false;
+    const r = sp.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8), y = r.bottom + 8;
+    if (y + h > innerHeight - 8) y = r.top - h - 8;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  const hide = () => { cur = null; tip.hidden = true; };
+  document.addEventListener('mouseover', (e) => { const sp = e.target.closest && e.target.closest('.gl'); if (sp) show(sp); else if (cur) hide(); });
+  document.addEventListener('focusin', (e) => { if (e.target.classList && e.target.classList.contains('gl')) show(e.target); });
+  document.addEventListener('focusout', hide);
+  document.addEventListener('click', (e) => { const sp = e.target.closest && e.target.closest('.gl'); if (sp && 'ontouchstart' in window) { if (cur === sp) hide(); else show(sp); } else if (!sp) hide(); }, true);
+  addEventListener('scroll', hide, true);
+})();
+</script>
 </body>
 </html>

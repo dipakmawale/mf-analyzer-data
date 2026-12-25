@@ -747,14 +747,9 @@
       const v = d3.sum(lag, (h) => h.value);
       out.push(`${rsShort(v)}, ${Math.round(v / T * 100)}% of your money, sits in ${lag.length === 1 ? 'a fund' : lag.length + ' funds'} in the bottom quarter of ${lag.length === 1 ? 'its' : 'their'} category over 3 or 5 years: ${lag.map((h) => short(h.s.name)).join(', ').replace(/, ([^,]+)$/, ' and $1')}.`);
     }
-    // manager changes in the last 12 months, and funds investors are leaving
+    // funds investors are leaving (fund managers are not shown in Portfolio Check: they are on the Fund Analyzer tab)
     const MX = window.MFX;
     if (MX) {
-      const seen = new Set(), ch = live.filter((h) => { const row = h.row && cmpRow(h); const sid = row && row[26]; if (sid == null || seen.has(sid)) return false; seen.add(sid); return MX.newer(sid, 1); });
-      if (ch.length) {
-        const v = d3.sum(ch, (h) => h.value);
-        out.push(`${ch.map((h) => short(h.s.name)).join(', ').replace(/, ([^,]+)$/, ' and $1')} ${ch.length === 1 ? 'has' : 'have'} changed fund manager in the last 12 months (${rsShort(v)}, ${Math.round(v / T * 100)}% of your money), so ${ch.length === 1 ? 'its' : 'their'} past returns say less about the future.`);
-      }
       const seen2 = new Set(), out2 = [];
       for (const h of live) {
         const row = h.row && cmpRow(h), sid = row && row[26]; if (sid == null || seen2.has(sid)) continue; seen2.add(sid);
@@ -786,9 +781,7 @@
       el('div', { class: 'seg small', role: 'radiogroup', 'aria-label': 'Rank the top 5 by' }, ...PERIODS.map((p, k) => el('button', { type: 'button', role: 'radio', 'aria-checked': String(k === kk), class: k === kk ? 'on' : '', text: p, onclick: (e) => { e.stopPropagation(); STATE.rankBy = k; renderTable(); } })))));
     L.slice(0, 5).forEach((r, i) => {
       const y = mine.get(r[0]);
-      const X = window.MFX, nm = X && X.newer(r[26], MGR_YEARS[kk]) ? X.mgr(r[26]) : null;
-      rows.push(el('tr', { class: 'sub t5' }, el('td', { class: 'fn' }, el('button', { class: 'fbtn', type: 'button', title: 'Open in Fund Analyzer', text: `${i + 1}. ${r[2]}`, onclick: (e) => { e.stopPropagation(); A.openFund(r[0]); } }), y ? el('span', { class: 'tag', text: y === h ? 'this fund' : 'yours' }) : null,
-        nm ? X.badge('new mgr', `Current managers since ${X.mon(nm.since)}: ${X.beforeText(r[26], MGR_YEARS[kk]) === 'mostly' ? 'most' : 'part'} of the last ${PLONG[kk]} is the earlier manager's record`) : null),
+      rows.push(el('tr', { class: 'sub t5' }, el('td', { class: 'fn' }, el('button', { class: 'fbtn', type: 'button', title: 'Open in Fund Analyzer', text: `${i + 1}. ${r[2]}`, onclick: (e) => { e.stopPropagation(); A.openFund(r[0]); } }), y ? el('span', { class: 'tag', text: y === h ? 'this fund' : 'yours' }) : null),
         ...PERIODS.map((_, k) => cagrCell(r[11][k], k, k === kk)), el('td')));
     });
     const x = f.rank[kk], P = PLONG[kk];
@@ -797,26 +790,16 @@
       : x.rank === 1 ? `This is the top fund in its category over ${P}.` : x.rank <= 5 ? `This fund is in the top 5 of its category over ${P}.`
       : kk >= 3 ? `The leader, ${L[0][2]}, returned ${gap(kk)} more over ${P}.`
       : `Over ${P}, the leader, ${L[0][2]}, is well ahead (${pct(cagr(L[0][11][kk], kk))} against ${pct(cagr(f.r[11][kk], kk))}, as CAGR); short periods move a lot.`;
-    const X = window.MFX, m = X && X.newer(f.r[26], MGR_YEARS[kk]) ? X.mgr(f.r[26]) : null;
-    const most = (b) => (b === 'mostly' ? 'most' : 'part');
-    const more = m ? ` Its ${m.by && m.by !== m.lead ? 'longest-serving manager, ' + m.by.n + ', joined' : 'manager, ' + m.lead.n + ', took over'} in ${X.mon(m.since)}, so ${kk >= 4 ? `${most(X.beforeText(f.r[26], MGR_YEARS[kk]))} of the last ${P} is the earlier manager's record` : 'the record before that is the earlier manager\'s'}.` : '';
-    const anyNew = L.slice(0, 5).some((r) => X && X.newer(r[26], MGR_YEARS[kk]));
-    rows.push(wide('line', el('span', { text: line + more + (anyNew ? ' "new mgr": that fund\'s manager is newer than the period.' : '') })));
+    rows.push(wide('line', el('span', { text: line })));
     return rows;
   }
-  // the grey line under a fund's name: your value · category · fund size · manager tenure
+  // the grey line under a fund's name: your value · category · fund size
   function fundLine(h, f) {
-    const X = window.MFX, sid = f.r[26], z = X && X.size(sid), m = X && X.mgr(sid);
+    const X = window.MFX, sid = f.r[26], z = X && X.size(sid);
     const bits = [rsShort(h.value), catShort(f.g.cat)];
     if (z) bits.push(`corpus ${X.cr(z.now)}`);
-    if (m && m.mo != null) bits.push(`managers ${X.ten(m.mo).replace(/ (\d+) mo$/, '')}`);
-    const e = X && X.earlier ? X.earlier(sid) : null;
-    if (e && X.newer(sid, 3)) bits.push(`before: ${e.n}`);
-    const d = el('div', { class: 'hs', text: bits.join(' · ') });
-    if (X && X.newer(sid, 1)) d.append(X.badge('New manager', `Current managers since ${X.mon(m.since)}` + (e ? `; before them: ${e.n}` : '')));
-    return d;
+    return el('div', { class: 'hs', text: bits.join(' · ') });
   }
-  const MGR_YEARS = [1, 1, 1, 1, 3, 5];   // a manager "newer than the ranking period" (at least a year)
   function renderTable() {
     const C = STATE.C, X = STATE.X;
     const head = el('tr', null, el('th', { text: 'Fund' }), ...PERIODS.map((p) => el('th', { text: p })), el('th', { text: '3Y quartile' }));
@@ -896,16 +879,14 @@
     for (const t of [...$('pc-line').querySelectorAll('li')].map((n) => n.textContent)) row([[t, S.text]]);
     r++;
     row([['Returns (CAGR, % a year)', S.title]], 20);
-    row(['Fund', ...PERIODS, '3Y rank', 'Out of', 'Fund Size (Corpus, ₹ Cr)', 'Lead manager', 'Lead since', 'Team since', 'Previous lead manager'].map((h, j) => [h, j === 0 || j > 9 ? S.head : S.headN]), 24);
+    row(['Fund', ...PERIODS, '3Y rank', 'Out of', 'Fund Size (Corpus, ₹ Cr)'].map((h, j) => [h, j === 0 ? S.head : S.headN]), 24);
     row([["Today's mix", S.btext], ...rets(X.mix, true)]); row([['Same mix of category averages', S.text], ...rets(X.cat)]); row([['Nifty 50 index fund', S.text], ...rets(X.nifty)]);
     const hs = C.live.slice().sort((a, b) => b.value - a.value);
     const MX = window.MFX;
     for (const h of hs) {
-      const f = X.cmp.get(keyOf(h)), z = f && MX ? MX.size(f.r[26]) : null, m = f && MX ? MX.mgr(f.r[26]) : null;
-      const pe = f && MX && MX.earlier ? MX.earlier(f.r[26]) : null;
+      const f = X.cmp.get(keyOf(h)), z = f && MX ? MX.size(f.r[26]) : null;
       row([[h.s.name, S.btext], ...(f ? rets(f.r[11]) : PERIODS.map(() => ['', S.text])), [f && f.rank[4] ? f.rank[4].rank : null, S.int], [f && f.rank[4] ? f.rank[4].of : null, S.int],
-        [z ? Math.round(z.now) : null, S.int], [m ? m.lead.n : '', S.text], [m && m.lead.s ? MX.mon(m.lead.s) : '', S.text], [m && m.since ? MX.mon(m.since) : '', S.text],
-        [pe ? pe.n + (pe.to ? ` (until ${pe.approx ? 'at least ' : ''}${MX.mon(pe.to)})` : '') : '', S.text]]);
+        [z ? Math.round(z.now) : null, S.int]]);
     }
     for (const h of hs) {
       const f = X.cmp.get(keyOf(h)); if (!f) continue;
@@ -919,8 +900,8 @@
     }
     r++; row([["All returns are CAGR (yearly rate), including 1M to 6M, which swing widely over short periods. Funds' own returns, not your return on them. Not investment advice.", S.note]]);
     x = x.replace(/<sheetData>[\s\S]*<\/sheetData>|<sheetData\/>/, `<sheetData>${out.join('')}</sheetData>`)
-      .replace(/<dimension ref="[^"]*"\/>/, `<dimension ref="A1:N${r}"/>`).replace(/<pane [^>]*\/>/, '').replace(/<selection [^>]*\/>/g, '');
-    const widths = [56, 10, 10, 10, 10, 10, 10, 9, 8, 15, 24, 12, 12, 34];
+      .replace(/<dimension ref="[^"]*"\/>/, `<dimension ref="A1:J${r}"/>`).replace(/<pane [^>]*\/>/, '').replace(/<selection [^>]*\/>/g, '');
+    const widths = [56, 10, 10, 10, 10, 10, 10, 9, 8, 15];
     x = x.replace(/<cols>[\s\S]*?<\/cols>/, '').replace('<sheetData>', `<cols>${widths.map((w, j) => `<col min="${j + 1}" max="${j + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>`);
     zip.file(p, x);
     const wb = await zip.file('xl/workbook.xml').async('string');

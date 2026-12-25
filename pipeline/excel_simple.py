@@ -136,7 +136,7 @@ def build_excel(ctx, out):
         m = mgrs[s]
         if not m: return ''
         l = m['lead']
-        return (f"since {_mon(l['s'])} · {_ten(l['mo'])}" if l['s'] else 'start date not filed') + (f" · +{len(m['others'])} in team" if m['others'] else '') + (' · New manager' if m['new'] else '')
+        return (f"since {_mon(l['s'])} ({_ten(l['mo'])})" if l['s'] else 'start date not filed') + (' · New manager' if m['new'] else '')
     M['mgr_sub'] = M.sidn.map(mgr_sub)
 
     wb=Workbook()
