@@ -56,6 +56,23 @@ def templates(house, y, m):
         out += [f"https://mf.nipponindiaim.com/InvestorServices/FactSheets/NipponIndia-MF-Factsheet-{M.title()}-{y}.pdf"]
     if house == "SBI":
         out += [f"https://www.sbimf.com/docs/default-source/scheme-factsheets/all-sbimf-schemes-factsheet-{M}-{y}.pdf"]
+    if house == "Axis":
+        out += [f"https://transact.axismf.com/axisdownload/fact/{y}/{m}/Axis Factsheet {M.title()} {y}.pdf",
+                f"https://transact.axismf.com/axisdownload/fact/{y}/{m}/Axis MF Factsheet {M.title()} {y}.pdf",
+                f"https://www.axismf.com/cms/sites/default/files/pdf-factsheets/Axis MF Factsheet {mm.title()} {y}.pdf",
+                f"https://www.axismf.com/cms/sites/default/files/pdf-factsheets/Axis MF Factsheet {M.title()} {y}.pdf",
+                f"https://www.axismf.com/cms/sites/default/files/pdf-factsheets/Axis Monthly Factsheet_With Direct Scheme_{M.title()}-{str(y)[2:]}.pdf",
+                f"https://www.axismf.com/cms/sites/default/files/pdf-factsheets/Axis Fund Factsheet {M.title()}-{y}.pdf"]
+    if house == "UTI":
+        out += [f"https://utimf.com/static/digitalfactsheet-{M}{y}/UTI-Factsheet.pdf", f"https://www.utimf.com/static/digitalfactsheet-{M}{y}/UTI-Factsheet.pdf",
+                f"http://www.utimf.com/Funds/FactSheet/{ny}/{MONTHS[nm - 1].title()}/uti_ebook_{mm}_{y}.pdf"]
+    if house == "HDFC":
+        for sep in (" - ", "- ", "-", " "):
+            out.append(f"https://files.hdfcfund.com/s3fs-public/{ny}-{nm:02d}/HDFC MF Factsheet{sep}{M.title()} {y}.pdf")
+    if house == "Kotak":
+        for fold in (f"{M.title()}-{y}", f"{mm.title()}-{y}", f"{M.title()}_{y}"):
+            out += [f"https://www.kotakmf.com/factsheet/{fold}/Kotak {M.title()} {y}.pdf", f"https://www.kotakmf.com/factsheet/{fold}/{M.title()} Factsheet {y}.pdf",
+                    f"https://www.kotakmf.com/factsheet/{fold}/Kotak MF Factsheet {M.title()} {y}.pdf", f"https://www.kotakmf.com/factsheet/{fold}/Kotak {M.title()} Factsheet {y}.pdf"]
     if house == "ICICI Prudential":
         out += [f"https://digitalfactsheet.icicipruamc.com/fact/pdf/fund-factsheet-for-{M}-{y}.pdf"]
     return out
@@ -103,17 +120,25 @@ def month_of(url, ts):
 
 
 def text_of(b):
-    import pypdfium2 as pdfium
-    doc = pdfium.PdfDocument(b)
-    raw = []
-    for i in range(len(doc)):
-        try: raw.append(doc[i].get_textpage().get_text_range())
-        except Exception: raw.append("")
+    """Page text by PDFium, or by poppler when PDFium can't open the file (poppler is more forgiving)."""
     with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
         f.write(b); f.flush()
-        try: lay = subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, timeout=240).stdout.decode("utf-8", "replace")
+        pop = lambda *a: subprocess.run(["pdftotext", *a, f.name, "-"], capture_output=True, timeout=300).stdout.decode("utf-8", "replace")
+        try: lay = pop("-layout")
         except Exception: lay = ""
-    return len(doc), "\n\f".join(raw), lay
+        try:
+            import pypdfium2 as pdfium
+            doc = pdfium.PdfDocument(b)
+            raw = []
+            for i in range(len(doc)):
+                try: raw.append(doc[i].get_textpage().get_text_range())
+                except Exception: raw.append("")
+            return len(doc), "\n\f".join(raw), lay
+        except Exception:
+            try: raw = pop()
+            except Exception: raw = ""
+            if not raw.strip(): raise ValueError("no text")
+            return raw.count("\f") + 1, raw, lay
 
 
 DATE_RX = re.compile(r"(january|february|march|april|may|june|july|august|september|october|november|december)[\s,]+(?:\d{1,2}(?:st|nd|rd|th)?[\s,]+)?(20[12]\d)", re.I)
@@ -139,14 +164,20 @@ def main(house, outdir):
     for p in PREFIX.get(house, []):
         rows += [r for r in cdx(f"url={p}&matchType=prefix&filter=urlkey:.*pdf.*") if "fact" in r["original"].lower() or "empower" in r["original"].lower() or house != "UTI"]
         time.sleep(2)
+    NOT = re.compile(r"nfo|leaflet|outlook|budget|presentation|\bkim\b|\bsid\b|mandate|brochure|ppt|addend|one.?pager|passive|etf|index.?fund|\bforms?\b|notice", re.I)
     seen, cands = set(), []
     for r in rows:
+        if NOT.search(urllib.parse.unquote(r["original"]).rsplit("/", 1)[-1]): continue
         if r["original"] in seen or not (r.get("statuscode", "") in ("200", "-") or r.get("statuscode", "").startswith("3")): continue
         seen.add(r["original"]); cands.append(dict(url=r["original"], ts=r["timestamp"], ym=month_of(r["original"], r["timestamp"]), len=int(r["length"]) if (r.get("length") or "").isdigit() else 0))
     print(house, "archive candidates", len(cands), flush=True)
     targets = [(y, 12) for y in range(2016, 2026)] + [("latest", None)]
     manifest, tried = [], set()
+    prev = os.path.join(os.environ.get("PREV", "prev"), house.replace(" ", "_"), "manifest.json")
+    have = {x["target"]: x for x in json.load(open(prev)) if not x.get("missing")} if os.path.exists(prev) else {}
     for y, m in targets:
+        if str(y) in have:
+            manifest.append(have[str(y)]); continue
         if time.time() - t0 > BUDGET: print("time budget reached"); break
         if y == "latest":
             pool = sorted((c for c in cands if c["ym"] >= (2026, 6)), key=lambda c: (-c["ym"][0], -c["ym"][1], -c["len"]))[:6]
@@ -154,7 +185,7 @@ def main(house, outdir):
             want = [(2026, mm) for mm in range(6, 13)]
         else:
             win = [(y, 12), (y + 1, 1), (y, 11), (y + 1, 2), (y, 10), (y + 1, 3), (y, 9)]
-            pool = sorted((c for c in cands if c["ym"] in win), key=lambda c: (win.index(c["ym"]), -c["len"]))[:8]
+            pool = sorted((c for c in cands if c["ym"] in win), key=lambda c: (win.index(c["ym"]), -c["len"]))[:12]
             tpl = [t for (yy, mm) in win[:4] for t in templates(house, yy, mm)]
             want = win
         tries = [(c["url"], c["ts"]) for c in pool] + [(t, None) for t in tpl]
@@ -174,7 +205,9 @@ def main(house, outdir):
             except Exception as e: print("  pdf error", url, e); continue
             hits = len(re.findall(r"fund\s*manager", raw, re.I))
             ao = as_of(raw)
-            ok = n >= 15 and hits >= 8 and (ao in want if ao else True)
+            um = month_of(url, ts or "20000101")
+            ok = n >= 15 and hits >= 8 and (ao in want or um in want or ao is None)
+            if ok and ao not in want and um in want: ao = um        # the file name's month beats a date quoted on page 1
             print(f"  {y}: {src} pages={n} mgr={hits} as_of={ao} ok={ok} {url[-80:]}", flush=True)
             if ok:
                 got = dict(target=str(y), as_of=f"{ao[0]}-{ao[1]:02d}" if ao else None, url=url, ts=ts, src=src, pages=n, mgr_hits=hits)
