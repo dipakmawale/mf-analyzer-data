@@ -3,7 +3,7 @@ name: Probe past fund managers (temporary, feature branch only)
 on:
   push:
     branches: [feature/manager-history]
-    paths: [probe/mgr/*.py, .github/workflows/probe-mgr.yml]
+    paths: [probe/mgr/probe_mgr.py]
 
 permissions:
   contents: write

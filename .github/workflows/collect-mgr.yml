@@ -1,0 +1,54 @@
+name: Collect factsheets for past managers (temporary, feature branch only)
+
+on:
+  push:
+    branches: [feature/manager-history]
+    paths: [probe/mgr/collect.py, .github/workflows/collect-mgr.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        house: ["SBI", "ICICI Prudential", "HDFC", "Nippon India", "Kotak", "Aditya Birla Sun Life", "UTI", "Axis", "Mirae Asset", "DSP", "Tata", "Bandhan", "Edelweiss", "Motilal Oswal", "HSBC", "Canara Robeco", "Franklin Templeton", "Quant", "PPFAS", "Invesco", "Sundaram", "Baroda BNP Paribas", "Union", "LIC", "Mahindra Manulife", "Bank of India", "JM Financial", "360 ONE", "WhiteOak"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get install -y -q poppler-utils >/dev/null
+      - run: pip install -q httpx pypdfium2
+      - run: python probe/mgr/collect.py "${{ matrix.house }}" out 2>&1 | tee "out-log.txt"
+        continue-on-error: true
+      - run: mkdir -p out && cp out-log.txt "out/log-${{ strategy.job-index }}.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fs-${{ strategy.job-index }}
+          path: out
+          retention-days: 7
+
+  save:
+    needs: collect
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/fs
+          merge-multiple: true
+      - name: Save text to the factsheet-data branch (never merged)
+        run: |
+          git config user.name "mf-analyzer-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code origin factsheet-data; then git fetch -q origin factsheet-data && git checkout -q -B factsheet-data FETCH_HEAD; else git checkout -q --orphan factsheet-data && git rm -rfq . ; fi
+          mkdir -p factsheets && cp -r /tmp/fs/* factsheets/
+          git add factsheets
+          git commit -qm "Factsheet text for past managers" || exit 0
+          git push -q origin factsheet-data
