@@ -1,14 +1,5 @@
-Tata archive candidates 196
-  2016: archive pages=56 mgr=69 as_of=None ok=True cs/Performance%20Data/performance-data/tata-factsheet.pdf?Status=Master&sfvrsn=2
-  2017: archive pages=56 mgr=40 as_of=None ok=True utualfund.com:80/docs/scheme-documents/tata-factsheet_december-2017.pdf?sfvrsn=2
-  2018: archive pages=56 mgr=54 as_of=None ok=True her-documents/factsheet-as-on-31-december-2018.pdf?Status=Temp&sfvrsn=e0c8db21_2
-  2019: archive pages=72 mgr=71 as_of=None ok=True ource/monthly-factsheet/2019/tata-fact-sheet-december-2019.pdf?sfvrsn=19c4653f_2
-  pdf error https://www.tatamutualfund.com/docs/default-source/monthly-factsheet/2020/factsheet-as-on-31st-december-2020.pdf?sfvrsn=75cd2cd5_2 Failed to load document (PDFium: Data format error).
-  2020: archive pages=79 mgr=81 as_of=(2020, 9) ok=True cs/default-source/monthly-factsheet/2020/factsheet-as-on-30th-september-2020.pdf
-  pdf error https://www.tatamutualfund.com/docs/default-source/monthly-factsheet/2021/october/factsheet-as-on-31st-october-2021-v2.pdf?sfvrsn=48454ffb_2 Failed to load document (PDFium: Data format error).
-  pdf error https://www.tatamutualfund.com/docs/default-source/monthly-factsheet/2023/october/tata-mf-factsheet-october-2023.pdf?sfvrsn=291b70fe_2 Failed to load document (PDFium: Data format error).
-  2023: site pages=44 mgr=6 as_of=(2023, 5) ok=False %20Nifty500%20Multicap%20India%20Manufacturing%2050-30-20%20Index%20Fund-KIM.pdf
-  2025: site pages=4 mgr=3 as_of=(2026, 2) ok=False tamutualfund.com/system/files/2026-04/Titanium%20FactSheet%20February%202026.pdf
-  2025: site pages=127 mgr=117 as_of=(2026, 3) ok=True atamutualfund.com/system/files/2026-04/TataMF%20Factsheet%20-%20March%202026.pdf
-  latest: site pages=266 mgr=145 as_of=(2026, 8) ok=True tamutualfund.com/system/files/2026-09/TataMF%20Factsheet%20-%20August%202026.pdf
-Tata done 7 / 11 6.3 min
+Tata archive candidates 186
+  pdf error https://www.tatamutualfund.com/docs/default-source/monthly-factsheet/2022/february/factsheet-as-on-28th-february-2022.pdf?sfvrsn=896b1f1c_2 no text
+  pdf error https://www.tatamutualfund.com/docs/default-source/monthly-factsheet/2021/october/factsheet-as-on-31st-october-2021-v2.pdf?sfvrsn=48454ffb_2 no text
+  pdf error https://www.tatamutualfund.com/docs/default-source/monthly-factsheet/2023/october/tata-mf-factsheet-october-2023.pdf?sfvrsn=291b70fe_2 no text
+Tata done 7 / 11 0.8 min

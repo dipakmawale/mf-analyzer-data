@@ -7,7 +7,7 @@
  {
   "target": "2017",
   "missing": true,
-  "tried": 1
+  "tried": 0
  },
  {
   "target": "2018",
@@ -22,61 +22,11 @@
  {
   "target": "2020",
   "missing": true,
-  "tried": 4
+  "tried": 0
  },
  {
   "target": "2021",
   "missing": true,
-  "tried": 8
- },
- {
-  "target": "2022",
-  "as_of": "2022-11",
-  "url": "https://www.miraeassetmf.co.in/docs/default-source/fachsheet/mirae-asset-factsheet-dec-2022.pdf?sfvrsn=38972609_2",
-  "ts": "20221226083102",
-  "src": "site",
-  "pages": 85,
-  "mgr_hits": 204,
-  "file": "2022-11"
- },
- {
-  "target": "2023",
-  "as_of": "2023-12",
-  "url": "https://www.miraeassetmf.co.in/docs/default-source/fachsheet/mirae-factsheet-january-2024.pdf",
-  "ts": "20240425141826",
-  "src": "site",
-  "pages": 109,
-  "mgr_hits": 240,
-  "file": "2023-12"
- },
- {
-  "target": "2024",
-  "as_of": "2024-11",
-  "url": "https://www.miraeassetmf.co.in/docs/default-source/fachsheet/mirae-factsheet-december-2024.pdf",
-  "ts": "20241225062621",
-  "src": "site",
-  "pages": 134,
-  "mgr_hits": 333,
-  "file": "2024-11"
- },
- {
-  "target": "2025",
-  "as_of": "2025-12",
-  "url": "https://www.miraeassetmf.co.in/docs/default-source/fachsheet/passive-factsheet---december-2025.pdf",
-  "ts": "20260917184828",
-  "src": "site",
-  "pages": 122,
-  "mgr_hits": 290,
-  "file": "2025-12"
- },
- {
-  "target": "latest",
-  "as_of": "2026-09",
-  "url": "https://www.miraeassetmf.co.in/docs/default-source/fachsheet/passive-factsheet---september-2026.pdf",
-  "ts": "20261028151608",
-  "src": "site",
-  "pages": 142,
-  "mgr_hits": 337,
-  "file": "2026-09"
+  "tried": 0
  }
 ]

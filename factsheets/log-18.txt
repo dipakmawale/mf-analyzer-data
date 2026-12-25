@@ -1,4 +1,4 @@
-PPFAS archive candidates 508
+PPFAS archive candidates 498
   2016: site pages=6 mgr=7 as_of=(2016, 12) ok=False /www.amc.ppfas.com:80/downloads/factsheet/2016/pltvf-factsheet-december-2016.pdf
   2016: site pages=4 mgr=7 as_of=(2017, 1) ok=False ttp://amc.ppfas.com:80/downloads/factsheet/2017/pltvf-factsheet-january-2017.pdf
   2016: site pages=4 mgr=7 as_of=(2016, 11) ok=False tp://amc.ppfas.com:80/downloads/factsheet/2016/pltvf-factsheet-november-2016.pdf
@@ -14,6 +14,10 @@ PPFAS archive candidates 508
   2017: site pages=4 mgr=8 as_of=(2018, 2) ok=False pfas.com/downloads/factsheet/2018/pltvf-factsheet-februaryweb-2018.pdf?07022022=
   2017: site pages=4 mgr=8 as_of=(2018, 2) ok=False //amc.ppfas.com:80/downloads/factsheet/2018/pltvf-factsheet-februaryweb-2018.pdf
   2017: site pages=4 mgr=8 as_of=(2018, 2) ok=False ppfas.com/downloads/factsheet/2018/pltvf-factsheet-februaryweb-2018.pdf?07022022
+  2017: site pages=4 mgr=8 as_of=(2017, 10) ok=False ttp://amc.ppfas.com:80/downloads/factsheet/2017/pltvf-factsheet-october-2017.pdf
+  2017: site pages=4 mgr=8 as_of=(2018, 3) ok=False //amc.ppfas.com/downloads/factsheet/2018/pltvf-factsheet-march-2018.pdf?07022022
+  2017: site pages=4 mgr=8 as_of=(2018, 3) ok=False http://amc.ppfas.com:80/downloads/factsheet/2018/pltvf-factsheet-march-2018.pdf
+  2017: site pages=4 mgr=8 as_of=(2018, 3) ok=False /amc.ppfas.com/downloads/factsheet/2018/pltvf-factsheet-march-2018.pdf?07022022=
   2018: site pages=6 mgr=11 as_of=(2018, 12) ok=False c.ppfas.com/downloads/factsheet/2018/ppfas-factsheet-december-2018.pdf?07022022=
   2018: site pages=6 mgr=11 as_of=(2018, 12) ok=False tp://amc.ppfas.com:80/downloads/factsheet/2018/ppfas-factsheet-december-2018.pdf
   2018: site pages=6 mgr=11 as_of=(2018, 12) ok=False mc.ppfas.com/downloads/factsheet/2018/ppfas-factsheet-december-2018.pdf?07022022
@@ -22,6 +26,10 @@ PPFAS archive candidates 508
   2018: site pages=6 mgr=11 as_of=(2019, 1) ok=False .ppfas.com:80/downloads/factsheet/2019/ppfas-factsheet-january-2019.pdf?11022019
   2018: site pages=6 mgr=11 as_of=(2019, 1) ok=False https://amc.ppfas.com/downloads/factsheet/2019/ppfas-factsheet-january-2019.pdf
   2018: site pages=6 mgr=11 as_of=(2018, 11) ok=False c.ppfas.com/downloads/factsheet/2018/ppfas-factsheet-november-2018.pdf?07022022=
+  2018: site pages=6 mgr=11 as_of=(2018, 11) ok=False tp://amc.ppfas.com:80/downloads/factsheet/2018/ppfas-factsheet-november-2018.pdf
+  2018: site pages=6 mgr=11 as_of=(2018, 11) ok=False mc.ppfas.com/downloads/factsheet/2018/ppfas-factsheet-november-2018.pdf?07022022
+  2018: site pages=6 mgr=0 as_of=None ok=False pfas.com/downloads/factsheet/2019/ppfas-mf-factsheet-february-2019.pdf?07022022=
+  2018: site pages=6 mgr=0 as_of=None ok=False ppfas.com/downloads/factsheet/2019/ppfas-mf-factsheet-february-2019.pdf?07022022
   2019: site pages=8 mgr=15 as_of=(2019, 12) ok=False pfas.com/downloads/factsheet/2019/ppfas-mf-factsheet-december-2019.pdf?07022022=
   2019: site pages=8 mgr=15 as_of=(2019, 12) ok=False ppfas.com/downloads/factsheet/2019/ppfas-mf-factsheet-december-2019.pdf?05122019
   2019: site pages=8 mgr=15 as_of=(2019, 12) ok=False ps://amc.ppfas.com/downloads/factsheet/2019/ppfas-mf-factsheet-december-2019.pdf
@@ -30,6 +38,10 @@ PPFAS archive candidates 508
   2019: site pages=8 mgr=15 as_of=(2020, 1) ok=False .ppfas.com/downloads/factsheet/2020/ppfas-mf-factsheet-january-2020.pdf?07022020
   2019: site pages=8 mgr=15 as_of=(2020, 1) ok=False tps://amc.ppfas.com/downloads/factsheet/2020/ppfas-mf-factsheet-january-2020.pdf
   2019: site pages=8 mgr=15 as_of=(2020, 1) ok=False .ppfas.com/downloads/factsheet/2020/ppfas-mf-factsheet-january-2020.pdf?07022022
+  2019: site pages=8 mgr=15 as_of=(2019, 11) ok=False pfas.com/downloads/factsheet/2019/ppfas-mf-factsheet-november-2019.pdf?07022022=
+  2019: site pages=8 mgr=15 as_of=(2019, 11) ok=False ppfas.com/downloads/factsheet/2019/ppfas-mf-factsheet-november-2019.pdf?07022022
+  2019: site pages=8 mgr=15 as_of=(2019, 11) ok=False ppfas.com/downloads/factsheet/2019/ppfas-mf-factsheet-november-2019.pdf?05122019
+  2019: site pages=8 mgr=15 as_of=(2019, 11) ok=False ps://amc.ppfas.com/downloads/factsheet/2019/ppfas-mf-factsheet-november-2019.pdf
   2020: site pages=10 mgr=0 as_of=None ok=False ps://amc.ppfas.com/downloads/factsheet/2020/ppfas-mf-factsheet-december-2020.pdf
   2020: site pages=10 mgr=0 as_of=None ok=False ppfas.com/downloads/factsheet/2020/ppfas-mf-factsheet-december-2020.pdf?01092021
   2020: site pages=10 mgr=0 as_of=None ok=False pfas.com/downloads/factsheet/2020/ppfas-mf-factsheet-december-2020.pdf?07022022=
@@ -38,6 +50,10 @@ PPFAS archive candidates 508
   2020: site pages=10 mgr=16 as_of=(2021, 1) ok=False ppfas.com/downloads/factsheet/2021/ppfas-mf-factsheet-january-2021.pdf?01092021=
   2020: site pages=10 mgr=16 as_of=(2021, 1) ok=False tps://amc.ppfas.com/downloads/factsheet/2021/ppfas-mf-factsheet-january-2021.pdf
   2020: site pages=10 mgr=16 as_of=(2021, 1) ok=False .ppfas.com/downloads/factsheet/2021/ppfas-mf-factsheet-january-2021.pdf?01092021
+  2020: site pages=2 mgr=0 as_of=None ok=False ts-services/portfolio-management/cognito/2021/Factsheet-Cognito-January-2021.pdf
+  2020: site pages=10 mgr=16 as_of=(2020, 11) ok=False pfas.com/downloads/factsheet/2020/ppfas-mf-factsheet-november-2020.pdf?07022022=
+  2020: site pages=10 mgr=16 as_of=(2020, 11) ok=False ppfas.com/downloads/factsheet/2020/ppfas-mf-factsheet-november-2020.pdf?07022022
+  2020: site pages=10 mgr=16 as_of=(2020, 11) ok=False pfas.com/downloads/factsheet/2020/ppfas-mf-factsheet-november-2020.pdf?010122020
   2021: site pages=14 mgr=23 as_of=(2021, 12) ok=False ppfas.com/downloads/factsheet/2021/ppfas-mf-factsheet-december-2021.pdf?18012022
   2021: site pages=14 mgr=23 as_of=(2021, 12) ok=False ps://amc.ppfas.com/downloads/factsheet/2021/ppfas-mf-factsheet-december-2021.pdf
   2021: site pages=14 mgr=23 as_of=(2021, 12) ok=False ppfas.com/downloads/factsheet/2021/ppfas-mf-factsheet-december-2021.pdf?20042022
@@ -46,9 +62,5 @@ PPFAS archive candidates 508
   2021: site pages=14 mgr=23 as_of=(2021, 12) ok=False ppfas.com/downloads/factsheet/2021/ppfas-mf-factsheet-december-2021.pdf?20122021
   2021: site pages=14 mgr=23 as_of=(2021, 12) ok=False fas.com/downloads/factsheet/2021/ppfas-mf-factsheet-december-2021.pdf?20042022_1
   2021: site pages=2 mgr=0 as_of=(2021, 12) ok=False s-services/portfolio-management/cognito/2021/Factsheet-Cognito-December-2021.pdf
-  2022: site pages=17 mgr=22 as_of=(2022, 12) ok=True .com/downloads/factsheet/2022/ppfas-mf-factsheet-for-december-2022.pdf?10012023=
-  2023: site pages=20 mgr=32 as_of=(2023, 12) ok=True .com/downloads/factsheet/2023/ppfas-mf-factsheet-for-December-2023.pdf?10012024=
-  2024: site pages=24 mgr=39 as_of=(2024, 12) ok=True om/downloads/factsheet/2024/ppfas-mf-factsheet-for-December-2024.pdf?09012025_1=
-  2025: site pages=27 mgr=36 as_of=(2025, 12) ok=True .com/downloads/factsheet/2025/ppfas-mf-factsheet-for-December-2025.pdf?09012026=
-  latest: site pages=32 mgr=46 as_of=(2026, 9) ok=True amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-September-2026.pdf
-PPFAS done 5 / 11 1.6 min
+  2021: site pages=15 mgr=20 as_of=(2022, 1) ok=True tps://amc.ppfas.com/downloads/factsheet/2022/ppfas-mf-factsheet-january-2022.pdf
+PPFAS done 6 / 11 1.4 min

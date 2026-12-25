@@ -1,4 +1,2 @@
-Bandhan archive candidates 271
-  2016: archive pages=59 mgr=105 as_of=(2016, 11) ok=True https://www.idfcmf.com/uploads/131220161727IDFC-Factsheet-November-2016.pdf
-  pdf error https://bandhanmutual.com/nfo/bandhan-business-cycle-fund/assets/pdf/NFO-Presentation-Bandhan-Business-Cycle-Fund.pdf Failed to load document (PDFium: Data format error).
-Bandhan done 1 / 11 16.2 min
+Bandhan archive candidates 90
+Bandhan done 1 / 11 12.3 min

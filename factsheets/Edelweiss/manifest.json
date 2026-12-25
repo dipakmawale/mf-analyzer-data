@@ -27,12 +27,17 @@
  {
   "target": "2019",
   "missing": true,
-  "tried": 2
+  "tried": 1
  },
  {
   "target": "2020",
-  "missing": true,
-  "tried": 7
+  "as_of": "2020-11",
+  "url": "https://www.edelweissmf.com/Files/downloads/FACTSHEETS/FACTSHEETS/2020/Dec/Published/Edelwiess_Factsheet_Nov_20.pdf",
+  "ts": "20201217085905",
+  "src": "site",
+  "pages": 54,
+  "mgr_hits": 112,
+  "file": "2020-11"
  },
  {
   "target": "2021",
@@ -46,37 +51,32 @@
  },
  {
   "target": "2022",
-  "missing": true,
-  "tried": 8
+  "as_of": "2023-01",
+  "url": "https://www.edelweissmf.com/Files/downloads/FACTSHEETS/FACTSHEETS/2023/Jan/Published/Edelweiss_Factsheet_January_MF_2023_11012023_104330_AM.pdf",
+  "ts": "20230306023125",
+  "src": "site",
+  "pages": 74,
+  "mgr_hits": 168,
+  "file": "2023-01"
  },
  {
   "target": "2023",
-  "missing": true,
-  "tried": 4
+  "as_of": "2023-11",
+  "url": "https://www.edelweissmf.com/Files/downloads/FACTSHEETS/FACTSHEETS/2023/Nov/published/Edelweiss_Factsheet_November_2023_09112023_055742_PM.pdf",
+  "ts": "20240809065747",
+  "src": "site",
+  "pages": 75,
+  "mgr_hits": 174,
+  "file": "2023-11"
  },
  {
   "target": "2024",
-  "missing": true,
-  "tried": 8
- },
- {
-  "target": "2025",
-  "as_of": "2025-09",
-  "url": "https://www.edelweissmf.com/Files/downloads/FACTSHEETS/FACTSHEETS/2025/Oct/published/Edelweiss_MF_Factsheet_October_2025_11102025_013055_PM.pdf",
-  "ts": "20251205020405",
+  "as_of": "2024-12",
+  "url": "https://www.edelweissmf.com/Files/downloads/FACTSHEETS/FACTSHEETS/2024/Dec/Published/Edelweiss_MF_December_2024_revised_10122024_014442_PM.pdf",
+  "ts": "20260529173335",
   "src": "site",
-  "pages": 93,
-  "mgr_hits": 214,
-  "file": "2025-09"
- },
- {
-  "target": "latest",
-  "as_of": "2026-10",
-  "url": "https://www.edelweissmf.com/Files/MF/Downloads/FACTSHEETS/FACTSHEETS/Edelweiss_Factsheet__November_2026_13112026161651.pdf",
-  "ts": "20261209123842",
-  "src": "site",
-  "pages": 303,
-  "mgr_hits": 450,
-  "file": "2026-10"
+  "pages": 87,
+  "mgr_hits": 195,
+  "file": "2024-12"
  }
 ]

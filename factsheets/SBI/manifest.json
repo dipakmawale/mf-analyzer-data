@@ -12,7 +12,7 @@
  {
   "target": "2017",
   "missing": true,
-  "tried": 5
+  "tried": 4
  },
  {
   "target": "2018",
@@ -27,66 +27,6 @@
  {
   "target": "2020",
   "missing": true,
-  "tried": 12
- },
- {
-  "target": "2021",
-  "as_of": "2021-11",
-  "url": "https://www.sbimf.com/campaign/sbimfmailer/efactsheet/efactsheet-dec-2021/SBI%20Factsheet%20December%202021.pdf",
-  "ts": "20211216065623",
-  "src": "archive",
-  "pages": 95,
-  "mgr_hits": 169,
-  "file": "2021-11"
- },
- {
-  "target": "2022",
-  "as_of": "2022-11",
-  "url": "https://www.sbimf.com/campaign/sbimfmailer/efactsheet/efactsheet-dec-2022/SBI%20Factsheet%20December%202022.pdf",
-  "ts": "20221221082624",
-  "src": "archive",
-  "pages": 96,
-  "mgr_hits": 238,
-  "file": "2022-11"
- },
- {
-  "target": "2023",
-  "as_of": "2024-03",
-  "url": "https://www.sbimf.com/docs/default-source/scheme-factsheets/all-sbimf-schemes-factsheet-march-2024.pdf?sfvrsn=ba4a240_4",
-  "ts": "20240614002350",
-  "src": "site",
-  "pages": 103,
-  "mgr_hits": 314,
-  "file": "2024-03"
- },
- {
-  "target": "2024",
-  "as_of": "2024-12",
-  "url": "https://www.sbimf.com/docs/default-source/scheme-factsheets/sbi-factsheet-december-2024.pdf?sfvrsn=b0582452_6",
-  "ts": "20250118084547",
-  "src": "site",
-  "pages": 107,
-  "mgr_hits": 328,
-  "file": "2024-12"
- },
- {
-  "target": "2025",
-  "as_of": "2025-12",
-  "url": "https://www.sbimf.com/docs/default-source/scheme-factsheets/all-sbimf-schemes-factsheet-january-2026.pdf?sfvrsn=13623cf6_4",
-  "ts": "20260415202612",
-  "src": "site",
-  "pages": 108,
-  "mgr_hits": 202,
-  "file": "2025-12"
- },
- {
-  "target": "latest",
-  "as_of": "2026-09",
-  "url": "https://www.sbimf.com/docs/default-source/scheme-factsheets/all-sbimf-schemes-factsheet-september-2026.pdf",
-  "ts": "20261028142145",
-  "src": "site",
-  "pages": 147,
-  "mgr_hits": 205,
-  "file": "2026-09"
+  "tried": 15
  }
 ]

@@ -1,4 +1,2 @@
 JM Financial archive candidates 107
-  2023: site pages=48 mgr=102 as_of=(2023, 10) ok=True ncialmf.com/CMS/downloads/Factsheet/Factsheet/Factsheet%20November%202023%20.pdf
-  2025: site pages=54 mgr=148 as_of=(2025, 9) ok=True ancialmf.com/CMS/downloads/Factsheet/Factsheet/Fact%20Sheet%20October%202025.pdf
-JM Financial done 2 / 11 0.3 min
+JM Financial done 2 / 11 0.8 min

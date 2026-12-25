@@ -62,31 +62,11 @@
  {
   "target": "2023",
   "missing": true,
-  "tried": 2
+  "tried": 1
  },
  {
   "target": "2024",
   "missing": true,
   "tried": 0
- },
- {
-  "target": "2025",
-  "as_of": "2026-03",
-  "url": "https://www.tatamutualfund.com/system/files/2026-04/TataMF%20Factsheet%20-%20March%202026.pdf",
-  "ts": "20260617004515",
-  "src": "site",
-  "pages": 127,
-  "mgr_hits": 117,
-  "file": "2026-03"
- },
- {
-  "target": "latest",
-  "as_of": "2026-08",
-  "url": "https://www.tatamutualfund.com/system/files/2026-09/TataMF%20Factsheet%20-%20August%202026.pdf",
-  "ts": "20261028142213",
-  "src": "site",
-  "pages": 266,
-  "mgr_hits": 145,
-  "file": "2026-08"
  }
 ]

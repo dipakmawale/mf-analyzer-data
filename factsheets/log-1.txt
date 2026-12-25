@@ -1,27 +1,2 @@
-ICICI Prudential archive candidates 1008
-  2016: archive pages=131 mgr=223 as_of=(2016, 10) ok=True ult-document-library/fund-factsheet-for-nov270000ff41026ea9a3af27f6b758f7d1.pdf?
-  2017: archive pages=145 mgr=350 as_of=(2017, 10) ok=True ment-library/fund-factsheet-for-nov270002ff41026ea9a3af27f6b75bb8d4.pdf?sfvrsn=0
-  2018: archive pages=1 mgr=0 as_of=(2018, 12) ok=False d/News/ICICI_Addendum%20for%20TREPS%20Risk%20factors_002_5%20December%202018.pdf
-  2018: archive pages=129 mgr=218 as_of=(2016, 3) ok=False docs/default-source/default-document-library/fund-factsheet-for-apr.pdf?sfvrsn=0
-  pdf error https://www.icicipruamc.com/docs/default-source/documents/factsheet-and-portfolio/fund-factsheet-for-octoberb73721f786f6491e9cd9da47d2a53702.pdf?sfvrsn=23977c27_6 Failed to load document (PDFium: Data format error).
-  pdf error https://www.icicipruamc.com/docs/default-source/default-document-library/sid-of-icici-prudential-manufacture-in-india-fund270002ff41026ea9a3af27f6b75dcb46.pdf?sfvrsn=0 Failed to load document (PDFium: Data format error).
-  pdf error https://www.icicipruamc.com/docs/default-source/documents/factsheet-and-portfolio/fund-factsheet-for-september38b8f5d1cbf840b5a1593fa23985a5e7.pdf?sfvrsn=46c05c1_6 Failed to load document (PDFium: Data format error).
-  pdf error https://www.icicipruamc.com/docs/default-source/documents/factsheet-and-portfolio/fund-factsheet-for-december0fd5b2a5fd9d4340b3ba34d64b289ad3.pdf?sfvrsn=c1cbaf3_4 Failed to load document (PDFium: Data format error).
-  pdf error https://www.icicipruamc.com/docs/default-source/documents/factsheet-and-portfolio/fund-factsheet-for-december0fd5b2a5fd9d4340b3ba34d64b289ad3.pdf?sfvrsn=c1cbaf3_6 Failed to load document (PDFium: Data format error).
-  pdf error https://www.icicipruamc.com/docs/default-source/documents/factsheet-and-portfolio/fund-factsheet-for-july.pdf?sfvrsn=525d7a9c_6 Failed to load document (PDFium: Data format error).
-  2021: archive pages=2 mgr=4 as_of=(2021, 9) ok=False undfactsheets/2021/10/icici-prudential-long-term-bond-fund.pdf?sfvrsn=438c9675_2
-  2021: archive pages=2 mgr=5 as_of=(2021, 9) ok=False undfactsheets/2021/10/icici-prudential-value-discovery-fund.pdf?sfvrsn=61f6a23_2
-  2021: archive pages=155 mgr=336 as_of=None ok=True nd-factsheet-for-december980dda2adbc24c2b925faea5f50009b0.pdf?sfvrsn=307c1c24_10
-  2022: archive pages=138 mgr=317 as_of=None ok=True ult-source/documents/factsheet-and-portfolio/fund-factsheet-for-january-2023.pdf
-  2023: archive pages=2 mgr=4 as_of=(2023, 11) ok=False s/fundfactsheets/2023/12/icici-prudential-nifty-index-fund.pdf?sfvrsn=8bccfd6f_4
-  2023: archive pages=3 mgr=4 as_of=(2023, 11) ok=False ctsheets/2023/12/icici-prudential-nifty-next-50-index-fund.pdf?sfvrsn=89397af7_2
-  2023: archive pages=2 mgr=4 as_of=(2023, 11) ok=False /fundfactsheets/2023/12/icici-prudential-sensex-index-fund.pdf?sfvrsn=f10fab16_4
-  2023: archive pages=169 mgr=333 as_of=(2020, 10) ok=False und-factsheet-for-novemberc45f400c063e40f684f2e9ff8e51ac8f.pdf?sfvrsn=b554c479_4
-  2023: archive pages=85 mgr=209 as_of=(2024, 1) ok=True ult-source/documents/factsheet-and-portfolio/abridged-factsheet-january-2024.pdf
-  2024: site pages=4 mgr=6 as_of=(2023, 5) ok=False s/1.%20Equity%20Schemes/ICICI%20Prudential%20Exports%20and%20Services%20Fund.pdf
-  2024: site pages=291 mgr=468 as_of=(2026, 10) ok=False https://www.icicipruamc.com/blob/knowledgecentre/factsheet-passive/Passive.pdf
-  2024: site pages=334 mgr=573 as_of=None ok=True http://www.icicipruamc.com/blob/knowledgecentre/factsheet-complete/Complete.pdf
-  2025: site pages=165 mgr=451 as_of=None ok=True //digitalfactsheet.icicipruamc.com/fact/pdf/fund-factsheet-for-december-2025.pdf
-  latest: archive pages=3 mgr=5 as_of=(2024, 3) ok=False %20Schemes/ICICI%20Prudential%20Nifty%20PSU%20Bond%20Plus%20SDL%20Sep%202027.pdf
-  latest: site pages=26 mgr=17 as_of=(2026, 8) ok=True c.com/blob/downloads/Files/sif%20factsheets/iSIF%20Factsheet%20August%202026.pdf
-ICICI Prudential done 8 / 11 12.9 min
+ICICI Prudential archive candidates 12
+ICICI Prudential done 8 / 11 3.5 min

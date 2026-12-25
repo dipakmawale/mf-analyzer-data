@@ -12,7 +12,7 @@
  {
   "target": "2017",
   "missing": true,
-  "tried": 8
+  "tried": 16
  },
  {
   "target": "2018",
@@ -66,13 +66,23 @@
  },
  {
   "target": "2023",
-  "missing": true,
-  "tried": 8
+  "as_of": "2023-11",
+  "url": "https://files.hdfcfund.com/s3fs-public/2023-12/HDFC%20MF%20Factsheet%20November%202023.pdf?_gl=1%2A6ktd0r%2A_gcl_au%2AMjE0NDQzNjM4NS4xNjk3NDM3MzI0",
+  "ts": "20260212133138",
+  "src": "site",
+  "pages": 137,
+  "mgr_hits": 147,
+  "file": "2023-11"
  },
  {
   "target": "2024",
-  "missing": true,
-  "tried": 8
+  "as_of": "2025-01",
+  "url": "https://files.hdfcfund.com/s3fs-public/2025-02/HDFC%20MF%20Factsheet%20-%20January%202025.pdf?_gl=1%2A9dmwee%2A_gcl_aw%2AR0NMLjE3Mzk4NTE1NjQuQ2p3S0NBaUEyY3U5QmhCaEVpd0FmdDZJeEtVazdNQ3hQY2JsWEZnYkEzWU9YellBX1BHMXJDVmx5MzZYSExHaW1udEN5c05aOEtRUEZCb0M3NWNRQXZEX0J3RQ..%2A_gcl_au%2AMTUzOTEyMzE4NS4xNzM4Mjk2NTMx%2A_ga%2AMTY0NjEyODA0LjE2Nzg2NzkwODI.%2A_ga_HN1FGWZX16%2AMTczOTk0MDU5NS4xLjAuMTczOTk0MDU5Ni41OS4wLjMwNzAxMTU1NA..",
+  "ts": "20260227153701",
+  "src": "site",
+  "pages": 132,
+  "mgr_hits": 103,
+  "file": "2025-01"
  },
  {
   "target": "2025",
@@ -86,7 +96,12 @@
  },
  {
   "target": "latest",
-  "missing": true,
-  "tried": 6
+  "as_of": "2026-09",
+  "url": "https://files.hdfcfund.com/s3fs-public/2026-10/HDFC MF Factsheet - September 2026.pdf",
+  "ts": null,
+  "src": "site",
+  "pages": 140,
+  "mgr_hits": 109,
+  "file": "2026-09"
  }
 ]

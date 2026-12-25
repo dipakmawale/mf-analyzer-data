@@ -48,25 +48,5 @@
   "target": "2024",
   "missing": true,
   "tried": 0
- },
- {
-  "target": "2025",
-  "as_of": "2025-11",
-  "url": "https://www.sundarammutual.com/uploaddir/consolidated_factsheet/Consolidated_Factsheet_11_2025_101225_112629.pdf",
-  "ts": "20251212180832",
-  "src": "site",
-  "pages": 75,
-  "mgr_hits": 48,
-  "file": "2025-11"
- },
- {
-  "target": "latest",
-  "as_of": "2026-07",
-  "url": "https://www.sundarammutual.com/uploaddir/consolidated_factsheet/Consolidated_Factsheet_7_2026_140726_121722.pdf",
-  "ts": "20260809064648",
-  "src": "site",
-  "pages": 75,
-  "mgr_hits": 49,
-  "file": "2026-07"
  }
 ]

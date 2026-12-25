@@ -1,15 +1,9 @@
-Baroda BNP Paribas archive candidates 112
+Baroda BNP Paribas archive candidates 106
   2016: archive pages=2 mgr=1 as_of=(2023, 1) ok=False /assets/images/insight_images/BBNPP_MF_FundFacts_Macro-Ecodashbord_Feb_17_59.pdf
   2016: archive pages=2 mgr=1 as_of=(2025, 2) ok=False /images/insight_images/BBNPP_MF_FundFacts_Macro-Ecodashbord_FEB_17_Final_227.pdf
+  2016: archive pages=2 mgr=1 as_of=(2023, 3) ok=False /assets/images/insight_images/BBNPP_MF_FundFacts_Macro-Ecodashbord_Mar_17_63.pdf
   2017: archive pages=2 mgr=1 as_of=(2022, 10) ok=False /assets/images/insight_images/BBNPP_MF_FundFacts_Macro-Ecodashbord_Nov_17_43.pdf
+  2019: archive pages=2 mgr=1 as_of=(2024, 1) ok=False assets/images/insight_images/BBNPP_MF_FundFacts_Macro-Ecodashbord_Feb_20_163.pdf
   2019: archive pages=2 mgr=1 as_of=(2024, 9) ok=False assets/images/insight_images/BBNPP_MF_FundFacts_Macro-Ecodashbord_Sep_19_204.pdf
-  2021: archive pages=47 mgr=32 as_of=(2019, 12) ok=False f.in/assetsarchive/bnp_download_documents/BNP_MF_Fund_Facts_DECEMBER_21_6828.pdf
-  2021: archive pages=47 mgr=32 as_of=(2019, 12) ok=False n/assetsarchive/bnp_download_documents/BNPP_MF_Fund_Facts_February_2022_7059.pdf
-  2022: archive pages=56 mgr=60 as_of=(2023, 1) ok=True smf.in/assets/download_documents/Baroda_BNPP_MF_Fund_Facts_January_2023_1751.pdf
-  2023: archive pages=56 mgr=110 as_of=(2024, 1) ok=True paribasmf.in/assets/download_documents/BBNPP_MF_Fund_Facts_January_2024_5686.pdf
-  2024: archive pages=2 mgr=1 as_of=(2024, 9) ok=False assets/images/insight_images/BBNPP_MF_FundFacts_Macro-Ecodashbord_Sep_05_203.pdf
-  2024: archive pages=2 mgr=1 as_of=(2024, 9) ok=False assets/images/insight_images/BBNPP_MF_FundFacts_Macro-Ecodashbord_Oct_07_205.pdf
-  2024: archive pages=60 mgr=128 as_of=(2024, 11) ok=True ribasmf.in/assets/download_documents/BBNPP_MF_Fund_Facts_November_2024_10018.pdf
-  2025: archive pages=70 mgr=116 as_of=(2026, 2) ok=True ribasmf.in/assets/download_documents/BBNPP_MF_Fund_Facts_February_2026_17280.pdf
-  latest: archive pages=74 mgr=156 as_of=(2026, 6) ok=True npparibasmf.in/assets/download_documents/BBNPP_MF_Fund_Facts_June_2026_19016.pdf
-Baroda BNP Paribas done 5 / 11 38.4 min
+  2021: archive pages=47 mgr=32 as_of=(2021, 12) ok=True f.in/assetsarchive/bnp_download_documents/BNP_MF_Fund_Facts_DECEMBER_21_6828.pdf
+Baroda BNP Paribas done 6 / 11 11.5 min

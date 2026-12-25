@@ -1,15 +1,2 @@
-Nippon India archive candidates 519
-  2016: site pages=72 mgr=168 as_of=(2016, 11) ok=True nindiaim.com/InvestorServices/FactsheetsDocuments/Fundamentals-December-2016.pdf
-  2017: site pages=76 mgr=256 as_of=(2017, 11) ok=True nindiaim.com/InvestorServices/FactsheetsDocuments/Fundamentals-December-2017.pdf
-  2018: site pages=80 mgr=285 as_of=(2018, 12) ok=True .com/InvestorServices/FactsheetsDocuments/Fundamentals%20-%20December%202018.pdf
-  2019: site pages=84 mgr=297 as_of=(2019, 12) ok=True nindiaim.com/InvestorServices/FactsheetsDocuments/Fundamentals-December-2019.pdf
-  2020: site pages=96 mgr=328 as_of=(2020, 12) ok=True amentals-December-2020/Nippon%20India%20MF%20Factsheet%20-%20December%202020.pdf
-  2021: site pages=107 mgr=364 as_of=(2021, 12) ok=True ndamentals-December-2021/Nippon%20India%20MF%20Factsheet%20-%20December-2021.pdf
-  2022: site pages=115 mgr=400 as_of=(2022, 12) ok=True ents/Fundamentals-December-2022/NipponIndia-MF-Factsheet-December-2022_Final.pdf
-  2023: site pages=121 mgr=412 as_of=(2023, 10) ok=True indiaim.com/InvestorServices/FactSheets/NippponIndia-Factsheet-December-2023.pdf
-  2024: site pages=139 mgr=474 as_of=(2024, 11) ok=True nindiaim.com/InvestorServices/FactSheets/NipponIndia-Factsheet-December-2024.pdf
-  2025: site pages=157 mgr=480 as_of=(2025, 10) ok=True https://mf.nipponindiaim.com/InvestorServices/FactSheets/Nippon-FS-Dec-2025.pdf
-  latest: site pages=2 mgr=2 as_of=(2026, 10) ok=False sheet/NipponIndia-Nifty-G-Sec-Sep-2027-Maturity-Index-Fund-MF-Factsheet-2026.pdf
-  latest: site pages=2 mgr=2 as_of=(2026, 10) ok=False y-AAA-CPSE-Bond-Plus-SDL-Apr-2027-Maturity-6040-Index-Fund-MF-Factsheet-2026.pdf
-  latest: site pages=375 mgr=545 as_of=(2026, 10) ok=True pponindiaim.com/InvestorServices/FactSheetsDocuments/Nippon-FS-November-2026.pdf
-Nippon India done 11 / 11 6.6 min
+Nippon India archive candidates 494
+Nippon India done 11 / 11 3.6 min

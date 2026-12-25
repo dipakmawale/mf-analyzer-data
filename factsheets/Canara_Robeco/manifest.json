@@ -43,45 +43,5 @@
   "target": "2022",
   "missing": true,
   "tried": 1
- },
- {
-  "target": "2023",
-  "as_of": "2024-01",
-  "url": "https://www.canararobeco.com/docs/default-source/forms-downloads/forms-and-information-documents/information-document/factsheet/final-factsheet-jan-24.pdf?sfvrsn=22267429_4",
-  "ts": "20240715024628",
-  "src": "archive",
-  "pages": 48,
-  "mgr_hits": 100,
-  "file": "2024-01"
- },
- {
-  "target": "2024",
-  "as_of": "2024-12",
-  "url": "https://www.canararobeco.com/wp-content/uploads/2025/02/final-factsheet-dec-24.pdf",
-  "ts": "20250816225816",
-  "src": "site",
-  "pages": 52,
-  "mgr_hits": 105,
-  "file": "2024-12"
- },
- {
-  "target": "2025",
-  "as_of": "2025-12",
-  "url": "https://www.canararobeco.com/wp-content/uploads/2026/01/Canara-Robeco-factsheet-as-on-December-2025-1.pdf",
-  "ts": "20260227200024",
-  "src": "site",
-  "pages": 60,
-  "mgr_hits": 154,
-  "file": "2025-12"
- },
- {
-  "target": "latest",
-  "as_of": "2026-07",
-  "url": "https://www.canararobeco.com/wp-content/uploads/2026/08/Canara-Robeco-factsheet-as-on-July-2026.pdf",
-  "ts": "20260920201037",
-  "src": "site",
-  "pages": 74,
-  "mgr_hits": 199,
-  "file": "2026-07"
  }
 ]

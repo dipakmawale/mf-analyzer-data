@@ -46,8 +46,13 @@
  },
  {
   "target": "2025",
-  "missing": true,
-  "tried": 0
+  "as_of": "2025-10",
+  "url": "https://content.whiteoakamc.com/Whiteoak_Capital_Factsheet_30_9_2025_27de548201.pdf",
+  "ts": "20251014112106",
+  "src": "archive",
+  "pages": 61,
+  "mgr_hits": 84,
+  "file": "2025-10"
  },
  {
   "target": "latest",

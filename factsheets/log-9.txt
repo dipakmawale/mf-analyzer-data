@@ -1,22 +1,7 @@
-DSP archive candidates 242
-  2021: site pages=33 mgr=4 as_of=(2021, 11) ok=False https://www.dspim.com/downloads/dsp-value-fund-presentation.pdf
+DSP archive candidates 166
   2021: site pages=2 mgr=0 as_of=None ok=False w.dspim.com/downloads/annexureb-transmission-documents-matrix-ready-reckoner.pdf
-  2021: archive pages=2 mgr=0 as_of=None ok=False https://www.dspim.com/downloads/value-stp-form-new-service-feature.pdf
-  2021: site pages=4 mgr=0 as_of=None ok=False https://www.dspim.com/downloads/kyc-form-for-individual.pdf
-  2021: site pages=1 mgr=0 as_of=None ok=False https://www.dspim.com/downloads/change_of_bank_mandate_form.pdf
-  2021: site pages=7 mgr=0 as_of=None ok=False https://www.dspim.com/downloads/kyc-form-for-non-individuals.pdf
   2021: site pages=2 mgr=0 as_of=None ok=False https://www.dspim.com/downloads/common_form-non_financial_transactions.pdf
   2021: site pages=1 mgr=0 as_of=None ok=False https://www.dspim.com/downloads/email_mobile_registration_form.pdf
-  2022: site pages=1 mgr=0 as_of=(2022, 11) ok=False m/downloads/33.-notice-cum-addenda-fa-change-of-dsp-nifty-1d-rate-liquid-etf.pdf
-  2022: site pages=7 mgr=0 as_of=(2019, 5) ok=False /media/pages/latest-literature/657d01c3d5-1673679413/factor-investing-primer.pdf
-  2022: site pages=7 mgr=0 as_of=(2019, 5) ok=False https://www.dspim.com/media/pages/docs/factor-investing-primer.pdf
-  2022: site pages=5 mgr=0 as_of=None ok=False https://www.dspim.com/downloads/dsp-fmp-series-270-single-pager.pdf
-  2022: site pages=102 mgr=135 as_of=(2022, 10) ok=True https://www.dspim.com/downloads/dsp_october-22.pdf
-  2023: site pages=123 mgr=163 as_of=(2024, 1) ok=True m.com/media/pages/downloads/2687643f60-1723479178/dsp-factsheet-january_2024.pdf
-  2024: site pages=135 mgr=171 as_of=(2024, 12) ok=True .com/media/pages/downloads/d3a9ea7eed-1736531938/dsp-factsheet-december_2024.pdf
-  2025: site pages=161 mgr=252 as_of=(2025, 12) ok=True .com/media/pages/downloads/97822b1a18-1768402887/dsp-factsheet-december-2025.pdf
-  latest: site pages=18 mgr=2 as_of=None ok=False d-presentation-oct-2026.pdf?utm_source=BCF_PP&utm_medium=paid&utm_campaign=BCF_X
-  latest: site pages=18 mgr=2 as_of=None ok=False ttps://www.dspim.com/downloads/dsp-business-cycle-fund-presentation-oct-2026.pdf
-  latest: site pages=1 mgr=0 as_of=(2026, 10) ok=False ddendum-to-sidkim-temporary-restrictions-on-subscription-in-dsp-gold-etf-fof.pdf
-  latest: site pages=120 mgr=18 as_of=(2026, 8) ok=True ttps://www.dspim.com/downloads/sid-dsp-financial-services-sectoral-debt-fund.pdf
-DSP done 5 / 11 13.4 min
+  2021: site pages=7 mgr=0 as_of=(2019, 5) ok=False /media/pages/latest-literature/657d01c3d5-1636628632/factor-investing-primer.pdf
+  2021: site pages=7 mgr=0 as_of=(2019, 5) ok=False https://www.dspim.com/latest-literature/factor-investing-primer.pdf
+DSP done 5 / 11 8.6 min

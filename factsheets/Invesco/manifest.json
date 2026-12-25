@@ -28,55 +28,5 @@
   "target": "2021",
   "missing": true,
   "tried": 0
- },
- {
-  "target": "2022",
-  "as_of": "2022-12",
-  "url": "https://www.invescomutualfund.com/docs/default-source/default-document-library/invesco-factsheet-january-2023.pdf",
-  "ts": "20240705162040",
-  "src": "site",
-  "pages": 56,
-  "mgr_hits": 168,
-  "file": "2022-12"
- },
- {
-  "target": "2023",
-  "as_of": "2023-12",
-  "url": "https://www.invescomutualfund.com/docs/default-source/default-document-library/invesco-factsheet-december-2023.pdf?sfvrsn=50a793c2_0",
-  "ts": "20261214095233",
-  "src": "site",
-  "pages": 56,
-  "mgr_hits": 172,
-  "file": "2023-12"
- },
- {
-  "target": "2024",
-  "as_of": "2024-11",
-  "url": "https://invescomutualfund.com/docs/default-source/default-document-library/invesco-factsheet-december-2024.pdf?sfvrsn=90a097c2_0",
-  "ts": "20261211234723",
-  "src": "site",
-  "pages": 62,
-  "mgr_hits": 194,
-  "file": "2024-11"
- },
- {
-  "target": "2025",
-  "as_of": "2025-11",
-  "url": "https://invescomutualfund.com/docs/default-source/factsheet/invesco-mf-factsheet---december-2025.pdf",
-  "ts": "20260109135109",
-  "src": "site",
-  "pages": 66,
-  "mgr_hits": 225,
-  "file": "2025-11"
- },
- {
-  "target": "latest",
-  "as_of": "2026-09",
-  "url": "https://www.invescomutualfund.com/docs/default-source/factsheet/invesco-mf-factsheet-september-2026.pdf",
-  "ts": "20261028162550",
-  "src": "site",
-  "pages": 72,
-  "mgr_hits": 239,
-  "file": "2026-09"
  }
 ]

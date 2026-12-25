@@ -1,16 +1,4 @@
-Bank of India archive candidates 186
-  2016: site pages=28 mgr=25 as_of=(2016, 11) ok=True /advisorcorner/marketing-materials/factsheet-november-2016.pdf?sfvrsn=9f4428d8_2
-  2017: site pages=24 mgr=40 as_of=(2017, 11) ok=True t-source/investorcorner/factsheets/factsheet-november-2017.pdf?sfvrsn=71077bcd_8
-  2018: site pages=24 mgr=49 as_of=(2018, 12) ok=True rner/downloads/marketing-materials/factsheet-december-2018.pdf?sfvrsn=67c7e3b2_4
-  2019: site pages=28 mgr=53 as_of=(2019, 12) ok=True rner/downloads/marketing-materials/factsheet-december-2019.pdf?sfvrsn=44c5b50f_4
-  2020: site pages=28 mgr=53 as_of=(2021, 1) ok=True lt-source/investorcorner/factsheets/factsheet-january-2021.pdf?sfvrsn=34a24742_4
-  2021: site pages=32 mgr=44 as_of=(2021, 12) ok=True rner/downloads/marketing-materials/factsheet-december-2021.pdf?sfvrsn=f27a9b45_4
-  2022: site pages=32 mgr=43 as_of=(2022, 12) ok=True t-source/investorcorner/factsheets/factsheet-december-2022.pdf?sfvrsn=99bb43d4_4
-  2023: site pages=32 mgr=47 as_of=(2024, 1) ok=True lt-source/investorcorner/factsheets/factsheet-january-2024.pdf?sfvrsn=20de342d_6
-  2024: archive pages=2 mgr=2 as_of=(2024, 12) ok=False und/bank-of-india-manufacturing-infrastructure-fund-080125.pdf?sfvrsn=9dde1a89_3
-  2024: archive pages=2 mgr=2 as_of=(2024, 12) ok=False ng-infrstructure-fund/bank-of-india-manufacturing-infrastructure-fund-080125.pdf
-  2024: site pages=40 mgr=56 as_of=(2024, 12) ok=True t-source/investorcorner/factsheets/factsheet-december-2024.pdf?sfvrsn=218800df_4
-  2025: site pages=52 mgr=84 as_of=(2025, 10) ok=True docs/default-source/investorcorner/factsheets/factsheet-october-2025-digital.pdf
+Bank of India archive candidates 185
   latest: archive pages=2 mgr=2 as_of=(2026, 6) ok=False ure-fund/bankofindiamanufacturing-infrastructurefund160726.pdf?sfvrsn=ce7f9b40_3
   latest: archive pages=2 mgr=2 as_of=(2026, 5) ok=False und/bank-of-india-manufacturing-infrastructure-fund-150626.pdf?sfvrsn=89ffcd32_3
-Bank of India done 10 / 11 5.7 min
+Bank of India done 10 / 11 1.0 min

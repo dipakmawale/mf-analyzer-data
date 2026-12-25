@@ -1,14 +1,2 @@
-Aditya Birla Sun Life archive candidates 274
-  2016: archive pages=102 mgr=192 as_of=(2016, 12) ok=True mutualfund.birlasunlife.com:80/MFUSFactsheetsAddendums/Empower-December-2016.pdf
-  2017: site pages=96 mgr=164 as_of=(2017, 5) ok=False apital.com/-/media/bsl/files/resources/factsheets/2017/empower-december-2017.pdf
-  2017: site pages=96 mgr=164 as_of=(2017, 5) ok=False al.com/-/media/bsl/files/resources/factsheets/2017/empower-december-2017-rev.pdf
-  2017: site pages=97 mgr=163 as_of=(2016, 10) ok=False capital.com/-/media/bsl/files/resources/factsheets/2018/empower-january-2018.pdf
-  2017: site pages=99 mgr=166 as_of=(2016, 10) ok=False apital.com/-/media/bsl/files/resources/factsheets/2017/empower-november-2017.pdf
-  2017: site pages=99 mgr=162 as_of=None ok=True apital.com/-/media/bsl/files/resources/factsheets/2018/empower-february-2018.pdf
-  2018: site pages=96 mgr=142 as_of=None ok=True apital.com/-/media/bsl/files/resources/factsheets/2018/empower-december-2018.pdf
-  2019: site pages=102 mgr=138 as_of=None ok=True capital.com/-/media/bsl/files/resources/factsheets/2020/empower-january-2020.pdf
-  2020: site pages=104 mgr=147 as_of=(2020, 12) ok=True apital.com/-/media/bsl/files/resources/factsheets/2020/december-2020-empower.pdf
-  2021: site pages=127 mgr=174 as_of=(2021, 12) ok=True apital.com/-/media/bsl/files/resources/factsheets/2021/december-2021-empower.pdf
-  2022: site pages=153 mgr=233 as_of=(2026, 4) ok=False apital.com/-/media/bsl/files/resources/factsheets/2022/empower-december-2022.pdf
-  2022: site pages=155 mgr=213 as_of=(2022, 11) ok=True apital.com/-/media/bsl/files/resources/factsheets/2022/empower-november-2022.pdf
-Aditya Birla Sun Life done 7 / 11 23.5 min
+Aditya Birla Sun Life archive candidates 266
+Aditya Birla Sun Life done 7 / 11 7.4 min

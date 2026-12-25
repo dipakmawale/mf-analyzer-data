@@ -1,22 +1,2 @@
-HSBC archive candidates 170
-  2016: archive pages=42 mgr=62 as_of=(2016, 11) ok=True ds/en/d8d32f41-3822-4455-9642-6f0ea3d75f4f/the-asset-factsheet-december-2016.pdf
-  2017: archive pages=42 mgr=80 as_of=(2017, 12) ok=True ds/en/ffc45dff-b9ce-43a6-9d05-2776600ef862/the-asset-factsheet-december-2017.pdf
-  2018: archive pages=43 mgr=76 as_of=(2018, 12) ok=True ds/en/194f3bca-bef4-4ae5-aa7c-8848b12c2668/the-asset-factsheet-december-2018.pdf
-  2019: archive pages=36 mgr=64 as_of=(2019, 12) ok=True ds/en/9cf0dce9-2610-4f6c-92cd-29df847bbf8b/the-asset-factsheet-december-2019.pdf
-  2020: site pages=38 mgr=70 as_of=(2020, 12) ok=True ds/en/a2dd0b49-015f-47ae-9c0f-935c5814644b/the-asset-factsheet-december-2020.pdf
-  2021: site pages=48 mgr=96 as_of=(2021, 12) ok=True l-funds/en/c32d7e40-2024-4b5c-b240-dee994e2a42a/the-asset-factsheet-dec-2021.pdf
-  2022: site pages=82 mgr=80 as_of=None ok=True l-funds/en/2abcc69b-f2db-4ff3-8a36-c808e676fbba/the-asset-factsheet-dec-2022.pdf
-  2024: site pages=83 mgr=204 as_of=(2024, 11) ok=True media/files/attachments/india/mutual-funds/factsheet/the-asset-december-2024.pdf
-  2025: site pages=88 mgr=189 as_of=(2027, 6) ok=False media/Files/attachments/india/mutual-funds/factsheet/the-asset-december-2025.pdf
-  2025: site pages=87 mgr=186 as_of=(2027, 6) ok=False /media/Files/attachments/india/mutual-funds/factsheet/the-asset-january-2026.pdf
-  2025: site pages=87 mgr=186 as_of=(2027, 6) ok=False media/Files/attachments/india/mutual-funds/factsheet/the-asset-february-2026.pdf
-  2025: archive pages=21 mgr=0 as_of=None ok=False attachments/india/mutual-funds/factsheet/nfo-deck-hsbc-gold-etf-fund-of-fund.pdf
-  2025: archive pages=4 mgr=0 as_of=None ok=False attachments/india/mutual-funds/factsheet/nfo-note-hsbc-gold-etf-fund-of-fund.pdf
-  2025: site pages=4 mgr=2 as_of=None ok=False /documents/mutual-funds/en/7d524014-6013-44cc-ba69-6dd584a91d8a/risk-factors.pdf
-  2025: site pages=6 mgr=2 as_of=None ok=False mutual-funds/en/f68e0da2-2682-4a0b-bffa-853e0592c9cb/applicable-risk-factors.pdf
-  2025: site pages=88 mgr=190 as_of=(2025, 9) ok=True edia/Files/attachments/india/mutual-funds/factsheet/the-asset-september-2025.pdf
-  latest: site pages=8 mgr=6 as_of=None ok=False -195f-42d9-812d-5d2e5ae19f8b/hsbc-redhex-hybrid-long-short-fund-risk-factors.pdf
-  latest: site pages=8 mgr=6 as_of=(2026, 8) ok=False /a594e539-3e76-4367-a6ab-7d2090b73beb/redhex-sif-factsheet-as-on-august-2026.pdf
-  latest: site pages=7 mgr=7 as_of=(2026, 7) ok=False en/6d9cf996-f36b-438e-a4b4-77a262c93337/redhex-sif-factsheet-as-on-july-2026.pdf
-  latest: site pages=7 mgr=7 as_of=(2026, 6) ok=False en/ad15249e-18b7-46e8-b9ac-16ce17a78365/redhex-sif-factsheet-as-on-june-2026.pdf
-HSBC done 9 / 11 4.0 min
+HSBC archive candidates 65
+HSBC done 9 / 11 1.8 min

@@ -1,2 +1,3 @@
-WhiteOak archive candidates 0
-WhiteOak done 0 / 11 1.3 min
+WhiteOak archive candidates 3
+  2025: archive pages=61 mgr=84 as_of=(2025, 10) ok=True ps://content.whiteoakamc.com/Whiteoak_Capital_Factsheet_30_9_2025_27de548201.pdf
+WhiteOak done 1 / 11 0.6 min

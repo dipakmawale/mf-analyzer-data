@@ -1,13 +1,4 @@
-HDFC archive candidates 3035
-  2016: archive pages=100 mgr=136 as_of=(2017, 1) ok=True ://hdfcfund.com/CMT/Upload/ArticleAttachments/HDFC-MF-Factsheet-January-2017.pdf
-  2018: site pages=68 mgr=89 as_of=(2018, 12) ok=True es.hdfcfund.com/s3fs-public/2019-01/HDFC%20MF%20Factsheet-%20December%202018.pdf
-  2019: site pages=72 mgr=91 as_of=(2020, 1) ok=True .hdfcfund.com/s3fs-public/2020-02/HDFC%20MF%20Factsheet%20-%20January%202020.pdf
-  2020: site pages=101 mgr=1 as_of=(2020, 4) ok=False https://files.hdfcfund.com/s3fs-public/2021-01/HDFC%20MF%20Yearbook%202021.pdf
-  2020: site pages=84 mgr=94 as_of=(2020, 12) ok=True JGwwJGgw%2A_ga_B8ZVKN0MJ4%2AczE3NTM3NjQzMzkkbzEkZzAkdDE3NTM3NjQzMzkkajYwJGwwJGgw
-  2021: site pages=88 mgr=0 as_of=None ok=False https://files.hdfcfund.com/s3fs-public/2022-01/HDFC%20MF%20Yearbook%202022_2.pdf
-  2021: site pages=96 mgr=101 as_of=(2021, 12) ok=True les.hdfcfund.com/s3fs-public/2022-01/HDFC%20MF%20Factsheet%20December%202021.pdf
-  2022: site pages=196 mgr=12 as_of=(2022, 3) ok=False https://files.hdfcfund.com/s3fs-public/2022-06/HDFC%20AMC%20AR%202021-22_0.pdf
-  2022: site pages=77 mgr=15 as_of=None ok=True lic/2023-01/HDFC%20MF%20Yearbook%202023.pdf?utm_id=HDFC+MF+Yearbook+2023+webinar
+HDFC archive candidates 1758
   2023: site pages=9 mgr=0 as_of=(2023, 12) ok=False s.hdfcfund.com/s3fs-public/2024-01/Market%20Review%20%28December%202023%29_0.pdf
   2023: site pages=2 mgr=0 as_of=None ok=False m/s3fs-public/2024-01/Disclosure%20of%20AUM%20-%20As%20on%2031-December-2023.pdf
   2023: site pages=2 mgr=2 as_of=(2023, 11) ok=False om/s3fs-public/Others/2023-12/Fund%20Facts%20-HDFC%20Defence%20Fund_Dec%2023.pdf
@@ -15,20 +6,24 @@ HDFC archive candidates 3035
   2023: site pages=3 mgr=0 as_of=(2023, 12) ok=False und.com/s3fs-public/2023-12/Monetary%20Policy%20Review%20-%20December%202023.pdf
   2023: site pages=12 mgr=0 as_of=(2024, 1) ok=False hdfcfund.com/s3fs-public/2024-02/HDFC%20MF%20Chartscope%20-%20January%202024.pdf
   2023: site pages=7 mgr=0 as_of=(2024, 1) ok=False ttps://files.hdfcfund.com/s3fs-public/2024-02/Market%20Review-January%202024.pdf
-  2023: site pages=2 mgr=1 as_of=(2024, 12) ok=False rs/2025-01/HDFC%20ELSS%20%20Tax%20saver%20Leaflet%20-%20January%202024%20(1).pdf
-  2024: site pages=23 mgr=1 as_of=(2025, 4) ok=False Volatility%20with%20Hybrid%20Strategies%20Presentation%20-%20December%202024.pdf
+  2023: site pages=137 mgr=147 as_of=(2023, 11) ok=True et%20November%202023.pdf?_gl=1%2A6ktd0r%2A_gcl_au%2AMjE0NDQzNjM4NS4xNjk3NDM3MzI0
   2024: site pages=3 mgr=0 as_of=(2024, 12) ok=False s%20Tuesdays%20Talking%20Point%20-%20Is%20Quality%20the%20factor%20to%20play.pdf
-  2024: site pages=2 mgr=0 as_of=(2024, 12) ok=False 025-01/Leaflet%20-%20HDFC%20Arbitrage%20Fund%20-%20December%202024%20%281%29.pdf
   2024: site pages=2 mgr=0 as_of=None ok=False nd.com/s3fs-public/2025-01/Disclosure%20of%20AUM%20-%20As%20on%2031-Dec-2024.pdf
   2024: site pages=7 mgr=0 as_of=(2025, 1) ok=False c/2025-01/New%20Year%20New%20Beginnings%20-%20Weekend%20Bytes%20-%20Dec%2024.pdf
   2024: site pages=5 mgr=1 as_of=(2024, 12) ok=False Art%20of%20Rowing%20and%20Sailing%20-%20Weekend%20Bytes%20-%20Dec%2024%20(3).pdf
   2024: site pages=6 mgr=0 as_of=(2024, 12) ok=False -12/From%20Fear%20to%20Confidence%20-%20Weekend%20Bytes%20-%20Dec%2024%20(2).pdf
   2024: site pages=2 mgr=0 as_of=(2025, 1) ok=False %20Relief%20-%20RBI's%20Strategy%20to%20stabilize%20Liquidity%20and%20Rates!.pdf
-  2025: site pages=140 mgr=105 as_of=(2025, 12) ok=True fcfund.com/s3fs-public/2026-01/HDFC%20MF%20Factsheet%20-%20December%202025_0.pdf
-  latest: site pages=68 mgr=15 as_of=(2025, 11) ok=False ajMyJGwwJGgw*_ga_B8ZVKN0MJ4*czE3NjI1MDE0MzkkbzckZzEkdDE3NjI1MDE0NjckajMyJGwwJGgw
-  latest: site pages=68 mgr=15 as_of=(2025, 11) ok=False E%20India%20Sector%20Leaders%20Index%20Fund%20dated%20October%2027%2C%202025.pdf
-  latest: site pages=1 mgr=0 as_of=(2025, 10) ok=False Date%20-%20HDFC%20Balanced%20Advantage%20Fund-%20RD%20October%2027%2C%202025.pdf
-  latest: site pages=1 mgr=0 as_of=(2025, 10) ok=False MA..%2A_ga_B8ZVKN0MJ4%2AczE3NjI0NDQzMzckbzIzJGcwJHQxNzYyNDQ0MzgyJGoxNSRsMCRoMA..
-  latest: site pages=1 mgr=0 as_of=(2025, 10) ok=False MA..%2A_ga_B8ZVKN0MJ4%2AczE3NjE3NDc5OTkkbzE2JGcwJHQxNzYxNzQ4MDA0JGo1NSRsMCRoMA..
-  latest: site pages=1 mgr=0 as_of=(2025, 10) ok=False MA..%2A_ga_B8ZVKN0MJ4%2AczE3NjE4MzY1NjEkbzE3JGcwJHQxNzYxODM2NTk2JGoyNSRsMCRoMA..
-HDFC done 7 / 11 6.9 min
+  2024: site pages=3 mgr=0 as_of=(2024, 12) ok=False les.hdfcfund.com/s3fs-public/2024-12/Monetary%20Policy%20-%20December%202024.pdf
+  2024: site pages=1 mgr=1 as_of=(2025, 1) ok=False /files.hdfcfund.com/s3fs-public/2025-01/Disclaimer%20for%20Rakesh%20Sethi%20.pdf
+  2024: site pages=1 mgr=0 as_of=(2025, 1) ok=False ps://files.hdfcfund.com/s3fs-public/2025-01/HDFC%20Bank%20Podcast_Disclaimer.pdf
+  2024: site pages=1 mgr=0 as_of=(2025, 1) ok=False https://files.hdfcfund.com/s3fs-public/2025-01/Disclaimer%20for%20Mint.pdf
+  2024: site pages=1 mgr=0 as_of=(2025, 1) ok=False s.hdfcfund.com/s3fs-public/2025-01/Money%20Control%20Article%20of%20MD%20sir.pdf
+  2024: site pages=132 mgr=103 as_of=(2025, 1) ok=True ODI.%2A_ga_HN1FGWZX16%2AMTczOTk0MDU5NS4xLjAuMTczOTk0MDU5Ni41OS4wLjMwNzAxMTU1NA..
+  latest: site pages=47 mgr=0 as_of=(2026, 3) ok=False bility%20Report%20FY%202025-%2026.pdf?VersionId=dlzY2dagtr81rOa5wEZOok73d28Kq55y
+  latest: site pages=30 mgr=1 as_of=(2026, 3) ok=False s-public/2026-10/CATEGORIZATION%20AND%20RATIONALIZATION%20OF%20MUTUAL%20FUND.pdf
+  latest: site pages=2 mgr=0 as_of=(2026, 11) ok=False urned%20the%20Corner%20on%20India.pdf?VersionId=tOrBvFJ95vmZUZv_94fSH5oKFCJZye2K
+  latest: site pages=2 mgr=2 as_of=(2026, 10) ok=False s3fs-public/Others/2026-11/Fund%20Facts%20-%20HDFC%20Corporate%20Bond%20Fund.pdf
+  latest: site pages=3 mgr=2 as_of=(2026, 11) ok=False Facts%20-%20HDFC%20Focused%20Fund.pdf?VersionId=.VsZ.RPMAmXo.DW0oZuvpBYp7UlMCP8j
+  latest: site pages=3 mgr=2 as_of=(2026, 10) ok=False s%20-%20HDFC%20Small%20Cap%20Fund.pdf?VersionId=e0pkWfDEnm_BESZSTpEsdc8FnZXL_GiL
+  latest: site pages=140 mgr=109 as_of=(2026, 9) ok=True ://files.hdfcfund.com/s3fs-public/2026-10/HDFC MF Factsheet - September 2026.pdf
+HDFC done 10 / 11 3.4 min

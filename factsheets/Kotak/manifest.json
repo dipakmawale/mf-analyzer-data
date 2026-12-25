@@ -2,7 +2,7 @@
  {
   "target": "2016",
   "missing": true,
-  "tried": 0
+  "tried": 48
  },
  {
   "target": "2017",
@@ -17,17 +17,17 @@
  {
   "target": "2018",
   "missing": true,
-  "tried": 0
+  "tried": 48
  },
  {
   "target": "2019",
   "missing": true,
-  "tried": 0
+  "tried": 48
  },
  {
   "target": "2020",
   "missing": true,
-  "tried": 1
+  "tried": 49
  },
  {
   "target": "2021",
@@ -42,36 +42,21 @@
  {
   "target": "2022",
   "missing": true,
-  "tried": 1
+  "tried": 49
  },
  {
   "target": "2023",
   "missing": true,
-  "tried": 0
+  "tried": 48
  },
  {
   "target": "2024",
-  "missing": true,
-  "tried": 1
- },
- {
-  "target": "2025",
-  "as_of": "2025-12",
-  "url": "https://www.kotakmf.com/factsheet/December-2025/Kotak%20MF%20Factsheet%20December%202025.pdf",
-  "ts": "20260109125734",
-  "src": "archive",
-  "pages": 177,
-  "mgr_hits": 270,
-  "file": "2025-12"
- },
- {
-  "target": "latest",
-  "as_of": "2026-08",
-  "url": "https://www.kotakmf.com/factsheet/August_2026/Kotak%20MF%20Factsheet%20August%202026.pdf",
-  "ts": "20261028162349",
-  "src": "archive",
-  "pages": 191,
-  "mgr_hits": 279,
-  "file": "2026-08"
+  "as_of": "2024-11",
+  "url": "https://vatseelabs-s3.kotakmf.com/FormsDownloads/Factsheet/Factsheet-for-December-2024/KotakMFFactsheetDecember2024.pdf",
+  "ts": "20251025101209",
+  "src": "site",
+  "pages": 147,
+  "mgr_hits": 224,
+  "file": "2024-11"
  }
 ]

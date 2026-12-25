@@ -1,8 +1,2 @@
-Invesco archive candidates 80
-  2022: site pages=56 mgr=168 as_of=(2022, 12) ok=True /docs/default-source/default-document-library/invesco-factsheet-january-2023.pdf
-  2023: site pages=56 mgr=172 as_of=(2023, 12) ok=True e/default-document-library/invesco-factsheet-december-2023.pdf?sfvrsn=50a793c2_0
-  2024: site pages=62 mgr=194 as_of=(2024, 11) ok=True e/default-document-library/invesco-factsheet-december-2024.pdf?sfvrsn=90a097c2_0
-  2025: site pages=66 mgr=225 as_of=(2025, 11) ok=True lfund.com/docs/default-source/factsheet/invesco-mf-factsheet---december-2025.pdf
-  latest: site pages=65 mgr=221 as_of=(2025, 8) ok=False factsheet/invesco-factsheet---september-20256cc2f907eee8616aaa28ff00007d74af.pdf
-  latest: site pages=72 mgr=239 as_of=(2026, 9) ok=True alfund.com/docs/default-source/factsheet/invesco-mf-factsheet-september-2026.pdf
-Invesco done 5 / 11 1.2 min
+Invesco archive candidates 0
+Invesco done 5 / 11 1.3 min
