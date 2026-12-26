@@ -80,6 +80,9 @@ class History:
                 continue
             if url == AMFI_LATEST_URL and t.count(f";{d:%d-%b-%Y}") < 1000:
                 continue                        # the latest file is for another day
+            if url == AMFI_LATEST_URL:          # it also lists old prices of inactive schemes: keep only this day's rows
+                day = f";{d:%d-%b-%Y}"
+                t = "\n".join(l for l in t.splitlines() if not re.match(r"^\d+;", l) or l.rstrip().endswith(day)) + "\n"
             txt = t; break
         self.fetched += 1
         if self.fetched % 25 == 0: print(f"  fetched {self.fetched} files (now at {d})", flush=True)
@@ -99,6 +102,21 @@ class History:
     def save_empty(self):
         with open(self.empty_file, "w") as f: f.write("\n".join(sorted(self.empty)) + "\n")
 
+    def lines(self, d):
+        if not hasattr(self, "_lines"): self._lines = {}
+        if d not in self._lines: self._lines[d] = self.read(d).count("\n") if self.has(d) else 0
+        return self._lines[d]
+    def ensure_last(self, target, min_lines=3000, lookback=8):
+        """Make sure the last trading day on or before target is stored (month-ends must be exact). A day that
+        only a few funds priced (a holiday such as Good Friday) is kept, and the trading day before it is
+        fetched too, so every fund has a month-end price. Returns the line count of the full day."""
+        for k in range(lookback + 1):
+            d = target - dt.timedelta(days=k)
+            if d.weekday() >= 5: continue
+            if self.has(d) or self.fetch(d):
+                n = self.lines(d)
+                if n >= min_lines: return n
+        return 0
     def ensure_near(self, target, lookback=6):
         """Make sure some weekday file in [target-lookback, target] exists."""
         days = [target - dt.timedelta(days=k) for k in range(lookback + 1)]
@@ -358,8 +376,20 @@ def build(history_dir, out_dir, today=None):
     T = latest_full_date(hist, today)
     print("Latest full AMFI date:", T, flush=True)
     anchors, yends, fridays = needed_dates(T)
-    for d in list(fridays) + list(anchors.values()) + list(yends.values()):
+    sys.path.insert(0, HERE)
+    import fundsize
+    want_q = fundsize.quarter_ends(today)
+    qstart = dt.date(int(want_q[0][:4]), int(want_q[0][5:]) - 2, 1)      # first day of the oldest size quarter
+    qfridays = [d for d in pd.date_range(qstart, fridays[0], freq="W-FRI") if d < fridays[0]]
+    # month-end files for 10 years of history (risk measures, ratings, year-by-year history); fetched once
+    long_start = dt.date(T.year - 15, 12, 31)     # 15 years: 10 shown, plus 5 more for the 5-year part of early ratings
+    for d in list(fridays) + list(anchors.values()) + qfridays:
         hist.ensure_near(d.date())
+    # the exact last trading day of every month for 10 years: calendar-year returns, monthly risk, ratings
+    full = 3000
+    for d in pd.date_range(long_start, T, freq="ME"):
+        n = hist.ensure_last(d.date(), int(full * 0.85))
+        if n: full = n
     for k in range(14):
         d = T - dt.timedelta(days=k)
         if d.weekday() < 5 and not hist.has(d): hist.fetch(d)
@@ -369,9 +399,21 @@ def build(history_dir, out_dir, today=None):
     # ---- load history window
     start = (anchors["5Y"] - pd.Timedelta(days=21)).date()
     rows, latest = [], {}
+    qsum, qn = collections.defaultdict(float), collections.defaultdict(int)   # (code, quarter) -> NAV sum, count
+    old = {}                                    # month-end NAVs before the 5-year window: (month end, code) -> NAV
+    lo = min(start, qstart, long_start - dt.timedelta(days=7))
     for d in hist.dates():
-        if d < start or d > T: continue
+        if d < lo or d > T: continue
         recs = parse_file(hist.read(d))
+        qk = fundsize.quarter_of(d)
+        if d >= qstart:
+            for r in recs:
+                if r["nav"] and r["nav"] > 0: qsum[(r["code"], qk)] += r["nav"]; qn[(r["code"], qk)] += 1
+        if d < start:
+            mk = pd.Timestamp(d) + pd.offsets.MonthEnd(0)
+            for r in recs:
+                if r["nav"] and r["nav"] > 0: old[(mk, r["code"])] = r["nav"]   # later files in the month overwrite
+            continue
         for r in recs: rows.append((d, r["code"], r["nav"]))
         if d > T - dt.timedelta(days=14):
             for r in recs: latest[r["code"]] = r            # later files overwrite
@@ -436,6 +478,20 @@ def build(history_dir, out_dir, today=None):
             i += 1
         return pd.Series(v, index=idx, name=s.name)
     Wc = pd.concat([clean(W[c]) for c in W.columns], axis=1, sort=True).sort_index().reindex(columns=M.index)
+    # ---- month-end grid over 10 years: older month-end files, then the 5-year window's last NAV of each month
+    recent_m = Wc.resample("ME").last()
+    if old:
+        os_ = pd.Series(old); os_.index = pd.MultiIndex.from_tuples(os_.index)
+        oldm = os_.unstack().reindex(columns=M.index)
+        oldm = oldm[oldm.index < recent_m.index[0]]
+        ML = pd.concat([oldm, recent_m]).sort_index()
+    else:
+        ML = recent_m
+    ML = ML[ML.index >= pd.Timestamp(long_start)]
+    ML = pd.concat([clean(ML[c]) for c in ML.columns], axis=1, sort=True).reindex(index=ML.index, columns=M.index)
+    partial = ML.index[-1].to_period("M") == Tts.to_period("M") and Tts < ML.index[-1]
+    MLc = ML.iloc[:-1] if partial else ML        # complete months only, for risk measures and ratings
+    MR = MLc.pct_change(fill_method=None)
     def asof(anchor, lookback=7):
         sub = Wc[(Wc.index <= anchor) & (Wc.index > anchor - pd.Timedelta(days=lookback))]
         return sub.ffill().iloc[-1] if len(sub) else pd.Series(np.nan, index=Wc.columns)
@@ -481,11 +537,19 @@ def build(history_dir, out_dir, today=None):
     M["stale"] = M["nav_T"].isna()
     on = M[(M.hsub == "Overnight Fund") & (M.plan == "Direct") & M.is_growth]
     rf3 = float(on["3Y"].median()) if on["3Y"].notna().any() else 0.06
-    M["sharpe"] = (risk_ret - rf3) / M["vol"]
-    M.loc[(M["vol"] < 0.005) | (nobs < 52), "sharpe"] = np.nan
+    # risk on the monthly convention (36 months to the last complete month-end), as Morningstar and factsheets do
+    import riskhist
+    rf_m = (1 + riskhist.RF) ** (1 / 12) - 1     # SBI 46-179 day deposit rate (Value Research's risk-free rate)
+    RK = riskhist.risk_measures(MR, len(MR) - 1, rf_m, {})
+    for j, k in enumerate(["vol", "sharpe", "sortino"]):
+        M[k] = [RK[c][j] if c in RK and RK[c][j] is not None else np.nan for c in M.index]
+    M.loc[M["vol"] < 0.005, ["sharpe", "sortino"]] = np.nan
 
-    # peer statistics
-    peer = M[M.is_growth & ~M.stale & ~M.segregated]
+    # peer statistics: one row per fund (the plan with the most assets when a fund has two Growth codes in a plan),
+    # and every other Growth code ranked against that peer group; single-plan legacy funds against Regular plans
+    M["primary"] = primary_plans(M, history_dir, today)
+    M["ref_group"] = ref_groups(M)
+    peer = M[M.primary]
     P = ["1M", "3M", "6M", "1Y", "3Y", "5Y", "SL"] + cy_cols + ["vol", "mdd", "sharpe"]
     for p in P:
         for suf in ("_cat_med", "_rank", "_n", "_q"): M[p + suf] = np.nan
@@ -498,6 +562,22 @@ def build(history_dir, out_dir, today=None):
             M.loc[gi, p + "_cat_med"] = v.median(); M.loc[gi, p + "_n"] = n
             M.loc[rk.index, p + "_rank"] = rk
             if n >= 4: M.loc[rk.index, p + "_q"] = np.ceil(4 * rk / n)
+    # Growth codes outside the peer set (a fund's second code, single-plan legacy funds): ranked against their group
+    peer_vals = {g: dg for g, dg in peer.groupby("group")}
+    extra = M.index[M.is_growth & ~M.stale & ~M.segregated & ~M.primary]
+    for c in extra:
+        g = M.at[c, "ref_group"]; dg = peer_vals.get(g)
+        if dg is None: continue
+        twin = bool((dg["sid"] == M.at[c, "sid"]).any())
+        for p in P:
+            v = dg[p].dropna(); x = M.at[c, p]
+            if not len(v): continue
+            M.at[c, p + "_cat_med"] = v.median()
+            if pd.isna(x): continue
+            better = int((v < x).sum()) if p == "vol" else int((v > x).sum())
+            n = len(v) + (0 if twin else 1); rk = better + 1
+            M.at[c, p + "_rank"] = rk; M.at[c, p + "_n"] = n
+            if n >= 4: M.at[c, p + "_q"] = math.ceil(4 * rk / n)
     RR = (Wk / Wk.shift(52) - 1); RR = RR[RR.index >= Wk.index[min(52, len(Wk) - 1)]]
     M["roll_beat"] = np.nan
     cat_path = {}
@@ -506,7 +586,7 @@ def build(history_dir, out_dir, today=None):
         med = RR[cols].median(axis=1, skipna=True); med[RR[cols].notna().sum(axis=1) < 3] = np.nan
         mr = wr[cols].median(axis=1, skipna=True); mr[wr[cols].notna().sum(axis=1) < 3] = np.nan
         cat_path[g] = (1 + mr.fillna(0)).cumprod()
-        for c in M.index[M.group == g]:
+        for c in M.index[M.ref_group == g]:
             r = RR[c].dropna()
             if len(r) < 26: continue
             m = med.reindex(r.index); ok = m.notna()
@@ -522,16 +602,372 @@ def build(history_dir, out_dir, today=None):
     M["proxy_name"] = M.proxy_code.map(lambda c: M.at[int(c), "plan_name"] if pd.notna(c) else None)
     me = Wk.groupby([Wk.index.year, Wk.index.month]).tail(1).ffill(limit=2)
     cme = pd.DataFrame(cat_path).reindex(me.index)
+    # category index (NSE total-return values); on any failure the stored values, else index funds as before
+    import indices
+    try:
+        IX = indices.refresh(history_dir, today)
+    except Exception as e:
+        print(f"  ! index values not refreshed ({type(e).__name__}: {e}); using stored values")
+        IX = {n: indices.load(history_dir, n) for n in set(indices.CAT_INDEX.values())}
+        IX = {n: v for n, v in IX.items() if v}
+    IXD = {n: pd.Series(v).sort_index() for n, v in IX.items()}
+    for n in IXD: IXD[n].index = pd.to_datetime(IXD[n].index)
+    IXM = pd.DataFrame({n: s_.resample("ME").last() for n, s_ in IXD.items()}).reindex(ML.index) if IXD else pd.DataFrame(index=ML.index)
+    for n, s_ in IXD.items():          # this month so far: the value on the latest NAV date
+        v = s_[s_.index <= Tts]
+        if len(v) and partial: IXM.loc[ML.index[-1], n] = v.iloc[-1]
+    H = year_history(M, ML, MLc, MR, Tts, rf_m)
+    H["idx"] = index_years(IXM, H["labels"], Tts)
 
     # ---- open new fund offers, from AMFI's scheme list
     master, master_day = scheme_master(hist)
     nfo = open_nfos(master, today, set(int(c) for c in M.index), {int(c): h for c, h in M["fund_house"].items()}) if master else None
     if nfo is not None: print(f"Open NFOs: {len(nfo)}")
 
+    # ---- fund size (AMFI quarterly average AUM) and fund managers (AMFI scheme summary documents)
+    # neither may ever stop the site from being published: on any error the page simply shows "not available"
+    try:
+        size = sizes(history_dir, today, M, {k: qsum[k] / qn[k] for k in qsum})
+    except Exception as e:
+        import traceback; traceback.print_exc(); print(f"  ! fund size skipped: {type(e).__name__}: {e}"); size = None
+    try:
+        mgr = manager_data(history_dir, today, M)
+    except Exception as e:
+        import traceback; traceback.print_exc(); print(f"  ! fund managers skipped: {type(e).__name__}: {e}"); mgr = None
+
+    try:
+        R = risk_vs_index(M, ML, MR, rf_m, (mgr or {}).get("bench", {}), IXM, IXD, anchors, Tts, partial)
+    except Exception as e:
+        import traceback; traceback.print_exc(); print(f"  ! risk against benchmarks skipped: {type(e).__name__}: {e}"); R = None
+
     ctx = dict(M=M, me=me, cme=cme, T=Tts, cy_cols=cy_cols, cy_labels=cy_labels, rf3=rf3, nfo=nfo,
-               nfo_day=master_day.isoformat() if master_day else None)
+               nfo_day=master_day.isoformat() if master_day else None, size=size, mgr=mgr, H=H, R=R, ML=ML, IXM=IXM)
     write_outputs(ctx, out_dir)
     return ctx
+
+# ---------------------------------------------------------------- 10-year history, ratings, risk against the index
+def primary_plans(M, history_dir, today):
+    """True for one Growth code per fund and plan group: the code with the most assets in the latest stored quarter
+    (AMFI reports assets per code), else the lowest code. Some funds still carry an old second Growth code."""
+    base = M.is_growth & ~M.stale & ~M.segregated
+    aum = {}
+    try:
+        import fundsize
+        qs = [q for q in fundsize.quarter_ends(today) if os.path.exists(fundsize.path(history_dir, q))]
+        if qs: aum = {c: v[0] for c, v in fundsize.load(history_dir, qs[-1:]).items() if v and v[0]}
+    except Exception as e:
+        print(f"  ! assets per code not read ({type(e).__name__}: {e}); using the lowest code", flush=True)
+    prim = pd.Series(False, index=M.index)
+    dup = 0
+    for _, d in M[base].groupby(["sid", "group"]):
+        if len(d) > 1: dup += 1
+        prim[max(d.index, key=lambda c: (aum.get(int(c), -1.0), -int(c)))] = True
+    # single-plan legacy funds (not ETFs) are compared with Regular plans, so they are not peers in a group of their own
+    single = ~M.plan.isin(["Direct", "Regular"]) & (M.asset_class != "ETF")
+    prim[single] = False
+    print(f"Peers: one row per fund; {dup} funds have a second Growth code; {int((base & single).sum())} single-plan funds ranked against Regular plans", flush=True)
+    return prim
+
+
+def ref_groups(M):
+    """The peer group each plan is compared with: its own, or for a single-plan legacy fund the Regular group."""
+    ref = M["group"].copy()
+    single = ~M.plan.isin(["Direct", "Regular"]) & (M.asset_class != "ETF")
+    for c in M.index[single]:
+        ref[c] = f"{M.at[c, 'asset_class']} | {M.at[c, 'hsub']} | Regular"
+    return ref
+
+
+def _peer_groups(M):
+    peers = M[M.primary] if "primary" in M else M[M.is_growth & ~M.stale & ~M.segregated]
+    return {g: list(d.index) for g, d in peers.groupby("group")}
+
+
+def year_history(M, ML, MLc, MR, Tts, rf_m):
+    """Calendar-year returns for the last 9 full years and this year so far, each with its rank in the category,
+    and our rating at each year-end (and now). Sets M["rating"]."""
+    import riskhist
+    groups = _peer_groups(M)
+    years = list(range(Tts.year - 9, Tts.year))
+    labels = [str(y) for y in years] + [f"{Tts.year} YTD"]
+    dec = lambda y: pd.Timestamp(f"{y}-12-31")
+    first = ML.apply(lambda s: s.first_valid_index())
+    row = lambda t: ML.loc[t] if t in ML.index else pd.Series(np.nan, index=ML.columns)
+    cols = []
+    for y in years:
+        r = row(dec(y)) / row(dec(y - 1)) - 1
+        cols.append(r.where(first <= dec(y - 1)))
+    cols.append((M["nav_T"] / row(dec(Tts.year - 1)) - 1).where(first <= dec(Tts.year - 1)))
+    RET = pd.concat(cols, axis=1); RET.columns = labels
+    # NAV at each year-end (last trading day of December), and the latest NAV for this year
+    NAV = pd.concat([row(dec(y)).where(first <= dec(y)) for y in years] + [M["nav_T"]], axis=1); NAV.columns = labels
+    RANK = pd.DataFrame(np.nan, index=RET.index, columns=labels)
+    med, cnt = {}, {}
+    for g, codes in groups.items():
+        sub = RET.reindex(codes)
+        med[g] = [r4(sub[l].median()) if sub[l].notna().any() else None for l in labels]
+        cnt[g] = [int(sub[l].notna().sum()) for l in labels]
+        RANK.loc[codes] = sub.rank(ascending=False, method="min").values
+    if "ref_group" in M:
+        for c in M.index[M.is_growth & ~M.stale & ~M.segregated & ~M.primary]:
+            codes = groups.get(M.at[c, "ref_group"])
+            if not codes: continue
+            sub = RET.reindex(codes)
+            for l in labels:
+                x = RET.at[c, l]
+                if pd.notna(x): RANK.at[c, l] = int((sub[l] > x).sum()) + 1
+    # ratings at each year-end with 3 years behind it, and as of the last complete month-end
+    STARS = pd.DataFrame(np.nan, index=RET.index, columns=labels)
+    rated = []
+    pos = {t: i for i, t in enumerate(MR.index)}
+    for y, l in zip(years, labels):
+        if dec(y) in pos and pos[dec(y)] >= 36:
+            got = riskhist.ratings_at(MR, pos[dec(y)], groups, rf_m)
+            for c, v in got.items(): STARS.at[c, l] = v
+            rated.append(f"{y}: {len(got)}")
+    now = riskhist.ratings_at(MR, len(MR) - 1, groups, rf_m)
+    for c, v in now.items(): STARS.at[c, labels[-1]] = v
+    M["rating"] = pd.Series(now).reindex(M.index)
+    print(f"History: {labels[0]} to {labels[-1]}; rated now {len(now)} plans (as of {MR.index[-1]:%d %b %Y}); by year: {', '.join(rated)}", flush=True)
+    return dict(labels=labels, RET=RET, RANK=RANK, STARS=STARS, NAV=NAV, med=med, n=cnt, asof=f"{MR.index[-1]:%Y-%m-%d}")
+
+
+def index_years(IXM, labels, Tts):
+    """{index: [calendar-year returns aligned with the history labels]}."""
+    out = {}
+    for n in IXM.columns:
+        s_ = IXM[n]
+        v = []
+        for l in labels:
+            y = int(l[:4]); a = pd.Timestamp(f"{y - 1}-12-31"); b = pd.Timestamp(f"{y}-12-31") if "YTD" not in l else IXM.index[-1]
+            x0, x1 = s_.get(a), s_.get(b)
+            v.append(r4(x1 / x0 - 1) if pd.notna(x0) and pd.notna(x1) else None)
+        out[n] = v
+    return out
+
+
+def risk_vs_index(M, ML, MR, rf_m, bench_by_sid, IXM=None, IXD=None, anchors=None, Tts=None, partial=False):
+    """Each fund's index. Equity categories: the category's total-return index (as Value Research does), when its
+    values are available. Otherwise an index fund or ETF tracking the fund's own benchmark (longest history), else
+    the category's index fund. Updates the Index figures and returns the risk measures against it."""
+    import riskhist, indices
+    cand = M[M.asset_class.isin(["Index Fund", "ETF"]) & M.is_growth & ~M.stale & ~M.segregated]
+    first = ML.apply(lambda s: s.first_valid_index())
+    best = {}
+    for c, r in cand.iterrows():
+        k = riskhist.tracked_key(r.scheme)
+        f = first.get(c)
+        if not k or pd.isna(f): continue
+        rank = (f, 0 if r.plan == "Direct" else 1, c)
+        if k not in best or rank < best[k][0]: best[k] = (rank, c)
+    # an index fund counts only with the 3 years of prices the risk measures need; else the category's index fund
+    idx = {k: v[1] for k, v in best.items() if v[0][0] <= ML.index[max(0, len(ML) - 38)]}
+    own, used = {}, 0
+    for c, sid in M["sid"].items():
+        p = idx.get(riskhist.bench_key(bench_by_sid.get(sid, "")))
+        if p is not None: own[c] = p
+    proxy = {}
+    for c in M.index:
+        p = own.get(c)
+        if p is None and pd.notna(M.at[c, "proxy_code"]): p = int(M.at[c, "proxy_code"])
+        if p is not None: proxy[c] = p
+    # the category index, where its values cover the 3 years the risk measures need
+    IXc = IXM.iloc[:-1] if (IXM is not None and partial) else IXM
+    have = [n for n in (IXc.columns if IXc is not None else []) if IXc[n].iloc[-37:].notna().all()]
+    cat_idx = {}
+    for c in M.index:
+        n = indices.CAT_INDEX.get(M.at[c, "hsub"]) if M.at[c, "asset_class"] == "Equity" else None
+        if n in have: cat_idx[c] = n; proxy[c] = "IDX:" + n
+    M["proxy_code"] = pd.Series({c: p for c, p in proxy.items() if not isinstance(p, str)}).reindex(M.index)
+    M["index_name"] = pd.Series(cat_idx).reindex(M.index)
+    yrs = {"1M": 1 / 12, "3M": .25, "6M": .5, "1Y": 1, "3Y": 3, "5Y": 5}
+    def idx_ret(n, p):
+        s_ = IXD[n]; now = s_[s_.index <= Tts]
+        then = s_[(s_.index <= anchors[p]) & (s_.index > anchors[p] - pd.Timedelta(days=7))]
+        if not len(now) or not len(then): return np.nan
+        r = now.iloc[-1] / then.iloc[-1]
+        return r ** (1 / yrs[p]) - 1 if yrs[p] > 1 else r - 1
+    iret = {(n, p): idx_ret(n, p) for n in have for p in yrs}
+    for p in ["1M", "3M", "6M", "1Y", "3Y", "5Y"]:
+        M[p + "_proxy"] = [iret[(cat_idx[c], p)] if c in cat_idx else (M.at[int(proxy[c]), p] if c in proxy and int(proxy[c]) in M.index else np.nan) for c in M.index]
+    M["proxy_name"] = [indices.SHOW.get(cat_idx[c], cat_idx[c]) if c in cat_idx else (M.at[int(proxy[c]), "plan_name"] if c in proxy and int(proxy[c]) in M.index else None) for c in M.index]
+    MRx = MR
+    if have:
+        IXR = IXc[have].pct_change(fill_method=None); IXR.columns = ["IDX:" + n for n in have]
+        MRx = MR.join(IXR)
+    RK = riskhist.risk_measures(MRx, len(MRx) - 1, rf_m, proxy)
+    cat = {}
+    for g, codes in _peer_groups(M).items():
+        vals = [RK[c] for c in codes if c in RK]
+        cat[g] = [r4(np.median([v[j] for v in vals if v[j] is not None])) if any(v[j] is not None for v in vals) else None for j in range(6)]
+    n_own = sum(1 for c in M[M.is_growth].index if c in own)
+    print(f"Risk: {len(RK)} plans; category index for {len(cat_idx)} plans ({', '.join(have) or 'none available'}); "
+          f"own-benchmark index fund for {n_own} growth plans", flush=True)
+    bench = {_sid_int(sid): b for sid, b in bench_by_sid.items()}
+    idx_risk = {n: RK.get("IDX:" + n) for n in have}
+    return dict(risk=RK, cat=cat, bench=bench, own=set(own), asof=f"{MR.index[-1]:%Y-%m-%d}", idx_risk=idx_risk, have=have)
+
+
+# ---------------------------------------------------------------- fund size and managers
+def _sid_int(sid): return int(str(sid)[1:])
+
+def sizes(history_dir, today, M, qnav):
+    """Per scheme: size in ₹ crore for each stored quarter, and the 5-year change split into
+    returns and new money (about: average assets times the change in quarter-average NAV)."""
+    import fundsize
+    try:
+        fundsize.refresh(history_dir, today)
+    except Exception as e:
+        print(f"  ! fund size fetch failed ({type(e).__name__}: {e}); using stored quarters")
+    qs = [q for q in fundsize.quarter_ends(today) if os.path.exists(fundsize.path(history_dir, q))]
+    if not qs: return None
+    raw = fundsize.load(history_dir, qs)
+    # corpus by year for the history table: each year's October-December quarter; this year: the latest quarter
+    yq = [f"{y}-12" for y in range(today.year - 10, today.year)] + [qs[-1]]
+    yq = [q for q in yq if os.path.exists(fundsize.path(history_dir, q))]
+    rawy = fundsize.load(history_dir, yq)
+    by_year = {}
+    for code, sid in M["sid"].items():
+        v = rawy.get(int(code))
+        if not v: continue
+        acc = by_year.setdefault(_sid_int(sid), [None] * len(yq))
+        for i, x in enumerate(v):
+            if x is not None: acc[i] = (acc[i] or 0) + x / 100.0
+    by_year = {k: [None if x is None or x <= 0 else (round(x) if x >= 100 else round(x, 1)) for x in v] for k, v in by_year.items()}
+    by_sid = {}
+    for code, sid in M["sid"].items():
+        v = raw.get(int(code))
+        if not v: continue
+        acc = by_sid.setdefault(sid, [None] * len(qs))
+        for i, x in enumerate(v):
+            if x is not None: acc[i] = (acc[i] or 0) + x / 100.0    # lakh -> crore
+    # reference plan for the NAV change: Direct growth, else Regular growth
+    ref = {}
+    g = M[M.is_growth & ~M.segregated]
+    for sid, d in g.groupby("sid"):
+        d = d.sort_values("plan")                 # "Direct" sorts before "Regular"
+        ref[sid] = int(d.index[0])
+    # plans AMFI doesn't label: the one with the highest NAV is normally the growth option
+    for sid, d in M[~M.segregated & M.nav_T.notna()].groupby("sid"):
+        if sid not in ref: ref[sid] = int(d["nav_T"].idxmax())
+    out, split = {}, {}
+    for sid, v in by_sid.items():
+        out[_sid_int(sid)] = [None if x is None or x <= 0 else (round(x) if x >= 100 else round(x, 1)) for x in v]
+        c = ref.get(sid)
+        first = next((i for i, x in enumerate(v) if x), None)
+        if c is None or first is None or first == len(v) - 1 or not v[-1]: continue
+        mkt = flow = 0.0; ok = True
+        for i in range(first + 1, len(v)):
+            a, b = v[i - 1], v[i]
+            n0, n1 = qnav.get((c, qs[i - 1])), qnav.get((c, qs[i]))
+            if a is None or b is None or not n0 or not n1: ok = False; break
+            m = a * (n1 / n0 - 1); mkt += m; flow += b - a - m
+        if ok: split[_sid_int(sid)] = [round(mkt), round(flow), first]
+    print(f"Fund size: {len(out)} schemes over {len(qs)} quarters ({qs[0]} to {qs[-1]}); split for {len(split)}")
+    return dict(q=qs, sz=out, split=split, yq=yq, y=by_year)
+
+
+def manager_data(history_dir, today, M):
+    """Per scheme: managers (lead first) as [name, role, since], and changes seen since tracking began."""
+    import managers
+    try:
+        cur, changes = managers.refresh(history_dir, today)
+    except Exception as e:
+        print(f"  ! fund manager refresh failed ({type(e).__name__}: {e}); using stored data")
+        p = os.path.join(history_dir, "managers", "current.json")
+        if not os.path.exists(p): return None
+        cur = json.load(open(p))
+        cp = os.path.join(history_dir, "managers", "changes.json")
+        changes = json.load(open(cp)) if os.path.exists(cp) else []
+    by_isin = {}
+    for code, r in M.iterrows():
+        for k in ("isin", "isin2"):
+            x = str(r.get(k) or "").strip().upper()
+            if x: by_isin[x] = code
+    codes = set(int(c) for c in M.index)
+    sid_of = M["sid"].to_dict()
+    name_of = M.groupby("sid")["scheme"].first().to_dict()
+    compact = lambda n: "".join(managers._toks(n))
+    import difflib
+    close = lambda a, b: bool(a) and bool(b) and (a == b or difflib.SequenceMatcher(None, a, b).ratio() >= 0.85)
+    by_name, by_house = {}, {}
+    for sid, nm in name_of.items():
+        by_name.setdefault(compact(nm), sid); by_house.setdefault((nm.split() or [""])[0].lower(), []).append(sid)
+    ac_of = M.groupby("sid")["asset_class"].first().to_dict()
+    best = {}        # sid -> (named like the scheme, matched plans, doc)
+    skipped = []     # documents whose identifiers point at a differently named scheme
+    for k, doc in cur.get("schemes", {}).items():
+        if not doc.get("fms"): continue
+        hit = {int(c) for c in doc.get("codes", []) if int(c) in codes} | {by_isin[i] for i in doc.get("isins", []) if i in by_isin}
+        sids = collections.Counter(sid_of[c] for c in hit)
+        dn = compact(doc.get("name"))
+        if sids:
+            sid, n = sids.most_common(1)[0]
+            ok = close(dn, compact(name_of[sid])) or managers.same_scheme(doc.get("name"), name_of[sid])
+            # the identifiers point at one scheme while the name is another scheme's: the filing contradicts itself,
+            # and we can't tell which half is wrong, so the document is not used
+            house = ((doc.get("name") or "").split() or [""])[0].lower()
+            if not ok and any(o != sid and close(dn, compact(name_of[o])) for o in by_house.get(house, ())):
+                skipped.append((doc.get("name"), name_of[sid])); continue
+        elif dn in by_name:
+            sid, n, ok = by_name[dn], 1, True      # no usable identifiers: match by name
+        else:
+            continue
+        # several documents for one scheme (a merged scheme's old document, say): the one named like it wins, then the most plans
+        if (ok, n) > best.get(sid, (False, 0, None))[:2]: best[sid] = (ok, n, doc)
+    out, docsid, bench = {}, {}, {}
+    for sid, (ok, n, doc) in best.items():
+        if doc.get("bench"): bench[sid] = doc["bench"]
+        fms = managers.lead_order(managers.tidy(doc["fms"]), ac_of.get(sid, ""))
+        out[_sid_int(sid)] = [[f["n"], f["r"], f["s"]] for f in fms[:8]]
+        docsid[int(doc["id"])] = _sid_int(sid)
+    chg = {}
+    for c in changes:
+        s = docsid.get(int(c["id"]))
+        if s: chg.setdefault(s, []).append([c["seen"], c["before"], c["after"]])
+    print(f"Fund managers: {len(out)} schemes matched (data from {cur.get('fetched')}); {len(chg)} with a recorded change; "
+          f"{len(skipped)} documents skipped (identifiers of another scheme)")
+    for a, b in skipped[:40]: print(f"    skipped: {a} -> {b}")
+    pl = past_leads(history_dir, M, out)
+    return dict(fetched=cur.get("fetched"), mg=out, chg=chg, bench=bench, pl=pl)
+
+
+def past_leads(history_dir, M, today):
+    """Lead managers over time per scheme: the factsheet backfill (history/managers/past.json, read once from fund houses'
+    year-end factsheets) joined to today's lead from AMFI's documents. Newest first: [name, start, end, seen_first, seen_last]."""
+    p = os.path.join(history_dir, "managers", "past.json")
+    if not os.path.exists(p): return {}
+    try:
+        import pastmgr
+        past = json.load(open(p))["schemes"]
+    except Exception as e:
+        print(f"  ! earlier managers not read ({type(e).__name__}: {e})"); return {}
+    sid_of = {int(c): _sid_int(s) for c, s in M["sid"].items()}
+    out = {}
+    for code, v in past.items():
+        s = sid_of.get(int(code))
+        if s is None or not v.get("leads"): continue
+        ch = [dict(x) for x in v["leads"]]
+        now = (today.get(s) or [None])[0]
+        if now:
+            same = pastmgr.same_person(pastmgr.norm(now[0]), pastmgr.norm(ch[0]["n"]))
+            if same:
+                ch[0]["n"] = now[0]; ch[0]["start"] = now[2] or ch[0]["start"]
+            else:                                   # the lead changed after the backfill: today's lead goes first
+                ch[0]["end"] = ch[0].get("end") or now[2]; ch[0]["open"] = False
+                ch.insert(0, dict(n=now[0], start=now[2], end=None, seen=None, open=True))
+        out[s] = [[x["n"], x.get("start"), x.get("end"), *(x.get("seen") or [None, None])] for x in ch]
+    print(f"Earlier lead managers: {len(out)} schemes have a lead-manager history, {sum(len(v) > 1 for v in out.values())} with an earlier lead")
+    return out
+
+
+def lead_on(ch, day):
+    """Who was lead on ISO date `day` (ch newest first), or None when the factsheets don't say."""
+    for i, (n, start, end, f, l) in enumerate(ch):
+        lo = start or (f + "-01" if f else None)
+        if not lo or day < lo: continue
+        if i == 0 or (end and day < end) or (not end and l and day <= l + "-31"): return n
+    return None
 
 # ---------------------------------------------------------------- outputs
 def r4(x):
@@ -556,6 +992,16 @@ def app_data(ctx):
     dicts = {k: sorted(M[k].dropna().unique().tolist()) for k in ["fund_house", "hsub", "group", "plan", "option"]}
     idx = {k: {v: i for i, v in enumerate(vs)} for k, vs in dicts.items()}
     P = ["1M", "3M", "6M", "1Y", "3Y", "5Y"]
+    H, R = ctx.get("H"), ctx.get("R")
+    peer_set = set(M.index[M.is_growth & ~M.stale & ~M.segregated])
+    def risk_of(c):
+        v = R["risk"].get(c) if R else None
+        return None if v is None else [r4(v[0]), *(None if x is None else round(float(x), 2) for x in v[1:3]),
+                                       None if v[3] is None else round(v[3], 2), None if v[4] is None else round(v[4], 2), r4(v[5])]
+    def hist_of(c):
+        if not H or c not in peer_set: return None
+        return [[r4(x) for x in H["RET"].loc[c].values], [ii(x) for x in H["RANK"].loc[c].values], [ii(x) for x in H["STARS"].loc[c].values],
+                [None if pd.isna(x) else round(float(x), 4) for x in H["NAV"].loc[c].values]]
     rows = []
     for _, r in M.iterrows():
         rows.append([int(r.code), idx["fund_house"][r.fund_house], r.scheme, r.plan_name, idx["plan"][r.plan], idx["option"][r.option],
@@ -567,18 +1013,68 @@ def app_data(ctx):
                      r4(r.vol), r4(r.mdd), (None if pd.isna(r.sharpe) else round(float(r.sharpe), 2)), r4(r.roll_beat), r4(r.gap3Y),
                      isin_ok(r["isin"]), isin_ok(r.get("isin2")),
                      int(r.sid[1:]), r.slaunch if isinstance(r.slaunch, str) else None,
-                     r4(r.SL) if isinstance(r.slaunch, str) else None, STRUCT.get(r.structure, 0)])
-    def path(s):
+                     r4(r.SL) if isinstance(r.slaunch, str) else None, STRUCT.get(r.structure, 0),
+                     ii(r.get("rating")), risk_of(r.code), hist_of(r.code),
+                     r.get("index_name") if isinstance(r.get("index_name"), str) else None,
+                     1 if bool(r.get("primary", False)) else 0])
+    def path(s, keep_from=0):
         s = s.values.astype(float); ok = ~np.isnan(s)
+        ok[:keep_from] = False
         if not ok.any(): return None
         i0 = int(np.argmax(ok)); b = s[i0]
         return [i0] + [None if np.isnan(v) else int(round(v / b * 10000)) for v in s[i0:]]
-    series = {int(c): path(me[c]) for c in M.code if c in me.columns}
-    cat = [path(cme[g]) if g in cme.columns else None for g in dicts["group"]]
+    # month-end prices over 10 years (the last point is the latest NAV). Growth plans and index funds keep
+    # all 10 years for the History chart; other plans keep the last 5, as before, to keep the data small.
+    ML = ctx.get("ML")
+    if ML is None: ML = me
+    ML = ML.iloc[-121:]                       # the page shows 10 years; the extra years only feed the ratings
+    MLd = ML.ffill(limit=2).where(ML.index.values[:, None] <= ML.apply(lambda c: c.last_valid_index()).values[None, :])
+    mdates = list(MLd.index[:-1]) + [T]
+    full = set(int(c) for c in M.index[M.is_growth & ~M.stale]) | set(int(c) for c in M.proxy_code.dropna())
+    five = max(0, len(MLd) - 61)
+    series = {int(c): path(MLd[c], 0 if int(c) in full else five) for c in M.code if c in MLd.columns}
+    peers = M[M.is_growth & ~M.stale & ~M.segregated]
+    MRd = MLd.pct_change(fill_method=None)
+    cml = {}
+    for g, d in peers.groupby("group"):
+        cols = [c for c in d.index if c in MRd.columns]
+        med = MRd[cols].median(axis=1, skipna=True); med[MRd[cols].notna().sum(axis=1) < 3] = np.nan
+        st = med.first_valid_index()
+        if st is None: continue
+        cp = (1 + med.fillna(0)).cumprod()        # 1.0 up to the month before the first median return
+        i = list(MLd.index).index(st); b = max(0, i - 1)
+        cp.iloc[:b] = np.nan
+        cml[g] = cp
+    cat = [path(cml[g]) if g in cml else None for g in dicts["group"]]
+    H, R = ctx.get("H"), ctx.get("R")
+    hist = None
+    if H:
+        hist = dict(labels=H["labels"], asof=H["asof"],
+                    med=[H["med"].get(g) for g in dicts["group"]], n=[H["n"].get(g) for g in dicts["group"]])
+    risk = None
+    if R:
+        risk = dict(asof=R["asof"], cat=[R["cat"].get(g) for g in dicts["group"]], bench=R["bench"])
+    idx = None
+    IXM = ctx.get("IXM")
+    if R and R.get("have") and IXM is not None:
+        import indices
+        IX10 = IXM.reindex(ML.index)
+        idx = {n: dict(label=indices.SHOW.get(n, n), path=path(IX10[n]), ret=(H or {}).get("idx", {}).get(n),
+                       risk=[r4(v[0]), *(None if x is None else round(float(x), 2) for x in v[1:3])] if (v := R["idx_risk"].get(n)) else None)
+               for n in R["have"]}
+    mg = ctx.get("mgr")
+    if mg and mg.get("pl") and hist:
+        days = [f"{l[:4]}-12-31" for l in hist["labels"][:-1]] + [f"{T:%Y-%m-%d}"]
+        mg = dict(mg)
+        mg["pl"] = {s: dict(y=[lead_on(ch, d) for d in days],
+                            e=[[n, start or (f and f + "-01"), end or (l and l + "-28"), 0 if start else 1, 0 if end else 1]
+                               for n, start, end, f, l in ch[1:]])
+                    for s, ch in mg["pl"].items()}
     return dict(asof=f"{T:%Y-%m-%d}", generated=dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                months=[f"{d:%Y-%m-%d}" for d in me.index], cy=ctx["cy_labels"],
+                months=[f"{d:%Y-%m-%d}" for d in mdates], cy=ctx["cy_labels"], hist=hist, risk=risk, idx=idx,
                 dict={"house": dicts["fund_house"], "cat": dicts["hsub"], "group": dicts["group"], "plan": dicts["plan"], "option": dicts["option"]},
-                rows=rows, series=series, catpath=cat, nfo=ctx.get("nfo"), nfo_day=ctx.get("nfo_day"))
+                rows=rows, series=series, catpath=cat, nfo=ctx.get("nfo"), nfo_day=ctx.get("nfo_day"),
+                size=ctx.get("size"), mgr=mg)
 
 EXCEL_NAME = "India-MF-Analyzer-Simple.xlsx"
 
@@ -595,6 +1091,10 @@ def render_page(tpl, lib, js):
     html = (tpl.replace("/*__D3__*/", lib("d3.v7.min.js"))
                .replace("/*__PDFJS__*/", lib(os.path.join("vendor", "pdf.v3.11.174.min.js")))
                .replace("/*__JSZIP__*/", lib(os.path.join("vendor", "jszip.v3.10.1.min.js")))
+               .replace("/*__JSPDF__*/", lib(os.path.join("vendor", "jspdf.v2.5.2.umd.min.js")))
+               .replace("/*__JSPDFAT__*/", lib(os.path.join("vendor", "jspdf.autotable.v3.8.4.min.js")))
+               .replace("/*__PDFFONTS__*/", lib(os.path.join("vendor", "pdf-fonts.dejavu-condensed.js")))
+               .replace("/*__REPORT__*/", lib("report.js"))
                .replace("/*__TESSERACT__*/", lib(os.path.join("vendor", "ocr", "tesseract.v5.1.1.min.js")))
                .replace("/*__CHECK__*/", lib("check.js"))
                .replace("/*__EXPLORE__*/", lib("explore.js")))
