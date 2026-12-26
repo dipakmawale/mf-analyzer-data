@@ -568,14 +568,15 @@ def build(history_dir, out_dir, today=None):
     for c in extra:
         g = M.at[c, "ref_group"]; dg = peer_vals.get(g)
         if dg is None: continue
-        twin = bool((dg["sid"] == M.at[c, "sid"]).any())
+        others = dg[dg["sid"] != M.at[c, "sid"]]          # the other funds; the code takes its own fund's place
         for p in P:
             v = dg[p].dropna(); x = M.at[c, p]
             if not len(v): continue
             M.at[c, p + "_cat_med"] = v.median()
             if pd.isna(x): continue
-            better = int((v < x).sum()) if p == "vol" else int((v > x).sum())
-            n = len(v) + (0 if twin else 1); rk = better + 1
+            vo = others[p].dropna()
+            better = int((vo < x).sum()) if p == "vol" else int((vo > x).sum())
+            n = len(vo) + 1; rk = better + 1
             M.at[c, p + "_rank"] = rk; M.at[c, p + "_n"] = n
             if n >= 4: M.at[c, p + "_q"] = math.ceil(4 * rk / n)
     RR = (Wk / Wk.shift(52) - 1); RR = RR[RR.index >= Wk.index[min(52, len(Wk) - 1)]]
@@ -712,6 +713,7 @@ def year_history(M, ML, MLc, MR, Tts, rf_m):
         for c in M.index[M.is_growth & ~M.stale & ~M.segregated & ~M.primary]:
             codes = groups.get(M.at[c, "ref_group"])
             if not codes: continue
+            codes = [x for x in codes if M.at[x, "sid"] != M.at[c, "sid"]]
             sub = RET.reindex(codes)
             for l in labels:
                 x = RET.at[c, l]
@@ -1117,6 +1119,16 @@ def render_page(tpl, lib, js):
 def write_outputs(ctx, out_dir):
     os.makedirs(os.path.join(out_dir, "data"), exist_ok=True)
     data = app_data(ctx)
+    # v4.5: verdict and fund factors, worked out once here from the page's own data (see signals.py)
+    sys.path.insert(0, HERE)
+    try:
+        import signals
+        t0 = time.time()
+        data["sig"], ctx["SIG_EXTRA"] = signals.compute(data, full=True)
+        ctx["SIG"], ctx["DATA"] = data["sig"], data
+        print(f"Signals: {len(data['sig']['rows'])} plans, {len(data['sig']['steady'])} steady lists ({time.time() - t0:.0f}s)", flush=True)
+    except Exception as e:
+        import traceback; traceback.print_exc(); print(f"  ! signals skipped: {type(e).__name__}: {e}")
     js = json.dumps(data, separators=(",", ":"))
     with open(os.path.join(out_dir, "data", "latest.json"), "w") as f: f.write(js)
     sys.path.insert(0, HERE)

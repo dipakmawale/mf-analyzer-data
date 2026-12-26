@@ -1,5 +1,5 @@
-/* Fund factors (window.MFF) and the PDF fund report (window.MFR).
-   Everything is worked out in the browser from the data the page already holds; nothing is sent or stored. */
+/* Fund factors (window.MFF, read from the nightly build's stored signals) and the PDF fund report (window.MFR).
+   The PDF is made in the browser from the data the page already holds; nothing is sent or stored. */
 (function () {
   'use strict';
   const APP = () => window.MFAPP, MX = () => window.MFX;
@@ -7,7 +7,6 @@
   const MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const monOf = (iso) => (iso ? MON3[+iso.slice(5, 7) - 1] + ' ' + iso.slice(0, 4) : '');
   const dmy = (iso) => (iso ? +iso.slice(8, 10) + ' ' + monOf(iso) : '');      // '2026-12-24' -> '24 Dec 2026'
-  const median = (a) => { const v = a.filter((x) => x != null && !isNaN(x)).sort((x, y) => x - y); if (!v.length) return null; const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
   const months = () => D().months;              // month-ends over 10 years; the last one is the latest NAV date
 
   // ------------------------------------------------------------------ factors
@@ -19,122 +18,63 @@
     return null;
   }
   const catSer = (r) => (D().catpath && D().catpath[r[7]] ? APP().path(D().catpath[r[7]]) : null);
-  const rets = (v) => { if (!v) return null; const n = v.length - 1; const out = new Array(n).fill(null); for (let i = 1; i < n; i++) if (v[i] != null && v[i - 1] != null) out[i] = v[i] / v[i - 1] - 1; return out; };   // complete months only
 
-  // up and down capture against the index, last 36 complete months
-  function capture(r) {
-    const f = rets(ser(r[0])), ix = idxSer(r), x = ix && rets(ix.v);
-    if (!f || !x) return null;
-    const n = f.length, up = [], dn = [];
-    for (let i = Math.max(1, n - 36); i < n; i++) { if (f[i] == null || x[i] == null) continue; (x[i] >= 0 ? up : dn).push([f[i], x[i]]); }
-    if (up.length + dn.length < 30 || !up.length || !dn.length) return null;
-    const ratio = (a) => { const fm = a.reduce((s, p) => s + p[0], 0) / a.length, xm = a.reduce((s, p) => s + p[1], 0) / a.length; return xm ? fm / xm : null; };
-    return { up: ratio(up), down: ratio(dn), index: ix.name };
+  // ---- v4.5: every factor below is worked out once in the nightly build (pipeline/signals.py) and stored in the data
+  // file as D.sig, so the page, the PDF and the Excel always show the same figures. This file only reads them.
+  const byCodeMap = () => APP().byCode();
+  function sigRow(r) {
+    const S = D().sig; if (!S || !r) return null;
+    let o = S.rows[r[0]];
+    if (!o && r[9] !== 1) {           // an IDCW plan: its fund's Growth plan carries the figures
+      const t = D().rows.find((x) => x[9] === 1 && x[1] === r[1] && x[2] === r[2] && x[4] === r[4]);
+      o = t ? S.rows[t[0]] : null;
+    }
+    return o || null;
   }
-  // falls in the big market drops: peak to trough of the index, the fund over the same months, and months to get back
-  const EPISODES = [['Covid crash 2020', '2019-12', '2020-06'], ['2022 fall', '2021-09', '2022-07'], ['2024–25 fall', '2024-08', '2025-04']];
+  const at = (o, i) => (o && o.length > i ? o[i] : null);
+  function capture(r) { const c = at(sigRow(r), 5), ix = idxSer(r); return c ? { up: c[0], down: c[1], index: ix ? ix.name : '' } : null; }
   function crashes(r) {
-    const M = months(), f = ser(r[0]), ix = idxSer(r), x = ix && ix.v, c = catSer(r);
-    if (!f) return [];
-    const at = (ym) => M.findIndex((m) => m.slice(0, 7) === ym);
-    const out = [];
-    for (const [name, a, b] of EPISODES) {
-      const i0 = at(a), i1 = at(b); if (i0 < 0 || i1 < 0) continue;
-      const base = x || c; if (!base) continue;
-      let pk = i0; for (let i = i0; i <= i1; i++) if (base[i] != null && base[i] > base[pk]) pk = i;
-      let tr = pk; for (let i = pk; i <= i1; i++) if (base[i] != null && base[i] < base[tr]) tr = i;
-      if (f[pk] == null || f[tr] == null || tr === pk) continue;
-      const fall = (s) => (s && s[pk] != null && s[tr] != null ? s[tr] / s[pk] - 1 : null);
-      let rec = null; for (let i = tr; i < M.length; i++) if (f[i] != null && f[i] >= f[pk]) { rec = i - tr; break; }
-      out.push({ name, from: M[pk], to: M[tr], fund: fall(f), index: fall(x), cat: fall(c), recover: rec });
-    }
-    return out;
+    const c = at(sigRow(r), 6), M = months(), ep = D().sig ? D().sig.ep : [];
+    return (c || []).map((e) => ({ name: ep[e[0]], from: M[e[1]], to: M[e[2]], fund: e[3], index: e[4], cat: e[5], recover: e[6] }));
   }
-  // every 3-year holding period over the 10 years
-  function rolling3(r) {
-    const f = ser(r[0]), c = catSer(r); if (!f) return null;
-    const n = f.length - 1, v = [], beat = [];
-    for (let i = 36; i < n; i++) {
-      if (f[i] == null || f[i - 36] == null) continue;
-      const g = Math.pow(f[i] / f[i - 36], 1 / 3) - 1; v.push(g);
-      if (c && c[i] != null && c[i - 36] != null) beat.push(g >= Math.pow(c[i] / c[i - 36], 1 / 3) - 1);
-    }
-    if (v.length < 6) return null;
-    const s = v.slice().sort((a, b) => a - b);
-    return { n: v.length, neg: v.filter((x) => x < 0).length / v.length, worst: s[0], best: s[s.length - 1], median: median(v), beat: beat.length ? beat.filter(Boolean).length / beat.length : null };
-  }
-  // the current lead manager: return since taking over vs the category, lead changes, how many schemes they run
+  function rolling3(r) { const o = at(sigRow(r), 7); return o ? { n: o[0], neg: o[1], worst: o[2], best: o[3], median: o[4], beat: o[5] } : null; }
   function manager(r) {
     const X = MX(), sid = r[26], m = X && X.mgr(sid); if (!m) return null;
-    const lead = m.lead, M = months(), f = ser(r[0]), c = catSer(r), out = { lead: lead.n, since: lead.s, mo: lead.mo, team: m.others.map((o) => o.n) };
-    if (lead.s && f) {
-      let i0 = M.findIndex((d) => d >= lead.s); const want = i0;
-      if (i0 < 0) i0 = M.length - 1;
-      i0 = Math.max(i0, f.findIndex((x) => x != null));
-      const full = want <= 0 || i0 > want;          // the lead started before our data for this plan begins
-      const yrs = (new Date(M[M.length - 1]) - new Date(M[i0])) / 3.15576e10;
-      if (yrs >= 1 && f[i0] != null) {
-        const cg = (s) => (s && s[i0] != null && s[s.length - 1] != null ? Math.pow(s[s.length - 1] / s[i0], 1 / yrs) - 1 : null);
-        out.rec = { from: M[i0], full, fund: cg(f), cat: cg(c), yrs };
-      }
-    }
+    const lead = m.lead, rec = at(sigRow(r), 10), M = months();
+    const out = { lead: lead.n, since: lead.s, mo: lead.mo, team: m.others.map((o) => o.n) };
+    if (rec && rec[0] != null) out.rec = { from: M[rec[0]], full: !!rec[1], fund: rec[2], cat: rec[3], yrs: rec[4] };
     const pl = D().mgr && D().mgr.pl ? D().mgr.pl[sid] : null;
     out.earlier = pl ? pl.e : [];
-    const ten = new Date(M[M.length - 1]); ten.setFullYear(ten.getFullYear() - 10); const tenIso = ten.toISOString().slice(0, 10);
-    out.changes = out.earlier.filter((e) => !e[2] || e[2] >= tenIso).length;
-    const nm = (lead.n || '').toLowerCase().replace(/[^a-z]/g, '');
-    out.schemes = nm ? Object.values(D().mgr.mg || {}).filter((l) => l.some((x) => (x[0] || '').toLowerCase().replace(/[^a-z]/g, '') === nm)).length : null;
+    out.changes = rec ? rec[5] : null; out.schemes = rec ? rec[6] : null;
     return out;
   }
-  // room to grow: size against the category, speed of growth, flows, and whether its rank slipped after it grew
-  const capCache = new Map();
   function capacity(r) {
-    const ck0 = r[0] + '|' + D().asof; if (capCache.has(ck0)) return capCache.get(ck0);
-    const res = capacity0(r); capCache.set(ck0, res); return res;
-  }
-  function capacity0(r) {
-    const X = MX(), z = X && X.size(r[26]); if (!z) return null;
-    const d = D(), seen = new Set(); let tot = 0, bigger = 0, n = 0;
-    for (const x of d.rows) {
-      if (x[7] !== r[7] || x[9] !== 1 || x[34] === 0 || seen.has(x[26])) continue; seen.add(x[26]);
-      const zz = X.size(x[26]); if (!zz) continue; tot += zz.now; n++; if (zz.now > z.now) bigger++;
-    }
-    const v = z.v, L = v.length, g = (k) => (L - 1 - k >= 0 && v[L - 1 - k] ? v[L - 1] / v[L - 1 - k] - 1 : null);
-    const out = { now: z.now, share: tot ? z.now / tot : null, rank: bigger + 1, of: n, g1: g(4), g2: g(8), g5: g(20), split: z.split || null };
-    out.fast = out.g2 != null && out.g2 >= 1 && z.split && z.split[1] > 0.5 * (z.now - (v[z.split[2]] || 0));
-    // rank before and after the fund doubled in size (calendar years)
-    const H = d.hist, h = r[32], zy = d.size && d.size.y ? d.size.y[r[26]] : null;
-    if (H && h && zy) {
-      const yq = d.size.yq, L2 = H.labels, nn = H.n[r[7]] || [];
-      const corp = L2.map((l, i) => { const k = yq.indexOf(i === L2.length - 1 ? yq[yq.length - 1] : l.slice(0, 4) + '-12'); return k >= 0 ? zy[k] : null; });
-      const q = L2.map((_, i) => (h[1][i] && nn[i] >= 4 ? Math.min(4, Math.ceil(4 * h[1][i] / nn[i])) : null));
-      const i0 = corp.findIndex((x) => x != null);
-      if (i0 >= 0) {
-        const j = corp.findIndex((x, i) => i > i0 && x != null && x >= 2 * corp[i0]);
-        if (j > i0) {
-          const avg = (a) => { const v2 = a.filter((x) => x != null); return v2.length ? v2.reduce((s, x) => s + x, 0) / v2.length : null; };
-          out.doubled = { year: L2[j].slice(0, 4), before: avg(q.slice(i0, j)), after: avg(q.slice(j)) };
-        }
-      }
-    }
+    const c = at(sigRow(r), 9); if (!c) return null;
+    const z = MX() && MX().size(r[26]);
+    const out = { now: c[0], share: c[1], rank: c[2], of: c[3], g1: c[4], g2: c[5], g5: c[6], fast: !!c[7], split: z ? z.split : null };
+    if (c.length > 8) out.doubled = { year: c[8], before: c[9], after: c[10] };
     return out;
   }
-  // how the fund house's other funds do: share in the top half of their categories over 3 years (same plan type)
-  function house(r) {
-    const d = D(), plan = d.dict.plan[r[4]], seen = new Set(); let top = 0, n = 0;
-    for (const x of d.rows) {
-      if (x[1] !== r[1] || x[9] !== 1 || x[34] === 0 || d.dict.plan[x[4]] !== plan || seen.has(x[26]) || x[14][4] == null || !x[15][4] || x[15][4] < 4) continue;
-      seen.add(x[26]); n++; if (x[14][4] <= x[15][4] / 2) top++;
-    }
-    return n ? { name: d.dict.house[r[1]], top, n, share: top / n } : null;
+  function house(r) { const h = at(sigRow(r), 8); return h ? { name: D().dict.house[r[1]], top: h[0], n: h[1], share: h[0] / h[1] } : null; }
+  // verdict, size flag, money out, steady performers and Portfolio Check's own ranking (for plans the pipeline doesn't rank)
+  const VCLS = { Keep: 'ok', Watch: 'wt', Review: 'rv', New: 'nw', 'Few peers': 'nw' };
+  function whyText(w) { const S = D().sig; let t = S.why[w[0]]; w.slice(1).forEach((x, i) => { t = t.replace('{' + i + '}', x); }); return t; }
+  function verdict(r) { const o = sigRow(r); return o ? { v: o[0], cls: VCLS[o[0]] || 'nw', why: o[1].map(whyText) } : null; }
+  function sizeFlag(r) { return at(sigRow(r), 3); }
+  function outflow(r) { return at(sigRow(r), 4); }
+  function steady(r) {
+    const o = sigRow(r), S = D().sig; if (!o) return null;
+    const st = S.steady[o[2]], B = byCodeMap();
+    return { list: st.l.map((c) => B.get(c)).filter(Boolean), young: !!st.y, rated: !!st.r, n: st.n };
   }
+  function ownRank(r) { const o = at(sigRow(r), 11); return o ? { rank: o[0].map((x) => (x ? { rank: x[0], of: x[1] } : null)), q: o[1], med: o[2] } : null; }
   const cache = new Map();
   function all(r) {
     const k = r[0] + '|' + D().asof; if (cache.has(k)) return cache.get(k);
     const o = { capture: capture(r), crashes: crashes(r), rolling: rolling3(r), manager: manager(r), capacity: capacity(r), house: house(r) };
     cache.set(k, o); return o;
   }
-  window.MFF = { all, capture, crashes, rolling3, manager, capacity, house };
+  window.MFF = { all, capture, crashes, rolling3, manager, capacity, house, verdict, sizeFlag, outflow, steady, ownRank, sigRow };
 
   // ------------------------------------------------------------------ PDF report
   const NAVY = [11, 31, 58], AMBER = [217, 154, 30], GREY = [107, 114, 128], LINE = [217, 222, 231], RUST = [168, 67, 42], TINT = [244, 246, 249];
