@@ -213,6 +213,14 @@ def build_excel(ctx, out):
     M['mgr_years'] = M.sidn.map(lambda s: round(mgrs[s]['lead']['mo'] / 12, 1) if mgrs[s] and mgrs[s]['lead']['mo'] is not None else None)
     M['mgr_team'] = M.sidn.map(lambda s: len(mgrs[s]['all']) if mgrs[s] else None)
     M['mgr_new'] = M.sidn.map(lambda s: ('Yes' if mgrs[s]['new'] else 'No') if mgrs[s] else None)
+    M['mgr_others'] = M.sidn.map(lambda s: '; '.join(f"{f['n']}" + (f" ({f['role']})" if f['role'] else '') for f in mgrs[s]['others']) if mgrs[s] and mgrs[s]['others'] else None)
+    EVS = (MG or {}).get('ev') or {}
+    def last_change(s):
+        e = EVS.get(s) or EVS.get(str(s))
+        if not e: return None
+        d, k, n, ro, was = e[-1]
+        return f"{pd.Timestamp(d):%d %b %Y}: " + ({'new lead': f'new lead {n}' + (f' (after {was})' if was else ''), 'joined': f'{n} joined', 'left': f'{n} left'}.get(k) or f'{n} now {ro}')
+    M['mgr_change'] = M.sidn.map(last_change)
     def rating_note(r):
         if pd.notna(r.get('rating')): return 'risk-adjusted, 3 & 5 yrs' + (f" · {_mon(H['asof'])}" if H else '')
         if not (r.is_growth or r.option == 'ETF units'): return 'shown for Growth plans'
@@ -236,7 +244,7 @@ def build_excel(ctx, out):
     for p in CYC: cols+=[p,f'{p}_cat_med']
     cols+=['vol','mdd','sharpe','roll_beat','gap3Y','3Y_q',
            'rating','r_sd','r_sharpe','r_beta','r_r2','r_sortino','r_alpha',
-           'corpus','corpus_1y','corpus_5y','mgr_lead','mgr_since','mgr_years','mgr_team','mgr_new',
+           'corpus','corpus_1y','corpus_5y','mgr_lead','mgr_since','mgr_years','mgr_team','mgr_new','mgr_others','mgr_change',
            'sidn','index_key','rating_note','size_sub','mgr_sub']
     wd.append(cols)
     for _,r in M.iterrows():
@@ -686,11 +694,12 @@ def build_excel(ctx, out):
     a.freeze_panes='A7'
     for n in ['Cat','Peers','Lists','Calc','Hist','Risk','Sizes','Managers']: wb[n].sheet_state='hidden'
     # ---- make Master Data readable
+    RTO = f" to {pd.Timestamp(R['asof']):%b %Y}" if R and R.get('asof') else ''
     LBL={'code':'AMFI Code','sid':'Scheme ID','fund_house':'Fund House','scheme':'Scheme','plan_disp':'Plan / Option','plan':'Plan','option':'Option','hsub':'Category','group':'Peer Group','nav_T':f'NAV (₹) {T:%d-%b-%Y}','proxy_code':'Index Fund Code','proxy_name':'Index (benchmark)',
      'vol':'Volatility','mdd':'Max Drawdown','sharpe':'Sharpe','roll_beat':'Beats Category (rolling 1Y)','gap3Y':'Direct vs Regular 3Y','3Y_q':'3Y Quartile','firstidx':'(helper)',
-     'rating':'Rating (stars)','r_sd':'Std Deviation (3Y)','r_sharpe':'Sharpe (3Y, monthly)','r_beta':'Beta (3Y)','r_r2':'R-squared (3Y)','r_sortino':'Sortino (3Y)','r_alpha':'Alpha (3Y, a year)',
+     'rating':'Rating (stars)','r_sd':f'Std Deviation (3Y{RTO})','r_sharpe':f'Sharpe (3Y{RTO})','r_beta':f'Beta (3Y{RTO})','r_r2':f'R-squared (3Y{RTO})','r_sortino':f'Sortino (3Y{RTO})','r_alpha':f'Alpha (3Y{RTO}, a year)',
      'corpus':f"Fund Size (Corpus, ₹ Cr) {_qlab(q[-1]) if q else ''}",'corpus_1y':'Fund Size change 1Y','corpus_5y':'Fund Size change 5Y','mgr_lead':'Lead Manager','mgr_since':'Lead Since',
-     'mgr_years':'Lead Manager Years','mgr_team':'Managers in Team','mgr_new':'New Manager (<1 yr)','sidn':'(helper)','index_key':'(helper)','rating_note':'(helper)','size_sub':'(helper)','mgr_sub':'(helper)'}
+     'mgr_years':'Lead Manager Years','mgr_team':'Managers in Team','mgr_new':'New Manager (<1 yr)','mgr_others':'Other Managers (role)','mgr_change':'Latest Manager Change Seen','sidn':'(helper)','index_key':'(helper)','rating_note':'(helper)','size_sub':'(helper)','mgr_sub':'(helper)'}
     for p in P: LBL.update({p:f'Return {p}',f'{p}_cat_med':f'{p} Category',f'{p}_proxy':f'{p} Index',f'{p}_rank':f'{p} Rank',f'{p}_n':f'{p} Peers'})
     for p,l in zip(CYC,CYL): LBL.update({p:f'{l} Return',f'{p}_cat_med':f'{l} Category'})
     HF2=PatternFill('solid',fgColor=NAVY)
@@ -706,7 +715,7 @@ def build_excel(ctx, out):
         elif key=='mgr_since': fmt='mmm yyyy'
         if fmt:
             for rr in range(2,NM+1): wd.cell(rr,j).number_format=fmt
-        wd.column_dimensions[L(j)].width={'fund_house':26,'scheme':40,'plan_disp':55,'hsub':26,'group':38,'proxy_name':42,'mgr_lead':24,'corpus':13}.get(key,10)
+        wd.column_dimensions[L(j)].width={'fund_house':26,'scheme':40,'plan_disp':55,'hsub':26,'group':38,'proxy_name':42,'mgr_lead':24,'corpus':13,'mgr_others':50,'mgr_change':44}.get(key,10)
     wd.row_dimensions[1].height=36; wd.freeze_panes='F2'; wd.auto_filter.ref=f"A1:{L(len(allcols))}{NM}"
     for key in ('sid','group','proxy_code','firstidx','sidn','index_key','rating_note','size_sub','mgr_sub'): wd.column_dimensions[C[key] if key in C else C['firstidx']].hidden=True
     for row in wd.iter_rows(min_row=2,max_row=NM):
@@ -718,5 +727,129 @@ def build_excel(ctx, out):
     wd.sheet_properties.tabColor=AMBER; wn.sheet_properties.tabColor=AMBER
     a.sheet_properties.tabColor=NAVY
 
+    # ---------- v4.6: readable, dated sheets (the hidden ones above stay as the Analyzer's machine tables)
+    HFb = PatternFill('solid', fgColor=NAVY)
+    def sheet(name, title, hdr, rows, widths=None, fmts=None, freeze='B3'):
+        ws_ = wb.create_sheet(name)
+        ws_['A1'] = title; ws_['A1'].font = F(bold=True, size=11, color=NAVY)
+        ws_.append(hdr)
+        for c_ in ws_[2]: c_.font = F(bold=True, size=9, color='FFFFFF'); c_.fill = HFb; c_.alignment = Alignment(wrap_text=True, vertical='center')
+        ws_.row_dimensions[2].height = 32
+        for row in rows: ws_.append(row)
+        n_ = ws_.max_row
+        for j, h in enumerate(hdr, 1):
+            fm = (fmts or {}).get(h) or (fmts or {}).get(j)
+            if fm:
+                for rr in range(3, n_ + 1): ws_.cell(rr, j).number_format = fm
+            ws_.column_dimensions[L(j)].width = (widths or {}).get(h, (widths or {}).get('*', 12))
+        for row in ws_.iter_rows(min_row=3, max_row=n_):
+            for c_ in row: c_.font = F(size=9)
+        ws_.freeze_panes = freeze
+        if n_ >= 3: ws_.auto_filter.ref = f"A2:{L(len(hdr))}{n_}"
+        ws_.sheet_properties.tabColor = AMBER
+        return ws_
+    D_ = lambda iso: dt.date.fromisoformat(iso) if isinstance(iso, str) and len(iso) >= 10 else None
+    nav_day = f"{T:%d %b %Y}"
+    sinfo = M.groupby('sidn').agg(scheme=('scheme', 'first'), house=('fund_house', 'first'), cat=('hsub', 'first')).to_dict('index')
+    cinfo = M.set_index('code')[['scheme', 'plan_disp', 'hsub', 'fund_house']].to_dict('index')
+    # fund managers: one row per fund and manager
+    fetched = (MG or {}).get('fetched')
+    team = (MG or {}).get('_team') or {}
+    rows = []
+    for sid_, m in sorted(mgrs.items(), key=lambda kv: (sinfo.get(kv[0], {}).get('scheme') or '')):
+        if not m: continue
+        first_seen = {}
+        for st in team.get(str(sid_)) or team.get(sid_) or []:
+            first_seen.setdefault(st[0], st[4])
+        inf = sinfo.get(sid_, {})
+        for i, f in enumerate(m['all']):
+            role = ('Lead' + (f" · {f['role']}" if f['role'] not in ('Primary', 'Co-manager', '') else '')) if i == 0 else ('Joint lead' if f['r'] == 'p' else (f['role'] or 'Co-manager'))
+            rows.append([inf.get('scheme'), inf.get('house'), inf.get('cat'), f['n'], role, 'Yes' if i == 0 else 'No', D_(f['s']),
+                         round(f['mo'] / 12, 1) if f['mo'] is not None else None, D_(first_seen.get(f['n']))])
+    sheet('Fund_Managers', f"Fund managers as filed by each fund house with AMFI (scheme summary documents), read {pd.Timestamp(fetched):%d %b %Y}. One row per fund and manager; documents are read about twice a week." if fetched else 'Fund managers (not available)',
+          ['Fund', 'Fund House', 'Category', 'Manager', 'Role', 'Lead', 'Managing Since', 'Years', 'First Seen by This Tracker'], rows,
+          widths={'Fund': 44, 'Fund House': 26, 'Category': 24, 'Manager': 26, 'Role': 18, '*': 11}, fmts={'Managing Since': 'dd mmm yyyy', 'First Seen by This Tracker': 'dd mmm yyyy', 'Years': '0.0'}, freeze='B3')
+    # manager changes seen since tracking began
+    rows = []
+    for sid_, evs in ((MG or {}).get('ev') or {}).items():
+        inf = sinfo.get(int(sid_), {})
+        for d_, k_, n_, ro, was in evs:
+            rows.append([D_(d_), inf.get('scheme'), inf.get('house'), inf.get('cat'), {'new lead': 'New lead', 'joined': 'Joined', 'left': 'Left', 'role': 'Role changed'}.get(k_, k_), n_, ro,
+                         (f"after {was}" if k_ == 'new lead' else f"was {was}") if was else None])
+    for sid_, chs in ((MG or {}).get('chg') or {}).items():
+        inf = sinfo.get(int(sid_), {})
+        for d_, before, after in chs:
+            rows.append([D_(d_), inf.get('scheme'), inf.get('house'), inf.get('cat'), 'Team changed', ', '.join(after), None, 'before: ' + ', '.join(before)])
+    rows.sort(key=lambda x: (x[0] or dt.date.min), reverse=True)
+    if not rows: rows = [[None, 'No change seen yet: tracking began in December 2026.']]
+    sheet('Manager_Changes', 'Fund manager changes seen since tracking began (December 2026), newest first. Documents are read about twice a week; the date is when the change was first seen.',
+          ['Date Seen', 'Fund', 'Fund House', 'Category', 'Change', 'Manager', 'Role', 'Detail'], rows,
+          widths={'Date Seen': 12, 'Fund': 44, 'Fund House': 26, 'Category': 24, 'Change': 14, 'Manager': 26, 'Role': 14, 'Detail': 40}, fmts={'Date Seen': 'dd mmm yyyy'})
+    # fund size, quarter by quarter
+    rows = []
+    for sid_, z in sorted(sizes.items(), key=lambda kv: (sinfo.get(kv[0], {}).get('scheme') or '')):
+        if not z: continue
+        inf = sinfo.get(sid_, {})
+        rows.append([inf.get('scheme'), inf.get('house'), inf.get('cat')] + list(z['v']) + [z['y1'], z['y5']])
+    qh = [_qlab(x) for x in q]
+    sheet('Fund_Size_History', f"Fund size: AMFI's average assets for each quarter, all plans of the fund added together, ₹ crore. Latest quarter: {_qlab(q[-1]) if q else '–'}.",
+          ['Fund', 'Fund House', 'Category'] + qh + ['Change 1Y', 'Change 5Y'], rows,
+          widths={'Fund': 44, 'Fund House': 26, 'Category': 24, '*': 11}, fmts={**{h: '#,##0' for h in qh}, 'Change 1Y': '0.0%', 'Change 5Y': '0.0%'}, freeze='B3')
+    # risk measures: fund, index and category
+    rows = []
+    for row in wr.iter_rows(min_row=2, values_only=True):
+        c_ = row[0]; inf = cinfo.get(c_)
+        if not inf or c_ not in peer_set: continue
+        rows.append([c_, inf['scheme'], inf['plan_disp'], inf['hsub']] + list(row[1:16]) + [row[16]])
+    rh = ['Std Deviation', 'Sharpe', 'Sortino', 'Beta', 'R-squared', 'Alpha (a year)']
+    hdr = ['AMFI Code', 'Fund', 'Plan / Option', 'Category'] + [f'Fund: {h}' for h in rh] + [f'Index: {h}' for h in rh[:3]] + [f'Category: {h}' for h in rh] + ['Note']
+    pctc = {h: '0.0%' for h in hdr if 'Std Deviation' in h or 'Alpha' in h}
+    sheet('Risk_Measures', f"Risk measures over the 3 years to {pd.Timestamp(R['asof']):%d %b %Y} (36 monthly returns; risk-free rate 5.5% a year, SBI 46–179 day deposits). Growth plans." if R else 'Risk measures (not available)',
+          hdr, rows, widths={'Fund': 40, 'Plan / Option': 44, 'Category': 24, 'Note': 70, '*': 10}, fmts={**pctc, **{h: '0.00' for h in hdr if any(x in h for x in ('Sharpe', 'Sortino', 'Beta', 'R-squared'))}}, freeze='C3')
+    # year by year: return, rank, stars, year-end NAV, fund size, lead manager
+    rows = []
+    nl = len(labels)
+    for row in wh.iter_rows(min_row=2, values_only=True):
+        c_ = row[0]; inf = cinfo.get(c_)
+        if not inf: continue
+        blk = lambda i: list(row[1 + i * nl: 1 + (i + 1) * nl])
+        ret, rk, n_, st, nav_, _ix, _md, corp, lead = (blk(i) for i in range(9))
+        out_ = [c_, inf['scheme'], inf['plan_disp'], inf['hsub']]
+        for j in range(nl):
+            out_ += [ret[j], f"{rk[j]}/{n_[j]}" if rk[j] and n_[j] else None, st[j], nav_[j], corp[j], lead[j]]
+        rows.append(out_)
+    hdr = ['AMFI Code', 'Fund', 'Plan / Option', 'Category']
+    for l_ in labels: hdr += [f'{l_} Return', f'{l_} Rank', f'{l_} Stars', f'{l_} NAV (year end)', f'{l_} Fund Size (₹ Cr)', f'{l_} Lead Manager']
+    sheet('Year_History', f"Calendar-year history to {nav_day}: return, rank among Growth funds of the same category and plan, rating at the year end, year-end NAV, fund size (October–December quarter; this year: latest) and lead manager.",
+          hdr, rows, widths={'Fund': 40, 'Plan / Option': 44, 'Category': 24, '*': 10}, fmts={**{h: '0.0%' for h in hdr if h.endswith(' Return')}, **{h: '#,##0.00' for h in hdr if 'NAV' in h}, **{h: '#,##0' for h in hdr if 'Fund Size' in h}}, freeze='C3')
+    # About: what each sheet holds and how current it is
+    ab = wb.create_sheet('About', 0)
+    ab['B2'] = 'India MF Analyzer · master workbook'; ab['B2'].font = F(bold=True, size=16, color=NAVY)
+    ab['B3'] = f"Built {dt.date.today():%d %b %Y} from public data. Every sheet below is rebuilt each night. Not investment advice."; ab['B3'].font = F(size=9, color=MUTED)
+    sig_ok = bool(ctx.get('SIG'))
+    info = [('Analyzer', 'One fund at a time: pick a fund house, scheme and plan at the top; everything on the sheet follows.', f'NAV {nav_day}'),
+            ('Master_Data', 'Every plan: returns and ranks (1M–5Y, calendar years), category and index, risk measures, rating, fund size, lead and other managers, latest manager change.', f'NAV {nav_day}'),
+            ('Fund_Signals', 'Every plan: verdict and reasons, size flags, money taken out, fast growth, up/down capture, falls in market crashes, rolling 3-year returns, fund-house strength.' if sig_ok else '(not available)', f'NAV {nav_day}'),
+            ('Steady_Performers', 'Each category and plan: funds that pass every steady-performer check, best first.' if sig_ok else '(not available)', f'NAV {nav_day}'),
+            ('Fund_Managers', 'Every fund and manager: role, start date, years in charge.', f"read {pd.Timestamp(fetched):%d %b %Y}" if fetched else '–'),
+            ('Manager_Changes', 'Every manager change seen since tracking began: new lead, joined, left, role changed.', f"read {pd.Timestamp(fetched):%d %b %Y}" if fetched else '–'),
+            ('Fund_Size_History', 'Every fund: average assets in each of the last 21 quarters.', _qlab(q[-1]) if q else '–'),
+            ('Risk_Measures', 'Every Growth plan: standard deviation, Sharpe, Sortino, beta, R-squared and alpha, with the index and the category.', f"3 years to {pd.Timestamp(R['asof']):%d %b %Y}" if R else '–'),
+            ('Year_History', 'Every Growth plan: each calendar year\'s return, rank, rating, year-end NAV, fund size and lead manager.', f'to {nav_day}'),
+            ('NAV_History', 'Month-end NAVs over 10 years.', f'NAV {nav_day}')]
+    ab.append([]); ab.append([None, 'Sheet', 'What it holds', 'As of'])
+    for c_ in ab[5][1:4]: c_.font = F(bold=True, size=10, color='FFFFFF'); c_.fill = HFb
+    for nm, what, when in info:
+        ab.append([None, nm, what, when])
+        rr = ab.max_row
+        ab.cell(rr, 2).hyperlink = f"#'{nm}'!A1"; ab.cell(rr, 2).font = F(size=10, bold=True, color=NAVY, underline='single')
+        ab.cell(rr, 3).font = F(size=10); ab.cell(rr, 3).alignment = Alignment(wrap_text=True, vertical='top'); ab.cell(rr, 4).font = F(size=10, color=MUTED)
+        ab.row_dimensions[rr].height = 30
+    ab.append([]); ab.append([None, 'Sources: AMFI (daily NAVs, quarterly average assets, scheme summary documents), NSE Indices (total-return indices), fund houses\' factsheets (earlier lead managers). Hidden sheets are the Analyzer\'s working tables.'])
+    ab.cell(ab.max_row, 2).font = F(size=9, color=MUTED)
+    ab.column_dimensions['A'].width = 2; ab.column_dimensions['B'].width = 20; ab.column_dimensions['C'].width = 110; ab.column_dimensions['D'].width = 22
+    ab.sheet_view.showGridLines = False; ab.sheet_properties.tabColor = NAVY
+    wb.active = 0
+    for w_ in wb.worksheets: w_.sheet_view.tabSelected = (w_.title == 'About')
     wb.calculation.fullCalcOnLoad = True
     wb.save(out)

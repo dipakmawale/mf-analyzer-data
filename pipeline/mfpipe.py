@@ -930,11 +930,20 @@ def manager_data(history_dir, today, M):
     print(f"Fund managers: {len(out)} schemes matched (data from {cur.get('fetched')}); {len(chg)} with a recorded change; "
           f"{len(skipped)} documents skipped (identifiers of another scheme)")
     for a, b in skipped[:40]: print(f"    skipped: {a} -> {b}")
-    pl = past_leads(history_dir, M, out)
-    return dict(fetched=cur.get("fetched"), mg=out, chg=chg, bench=bench, pl=pl)
+    # v4.6: running team and lead history, and the changes seen since tracking began (mgrtrack.py)
+    team, leads, events = {}, {}, []
+    try:
+        import mgrtrack
+        team, leads, events = mgrtrack.update(history_dir, out, cur.get("fetched") or today.isoformat())
+    except Exception as e:
+        import traceback; traceback.print_exc(); print(f"  ! manager history not updated ({type(e).__name__}: {e})")
+    ev = {}
+    for e in events: ev.setdefault(int(e[1]), []).append([e[0], e[2], e[3], e[4], e[5]])
+    pl = past_leads(history_dir, M, out, leads)
+    return dict(fetched=cur.get("fetched"), mg=out, chg=chg, bench=bench, pl=pl, ev=ev, _team=team, _leads=leads)
 
 
-def past_leads(history_dir, M, today):
+def past_leads(history_dir, M, today, tracked=None):
     """Lead managers over time per scheme: the factsheet backfill (history/managers/past.json, read once from fund houses'
     year-end factsheets) joined to today's lead from AMFI's documents. Newest first: [name, start, end, seen_first, seen_last]."""
     p = os.path.join(history_dir, "managers", "past.json")
@@ -959,6 +968,16 @@ def past_leads(history_dir, M, today):
                 ch[0]["end"] = ch[0].get("end") or now[2]; ch[0]["open"] = False
                 ch.insert(0, dict(n=now[0], start=now[2], end=None, seen=None, open=True))
         out[s] = [[x["n"], x.get("start"), x.get("end"), *(x.get("seen") or [None, None])] for x in ch]
+    # v4.6: leads seen changing since tracking began (leads.json) go before the backfill, so a second or third change is kept
+    for k, T in (tracked or {}).items():
+        if len(T) < 2: continue
+        s = int(k)
+        mine = [[t[0], t[1], t[2], (t[3] or "")[:7] or None, (t[4] or "")[:7] or None] for t in T]
+        back = [x for x in out.get(s, []) if not any(pastmgr.same_person(pastmgr.norm(x[0]), pastmgr.norm(t[0])) for t in T)]
+        oldest = T[-1]
+        older = [x for x in out.get(s, []) if pastmgr.same_person(pastmgr.norm(x[0]), pastmgr.norm(oldest[0]))]
+        if older: mine[-1][1] = mine[-1][1] or older[0][1]
+        out[s] = mine + back
     print(f"Earlier lead managers: {len(out)} schemes have a lead-manager history, {sum(len(v) > 1 for v in out.values())} with an earlier lead")
     return out
 
@@ -1065,6 +1084,7 @@ def app_data(ctx):
                        risk=[r4(v[0]), *(None if x is None else round(float(x), 2) for x in v[1:3])] if (v := R["idx_risk"].get(n)) else None)
                for n in R["have"]}
     mg = ctx.get("mgr")
+    if mg: mg = {k: v for k, v in mg.items() if not k.startswith("_")}     # _team, _leads: for the Excel only
     if mg and mg.get("pl") and hist:
         days = [f"{l[:4]}-12-31" for l in hist["labels"][:-1]] + [f"{T:%Y-%m-%d}"]
         mg = dict(mg)

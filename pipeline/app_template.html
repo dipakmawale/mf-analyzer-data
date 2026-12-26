@@ -622,7 +622,19 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
       }
       kids.push(P_('mgn', t));
     }
-    m.changes.slice(-3).forEach((c) => kids.push(P_('mgn', 'Change seen ' + MFX.mon(c[0]) + ': ' + c[1].join(', ') + ' → ' + c[2].join(', '))));
+    // v4.6: changes seen since tracking began (joined, left, new lead, role), newest first
+    const evs = D.mgr && D.mgr.ev ? (D.mgr.ev[r[26]] || []) : [];
+    if (evs.length) {
+      kids.push(P_('mgh', 'Changes seen'));
+      const ul3 = document.createElement('ul'); ul3.className = 'mgl past';
+      evs.slice().reverse().slice(0, 6).forEach(([d, k, n, ro, was]) => {
+        const li = document.createElement('li'), x = document.createElement('span'), y = document.createElement('span');
+        x.textContent = k === 'new lead' ? `New lead: ${n}` + (was ? ` (after ${was})` : '') : k === 'joined' ? `Joined: ${n}` + (ro ? ` (${ro})` : '')
+          : k === 'left' ? `Left: ${n}` : `${n}: now ${ro || 'manager'}` + (was ? ` (was ${was})` : '');
+        y.textContent = fmtDay(d); y.className = 'mgd'; li.append(x, y); ul3.append(li);
+      });
+      kids.push(ul3);
+    } else m.changes.slice(-3).forEach((c) => kids.push(P_('mgn', 'Change seen ' + MFX.mon(c[0]) + ': ' + c[1].join(', ') + ' → ' + c[2].join(', '))));
     const pl = D.mgr && D.mgr.pl ? D.mgr.pl[r[26]] : null;
     if (pl && pl.e.length) {                    // earlier lead managers, newest first, from the fund house's factsheets
       kids.push(P_('mgh', 'Earlier lead managers'));
@@ -635,7 +647,7 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
       });
       kids.push(ul2);
     }
-    kids.push(P_('mgsrc', 'As filed by the fund house with AMFI' + (m.fetched ? ', read ' + fmtDay(m.fetched) : '') + '.' + (pl && pl.e.length ? ' Earlier lead managers: from the fund house\'s year-end factsheets ("by" and "at least" mark dates read from a factsheet rather than a start date).' : '') + ' Changes are recorded from Dec 2026 onwards.'));
+    kids.push(P_('mgsrc', 'As filed by the fund house with AMFI' + (m.fetched ? ', read ' + fmtDay(m.fetched) : '') + '.' + (pl && pl.e.length ? ' Earlier lead managers: from the fund house\'s year-end factsheets ("by" and "at least" mark dates read from a factsheet rather than a start date).' : '') + ' Checked about twice a week; changes are recorded from Dec 2026 onwards.'));
     box.replaceChildren(...kids);
   }
 
@@ -871,7 +883,7 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     const btn = $('dl'); btn.disabled = true; const label = btn.textContent; btn.textContent = 'Preparing…'; note.hidden = true;
     try {
       const m = await (await fetch(REMOTE + 'data/manifest.json?t=' + Date.now(), { cache: 'no-store' })).json();
-      const r = await fetch(REMOTE + m.excel + '?v=' + encodeURIComponent(m.asof), { cache: 'no-store' });
+      const r = await fetch(REMOTE + m.excel + '?v=' + encodeURIComponent(m.generated || m.asof), { cache: 'no-store' });
       if (!r.ok) throw new Error(r.status);
       const blob = await r.blob();
       const a = document.createElement('a');
