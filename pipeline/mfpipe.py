@@ -545,8 +545,11 @@ def build(history_dir, out_dir, today=None):
         M[k] = [RK[c][j] if c in RK and RK[c][j] is not None else np.nan for c in M.index]
     M.loc[M["vol"] < 0.005, ["sharpe", "sortino"]] = np.nan
 
-    # peer statistics
-    peer = M[M.is_growth & ~M.stale & ~M.segregated]
+    # peer statistics: one row per fund (the plan with the most assets when a fund has two Growth codes in a plan),
+    # and every other Growth code ranked against that peer group; single-plan legacy funds against Regular plans
+    M["primary"] = primary_plans(M, history_dir, today)
+    M["ref_group"] = ref_groups(M)
+    peer = M[M.primary]
     P = ["1M", "3M", "6M", "1Y", "3Y", "5Y", "SL"] + cy_cols + ["vol", "mdd", "sharpe"]
     for p in P:
         for suf in ("_cat_med", "_rank", "_n", "_q"): M[p + suf] = np.nan
@@ -559,6 +562,22 @@ def build(history_dir, out_dir, today=None):
             M.loc[gi, p + "_cat_med"] = v.median(); M.loc[gi, p + "_n"] = n
             M.loc[rk.index, p + "_rank"] = rk
             if n >= 4: M.loc[rk.index, p + "_q"] = np.ceil(4 * rk / n)
+    # Growth codes outside the peer set (a fund's second code, single-plan legacy funds): ranked against their group
+    peer_vals = {g: dg for g, dg in peer.groupby("group")}
+    extra = M.index[M.is_growth & ~M.stale & ~M.segregated & ~M.primary]
+    for c in extra:
+        g = M.at[c, "ref_group"]; dg = peer_vals.get(g)
+        if dg is None: continue
+        twin = bool((dg["sid"] == M.at[c, "sid"]).any())
+        for p in P:
+            v = dg[p].dropna(); x = M.at[c, p]
+            if not len(v): continue
+            M.at[c, p + "_cat_med"] = v.median()
+            if pd.isna(x): continue
+            better = int((v < x).sum()) if p == "vol" else int((v > x).sum())
+            n = len(v) + (0 if twin else 1); rk = better + 1
+            M.at[c, p + "_rank"] = rk; M.at[c, p + "_n"] = n
+            if n >= 4: M.at[c, p + "_q"] = math.ceil(4 * rk / n)
     RR = (Wk / Wk.shift(52) - 1); RR = RR[RR.index >= Wk.index[min(52, len(Wk) - 1)]]
     M["roll_beat"] = np.nan
     cat_path = {}
@@ -567,7 +586,7 @@ def build(history_dir, out_dir, today=None):
         med = RR[cols].median(axis=1, skipna=True); med[RR[cols].notna().sum(axis=1) < 3] = np.nan
         mr = wr[cols].median(axis=1, skipna=True); mr[wr[cols].notna().sum(axis=1) < 3] = np.nan
         cat_path[g] = (1 + mr.fillna(0)).cumprod()
-        for c in M.index[M.group == g]:
+        for c in M.index[M.ref_group == g]:
             r = RR[c].dropna()
             if len(r) < 26: continue
             m = med.reindex(r.index); ok = m.notna()
@@ -627,8 +646,40 @@ def build(history_dir, out_dir, today=None):
     return ctx
 
 # ---------------------------------------------------------------- 10-year history, ratings, risk against the index
+def primary_plans(M, history_dir, today):
+    """True for one Growth code per fund and plan group: the code with the most assets in the latest stored quarter
+    (AMFI reports assets per code), else the lowest code. Some funds still carry an old second Growth code."""
+    base = M.is_growth & ~M.stale & ~M.segregated
+    aum = {}
+    try:
+        import fundsize
+        qs = [q for q in fundsize.quarter_ends(today) if os.path.exists(fundsize.path(history_dir, q))]
+        if qs: aum = {c: v[0] for c, v in fundsize.load(history_dir, qs[-1:]).items() if v and v[0]}
+    except Exception as e:
+        print(f"  ! assets per code not read ({type(e).__name__}: {e}); using the lowest code", flush=True)
+    prim = pd.Series(False, index=M.index)
+    dup = 0
+    for _, d in M[base].groupby(["sid", "group"]):
+        if len(d) > 1: dup += 1
+        prim[max(d.index, key=lambda c: (aum.get(int(c), -1.0), -int(c)))] = True
+    # single-plan legacy funds (not ETFs) are compared with Regular plans, so they are not peers in a group of their own
+    single = ~M.plan.isin(["Direct", "Regular"]) & (M.asset_class != "ETF")
+    prim[single] = False
+    print(f"Peers: one row per fund; {dup} funds have a second Growth code; {int((base & single).sum())} single-plan funds ranked against Regular plans", flush=True)
+    return prim
+
+
+def ref_groups(M):
+    """The peer group each plan is compared with: its own, or for a single-plan legacy fund the Regular group."""
+    ref = M["group"].copy()
+    single = ~M.plan.isin(["Direct", "Regular"]) & (M.asset_class != "ETF")
+    for c in M.index[single]:
+        ref[c] = f"{M.at[c, 'asset_class']} | {M.at[c, 'hsub']} | Regular"
+    return ref
+
+
 def _peer_groups(M):
-    peers = M[M.is_growth & ~M.stale & ~M.segregated]
+    peers = M[M.primary] if "primary" in M else M[M.is_growth & ~M.stale & ~M.segregated]
     return {g: list(d.index) for g, d in peers.groupby("group")}
 
 
@@ -657,6 +708,14 @@ def year_history(M, ML, MLc, MR, Tts, rf_m):
         med[g] = [r4(sub[l].median()) if sub[l].notna().any() else None for l in labels]
         cnt[g] = [int(sub[l].notna().sum()) for l in labels]
         RANK.loc[codes] = sub.rank(ascending=False, method="min").values
+    if "ref_group" in M:
+        for c in M.index[M.is_growth & ~M.stale & ~M.segregated & ~M.primary]:
+            codes = groups.get(M.at[c, "ref_group"])
+            if not codes: continue
+            sub = RET.reindex(codes)
+            for l in labels:
+                x = RET.at[c, l]
+                if pd.notna(x): RANK.at[c, l] = int((sub[l] > x).sum()) + 1
     # ratings at each year-end with 3 years behind it, and as of the last complete month-end
     STARS = pd.DataFrame(np.nan, index=RET.index, columns=labels)
     rated = []
@@ -740,7 +799,7 @@ def risk_vs_index(M, ML, MR, rf_m, bench_by_sid, IXM=None, IXD=None, anchors=Non
     cat = {}
     for g, codes in _peer_groups(M).items():
         vals = [RK[c] for c in codes if c in RK]
-        cat[g] = [r4(np.mean([v[j] for v in vals if v[j] is not None])) if any(v[j] is not None for v in vals) else None for j in range(6)]
+        cat[g] = [r4(np.median([v[j] for v in vals if v[j] is not None])) if any(v[j] is not None for v in vals) else None for j in range(6)]
     n_own = sum(1 for c in M[M.is_growth].index if c in own)
     print(f"Risk: {len(RK)} plans; category index for {len(cat_idx)} plans ({', '.join(have) or 'none available'}); "
           f"own-benchmark index fund for {n_own} growth plans", flush=True)
@@ -956,7 +1015,8 @@ def app_data(ctx):
                      int(r.sid[1:]), r.slaunch if isinstance(r.slaunch, str) else None,
                      r4(r.SL) if isinstance(r.slaunch, str) else None, STRUCT.get(r.structure, 0),
                      ii(r.get("rating")), risk_of(r.code), hist_of(r.code),
-                     r.get("index_name") if isinstance(r.get("index_name"), str) else None])
+                     r.get("index_name") if isinstance(r.get("index_name"), str) else None,
+                     1 if bool(r.get("primary", False)) else 0])
     def path(s, keep_from=0):
         s = s.values.astype(float); ok = ~np.isnan(s)
         ok[:keep_from] = False

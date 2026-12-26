@@ -592,7 +592,7 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     const b = RS.bench && RS.bench[r[26]];
     note.textContent = 'Monthly returns; risk-free rate 5.5% (SBI 46–179 day deposits). Sortino uses the months below that rate. Beta, R-squared and alpha are measured against the index. '
       + (IX ? 'Index: ' + IX.label + ', the category\'s index.' : px ? 'Index: ' + px[3].replace(/ - Direct Plan.*| - Growth.*|\s+-\s+Direct.*/i, '') + (b ? ', an index fund standing in for the fund\'s benchmark, ' + b : ', the category\'s index fund') + '.' : 'No index is available for this fund' + (b ? ' (benchmark: ' + b + ')' : '') + '.')
-      + ' Category = average of the funds in the same category and plan.';
+      + ' Category = the middle fund (median) of the funds in the same category and plan.';
   }
   function mgrBox(r) {
     const box = $('mg-box'), m = MFX.mgr(r[26]);
@@ -704,7 +704,7 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     // leaders
     const k = r[11][4] !== null ? 4 : 3;
     $('lead-title').textContent = 'Category leaders vs this fund · ' + (k === 4 ? '3-year CAGR' : '1-year return');
-    const peers = rows.filter((x) => x[7] === r[7] && x[9] === 1 && x[11][k] !== null).sort((a, b) => b[11][k] - a[11][k]).slice(0, 10);
+    const peers = rows.filter((x) => x[7] === r[7] && x[9] === 1 && x[34] !== 0 && x[11][k] !== null).sort((a, b) => b[11][k] - a[11][k]).slice(0, 10);
     const list = peers.map((x) => ({ n: x[2], v: x[11][k], me: x[0] === r[0], sid: x[26] }));
     if (!list.some((d) => d.me) && r[11][k] !== null) list.push({ n: '► ' + r[2], v: r[11][k], me: true, sid: r[26] });
     const el = $('c-lead'); el.replaceChildren();
@@ -926,8 +926,8 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     [/\bXIRR\b/i, 'Your own yearly return, allowing for when each amount went in or came out.'],
     [/\bELSS\b/i, 'Equity Linked Savings Scheme: a tax-saving equity fund whose units are locked in for 3 years.'],
     [/\bIDCW\b/i, 'Income Distribution cum Capital Withdrawal (earlier called "dividend"): the fund pays out part of its value now and then. The Growth option keeps everything invested.'],
-    [/^Verdict$/i, 'Keep, Watch or Review: from the fund\'s 3- and 5-year position among similar funds, how consistently it beats them, its alpha, its size and money leaving it. Click the fund for the reason.'],
-    [/Steady performers/i, 'Similar funds that pass every check: long record, top half over 3 and 5 years, consistently ahead, good rating, smaller falls and a sensible size. Not a recommendation.'],
+    [/^Verdict$/i, 'Keep, Watch or Review: from the fund\'s 3- and 5-year position among similar funds, how consistently it beats them, its alpha, its size, money leaving it and very fast growth. Click the fund for the reason.'],
+    [/Steady performers/i, 'Similar funds that pass every check: long record, top half over 3 and 5 years, consistently ahead, good rating, smaller falls, a sensible size and not growing too fast. Not a recommendation.'],
     [/Today's mix/i, 'Your portfolio\'s return if you had held today\'s funds, in today\'s proportions, over each period.'],
     [/Same mix of category averages/i, 'What the same split of money would have earned in the middle fund of each category.'],
   ];

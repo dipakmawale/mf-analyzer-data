@@ -95,7 +95,7 @@
     const X = MX(), z = X && X.size(r[26]); if (!z) return null;
     const d = D(), seen = new Set(); let tot = 0, bigger = 0, n = 0;
     for (const x of d.rows) {
-      if (x[7] !== r[7] || x[9] !== 1 || seen.has(x[26])) continue; seen.add(x[26]);
+      if (x[7] !== r[7] || x[9] !== 1 || x[34] === 0 || seen.has(x[26])) continue; seen.add(x[26]);
       const zz = X.size(x[26]); if (!zz) continue; tot += zz.now; n++; if (zz.now > z.now) bigger++;
     }
     const v = z.v, L = v.length, g = (k) => (L - 1 - k >= 0 && v[L - 1 - k] ? v[L - 1] / v[L - 1 - k] - 1 : null);
@@ -122,7 +122,7 @@
   function house(r) {
     const d = D(), plan = d.dict.plan[r[4]], seen = new Set(); let top = 0, n = 0;
     for (const x of d.rows) {
-      if (x[1] !== r[1] || x[9] !== 1 || d.dict.plan[x[4]] !== plan || seen.has(x[26]) || x[14][4] == null || !x[15][4] || x[15][4] < 4) continue;
+      if (x[1] !== r[1] || x[9] !== 1 || x[34] === 0 || d.dict.plan[x[4]] !== plan || seen.has(x[26]) || x[14][4] == null || !x[15][4] || x[15][4] < 4) continue;
       seen.add(x[26]); n++; if (x[14][4] <= x[15][4] / 2) top++;
     }
     return n ? { name: d.dict.house[r[1]], top, n, share: top / n } : null;
@@ -352,7 +352,7 @@
       if (L5.length) {
         y = table(doc, y, ['Fund', '1Y', '3Y*', '5Y*', '5Y rank', 'Beats category', 'Rating', 'Fund size'], L5.map((x) => [x[2] + (x[0] === r[0] ? ' (this fund)' : ''), pc(x[11][3]), pc(x[11][4]), pc(x[11][5]), x[14][5] ? `${x[14][5]}/${x[15][5]}` : '–', x[22] != null ? Math.round(x[22] * 100) + '%' : '–', stars(x[30]), (() => { const zz = X.size(x[26]); return zz ? X.cr(zz.now) : '–'; })()]), { fs: 7, c0: 62 });
       } else y = txt(doc, 'No fund in this category passes every check.', M0, y, { color: GREY }) + 3;
-      y = txt(doc, `Steady performers pass every check: ${ck.steady.young ? 'at least 3 years old, top half over 3 years' : 'at least 5 years old, top half over both 3 and 5 years'}, ahead of the category in 60% or more of one-year periods${ck.steady.rated ? ', rated 4 or 5 stars' : ''}, a worst fall no deeper than the category's middle fund, a fund size of ₹1,000 Cr or more without being very large or growing very fast for the category, and a lead manager in place for 3 years or more. Ranked by 5-year rank, 3-year rank, consistency, Sortino and worst fall. Funds that did better on these rules, not a recommendation.`, M0, y - 2, { size: 6.2, color: GREY, w: CW }) + 2;
+      y = txt(doc, `Steady performers pass every check: ${ck.steady.young ? 'at least 3 years old, top half over 3 years' : 'at least 5 years old, top half over both 3 and 5 years'}, ahead of the category in 60% or more of one-year periods${ck.steady.rated ? ', rated 4 or 5 stars' : ''}, a worst fall no deeper than the category's middle fund and a fund size of ₹1,000 Cr or more without being very large or growing very fast for the category. Ranked by 5-year rank, 3-year rank, consistency, Sortino and worst fall. Funds that did better on these rules, not a recommendation.`, M0, y - 2, { size: 6.2, color: GREY, w: CW }) + 2;
     }
     return doc;
   }
@@ -378,12 +378,12 @@
     let y = 27;
     y = table(doc, y, null, summary.tiles.map((t) => [t[0], t[1]]), { w: 90, fs: 8.5, cols: { 0: { textColor: GREY, halign: 'left' } } });
     if (summary.points.length) { y = section(doc, 'Things to know', y); for (const p of summary.points) y = txt(doc, '• ' + p, M0, y, { size: 7.8, w: CW }) + 1.2; y += 2; }
-    y = section(doc, 'Returns of today\'s mix (CAGR, % a year)', y);
+    y = section(doc, 'Returns of today\'s mix (%; 3Y and 5Y a year)', y);
     y = table(doc, y, ['', '1M', '3M', '6M', '1Y', '3Y', '5Y'], summary.mix, { fs: 7.4, c0: 52, boldRow: 0 });
     y = section(doc, 'Your funds', y);
     y = table(doc, y, ['Fund', 'Value (₹)', '1Y', '3Y', '5Y', '3Y Q', 'Verdict', 'Rating', 'Fund size'], items.map((it) => it.line), { fs: 6.9, c0: 58,
       cell: (dd) => { if (dd.section === 'body' && dd.column.index === 6) { const t = dd.cell.raw; dd.cell.styles.textColor = t === 'Review' ? RUST : t === 'Watch' ? [138, 90, 11] : t === 'Keep' ? [31, 107, 58] : GREY; dd.cell.styles.fontStyle = 'bold'; } } });
-    txt(doc, 'One section per fund follows. Verdict: Keep, Watch or Review from the fund\'s 3- and 5-year position in its category, consistency, alpha, size, money leaving it and how long its lead manager has run it.', M0, y - 2, { size: 6.4, color: GREY, w: CW });
+    txt(doc, 'One section per fund follows. Verdict: Keep, Watch or Review from the fund\'s 3- and 5-year position in its category, consistency, alpha, size, money leaving it and very fast growth.', M0, y - 2, { size: 6.4, color: GREY, w: CW });
     for (const it of items) { if (!it.row) continue; doc.addPage(); fundPages(doc, it.row, it.opt); }
     footers(doc);
     doc.save(`${safe(summary.file)}.pdf`);

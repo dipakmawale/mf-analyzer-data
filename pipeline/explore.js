@@ -74,9 +74,9 @@
       const v = B.get(r);
       if (v == null || isNaN(v)) continue;
       if (S.by !== 'ret' && r[11][4] == null) continue;          // risk measures need 3 years of history
-      const id = r[26] != null ? r[26] : r[1] + '|' + r[2];      // one row per fund
-      const prev = keep.get(id);
-      if (!prev || r[0] < prev[0]) keep.set(id, r);
+      const id = r[26] != null ? r[26] : r[1] + '|' + r[2];      // one row per fund: its main Growth plan, as in the pipeline
+      const prev = keep.get(id), pm = (x) => (x[34] === 0 ? 1 : 0);
+      if (!prev || pm(r) < pm(prev) || (pm(r) === pm(prev) && r[0] < prev[0])) keep.set(id, r);
     }
     const list = [...keep.values()];
     // equal figures after rounding: fall back on Fund Analyzer's own category rank, so both tabs agree

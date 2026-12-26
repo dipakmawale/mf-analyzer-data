@@ -241,7 +241,7 @@ def build_excel(ctx, out):
             elif b: note=f"No index is available for this fund (benchmark: {b})."
             cat=(R["cat"].get(r.group) or [None]*6)
             wr.append([int(c)]+[nz(x) for x in v]+[nz(x) for x in (ik or [None]*3)[:3]]+[nz(x) for x in cat]
-                      +[note+' Category = average of the funds in the same category and plan.'])
+                      +[note+' Category = the middle fund (median) of the funds in the same category and plan.'])
     NR=wr.max_row
     # ---------- Sizes (hidden, by scheme): 21 quarters and the page's lines
     wz=wb.create_sheet('Sizes'); wz.append(['sid']+q+['line','split'])
