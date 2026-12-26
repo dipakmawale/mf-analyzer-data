@@ -1,12 +1,13 @@
 Latest full AMFI date: 2026-12-24
 Files fetched this run: 3
+Peers: one row per fund; 31 funds have a second Growth code; 11 single-plan funds ranked against Regular plans
   index NIFTY 100: 3735 days stored (+2)
   index NIFTY 500: 3735 days stored (+2)
   index NIFTY LARGEMIDCAP 250: 3735 days stored (+2)
   index NIFTY MIDCAP 150: 3735 days stored (+2)
   index NIFTY SMALLCAP 250: 3735 days stored (+2)
   index NIFTY500 MULTICAP 50:25:25: 3735 days stored (+2)
-History: 2017 to 2026 YTD; rated now 730 plans (as of 30 Nov 2026); by year: 2017: 337, 2018: 353, 2019: 389, 2020: 403, 2021: 443, 2022: 481, 2023: 511, 2024: 569, 2025: 645
+History: 2017 to 2026 YTD; rated now 727 plans (as of 30 Nov 2026); by year: 2017: 335, 2018: 351, 2019: 387, 2020: 401, 2021: 441, 2022: 479, 2023: 509, 2024: 567, 2025: 643
   scheme list from https://portal.amfiindia.com/DownloadSchemeData_Po.aspx?mf=0: 16623 rows, 0 skipped, columns ['amc', 'code', 'scheme name', 'scheme type', 'scheme category', 'scheme nav name', 'scheme minimum amount', 'launch date', 'closure date', 'isin div payout/ isin growthisin div reinvestment']
 Open NFOs: 1
 Fund size: 2138 schemes over 21 quarters (2021-09 to 2026-09); split for 1999
