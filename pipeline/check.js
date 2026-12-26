@@ -638,7 +638,7 @@
     const live = base.holdings.filter((h) => h.units > 0.0005);
     const total = d3.sum(live, (h) => h.value), cost = d3.sum(live, (h) => h.cost);
     for (const h of base.holdings) {
-      // show AMFI's tidy scheme name; keep the statement's own wording for the Excel file
+      // show AMFI's tidy scheme name; keep the statement's own wording as well
       h.s.nameStmt = h.s.nameStmt || h.s.name;
       if (h.row) { const opt = D.dict.option[h.row[5]]; h.s.name = h.row[2] + (opt && /IDCW|Bonus/.test(opt) ? ` (${opt})` : ''); }
       if (!h.planStmt && h.s.nameStmt) h.planStmt = /\bdirect\b/i.test(h.s.nameStmt) ? 'Direct' : /\bregular\b/i.test(h.s.nameStmt) ? 'Regular' : null;
@@ -963,68 +963,6 @@
     $('pc-note').textContent = '';
   }
 
-  // ---------------------------------------------------------------- Excel: the same view in one sheet
-  const xesc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
-  const colL = (n) => { let s = ''; while (n) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = (n - m - 1) / 26; } return s; };
-  function cellXml(ref, s, v) {
-    const st = s ? ` s="${s}"` : '';
-    if (v == null || v === '' || (typeof v === 'number' && !isFinite(v))) return `<c r="${ref}"${st}/>`;
-    if (typeof v === 'number') return `<c r="${ref}"${st}><v>${v}</v></c>`;
-    return `<c r="${ref}"${st} t="inlineStr"><is><t xml:space="preserve">${xesc(v)}</t></is></c>`;
-  }
-  async function exportXlsx() {
-    const C = STATE.C, X = STATE.X, kk = STATE.rankBy;
-    const zip = await JSZip.loadAsync(window.EX_XLSX_TEMPLATE, { base64: true });
-    const p = Object.keys(zip.files).find((n) => /^xl\/worksheets\/sheet\d+\.xml$/.test(n));
-    let x = await zip.file(p).async('string');
-    const st = {}; for (const m of x.matchAll(/<c r="([A-H][1-6])"([^>]*?)(?:\/>|>)/g)) st[m[1]] = (/\bs="(\d+)"/.exec(m[2]) || [])[1];
-    const S = { title: st.A1, sub: st.A2, note: st.A3, head: st.A5, headN: st.B5, text: st.A6, pct: st.B6, int: st.E6, btext: st.F6, bpct: st.G6, rs: st.H6 };
-    const out = []; let r = 0;
-    const row = (cells, ht) => { r++; out.push(`<row r="${r}"${ht ? ` ht="${ht}" customHeight="1"` : ''}>${cells.map(([v, s], j) => cellXml(colL(j + 1) + r, s, v)).join('')}</row>`); };
-    const rets = (vs, bold) => vs.map((v, k) => [cagr(v, k), bold ? S.bpct : S.pct]);
-    row([[`Portfolio Check · as on ${fDate(C.asOn)}`, S.title]], 22);
-    row([[`NAV data ${fDate(C.asof)} · 1M–1Y plain returns, 3Y and 5Y a year (CAGR)`, S.sub]]);
-    r++;
-    row([['Value', S.btext], [Math.round(C.total), S.rs]]); row([['Invested', S.btext], [Math.round(C.cost), S.rs]]);
-    row([['Gain', S.btext], [Math.round(C.gain), S.rs], [C.cost ? C.gain / C.cost : null, S.pct]]);
-    if (C.detailed && C.detailed.xirr != null) row([['Your return (XIRR)', S.btext], [C.detailed.xirr, S.pct]]);
-    for (const t of [...$('pc-line').querySelectorAll('li')].map((n) => n.textContent)) row([[t, S.text]]);
-    r++;
-    row([['Returns (%; 3Y and 5Y a year)', S.title]], 20);
-    row(['Fund', ...PERIODS, '3Y rank', 'Out of', 'Fund Size (Corpus, ₹ Cr)', 'Verdict', 'Rating (stars)', 'Why'].map((h, j) => [h, j === 0 || j >= 11 ? S.head : S.headN]), 24);
-    row([["Today's mix", S.btext], ...rets(X.mix, true)]); row([['Same mix of category averages', S.text], ...rets(X.cat)]); row([['Nifty 50 index fund', S.text], ...rets(X.nifty)]);
-    const hs = C.live.slice().sort((a, b) => b.value - a.value);
-    const MX = window.MFX;
-    for (const h of hs) {
-      const f = X.cmp.get(keyOf(h)), z = f && MX ? MX.size(f.r[26]) : null;
-      row([[h.s.name, S.btext], ...(f ? rets(f.r[11]) : PERIODS.map(() => ['', S.text])), [f && f.rank[4] ? f.rank[4].rank : null, S.int], [f && f.rank[4] ? f.rank[4].of : null, S.int],
-        [z ? Math.round(z.now) : null, S.int], [f ? verdict(f).v : '', S.text], [f && f.r[30] ? f.r[30] : null, S.int], [f ? verdict(f).why.join('; ') : '', S.text]]);
-    }
-    for (const h of hs) {
-      const f = X.cmp.get(keyOf(h)); if (!f) continue;
-      r++;
-      const st = STATE.mode === 'steady', SL = st ? steadyList(f).list : f.lists[kk];
-      row([[`${h.s.name} against ${st ? 'the steady performers' : 'the top 5'} in ${catShort(f.g.cat)}${f.plan ? ` (${f.plan} plans)` : ''}${st ? '' : `, ranked by ${PLONG[kk]}`}`, S.title]], 20);
-      row(['', ...PERIODS].map((t, j) => [t, j === 0 ? S.head : S.headN]), 20);
-      row([[h.s.name + ' (this fund)', S.btext], ...rets(f.r[11], true)]);
-      row([['Its rank', S.text], ...f.rank.map((x) => [x ? `${x.rank} of ${x.of}` : '–', S.text])]);
-      row([['Category average', S.text], ...rets(f.med)]);
-      SL.slice(0, 5).forEach((t, i) => row([[`${i + 1}. ${t[2]}`, S.text], ...rets(t[11])]));
-      if (st && !SL.length) row([['No fund in this category passes every check', S.text]]);
-    }
-    r++; row([["1M to 1Y are plain returns over the period; 3Y and 5Y are yearly rates (CAGR). Funds' own returns, not your return on them. Not investment advice.", S.note]]);
-    x = x.replace(/<sheetData>[\s\S]*<\/sheetData>|<sheetData\/>/, `<sheetData>${out.join('')}</sheetData>`)
-      .replace(/<dimension ref="[^"]*"\/>/, `<dimension ref="A1:M${r}"/>`).replace(/<pane [^>]*\/>/, '').replace(/<selection [^>]*\/>/g, '');
-    const widths = [56, 10, 10, 10, 10, 10, 10, 9, 8, 15, 10, 9, 70];
-    x = x.replace(/<cols>[\s\S]*?<\/cols>/, '').replace('<sheetData>', `<cols>${widths.map((w, j) => `<col min="${j + 1}" max="${j + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>`);
-    zip.file(p, x);
-    const wb = await zip.file('xl/workbook.xml').async('string');
-    zip.file('xl/workbook.xml', wb.replace(/name="List"/, 'name="Portfolio Check"'));
-    const blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', compression: 'DEFLATE' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Portfolio Check (${iso(C.asOn instanceof Date ? C.asOn : new Date())}).xlsx`;
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  }
-
   // ---------------------------------------------------------------- wiring
   const msg = (text, kind) => { const m = $('pcmsg'); m.textContent = text; m.className = 'note' + (kind ? ' ' + kind : ''); m.hidden = !text; };
   async function run() {
@@ -1070,7 +1008,6 @@
   ['dragover', 'dragenter'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
   ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove('over')));
   drop.addEventListener('drop', (e) => { e.preventDefault(); if (e.dataTransfer.files[0]) { $('pcfile').files = e.dataTransfer.files; $('pcdrop-t').textContent = e.dataTransfer.files[0].name; } });
-  if (window.JSZip && window.EX_XLSX_TEMPLATE) $('pc-xlsx').hidden = false;
   if (window.MFR && window.MFR.ready()) $('pc-pdf').hidden = false;
   $('pc-pdf').addEventListener('click', () => {
     const btn = $('pc-pdf'), label = btn.textContent; btn.disabled = true; btn.textContent = 'Preparing…';
@@ -1096,15 +1033,11 @@
     const nm = who ? who.charAt(0) + who.slice(1).toLowerCase() + "'s portfolio" : 'Your portfolio';
     window.MFR.portfolio(items, { title: `${nm} · as on ${fDate(C.asOn)}`, tiles, mix, points: summary(C, X), file: `${nm} report ${A.D().asof}` });
   }
-  $('pc-xlsx').addEventListener('click', async () => {
-    const btn = $('pc-xlsx'), label = btn.textContent; btn.disabled = true; btn.textContent = 'Preparing…';
-    try { await exportXlsx(); } catch (e) { msg('Could not build the Excel file: ' + e.message, 'warn'); } finally { btn.disabled = false; btn.textContent = label; }
-  });
   window.MFCHECK = {
     refresh() { if (STATE && STATE.parsed) { STATE.C = build(STATE.parsed); render(STATE.C); } },
     redraw() {},
     forRow(r, planHint) { const f = cmpOf(A.D(), r, planHint); return f ? { f, verdict: verdict(f), steady: steadyList(f) } : null; },
     holdings() { return STATE && STATE.C ? { C: STATE.C, X: STATE.X, keyOf, cmpRow } : null; },
-    _test: { parseSummary, parseCAS, kindOf, build, fundCmp, cagr, exportXlsx, pdfLines, xirr, state: () => STATE },
+    _test: { parseSummary, parseCAS, kindOf, build, fundCmp, cagr, pdfLines, xirr, state: () => STATE },
   };
 })();

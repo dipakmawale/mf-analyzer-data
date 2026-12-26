@@ -102,7 +102,7 @@
   .issues { margin: 8px 0 0; padding-left: 20px; font-size: 13px; color: #374151; }
   .pchead { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
   .pchead h2 { margin: 0; font-size: 17px; color: var(--navy); }
-  .pchead .hacts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pchead .hacts { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; align-self: center; }
   .okmark { color: var(--navy); font-size: 13px; font-weight: 600; }
   @media (max-width: 720px) { .secbar { padding: 8px 12px; } .secbar .st { font-size: 13px; } .secbar .sh { font-size: 12px; } }
   .ptable td.txt { text-align: left; white-space: normal; min-width: 120px; color: #374151; } .fname { font-weight: 600; color: var(--navy); }
@@ -313,7 +313,7 @@
     <div class="note" id="pcmsg" hidden></div>
   </div>
   <div class="view" id="pc" hidden>
-    <div class="pchead"><h2 id="pc-head"></h2><div class="hacts"><button class="btn" id="pc-pdf" type="button" hidden>Download full report (PDF)</button><button class="btn" id="pc-xlsx" type="button" hidden>Download Excel</button></div></div>
+    <div class="pchead"><h2 id="pc-head"></h2><div class="hacts"><button class="btn" id="pc-pdf" type="button" hidden>Download full report (PDF)</button></div></div>
     <div id="pc-recon"></div>
     <div class="tiles" id="pc-tiles"></div>
     <div class="pcline" id="pc-line"></div>
