@@ -122,6 +122,10 @@
   .vd { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 5px; cursor: help; }
   .vd.ok { background: #e7f4ec; color: #1f6b3a; } .vd.wt { background: #fdf1dc; color: #8a5a0b; } .vd.rv { background: #fbe7e3; color: var(--rust); } .vd.nw { background: var(--tint); color: var(--muted); }
   .ptable td.stars { color: #d99a1e; letter-spacing: .5px; white-space: nowrap; font-size: 13px; } .ptable td.szw { color: #b45309; font-weight: 600; cursor: help; }
+  .dlx { border: 0; background: none; cursor: pointer; padding: 2px 4px; color: var(--navy); border-radius: 5px; line-height: 0; } .dlx:hover { background: var(--tint); } .dlx svg { width: 17px; height: 17px; }
+  .ptable th.dlc, .ptable td.dlc { width: 34px !important; text-align: center; } .dlm { display: none; margin-left: 4px; vertical-align: middle; }
+  @media (max-width: 720px) { .ptable th.dlc, .ptable td.dlc { display: none; } .dlm { display: inline-block; } }
+  .rptb { align-self: end; white-space: nowrap; }
   .ptable tr.sub.why td { background: #fbfaf7; color: #374151; font-size: 13px; }
   .ptable tbody.mixgrp tr:last-child td { border-bottom: 0; }
   .ptable tr.grp td { background: var(--panel); text-align: left; color: var(--muted); font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding-top: 14px; }
@@ -220,7 +224,7 @@
       <label>Fund house<select id="house"></select></label>
       <label>Scheme<select id="scheme"></select></label>
       <label>Plan<select id="plan"></select></label>
-    </div>
+    <button class="btn rptb" id="fund-pdf" type="button" title="Everything about this fund on 2–3 pages">Download report (PDF)</button></div>
   </div>
 
   <div class="tiles">
@@ -308,7 +312,7 @@
     <div class="note" id="pcmsg" hidden></div>
   </div>
   <div class="view" id="pc" hidden>
-    <div class="pchead"><h2 id="pc-head"></h2><div class="hacts"><button class="btn" id="pc-xlsx" type="button" hidden>Download Excel</button></div></div>
+    <div class="pchead"><h2 id="pc-head"></h2><div class="hacts"><button class="btn" id="pc-pdf" type="button" hidden>Download full report (PDF)</button><button class="btn" id="pc-xlsx" type="button" hidden>Download Excel</button></div></div>
     <div id="pc-recon"></div>
     <div class="tiles" id="pc-tiles"></div>
     <div class="pcline" id="pc-line"></div>
@@ -560,9 +564,9 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     ];
     const pl = D.mgr && D.mgr.pl ? D.mgr.pl[r[26]] : null;
     if (pl && pl.y.some((x) => x)) {           // who was lead at each year-end (this year: today)
-      const tr = row('Lead manager', pl.y.map((x) => x || '–'), 'lm');
+      const tr = row('Lead manager', pl.y.map((x, i) => (x && nav[i] != null ? x : '–')), 'lm');
       let prev = null;
-      pl.y.forEach((x, i) => { const td = tr.children[i + 1]; if (x && prev && x !== prev) { td.classList.add('chg'); td.title = 'New lead manager: took over from ' + prev; } if (x) prev = x; });
+      pl.y.forEach((x, i) => { if (nav[i] == null) x = null; const td = tr.children[i + 1]; if (x && prev && x !== prev) { td.classList.add('chg'); td.title = 'New lead manager: took over from ' + prev; } if (x) prev = x; });
       rows.push(tr);
     }
     tab.replaceChildren(mk('thead', head), (() => { const b = document.createElement('tbody'); b.append(...rows); return b; })());
@@ -739,7 +743,7 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     if (push !== false) history.replaceState(null, '', HASH[k] || location.pathname + location.search);
   }
   views.an[0].onclick = () => show('an'); views.pc[0].onclick = () => show('pc'); views.ex[0].onclick = () => show('ex');
-  window.MFAPP = { D: () => D, byCode: () => byCode, path, lines, openFund(code) { const r = byCode.get(code); if (!r) return; show('an'); select(r); window.scrollTo({ top: 0, behavior: 'smooth' }); } };
+  window.MFAPP = { D: () => D, byCode: () => byCode, cur: () => cur, path, lines, openFund(code) { const r = byCode.get(code); if (!r) return; show('an'); select(r); window.scrollTo({ top: 0, behavior: 'smooth' }); } };
 
 
   // ---------- fund size and fund managers, shared by all three tabs (keyed by scheme id, row column 26)
@@ -886,6 +890,10 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
 <script>/*__JSZIP__*/</script>
 <script>/*__TESSERACT__*/</script>
 <script>window.PDF_WORKER_SRC = /*__PDFWORKER__*/null; window.OCR_WORKER_SRC = /*__OCRWORKER__*/null; window.EX_XLSX_TEMPLATE = /*__EXXLSX__*/null;</script>
+<script>/*__JSPDF__*/</script>
+<script>/*__JSPDFAT__*/</script>
+<script>/*__PDFFONTS__*/</script>
+<script>/*__REPORT__*/</script>
 <script>/*__CHECK__*/</script>
 <script>/*__EXPLORE__*/</script>
 <script>
