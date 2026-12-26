@@ -2,7 +2,7 @@ name: Probe (temporary, feature branch only)
 
 on:
   push:
-    branches: [feature/size-managers, feature/risk-history]
+    branches: [feature/size-managers, feature/risk-history, feature/v4.4]
     paths: [probe/probe.py, probe/report.py, .github/workflows/probe.yml]
 
 permissions:
@@ -22,10 +22,12 @@ jobs:
         run: python pipeline/mfpipe.py --history history --out site 2>&1 | tee probe/out/run.log
       - run: python probe/report.py 2>&1 | tee -a probe/out/run.log
         continue-on-error: true
+      - name: Keep the built page for checking
+        run: mkdir -p probe/out && cp site/*.html probe/out/ && ls -la site probe/out
       - name: Save results to the branch
         run: |
           git config user.name "mf-analyzer-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add probe/out history
-          git commit -m "Probe results: pipeline run with fund size and managers" || exit 0
+          git add probe/out
+          git commit -m "Probe results: full pipeline run on ${GITHUB_REF_NAME}" || exit 0
           git push origin HEAD:${GITHUB_REF_NAME}

@@ -54,3 +54,4 @@ try:
 except Exception as e:
     msg = f"fetch failed: {type(e).__name__}: {e}"
 open(f"{OUT}/nse_probe.txt", "w").write(msg); print(msg)
+# v4.4 full-build check 2026-12-26
