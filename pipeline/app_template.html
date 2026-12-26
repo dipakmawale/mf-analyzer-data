@@ -119,6 +119,10 @@
   .ptable th:not(:first-child), .ptable td:not(:first-child) { width: 92px; }
   .ptable th.txt, .ptable td.txt { width: 170px; text-align: left; }
   .ptable tbody.mixgrp td { background: var(--tint); }
+  .vd { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 5px; cursor: help; }
+  .vd.ok { background: #e7f4ec; color: #1f6b3a; } .vd.wt { background: #fdf1dc; color: #8a5a0b; } .vd.rv { background: #fbe7e3; color: var(--rust); } .vd.nw { background: var(--tint); color: var(--muted); }
+  .ptable td.stars { color: #d99a1e; letter-spacing: .5px; white-space: nowrap; font-size: 13px; } .ptable td.szw { color: #b45309; font-weight: 600; cursor: help; }
+  .ptable tr.sub.why td { background: #fbfaf7; color: #374151; font-size: 13px; }
   .ptable tbody.mixgrp tr:last-child td { border-bottom: 0; }
   .ptable tr.grp td { background: var(--panel); text-align: left; color: var(--muted); font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding-top: 14px; }
   .ptable tr:not(.fpanel):not(.grp) > td:first-child, .ptable th:first-child { position: sticky; left: 0; z-index: 1; }
@@ -913,10 +917,12 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
     [/\bXIRR\b/i, 'Your own yearly return, allowing for when each amount went in or came out.'],
     [/\bELSS\b/i, 'Equity Linked Savings Scheme: a tax-saving equity fund whose units are locked in for 3 years.'],
     [/\bIDCW\b/i, 'Income Distribution cum Capital Withdrawal (earlier called "dividend"): the fund pays out part of its value now and then. The Growth option keeps everything invested.'],
+    [/^Verdict$/i, 'Keep, Watch or Review: from the fund\'s 3- and 5-year position among similar funds, how consistently it beats them, its alpha, its size and money leaving it. Click the fund for the reason.'],
+    [/Steady performers/i, 'Similar funds that pass every check: long record, top half over 3 and 5 years, consistently ahead, good rating, smaller falls and a sensible size. Not a recommendation.'],
     [/Today's mix/i, 'Your portfolio\'s return if you had held today\'s funds, in today\'s proportions, over each period.'],
     [/Same mix of category averages/i, 'What the same split of money would have earned in the middle fund of each category.'],
   ];
-  const SEL = 'th, .tile .k, .card h2, .hhead h2, #ret td:first-child, #h-tab td:first-child, #card-risk td:first-child, .mixgrp td:first-child';
+  const SEL = 'th, .tile .k, .card h2, .hhead h2, #ret td:first-child, #h-tab td:first-child, #card-risk td:first-child, .mixgrp td:first-child, .ptable .seg button';
   const tip = document.createElement('div'); tip.id = 'gltip'; tip.setAttribute('role', 'tooltip'); tip.hidden = true;
   const st = document.createElement('style');
   st.textContent = '.gl{border-bottom:1px dotted currentColor;cursor:help}.gl:focus{outline:none}#gltip{position:fixed;z-index:9999;max-width:290px;background:#0B1F3A;color:#fff;font:400 12.5px/1.45 Inter,system-ui,sans-serif;padding:8px 10px;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.18);pointer-events:none;text-transform:none;letter-spacing:0;text-align:left;white-space:normal}';

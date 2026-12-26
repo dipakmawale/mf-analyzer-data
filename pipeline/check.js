@@ -773,55 +773,132 @@
   const cagrCell = (v, k, strong) => { const x = cagr(v, k), td = el('td', { text: pct(x) }); if (x < 0) td.classList.add('neg'); if (strong) td.classList.add('nb'); return td; };
   // the comparison that opens under a fund: extra rows of the same table, so every figure sits under its column
   function compareRows(C, h, f) {
-    const kk = STATE.rankBy, L = f.lists[kk], mine = new Map(C.live.map((x) => [cmpRow(x) && cmpRow(x)[0], x])), rows = [];
-    const wide = (cls, ...kids) => el('tr', { class: 'sub ' + cls }, el('td', { colspan: '8' }, el('div', { class: 'subw' }, ...kids)));
-    rows.push(el('tr', { class: 'sub rk' }, el('td', { class: 'fn', text: 'Its rank' }), ...f.rank.map((x, k) => { const td = el('td', { text: x ? `${x.rank} of ${x.of}` : '–' }); if (x && x.of >= 8 && x.rank > 0.75 * x.of) td.classList.add('neg'); if (k === kk) td.classList.add('nb'); return td; }), el('td')));
-    rows.push(el('tr', { class: 'sub avg' }, el('td', { class: 'fn', text: `${catShort(f.g.cat)} average` }), ...f.med.map((v, k) => cagrCell(v, k, k === kk)), el('td')));
-    rows.push(wide('ctl', el('span', { class: 'pl', text: `Top 5 of ${f.all.length} ${catShort(f.g.cat)} funds${f.plan ? ` (${f.plan} plans)` : ''}, ranked by` }),
-      el('div', { class: 'seg small', role: 'radiogroup', 'aria-label': 'Rank the top 5 by' }, ...PERIODS.map((p, k) => el('button', { type: 'button', role: 'radio', 'aria-checked': String(k === kk), class: k === kk ? 'on' : '', text: p, onclick: (e) => { e.stopPropagation(); STATE.rankBy = k; renderTable(); } })))));
-    L.slice(0, 5).forEach((r, i) => {
-      const y = mine.get(r[0]);
-      rows.push(el('tr', { class: 'sub t5' }, el('td', { class: 'fn' }, el('button', { class: 'fbtn', type: 'button', title: 'Open in Fund Analyzer', text: `${i + 1}. ${r[2]}`, onclick: (e) => { e.stopPropagation(); A.openFund(r[0]); } }), y ? el('span', { class: 'tag', text: y === h ? 'this fund' : 'yours' }) : null),
-        ...PERIODS.map((_, k) => cagrCell(r[11][k], k, k === kk)), el('td')));
-    });
-    const x = f.rank[kk], P = PLONG[kk];
-    const gap = L.length && x ? (k2) => `${Math.abs((cagr(L[0][11][k2], k2) - cagr(f.r[11][k2], k2)) * 100).toFixed(1)} pts a year` : null;
-    const line = !L.length ? `No fund in this category has ${P} of history yet.` : !x ? `This fund is not ${P} old yet.`
-      : x.rank === 1 ? `This is the top fund in its category over ${P}.` : x.rank <= 5 ? `This fund is in the top 5 of its category over ${P}.`
-      : kk >= 3 ? `The leader, ${L[0][2]}, returned ${gap(kk)} more over ${P}.`
-      : `Over ${P}, the leader, ${L[0][2]}, is well ahead (${pct(cagr(L[0][11][kk], kk))} against ${pct(cagr(f.r[11][kk], kk))}, as CAGR); short periods move a lot.`;
-    rows.push(wide('line', el('span', { text: line })));
+    const kk = STATE.rankBy, mine = new Map(C.live.map((x) => [cmpRow(x) && cmpRow(x)[0], x])), rows = [];
+    const steady = STATE.mode !== 'ret', S2 = steady ? steadyList(f) : null, L = steady ? S2.list : f.lists[kk];
+    const wide = (cls, ...kids) => el('tr', { class: 'sub ' + cls }, el('td', { colspan: '11' }, el('div', { class: 'subw' }, ...kids)));
+    const v = f.verdict || verdict(f);
+    rows.push(wide('why', el('span', { text: `Why ${v.v === 'New' ? 'no verdict' : v.v}: ${v.why.join('; ')}.` })));
+    rows.push(el('tr', { class: 'sub rk' }, el('td', { class: 'fn', text: 'Its rank' }), ...f.rank.map((x, k) => { const td = el('td', { text: x ? `${x.rank} of ${x.of}` : '–' }); if (x && x.of >= 8 && x.rank > 0.75 * x.of) td.classList.add('neg'); if (k === kk && !steady) td.classList.add('nb'); return td; }), el('td'), el('td'), el('td'), el('td')));
+    rows.push(el('tr', { class: 'sub avg' }, el('td', { class: 'fn', text: `${catShort(f.g.cat)} average` }), ...f.med.map((x, k) => cagrCell(x, k, k === kk && !steady)), el('td'), el('td'), el('td'), el('td')));
+    const modeBtn = (m, t) => el('button', { type: 'button', role: 'radio', 'aria-checked': String((STATE.mode || 'steady') === m), class: (STATE.mode || 'steady') === m ? 'on' : '', text: t, onclick: (e) => { e.stopPropagation(); STATE.mode = m; renderTable(); } });
+    rows.push(wide('ctl', el('div', { class: 'seg small', role: 'radiogroup', 'aria-label': 'Which funds to show' }, modeBtn('steady', 'Steady performers'), modeBtn('ret', 'Top 5 by return')),
+      steady ? el('span', { class: 'pl', text: `${L.length ? 'Top ' + Math.min(5, L.length) + ' of ' + L.length : 'None of the ' + f.all.length} ${catShort(f.g.cat)} funds${f.plan ? ` (${f.plan} plans)` : ''} pass every check` })
+        : el('span', { class: 'pl' }, el('span', { text: `Top 5 of ${f.all.length} ${catShort(f.g.cat)} funds, ranked by ` }),
+          el('div', { class: 'seg small', role: 'radiogroup', 'aria-label': 'Rank the top 5 by' }, ...PERIODS.map((p, k) => el('button', { type: 'button', role: 'radio', 'aria-checked': String(k === kk), class: k === kk ? 'on' : '', text: p, onclick: (e) => { e.stopPropagation(); STATE.rankBy = k; renderTable(); } }))))));
+    const D = C.D; D._byCode = D._byCode || new Map(D.rows.map((x) => [x[0], x]));
+    const line5 = (r) => [r[14][5] != null ? `5Y rank ${r[14][5]}/${r[15][5]}` : null, r[14][4] != null ? `3Y rank ${r[14][4]}/${r[15][4]}` : null, r[22] != null ? `beats category ${Math.round(r[22] * 100)}%` : null].filter(Boolean).join(' · ');
+    const fundRow = (r, label, tag, sub) => el('tr', { class: 'sub t5' }, el('td', { class: 'fn' }, el('button', { class: 'fbtn', type: 'button', title: 'Open in Fund Analyzer', text: label, onclick: (e) => { e.stopPropagation(); A.openFund(r[0]); } }), tag ? el('span', { class: 'tag', text: tag }) : null, sub ? el('div', { class: 'hs', text: sub }) : null),
+      ...PERIODS.map((_, k) => cagrCell(r[11][k], k, !steady && k === kk)), el('td'), ...extraCells(r, f, false));
+    L.slice(0, 5).forEach((r, i) => { const y = mine.get(r[0]); rows.push(fundRow(r, `${i + 1}. ${r[2]}`, y ? (y === h ? 'this fund' : 'yours') : null, steady ? line5(r) : null)); });
+    // the simple low-cost option, and the same fund without commission
+    const ix = f.r[10] != null && f.r[10] !== f.r[0] ? D._byCode.get(f.r[10]) : null;
+    if (ix) rows.push(fundRow(ix, `Index fund: ${ix[2]}`, null, 'the low-cost option that simply follows the market'));
+    if (h.plan === 'Regular' && f.r[26] != null) {
+      const dir = D.rows.find((x) => x[26] === f.r[26] && D.dict.plan[x[4]] === 'Direct' && isGrowth(x, D));
+      if (dir) rows.push(fundRow(dir, `Same fund, Direct plan: ${dir[2]}`, null, 'same fund without the distributor commission'));
+    }
+    const P = PLONG[kk];
+    const text = steady
+      ? `Steady performers pass every check: ${S2.young ? 'at least 3 years old, top half over 3 years' : 'at least 5 years old, top half over both 3 and 5 years'}, ahead of the category in 60% or more of one-year periods${S2.rated ? ', rated 4 or 5 stars' : ''}, a worst fall no deeper than the category's middle fund, and a fund size of ₹1,000 Cr or more without being very large for the category. They are ranked by 5-year rank, 3-year rank, consistency, Sortino and worst fall. Funds that did better on these rules, not a recommendation; check exit charges, tax and any lock-in before switching.`
+      : (!L.length ? `No fund in this category has ${P} of history yet.` : `Ranked by return over ${P} only; short periods move a lot.`);
+    rows.push(wide('line', el('span', { text })));
     return rows;
   }
-  // the grey line under a fund's name: your value · category · fund size
+
+  // ---- verdict, fund size and the 'steady performers' list (v4.4)
+  const MXf = () => window.MFX;
+  const sizeOf = (sid) => { const X = MXf(); const z = X && sid != null ? X.size(sid) : null; return z ? z.now : null; };
+  const capCat = (f) => /^(Small|Mid) Cap/.test(catShort(f.g.cat));
+  function sizeFlag(f, sid) {      // 'small' below ₹500 Cr; 'large' when a small/mid-cap fund is 3x its category's middle size (and ₹15,000 Cr+)
+    const v = sizeOf(sid); if (v == null) return null;
+    if (v < 500) return 'small';
+    if (capCat(f)) {
+      if (f.medSize === undefined) f.medSize = median(f.all.map((x) => sizeOf(x[26])).filter((x) => x != null));
+      if (f.medSize && v >= Math.max(3 * f.medSize, 15000)) return 'large';
+    }
+    return null;
+  }
+  function outflow(row) {          // investors took out 20%+ of the fund over the last year (size change not explained by its return)
+    const X = MXf(), z = X && X.size(row[26]), r1 = row[11][3];
+    if (!z || z.v.length < 5 || r1 == null) return null;
+    const was = z.v[z.v.length - 5]; if (!was || was < 100) return null;
+    const pc = -(z.now - was * (1 + r1)) / was; return pc >= 0.2 ? pc : null;
+  }
+  const qOf = (x) => (x ? Math.min(4, Math.ceil(x.rank / x.of * 4)) : null);
+  function verdict(f) {
+    const r = f.r, q3 = qOf(f.rank[4]), q5 = qOf(f.rank[5]), beat = r[22], alpha = r[31] ? r[31][5] : null, why = [];
+    if (q3 == null) return { v: 'New', cls: 'nw', why: ['less than 3 years old, too new to judge'] };
+    const sz = sizeFlag(f, r[26]), out = outflow(r);
+    const qtxt = (q) => ['top quarter', 'second quarter', 'third quarter', 'bottom quarter'][q - 1];
+    let v = 'Keep';
+    if ((q3 === 4 && q5 === 4) || (q3 >= 3 && (q5 == null || q5 >= 3) && beat != null && beat < 0.4 && alpha != null && alpha < 0)) v = 'Review';
+    else if (q3 >= 3 || q5 === 4 || sz || out) v = 'Watch';
+    why.push(`${qtxt(q3)} of its category over 3 years` + (q5 ? `, ${qtxt(q5)} over 5 years` : ''));
+    if (beat != null) why.push(`ahead of its category in ${Math.round(beat * 100)}% of one-year periods`);
+    if (alpha != null && v !== 'Keep') why.push(`alpha ${alpha >= 0 ? '+' : ''}${(alpha * 100).toFixed(1)}% a year`);
+    if (sz === 'large') why.push('very large for its category, which can make it harder to keep doing well');
+    if (sz === 'small') why.push('very small fund (under ₹500 Cr)');
+    if (out) why.push(`investors took out about ${Math.round(out * 100)}% last year`);
+    return { v, cls: { Keep: 'ok', Watch: 'wt', Review: 'rv' }[v], why };
+  }
+  // funds that pass every check, ranked by a blend of long-term rank, consistency, Sortino and worst fall
+  function steadyList(f) {
+    const all = f.all, n5 = all.filter((x) => x[11][5] != null).length, young = n5 < 5;
+    const rated = all.some((x) => x[30] != null);
+    const mddMed = median(all.map((x) => x[20]).filter((x) => x != null));
+    const half = (x, k) => x[14][k] != null && x[15][k] && x[14][k] <= x[15][k] / 2;
+    const c = all.filter((x) => {
+      if (!half(x, 4) || (!young && !half(x, 5))) return false;
+      if (x[22] == null || x[22] < 0.6) return false;
+      if (rated && !(x[30] >= 4)) return false;
+      if (mddMed != null && (x[20] == null || x[20] < mddMed)) return false;
+      const v = sizeOf(x[26]); if (v == null || v < 1000 || sizeFlag(f, x[26]) === 'large') return false;
+      return true;
+    });
+    const pr = (arr, get) => { const v = arr.map(get).filter((x) => x != null).sort((a, b) => a - b); return (x) => { const y = get(x); return y == null || v.length < 2 ? 0.5 : v.indexOf(y) / (v.length - 1); }; };
+    const sor = pr(c, (x) => (x[31] ? x[31][2] : null)), dd = pr(c, (x) => x[20]);
+    const sc = (x, k) => (x[14][k] != null && x[15][k] ? 1 - (x[14][k] - 1) / x[15][k] : 0);
+    const score = (x) => (young ? 0.5 : 0.3) * sc(x, 4 + (young ? 0 : 1)) + (young ? 0 : 0.2) * sc(x, 4) + 0.2 * x[22] + 0.15 * sor(x) + 0.15 * dd(x);
+    return { list: c.sort((a, b) => score(b) - score(a)), young, rated };
+  }
+  const starsTxt = (n) => (n ? '★'.repeat(n) + '☆'.repeat(5 - n) : '–');
+  function extraCells(row, f, isHolding) {     // Verdict · Rating · Fund size
+    const vd = el('td'), rt = el('td', { class: 'stars', text: starsTxt(row[30]) }), sz = el('td');
+    if (isHolding) { const v = verdict(f); f.verdict = v; vd.append(el('span', { class: 'vd ' + v.cls, text: v.v, title: v.why.join('; ') })); }
+    const n = sizeOf(row[26]), fl = n != null ? sizeFlag(f, row[26]) : null;
+    sz.textContent = n == null ? '–' : MXf().cr(n);
+    if (fl) { sz.classList.add('szw'); sz.title = fl === 'large' ? 'Very large for its category' : 'Very small fund (under ₹500 Cr)'; }
+    return [vd, rt, sz];
+  }
+
+  // the grey line under a fund's name: your value · category
   function fundLine(h, f) {
-    const X = window.MFX, sid = f.r[26], z = X && X.size(sid);
-    const bits = [rsShort(h.value), catShort(f.g.cat)];
-    if (z) bits.push(`corpus ${X.cr(z.now)}`);
-    return el('div', { class: 'hs', text: bits.join(' · ') });
+    return el('div', { class: 'hs', text: [rsShort(h.value), catShort(f.g.cat)].join(' · ') });
   }
   function renderTable() {
     const C = STATE.C, X = STATE.X;
-    const head = el('tr', null, el('th', { text: 'Fund' }), ...PERIODS.map((p) => el('th', { text: p })), el('th', { text: '3Y quartile' }));
+    const head = el('tr', null, el('th', { text: 'Fund' }), ...PERIODS.map((p) => el('th', { text: p })), el('th', { text: '3Y quartile' }),
+      el('th', { text: 'Verdict' }), el('th', { text: 'Rating' }), el('th', { text: 'Fund size' }));
     const mix = el('tbody', { class: 'mixgrp' }, ...[["Today's mix", X.mix, true], ['Same mix of category averages', X.cat], ['Nifty 50 index fund', X.nifty]].map(([lab, vs, b]) =>
-      el('tr', null, el('td', { class: b ? 'f' : '', text: lab }), ...vs.map((v, k) => cagrCell(v, k, b)), el('td'))));
-    const tb = el('tbody', null, el('tr', { class: 'grp' }, el('td', { colspan: '8' }, el('span', { text: 'Each fund · click one to compare it with the top 5 in its category' }))));
+      el('tr', null, el('td', { class: b ? 'f' : '', text: lab }), ...vs.map((v, k) => cagrCell(v, k, b)), el('td'), el('td'), el('td'), el('td'))));
+    const tb = el('tbody', null, el('tr', { class: 'grp' }, el('td', { colspan: '11' }, el('span', { text: 'Each fund · click one to see the reason and the steady performers in its category' }))));
     const mixed = new Set(C.live.map((h) => h.plan)).size > 1;
     for (const h of C.live.slice().sort((a, b) => b.value - a.value)) {
       const f = X.cmp.get(keyOf(h)), key = keyOf(h), open = STATE.open === key;
-      if (!f) { tb.append(el('tr', null, el('td', { class: 'fn' }, el('span', { class: 'fname', text: h.s.name }), el('div', { class: 'hs', text: 'Not in AMFI data (merged or closed), so not compared' })), ...PERIODS.map(() => el('td', { text: '–' })), el('td', { text: '–' }))); continue; }
+      if (!f) { tb.append(el('tr', null, el('td', { class: 'fn' }, el('span', { class: 'fname', text: h.s.name }), el('div', { class: 'hs', text: 'Not in AMFI data (merged or closed), so not compared' })), ...PERIODS.map(() => el('td', { text: '–' })), el('td', { text: '–' }), el('td'), el('td'), el('td'))); continue; }
       const toggle = () => { STATE.open = open ? null : key; renderTable(); if (!open) { const p = document.querySelector('#pc-glance tr.sub.line'); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } };
       const q = f.rank[4] ? Math.min(4, Math.ceil(f.rank[4].rank / f.rank[4].of * 4)) : null;
       tb.append(el('tr', { class: 'fr' + (open ? ' open' : ''), onclick: toggle },
         el('td', { class: 'fn' }, el('button', { class: 'fbtn', type: 'button', 'aria-expanded': String(open), text: (open ? '▾ ' : '▸ ') + h.s.name, onclick: (e) => { e.stopPropagation(); toggle(); } }), mixed && h.plan === 'Regular' ? el('span', { class: 'tag red', text: 'Regular' }) : null,
           fundLine(h, f)),
         ...PERIODS.map((_, k) => cagrCell(f.r[11][k], k)),
-        (() => { const td = el('td'); if (q) td.append(el('span', { class: 'q q' + q, text: 'Q' + q })); else td.textContent = '–'; return td; })()));
+        (() => { const td = el('td'); if (q) td.append(el('span', { class: 'q q' + q, text: 'Q' + q })); else td.textContent = '–'; return td; })(),
+        ...extraCells(f.r, f, true)));
       if (open) tb.append(...compareRows(C, h, f));
     }
     $('pc-glance').replaceChildren(el('section', { class: 'card' }, el('h2', { text: 'Returns (CAGR, % a year)' }),
       el('div', { class: 'scroll' }, el('table', { class: 'ptable flist v3' }, el('thead', null, head), mix, tb)),
-      el('p', { class: 'foot', text: "All figures are CAGR, the yearly rate, including 1M to 6M, which swing widely over short periods. They are the funds' own returns, not your return on them. Each fund is compared with funds in the same category and plan (Growth option); category average = the middle fund. 3Y quartile: Q1 is the top quarter of the category. Not investment advice." })));
+      el('p', { class: 'foot', text: "All figures are CAGR, the yearly rate, including 1M to 6M, which swing widely over short periods. They are the funds' own returns, not your return on them. Each fund is compared with funds in the same category and plan (Growth option); category average = the middle fund. 3Y quartile: Q1 is the top quarter of the category. Verdict: Keep, Watch or Review, from the fund's 3- and 5-year position in its category, how consistently it beats the category, its alpha, its size and money leaving it; click a fund for the reason. Rating: 1 to 5 stars for return against risk over 3 and 5 years. Not investment advice." })));
   }
 
   function render(C) {
@@ -879,29 +956,31 @@
     for (const t of [...$('pc-line').querySelectorAll('li')].map((n) => n.textContent)) row([[t, S.text]]);
     r++;
     row([['Returns (CAGR, % a year)', S.title]], 20);
-    row(['Fund', ...PERIODS, '3Y rank', 'Out of', 'Fund Size (Corpus, ₹ Cr)'].map((h, j) => [h, j === 0 ? S.head : S.headN]), 24);
+    row(['Fund', ...PERIODS, '3Y rank', 'Out of', 'Fund Size (Corpus, ₹ Cr)', 'Verdict', 'Rating (stars)', 'Why'].map((h, j) => [h, j === 0 || j >= 11 ? S.head : S.headN]), 24);
     row([["Today's mix", S.btext], ...rets(X.mix, true)]); row([['Same mix of category averages', S.text], ...rets(X.cat)]); row([['Nifty 50 index fund', S.text], ...rets(X.nifty)]);
     const hs = C.live.slice().sort((a, b) => b.value - a.value);
     const MX = window.MFX;
     for (const h of hs) {
       const f = X.cmp.get(keyOf(h)), z = f && MX ? MX.size(f.r[26]) : null;
       row([[h.s.name, S.btext], ...(f ? rets(f.r[11]) : PERIODS.map(() => ['', S.text])), [f && f.rank[4] ? f.rank[4].rank : null, S.int], [f && f.rank[4] ? f.rank[4].of : null, S.int],
-        [z ? Math.round(z.now) : null, S.int]]);
+        [z ? Math.round(z.now) : null, S.int], [f ? verdict(f).v : '', S.text], [f && f.r[30] ? f.r[30] : null, S.int], [f ? verdict(f).why.join('; ') : '', S.text]]);
     }
     for (const h of hs) {
       const f = X.cmp.get(keyOf(h)); if (!f) continue;
       r++;
-      row([[`${h.s.name} against the top 5 in ${catShort(f.g.cat)}${f.plan ? ` (${f.plan} plans)` : ''}, ranked by ${PLONG[kk]}`, S.title]], 20);
+      const st = STATE.mode !== 'ret', SL = st ? steadyList(f).list : f.lists[kk];
+      row([[`${h.s.name} against ${st ? 'the steady performers' : 'the top 5'} in ${catShort(f.g.cat)}${f.plan ? ` (${f.plan} plans)` : ''}${st ? '' : `, ranked by ${PLONG[kk]}`}`, S.title]], 20);
       row(['', ...PERIODS].map((t, j) => [t, j === 0 ? S.head : S.headN]), 20);
       row([[h.s.name + ' (this fund)', S.btext], ...rets(f.r[11], true)]);
       row([['Its rank', S.text], ...f.rank.map((x) => [x ? `${x.rank} of ${x.of}` : '–', S.text])]);
       row([['Category average', S.text], ...rets(f.med)]);
-      f.lists[kk].slice(0, 5).forEach((t, i) => row([[`${i + 1}. ${t[2]}`, S.text], ...rets(t[11])]));
+      SL.slice(0, 5).forEach((t, i) => row([[`${i + 1}. ${t[2]}`, S.text], ...rets(t[11])]));
+      if (st && !SL.length) row([['No fund in this category passes every check', S.text]]);
     }
     r++; row([["All returns are CAGR (yearly rate), including 1M to 6M, which swing widely over short periods. Funds' own returns, not your return on them. Not investment advice.", S.note]]);
     x = x.replace(/<sheetData>[\s\S]*<\/sheetData>|<sheetData\/>/, `<sheetData>${out.join('')}</sheetData>`)
-      .replace(/<dimension ref="[^"]*"\/>/, `<dimension ref="A1:J${r}"/>`).replace(/<pane [^>]*\/>/, '').replace(/<selection [^>]*\/>/g, '');
-    const widths = [56, 10, 10, 10, 10, 10, 10, 9, 8, 15];
+      .replace(/<dimension ref="[^"]*"\/>/, `<dimension ref="A1:M${r}"/>`).replace(/<pane [^>]*\/>/, '').replace(/<selection [^>]*\/>/g, '');
+    const widths = [56, 10, 10, 10, 10, 10, 10, 9, 8, 15, 10, 9, 70];
     x = x.replace(/<cols>[\s\S]*?<\/cols>/, '').replace('<sheetData>', `<cols>${widths.map((w, j) => `<col min="${j + 1}" max="${j + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>`);
     zip.file(p, x);
     const wb = await zip.file('xl/workbook.xml').async('string');
@@ -933,7 +1012,7 @@
       if (kind === 'summary') parsed = parseSummary(lines, ocr);
       else { parsed = parseCAS(lines, ocr); parsed.kind = 'detailed'; parsed.ocr = ocr; if (ocr) parsed.repaired = repairFromBalances(parsed); }
       if (!parsed.schemes.length) { msg('No mutual fund holdings were found. Please use a CAMS or KFintech Consolidated Account Summary or Statement PDF.', 'warn'); return; }
-      STATE = { parsed, rankBy: 3, open: null };
+      STATE = { parsed, rankBy: 4, open: null, mode: 'steady' };
       STATE.C = build(parsed);
       render(STATE.C);
       $('pcclear').hidden = false; $('pcup').classList.add('done');
