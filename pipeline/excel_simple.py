@@ -655,7 +655,7 @@ def build_excel(ctx, out):
         def txt(h, fmt=None):
             v = gv(h); t = f'TEXT({v},"{fmt}")' if fmt else v
             return f'IFERROR(IF(Calc!$B$18=0,"–",IF({v}="","–",{t})),"–")'
-        left = [('Verdict', '=' + txt('Verdict')), ('Size flag', '=IF(' + txt('Size Flag') + '="–","None",' + txt('Size Flag') + ')'),
+        left = [('Verdict', '=' + txt('Verdict')), ('Size flag', '=IF(' + txt('Size Flag') + '="–","No flag",' + txt('Size Flag') + ')'),
                 ('Money taken out (1Y)', '=IF(' + txt('Money Taken Out (1Y)', '0%') + '="–","Under 20%",' + txt('Money Taken Out (1Y)', '0%') + ')'),
                 ('Growing fast on new money', '=' + txt('Growing Fast on New Money')),
                 ('Share of category assets', '=' + txt('Share of Category Assets', '0.0%')),
