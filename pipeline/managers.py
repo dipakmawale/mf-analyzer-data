@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
 SSD_URL = "https://portal.amfiindia.com/spages/SSD_{}.xml"
-REFRESH_DAYS = 7
+REFRESH_DAYS = 3          # v4.6: about twice a week (was weekly)
 PARSER = 5          # bump when the reader changes: stored data is then read again at the next run
 ISIN = re.compile(r"\bIN[A-Z0-9]{9}\d\b")
 AMFI_CODE = re.compile(r"(?<!\d)1[0-5]\d{4}(?!\d)")
@@ -427,7 +427,7 @@ def scheme_ids(c):
 
 
 def refresh(history_dir, today=None, force=False, threads=8):
-    """Weekly: read every SSD, store parsed managers, note changes. Returns the stored state."""
+    """Every REFRESH_DAYS days: read every SSD, store parsed managers, note changes. Returns the stored state."""
     today = today or dt.date.today()
     d = os.path.join(history_dir, "managers")
     os.makedirs(d, exist_ok=True)
