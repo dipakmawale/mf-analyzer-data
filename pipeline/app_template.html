@@ -102,7 +102,7 @@
   .issues { margin: 8px 0 0; padding-left: 20px; font-size: 13px; color: #374151; }
   .pchead { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
   .pchead h2 { margin: 0; font-size: 17px; color: var(--navy); }
-  .pchead .hacts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pchead .hacts { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; align-self: center; }
   .okmark { color: var(--navy); font-size: 13px; font-weight: 600; }
   @media (max-width: 720px) { .secbar { padding: 8px 12px; } .secbar .st { font-size: 13px; } .secbar .sh { font-size: 12px; } }
   .ptable td.txt { text-align: left; white-space: normal; min-width: 120px; color: #374151; } .fname { font-weight: 600; color: var(--navy); }
@@ -125,7 +125,7 @@
   .dlx { border: 0; background: none; cursor: pointer; padding: 2px 4px; color: var(--navy); border-radius: 5px; line-height: 0; } .dlx:hover { background: var(--tint); } .dlx svg { width: 17px; height: 17px; }
   .ptable th.dlc, .ptable td.dlc { width: 34px !important; text-align: center; } .dlm { display: none; margin-left: 4px; vertical-align: middle; }
   @media (max-width: 720px) { .ptable th.dlc, .ptable td.dlc { display: none; } .dlm { display: inline-block; } }
-  .rptb { align-self: end; white-space: nowrap; }
+  .pick .acts { align-self: end; display: flex; gap: 8px; } .pick .acts .btn { flex: 1; white-space: nowrap; padding-left: 10px; padding-right: 10px; }
   .ptable tr.sub.why td { background: #fbfaf7; color: #374151; font-size: 13px; }
   .ptable tbody.mixgrp tr:last-child td { border-bottom: 0; }
   .ptable tr.grp td { background: var(--panel); text-align: left; color: var(--muted); font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding-top: 14px; }
@@ -209,7 +209,7 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><h1>Mutual Fund Analyzer</h1><div class="bar"><span class="asof" id="asof"></span><button id="dl" class="btn" type="button">Download Excel</button></div></div>
+  <div class="top"><h1>Mutual Fund Analyzer</h1><div class="bar"><span class="asof" id="asof"></span></div></div>
   <div class="note" id="note" hidden></div>
   <div class="note" id="newver" hidden></div>
   <div class="switch" role="tablist">
@@ -225,7 +225,7 @@
       <label>Fund house<select id="house"></select></label>
       <label>Scheme<select id="scheme"></select></label>
       <label>Plan<select id="plan"></select></label>
-    <button class="btn rptb" id="fund-pdf" type="button" title="Everything about this fund on 2–3 pages">Download report (PDF)</button></div>
+    <div class="acts"><button class="btn" id="fund-pdf" type="button" title="Everything about this fund on 2–3 pages">Report (PDF)</button><button class="btn light" id="dl" type="button" title="Every fund in one workbook: returns, ranks, risk, history, fund size, managers, verdict and signals">All funds (Excel)</button></div></div>
   </div>
 
   <div class="tiles">
@@ -313,7 +313,7 @@
     <div class="note" id="pcmsg" hidden></div>
   </div>
   <div class="view" id="pc" hidden>
-    <div class="pchead"><h2 id="pc-head"></h2><div class="hacts"><button class="btn" id="pc-pdf" type="button" hidden>Download full report (PDF)</button><button class="btn" id="pc-xlsx" type="button" hidden>Download Excel</button></div></div>
+    <div class="pchead"><h2 id="pc-head"></h2><div class="hacts"><button class="btn" id="pc-pdf" type="button" hidden>Download full report (PDF)</button></div></div>
     <div id="pc-recon"></div>
     <div class="tiles" id="pc-tiles"></div>
     <div class="pcline" id="pc-line"></div>
@@ -739,7 +739,6 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
   const HASH = { pc: '#check', ex: '#explore' };
   function show(k, push) {
     for (const [key, [b, v]] of Object.entries(views)) { b.setAttribute('aria-selected', key === k ? 'true' : 'false'); v.hidden = key !== k; }
-    $('dl').hidden = k !== 'an';
     if (k === 'an') drawAll(); else if (k === 'pc' && window.MFCHECK) window.MFCHECK.redraw();
     if (push !== false) history.replaceState(null, '', HASH[k] || location.pathname + location.search);
   }
@@ -816,7 +815,7 @@ const APP = /*__VERSION__*/null || { v: 'dev', date: '' };   // this page's vers
   function valid(x) { return x && typeof x.asof === 'string' && Array.isArray(x.rows) && x.rows.length > 1000 && Array.isArray(x.months) && x.dict && x.series; }
   // data made by an older version of the site lacks parts this page shows (fund size, managers, risk, history):
   // such data is not taken in, so a newer copy of the page never loses its own sections
-  const NEEDS = ['size', 'mgr', 'risk', 'hist'];
+  const NEEDS = ['size', 'mgr', 'risk', 'hist', 'sig'];   // v4.5: stored signals (verdict, factors)
   const complete = (x) => NEEDS.every((k) => k in x) && !!(x.mgr && 'pl' in x.mgr);   // v4.3: earlier lead managers too
   function swap(data, how) {
     const keep = cur ? cur[0] : 118955;

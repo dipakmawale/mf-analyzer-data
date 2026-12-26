@@ -47,6 +47,94 @@ def _lead_on(ch, day):
     return None
 
 
+
+def _signals_sheets(wb, ctx, F, NAVY, AMBER, MUTED):
+    """v4.5: the verdict and fund factors (computed once in signals.py) for every plan, and each category's steady
+    performers. Returns the number of rows in Fund_Signals (for the Analyzer lookups)."""
+    S, X, D = ctx.get("SIG"), ctx.get("SIG_EXTRA") or {}, ctx.get("DATA")
+    if not S or not D: return 0, {}
+    import signals as SG
+    dc = D["dict"]; by = {r[0]: r for r in D["rows"]}; M = D["months"]; EP = S["ep"]
+    HF = PatternFill('solid', fgColor=NAVY)
+    ws = wb.create_sheet('Fund_Signals')
+    hdr = ['AMFI Code', 'Fund', 'Plan / Option', 'Category', 'Verdict', 'Why', '3Y Quartile', '5Y Quartile', 'Beats Category (rolling 1Y)',
+           'Alpha (3Y, a year)', 'Fund Size (₹ Cr)', 'Size Flag', 'Money Taken Out (1Y)', 'Share of Category Assets', 'Size Rank in Category',
+           'Funds in Category', 'Size Change 1Y', 'Size Change 2Y', 'Size Change 5Y', 'Growing Fast on New Money', 'Doubled In',
+           'Avg Quartile Before Doubling', 'Avg Quartile After', 'Up Capture (3Y)', 'Down Capture (3Y)', 'Rolling 3Y: Periods', 'Rolling 3Y: % Negative',
+           'Rolling 3Y: Worst', 'Rolling 3Y: Median', 'Rolling 3Y: Best', 'Rolling 3Y: % Beating Category']
+    for e in EP: hdr += [f'{e}: Fund', f'{e}: Index', f'{e}: Category', f'{e}: Months to Recover']
+    hdr += ['Lead Manager', 'Lead Since', 'Record From', 'Record: Fund CAGR', 'Record: Category CAGR', 'Record Years', 'Lead Began Before Our Data',
+            'Lead Changes (10 yrs)', 'Schemes Run by Lead', 'Fund House: Funds in Top Half (3Y)', 'Fund House: Funds Counted', 'Steady Performer Rank', 'Steady List Size']
+    ws.append(hdr)
+    pct, pct0 = set(), set()
+    for i, h in enumerate(hdr, 1):
+        if any(k in h for k in ('Alpha', 'Money Taken', 'Share of', 'Size Change', 'Worst', 'Median', 'Best', ': Fund', ': Index', ': Category', 'CAGR')): pct.add(i)
+        if any(k in h for k in ('Beats Category', '% Negative', '% Beating')): pct0.add(i)
+    ns = 0
+    for code, o in S["rows"].items():
+        r = by.get(int(code))
+        if r is None: continue
+        o = list(o) + [None] * (12 - len(o))
+        own = o[11]
+        q = own[1] if own else (r[16] or [None] * 6)
+        st = S["steady"][o[2]]
+        srank = (st["l"].index(r[0]) + 1) if r[0] in st["l"] else None
+        ca = (o[9] or []) + [None] * 11
+        ro = o[7] or [None] * 6
+        cr = {e[0]: e for e in (o[6] or [])}
+        mg = o[10] or [None] * 7
+        x = X.get(r[0]) or X.get(str(r[0])) or {}
+        row = [r[0], r[2], r[3], dc["group"][r[7]].split(" | ")[1], o[0], "; ".join(SG.why_text(w) for w in o[1]), q[4], q[5], r[22],
+               r[31][5] if r[31] else None, ca[0], {"small": "Very small", "large": "Very large"}.get(o[3]), o[4], ca[1], ca[2], ca[3], ca[4], ca[5], ca[6],
+               ("Yes" if ca[7] else "No") if o[9] else None, ca[8], ca[9], ca[10],
+               (o[5] or [None, None])[0], (o[5] or [None, None])[1], ro[0], ro[1], ro[2], ro[4], ro[3], ro[5]]
+        for e in range(len(EP)):
+            c = cr.get(e); row += [c[3], c[4], c[5], c[6]] if c else [None] * 4
+        row += [x.get("lead"), x.get("since"), M[int(mg[0])] if mg[0] is not None else None, mg[2], mg[3], mg[4],
+                ("Yes" if mg[1] else "No") if mg[0] is not None else None, mg[5], mg[6],
+                (o[8] or [None, None])[0], (o[8] or [None, None])[1], srank, len(st["l"])]
+        ws.append(row); ns += 1
+    for c in ws[1]: c.font = F(bold=True, size=9, color='FFFFFF'); c.fill = HF; c.alignment = Alignment(wrap_text=True, vertical='center')
+    for j in range(1, len(hdr) + 1):
+        fmt = '0.0%' if j in pct else '0%' if j in pct0 else '0.00' if hdr[j - 1].startswith(('Up Capture', 'Down Capture', 'Avg Quartile', 'Record Years')) else '#,##0' if 'Fund Size' in hdr[j - 1] else None
+        if fmt:
+            for rr in range(2, ns + 2): ws.cell(rr, j).number_format = fmt
+        ws.column_dimensions[L(j)].width = {2: 40, 3: 50, 4: 26, 6: 70}.get(j, 12)
+    for row in ws.iter_rows(min_row=2, max_row=ns + 1):
+        for c in row: c.font = F(size=9)
+    ws.row_dimensions[1].height = 48; ws.freeze_panes = 'C2'; ws.auto_filter.ref = f"A1:{L(len(hdr))}{ns + 1}"
+    ws.sheet_properties.tabColor = AMBER
+    # steady performers by category and plan
+    sp = wb.create_sheet('Steady_Performers')
+    sp.append(['Category', 'Plan', 'Rank', 'Fund', 'AMFI Code', '3Y Return', '5Y Return', '3Y Rank', '5Y Rank', 'Beats Category', 'Rating', 'Fund Size (₹ Cr)'])
+    n2 = 0
+    ACO = {"Equity": 0, "Hybrid": 1, "Index Fund": 2, "ETF": 3, "Debt": 4}
+    order = sorted(S["steady"], key=lambda st: (ACO.get(st["k"].split("|")[0], 9), st["k"].split("|")[1], st["k"].split("|")[2] if len(st["k"].split("|")) > 2 else ""))
+    for st in order:
+        parts = st["k"].split("|")
+        if len(parts) > 3 or not st["l"]: continue      # lists that include one extra single-plan fund repeat their category's list
+        for i, c in enumerate(st["l"][:10], 1):
+            r = by.get(c)
+            if r is None: continue
+            o2 = S["rows"].get(c) or S["rows"].get(str(c)) or []
+            ca_now = o2[9][0] if len(o2) > 9 and o2[9] else None
+            sp.append([parts[1], parts[2] or 'ETF', i, r[2], r[0], r[11][4], r[11][5],
+                       f"{r[14][4]}/{r[15][4]}" if r[14][4] is not None else None, f"{r[14][5]}/{r[15][5]}" if r[14][5] is not None else None,
+                       r[22], r[30], ca_now]); n2 += 1
+    for c in sp[1]: c.font = F(bold=True, size=9, color='FFFFFF'); c.fill = HF; c.alignment = Alignment(wrap_text=True, vertical='center')
+    for rr in range(2, n2 + 2):
+        for j, fmt in ((6, '0.0%'), (7, '0.0%'), (10, '0%'), (12, '#,##0')): sp.cell(rr, j).number_format = fmt
+        for c in sp[rr]: c.font = F(size=9)
+    for j, w in enumerate([28, 10, 6, 44, 10, 10, 10, 9, 9, 10, 8, 12], 1): sp.column_dimensions[L(j)].width = w
+    sp.freeze_panes = 'D2'; sp.auto_filter.ref = f"A1:L{n2 + 1}"; sp.sheet_properties.tabColor = AMBER
+    sp.append([]); sp.append(['Steady performers pass every check: top half over 3 and 5 years (3 years where fewer than 5 funds have 5), ahead of the category in '
+                              '60%+ of one-year periods, rated 4 or 5 stars where the category is rated, a worst fall no deeper than the category\'s middle fund, '
+                              'fund size ₹1,000 Cr or more without being very large or growing very fast on new money. Ranked by 5-year rank, 3-year rank, '
+                              'consistency, Sortino and worst fall. Top 10 per category shown. Not a recommendation.'])
+    sp.cell(sp.max_row, 1).font = F(size=8, color=MUTED)
+    return ns, {h: L(i) for i, h in enumerate(hdr, 1)}
+
+
 def build_excel(ctx, out):
     M = ctx["M"].copy(); T = ctx["T"]
     CYC = ctx["cy_cols"]; CYL = ctx["cy_labels"]
@@ -557,6 +645,44 @@ def build_excel(ctx, out):
     a.add_chart(pb,f'B{p0}')
     a[f'B{p0+21}']='=IF(Calc!$T$20="3Y","Leaders ranked by 3-year CAGR (same category and plan type, Growth options)","Leaders ranked by 1-year return (same category and plan type, Growth options)")'
     a[f'B{p0+21}'].font=F(size=8,color=MUTED)
+    # ---- Verdict and signals (v4.5): read from Fund_Signals for the fund picked above
+    NS, SC = _signals_sheets(wb, ctx, F, NAVY, AMBER, MUTED)
+    if NS:
+        k['A18'], k['B18'] = 'signals row', f"=IFERROR(MATCH(B7,Fund_Signals!$A$1:$A${NS + 1},0),0)"
+        s0 = p0 + 23
+        sect(f'B{s0}', 'Verdict and signals')
+        def gv(h): c = SC[h]; return f"INDEX(Fund_Signals!${c}:${c},Calc!$B$18)"
+        def txt(h, fmt=None):
+            v = gv(h); t = f'TEXT({v},"{fmt}")' if fmt else v
+            return f'IFERROR(IF(Calc!$B$18=0,"–",IF({v}="","–",{t})),"–")'
+        left = [('Verdict', '=' + txt('Verdict')), ('Size flag', '=IF(' + txt('Size Flag') + '="–","No flag",' + txt('Size Flag') + ')'),
+                ('Money taken out (1Y)', '=IF(' + txt('Money Taken Out (1Y)', '0%') + '="–","Under 20%",' + txt('Money Taken Out (1Y)', '0%') + ')'),
+                ('Growing fast on new money', '=' + txt('Growing Fast on New Money')),
+                ('Share of category assets', '=' + txt('Share of Category Assets', '0.0%')),
+                ('Size rank in category', '=' + txt('Size Rank in Category') + '&" of "&' + txt('Funds in Category')),
+                ('Up / down capture (3Y)', '=' + txt('Up Capture (3Y)', '0.00') + '&" / "&' + txt('Down Capture (3Y)', '0.00'))]
+        ep = (ctx.get("SIG") or {}).get("ep", [])
+        right = [('Rolling 3Y: worst / median / best', '=' + txt('Rolling 3Y: Worst', '0.0%') + '&" / "&' + txt('Rolling 3Y: Median', '0.0%') + '&" / "&' + txt('Rolling 3Y: Best', '0.0%')),
+                 ('Rolling 3Y: beating category', '=' + txt('Rolling 3Y: % Beating Category', '0%'))]
+        for e in ep: right.append((f'{e}: fund / index', '=' + txt(f'{e}: Fund', '0.0%') + '&" / "&' + txt(f'{e}: Index', '0.0%')))
+        right += [('Record since lead took over (fund / category)', '=' + txt('Record: Fund CAGR', '0.0%') + '&" / "&' + txt('Record: Category CAGR', '0.0%')),
+                  ('Fund house: funds in top half (3Y)', '=' + txt('Fund House: Funds in Top Half (3Y)') + '&" of "&' + txt('Fund House: Funds Counted')),
+                  ('Steady performer rank', '=IF(' + txt('Steady Performer Rank') + '="–","Not in the list",' + txt('Steady Performer Rank') + '&" of "&' + txt('Steady List Size') + ')')]
+        a[f'B{s0 + 1}'] = 'Why'; a[f'B{s0 + 1}'].font = F(size=9, color=MUTED)
+        a[f'D{s0 + 1}'] = '=' + txt('Why'); a[f'D{s0 + 1}'].font = F(size=10, color='111827'); a[f'D{s0 + 1}'].alignment = Alignment(wrap_text=True, vertical='top')
+        a.merge_cells(f'D{s0 + 1}:O{s0 + 2}'); a.row_dimensions[s0 + 1].height = 18; a.row_dimensions[s0 + 2].height = 18
+        for i, (lab, f_) in enumerate(left):
+            rr = s0 + 3 + i
+            a[f'B{rr}'] = lab; a[f'B{rr}'].font = F(size=9, color=MUTED); a.merge_cells(f'B{rr}:C{rr}')
+            a[f'D{rr}'] = f_; a[f'D{rr}'].font = F(size=10, bold=(i == 0), color=NAVY); a.merge_cells(f'D{rr}:H{rr}')
+        for i, (lab, f_) in enumerate(right):
+            rr = s0 + 3 + i
+            a[f'I{rr}'] = lab; a[f'I{rr}'].font = F(size=9, color=MUTED); a.merge_cells(f'I{rr}:K{rr}')
+            a[f'L{rr}'] = f_; a[f'L{rr}'].font = F(size=10, color=NAVY); a.merge_cells(f'L{rr}:O{rr}')
+        note(f'B{s0 + 4 + max(len(left), len(right))}', 'Verdict: Keep, Watch or Review, from the fund\'s 3- and 5-year position in its category, how consistently it beats the '
+             'category, its alpha, its size, money leaving it and very fast growth. Capture: the fund\'s average return in the index\'s up and down months, '
+             'as a share of the index\'s. All funds: sheet Fund_Signals; each category\'s steady performers: sheet Steady_Performers. Not investment advice.',
+             f'O{s0 + 4 + max(len(left), len(right))}', h=36)
     a.freeze_panes='A7'
     for n in ['Cat','Peers','Lists','Calc','Hist','Risk','Sizes','Managers']: wb[n].sheet_state='hidden'
     # ---- make Master Data readable
