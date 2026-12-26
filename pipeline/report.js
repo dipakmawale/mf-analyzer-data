@@ -6,6 +6,7 @@
   const D = () => APP().D();
   const MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const monOf = (iso) => (iso ? MON3[+iso.slice(5, 7) - 1] + ' ' + iso.slice(0, 4) : '');
+  const dmy = (iso) => (iso ? +iso.slice(8, 10) + ' ' + monOf(iso) : '');      // '2026-12-24' -> '24 Dec 2026'
   const median = (a) => { const v = a.filter((x) => x != null && !isNaN(x)).sort((x, y) => x - y); if (!v.length) return null; const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
   const months = () => D().months;              // month-ends over 10 years; the last one is the latest NAV date
 
@@ -219,7 +220,7 @@
     let y = 12;
     doc.setFillColor(...NAVY); doc.rect(0, 0, W, 26, 'F');
     txt(doc, r[2], M0, 6, { bold: true, size: 14, color: [255, 255, 255], w: 150 });
-    txt(doc, `${plan} · ${cat} · NAV data to ${d.asof}`, M0, 16.5, { size: 7.8, color: [220, 226, 234], w: 150 });
+    txt(doc, `${plan} · ${cat} · NAV data to ${dmy(d.asof)}`, M0, 16.5, { size: 7.8, color: [220, 226, 234], w: 150 });
     if (r[30]) { txt(doc, stars(r[30]), W - M0, 7, { size: 13, color: [245, 166, 35], align: 'right' }); txt(doc, 'Rating', W - M0, 14.5, { size: 7, color: [220, 226, 234], align: 'right' }); }
     y = 30;
     if (v || opt.holding) {
@@ -275,7 +276,7 @@
       if (pl && pl.y.some(Boolean)) body.push(['Lead manager', ...pl.y.map((x, i) => (x && h[3] && h[3][i] != null ? x : '–'))]);
       y = table(doc, y, ['Year', ...L.map((l) => l.replace(' YTD', '*'))], body, { fs: 6.7, c0: 24, boldRow: 3,
         cell: (dd) => { if (dd.section === 'body' && dd.row.index === body.length - 1 && pl) { dd.cell.styles.fontSize = 5.8; } } });
-      y = txt(doc, `*${L[L.length - 1].slice(0, 4)} to ${d.asof}. Rank and quartile among Growth funds in the same category and plan. Rating at each year-end, by Value Research's published method. Corpus = October–December average (this year: latest quarter). Lead manager from fund houses' factsheets.`, M0, y - 2, { size: 6.2, color: GREY, w: CW }) + 2;
+      y = txt(doc, `*${L[L.length - 1].slice(0, 4)} to ${dmy(d.asof)}. Rank and quartile among Growth funds in the same category and plan. Rating at each year-end, by Value Research's published method. Corpus = October–December average (this year: latest quarter). Lead manager from fund houses' factsheets.`, M0, y - 2, { size: 6.2, color: GREY, w: CW }) + 2;
     }
     // ---- trailing returns
     y = section(doc, 'Trailing returns', y);
@@ -293,7 +294,7 @@
     const fm = [(x) => pc0(x, 2), (x) => (x == null ? '–' : x.toFixed(2)), (x) => (x == null ? '–' : x.toFixed(2)), (x) => (x == null ? '–' : x.toFixed(2)), (x) => (x == null ? '–' : x.toFixed(2)), (x) => pc0(x, 2)];
     const labs = ['Standard deviation (%)', 'Sharpe ratio', 'Sortino ratio', 'Beta', 'R-squared', 'Alpha (% a year)'];
     const yTop = y;
-    if (k) y = table(doc, y, [`3 years to ${RS ? RS.asof : ''}`, 'Fund', 'Index', 'Category'], [0, 1, 3, 4, 2, 5].map((j) => [labs[j], fm[j](k[j]), j >= 3 ? '–' : fm[j](ik ? ik[j] : null), fm[j](cr[j])]), { w: 88, right: W - M0 - 88, fs: 7.2, c0: 34 });
+    if (k) y = table(doc, y, [`3 years to ${RS ? dmy(RS.asof) : ''}`, 'Fund', 'Index', 'Category'], [0, 1, 3, 4, 2, 5].map((j) => [labs[j], fm[j](k[j]), j >= 3 ? '–' : fm[j](ik ? ik[j] : null), fm[j](cr[j])]), { w: 88, right: W - M0 - 88, fs: 7.2, c0: 34 });
     else y = txt(doc, 'Risk measures need 36 months of history.', M0, y, { color: GREY }) + 3;
     const bh = [];
     if (F.capture) bh.push(['Up capture (3Y)', F.capture.up == null ? '–' : Math.round(F.capture.up * 100) + '%'], ['Down capture (3Y)', F.capture.down == null ? '–' : Math.round(F.capture.down * 100) + '%']);
@@ -360,7 +361,7 @@
     const n = doc.getNumberOfPages();
     for (let i = 1; i <= n; i++) {
       doc.setPage(i);
-      txt(doc, `Mutual Fund Analyzer · data: AMFI (NAVs, fund size, scheme documents), NSE Indices (total-return indices), fund houses' factsheets (earlier managers) · made ${new Date().toISOString().slice(0, 10)} · past performance does not guarantee future returns · not investment advice`, M0, 289, { size: 5.8, color: GREY, w: CW - 14 });
+      txt(doc, `Mutual Fund Analyzer · data: AMFI (NAVs, fund size, scheme documents), NSE Indices (total-return indices), fund houses' factsheets (earlier managers) · made ${dmy(new Date().toISOString().slice(0, 10))} · past performance does not guarantee future returns · not investment advice`, M0, 289, { size: 5.8, color: GREY, w: CW - 14 });
       txt(doc, `${i} / ${n}`, W - M0, 289, { size: 6.5, color: GREY, align: 'right' });
     }
   }
@@ -374,7 +375,7 @@
     // page 1: the portfolio
     doc.setFillColor(...NAVY); doc.rect(0, 0, W, 22, 'F');
     txt(doc, summary.title, M0, 6, { bold: true, size: 14, color: [255, 255, 255] });
-    txt(doc, `NAV data to ${D().asof}`, M0, 14.5, { size: 7.8, color: [220, 226, 234] });
+    txt(doc, `NAV data to ${dmy(D().asof)}`, M0, 14.5, { size: 7.8, color: [220, 226, 234] });
     let y = 27;
     y = table(doc, y, null, summary.tiles.map((t) => [t[0], t[1]]), { w: 90, fs: 8.5, cols: { 0: { textColor: GREY, halign: 'left' } } });
     if (summary.points.length) { y = section(doc, 'Things to know', y); for (const p of summary.points) y = txt(doc, '• ' + p, M0, y, { size: 7.8, w: CW }) + 1.2; y += 2; }

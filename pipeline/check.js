@@ -708,9 +708,11 @@
     const lists = PERIODS.map((_, k) => rankList(all, k));
     // rank, quartile and category average come from the pipeline, so they match Fund Analyzer, Explore and the PDF exactly
     const own = (k) => { const i = lists[k].findIndex((x) => x[0] === r[0]); return i >= 0 ? { rank: i + 1, of: lists[k].length } : null; };
-    const rank = PERIODS.map((_, k) => (r[14] && r[15] && r[14][k] != null && r[15][k] ? { rank: r[14][k], of: r[15][k] } : r[14] ? null : own(k)));
-    const q = PERIODS.map((_, k) => (r[16] ? r[16][k] : (rank[k] && rank[k].of >= 4 ? Math.min(4, Math.ceil(rank[k].rank / rank[k].of * 4)) : null)));
-    const med = PERIODS.map((_, k) => (r[12] ? r[12][k] : median(all.filter((x) => x[11][k] != null).map((x) => x[11][k]))));
+    // (a plan AMFI doesn't label as Growth is not ranked by the pipeline: it is ranked here against the same peers)
+    const pipe = r[9] === 1 && !!r[14];
+    const rank = PERIODS.map((_, k) => (pipe ? (r[14][k] != null && r[15][k] ? { rank: r[14][k], of: r[15][k] } : null) : own(k)));
+    const q = PERIODS.map((_, k) => (pipe && r[16] ? r[16][k] : (rank[k] && rank[k].of >= 4 ? Math.min(4, Math.ceil(rank[k].rank / rank[k].of * 4)) : null)));
+    const med = PERIODS.map((_, k) => (pipe && r[12] ? r[12][k] : median(all.filter((x) => x[11][k] != null).map((x) => x[11][k]))));
     return { r, g, plan, all, lists, rank, q, med };
   }
   // what today's holdings would have returned over each period (plain for 1M-1Y, CAGR for 3Y-5Y, like AMFI's own figures)

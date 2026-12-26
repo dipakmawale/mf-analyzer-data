@@ -22,7 +22,7 @@
   const AC_LABEL = { Equity: 'equity', Debt: 'debt', Hybrid: 'hybrid', 'Index Fund': 'index fund', ETF: 'ETF', 'Fund of Funds - Domestic': 'fund of funds (domestic)', 'Fund of Funds - Overseas': 'fund of funds (overseas)', 'Life Cycle Fund': 'life cycle', 'Solution Oriented (legacy)': 'solution oriented' };
   const BY = {
     ret: { label: () => `${PLAB[S.period]} return`, short: () => PERIODS[S.period] + (S.period >= 4 ? '*' : ''), get: (r) => r[11][S.period] },
-    steady: { label: () => 'steadiness', short: () => 'Steadiness', get: (r) => r[22] },
+    steady: { label: () => 'beats category', short: () => 'Beats category', get: (r) => r[22] },
     vol: { label: () => 'lowest volatility', short: () => 'Volatility', get: (r) => r[19], low: true },
     mdd: { label: () => 'smallest worst fall', short: () => 'Worst fall', get: (r) => r[20] },
     sharpe: { label: () => 'Sharpe ratio', short: () => 'Sharpe', get: (r) => r[21] },
@@ -254,7 +254,7 @@
     if (S.mode === 'top') {
       const by = el('select', { 'aria-label': 'Rank by', onchange: (e) => { const [b, p] = e.target.value.split(':'); S.by = b; if (p != null) S.period = +p; S.asked.delete('by'); S.asked.delete('period'); render(); } },
         ...PERIODS.map((p, k) => el('option', { value: 'ret:' + k, text: `${PLAB[k]} return` })),
-        el('option', { value: 'rating', text: 'Rating' }), el('option', { value: 'steady', text: 'Steadiness' }), el('option', { value: 'vol', text: 'Lowest volatility' }), el('option', { value: 'mdd', text: 'Smallest worst fall' }),
+        el('option', { value: 'rating', text: 'Rating' }), el('option', { value: 'steady', text: 'Beats category' }), el('option', { value: 'vol', text: 'Lowest volatility' }), el('option', { value: 'mdd', text: 'Smallest worst fall' }),
         el('option', { value: 'sharpe', text: 'Sharpe ratio' }), el('option', { value: 'sortino', text: 'Sortino ratio' }), el('option', { value: 'alpha', text: 'Alpha' }));
       by.value = S.by === 'ret' ? 'ret:' + S.period : S.by;
       const n = el('select', { 'aria-label': 'How many', onchange: (e) => set('n', e.target.value === 'all' ? Infinity : +e.target.value) },
@@ -309,7 +309,7 @@
   function topTable(res) {
     const leaders = S.cat[0] === '*';
     const head = [['Fund', null], leaders ? ['Category', null, 'txt'] : null, ['Fund Size (Corpus, ₹ Cr)', null, 'wrap'], ['Rating', () => set('by', 'rating'), null, S.by === 'rating'], ...PERIODS.map((p, k) => [p + (k >= 4 ? '*' : ''), () => { S.by = 'ret'; S.period = k; S.asked.delete('by'); S.asked.delete('period'); render(); }, null, S.by === 'ret' && S.period === k]),
-      [`vs category (${PERIODS[S.period]})`, null], ['Steadiness', () => set('by', 'steady'), null, S.by === 'steady'], ['Volatility', () => set('by', 'vol'), null, S.by === 'vol'],
+      [`vs category (${PERIODS[S.period]})`, null], ['Beats category', () => set('by', 'steady'), null, S.by === 'steady'], ['Volatility', () => set('by', 'vol'), null, S.by === 'vol'],
       ['Worst fall', () => set('by', 'mdd'), null, S.by === 'mdd'], ['Sharpe', () => set('by', 'sharpe'), null, S.by === 'sharpe'],
       ['Sortino', () => set('by', 'sortino'), null, S.by === 'sortino'], ['Alpha', () => set('by', 'alpha'), null, S.by === 'alpha']].filter(Boolean);
     const tr = el('tr', null, ...head.map(([h, on, cls, cur]) => el('th', { class: [cls, on ? 'click' : null, cur ? 'cur' : null].filter(Boolean).join(' ') || null, title: on ? 'Rank by this' : null, onclick: on, text: h + (cur ? (BY[S.by].low ? ' ▲' : ' ▼') : '') })));
@@ -377,7 +377,7 @@
       box.append(el('div', { class: 'exhead' }, el('h2', { text: title() }), el('span', { class: 'cnt', text: count }), sm));
       if (!res.rows.length) box.append(el('p', { class: 'empty', text: S.by === 'ret' && S.period >= 3 ? `No fund here has ${PLAB[S.period]} of history yet. Try a shorter period.` : 'No funds match these choices. Try another plan, option or category.' }));
       else box.append(topTable(res));
-      box.append(el('p', { class: 'foot', text: `* a year. A fund needs the full period to be ranked${S.by !== 'ret' ? '; risk measures need 3 years of history' : ''}. One row per fund (${S.plan} plan, ${S.option} option, except ETFs, which have one plan). Steadiness = share of rolling 1-year periods in which the fund beat its category average. Rating = our own, by Value Research's published method (3 and 5 years, equity and hybrid funds); risk measures use monthly returns over 3 years; alpha is against the category's index. Fund Size (Corpus) = AMFI quarterly average assets (AUM) of all the fund's plans; small = corpus under ₹500 Cr. "new mgr" = the manager took over within the ranking period. Click a column heading to rank by it, or a fund to open it in Fund Analyzer. Past returns do not reliably repeat.` }));
+      box.append(el('p', { class: 'foot', text: `* a year. A fund needs the full period to be ranked${S.by !== 'ret' ? '; risk measures need 3 years of history' : ''}. One row per fund (${S.plan} plan, ${S.option} option, except ETFs, which have one plan). Beats category = share of rolling 1-year periods in which the fund was at or above its category's middle fund (median). Rating = our own, by Value Research's published method (3 and 5 years, equity and hybrid funds); risk measures use monthly returns over 3 years; alpha is against the category's index. Fund Size (Corpus) = AMFI quarterly average assets (AUM) of all the fund's plans; small = corpus under ₹500 Cr. "new mgr" = the manager took over within the ranking period. Click a column heading to rank by it, or a fund to open it in Fund Analyzer. Past returns do not reliably repeat.` }));
       last = { kind: 'top', title: title(), sub: count, rows: res.rows, leaders };
     } else {
       const N = nfos();
@@ -437,7 +437,7 @@
         ttl = last.title; sub = `${last.sub} · NAV data ${asof}`;
         cols = [['Rank', 'int', 7], ['Fund', 'btext', 46], ['Fund house', 'text', 22], ...(last.leaders ? [['Category', 'text', 26]] : []), ['Fund Size (Corpus, ₹ Cr)', 'int', 15], ['Rating (stars)', 'int', 9],
           ...PERIODS.map((p, k) => [p + (k >= 4 ? ' (a year)' : ''), S.by === 'ret' && S.period === k ? 'bpct' : 'pct', 11]),
-          [`Category average ${PERIODS[S.period]}`, 'pct', 13], ['Steadiness', 'pct', 11], ['Volatility', 'pct', 11], ['Worst fall', 'pct', 11], ['Sharpe', 'num', 9], ['Sortino', 'num', 9], ['Alpha (a year)', 'pct', 11], ['AMFI code', 'int', 10]];
+          [`Category average ${PERIODS[S.period]}`, 'pct', 13], ['Beats category', 'pct', 11], ['Volatility', 'pct', 11], ['Worst fall', 'pct', 11], ['Sharpe', 'num', 9], ['Sortino', 'num', 9], ['Alpha (a year)', 'pct', 11], ['AMFI code', 'int', 10]];
         rows = last.rows.map(({ r, rank, cat }) => [rank, r[2], T.houses[r[1]].short, ...(last.leaders ? [cat] : []), sizeOf(r) == null ? null : Math.round(sizeOf(r)), r[30], ...r[11], r[12][S.period], r[22], r[19], r[20], r[21], r[31] ? r[31][2] : null, r[31] ? r[31][5] : null, r[0]]);
       } else {
         ttl = `New funds · launched in the last ${last.win}`; sub = `NAV data ${asof}${last.nfo ? ` · NFO list ${fDay(T.D.nfo_day)}` : ''}`;
