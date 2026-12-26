@@ -159,7 +159,8 @@
   #pc-tiles .tile .s { font-size: 12px; color: var(--muted); margin-top: 4px; }
   .ptable.flist tr.fr { cursor: pointer; } .ptable.flist tr.fr:hover td { background: #F7F9FC; }
   .ptable.flist tr.fr.open td, .ptable.flist tr.fr.open > td:first-child { background: var(--tint); }
-  .ptable.flist td.fn .hs { font-size: 11.5px; color: var(--muted); font-weight: 400; margin-top: 1px; } .ptable.flist td.fn .hs .neg { color: var(--rust); } .ptable.flist td.fn .hs .gpos { color: #1f6b3a; }
+  .ptable.flist td.fn .hs { font-size: 11.5px; color: var(--muted); font-weight: 400; margin-top: 1px; white-space: nowrap; }
+  .ptable.flist td.fn { min-width: 320px; } .ptable.flist td.fn .hs .neg { color: var(--rust); } .ptable.flist td.fn .hs .gpos { color: #1f6b3a; }
   .ptable.flist tr.sub td { background: var(--tint); font-size: 12.5px; padding-top: 5px; padding-bottom: 5px; } .ptable.flist tr.sub > td:first-child { background: var(--tint); padding-left: 30px; box-shadow: inset 3px 0 0 var(--navy); }
   .ptable.flist tr.sub.rk td { color: var(--muted); } .ptable.flist tr.sub.rk td.nb { color: var(--navy); } .ptable.flist tr.sub.rk td.neg { color: var(--rust); }
   .ptable.flist tr.sub.avg td { font-weight: 600; color: #374151; border-bottom: 2px solid #C9D0D9; }
@@ -175,7 +176,7 @@
   .ptable.cmp td.fn .rkn { display: inline-block; min-width: 20px; color: var(--muted); font-weight: 600; }
   @media (max-width: 720px) {
     #pc-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } #pc-tiles .tile { padding: 10px; } #pc-tiles .tile .n { font-size: 18px; }
-    .ptable.flist, .ptable.cmp { font-size: 12px; } .ptable.flist td.fn { min-width: 150px; } .ptable.cmp td.fn { min-width: 140px; }
+    .ptable.flist, .ptable.cmp { font-size: 12px; } .ptable.flist td.fn { min-width: 150px; } .ptable.flist td.fn .hs { white-space: normal; } .ptable.cmp td.fn { min-width: 140px; }
     .ptable.flist tr.sub > td:first-child { padding-left: 16px; } .ptable.flist tr.sub .subw { left: 16px; max-width: calc(100vw - 96px); }
     .ptable.flist tr.grp td span { display: inline-block; white-space: normal; max-width: calc(100vw - 90px); line-height: 1.35; }
     .ptable.cmp td.fn .rkn { display: inline; min-width: 0; margin-right: 4px; } .ptable.cmp td.fn .fbtn { display: inline; white-space: normal; }

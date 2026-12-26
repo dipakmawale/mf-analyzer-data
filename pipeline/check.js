@@ -892,16 +892,20 @@
   }
 
   // the grey line under a fund's name: your value · category
-  // the grey line under a fund's name: value now · amount invested · gain (and gain on cost) · category
+  // the grey line under a fund's name: Value ₹2.46L · Invested ₹1.02L · Gain ₹1.44L (+141%); the rest on hover
+  const rsL = (v) => { const a = Math.abs(v), t = a >= 1e5 ? '₹' + (a / 1e5).toFixed(2) + 'L' : '₹' + Math.round(a).toLocaleString('en-IN'); return (v < 0 ? '−' : '') + t; };
   function fundLine(h, f) {
     const d = el('div', { class: 'hs' }), add = (t, cls) => d.append(el('span', { class: cls || null, text: t }));
-    add(`Value ${rsShort(h.value)}`);
+    const tip = [`Value ${rsShort(h.value)}`];
+    add(`Value ${rsL(h.value)}`);
     if (h.cost) {
-      const g = h.value - h.cost;
-      add(` · invested ${rsShort(h.cost)} · `);
-      add(`gain ${g < 0 ? '−' : ''}${rsShort(Math.abs(g))} (${pct(g / h.cost)})`, g < 0 ? 'neg' : 'gpos');
+      const g = h.value - h.cost, p = g / h.cost;
+      add(` · Invested ${rsL(h.cost)} · `);
+      add(`Gain ${rsL(g)} (${p > 0 ? '+' : p < 0 ? '−' : ''}${Math.abs(Math.round(p * 100))}%)`, g < 0 ? 'neg' : 'gpos');
+      tip.push(`invested ${rsShort(h.cost)}`, `gain ${g < 0 ? '−' : ''}${rsShort(Math.abs(g))} (${pct(p)})`);
     }
-    add(` · ${catShort(f.g.cat)}`);
+    tip.push(catShort(f.g.cat));
+    d.title = tip.join(' · ');
     return d;
   }
   function renderTable() {
