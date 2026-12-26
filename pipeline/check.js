@@ -776,14 +776,14 @@
   // the comparison that opens under a fund: extra rows of the same table, so every figure sits under its column
   function compareRows(C, h, f) {
     const kk = STATE.rankBy, mine = new Map(C.live.map((x) => [cmpRow(x) && cmpRow(x)[0], x])), rows = [];
-    const steady = STATE.mode !== 'ret', S2 = steady ? steadyList(f) : null, L = steady ? S2.list : f.lists[kk];
+    const steady = STATE.mode === 'steady', S2 = steady ? steadyList(f) : null, L = steady ? S2.list : f.lists[kk];
     const wide = (cls, ...kids) => el('tr', { class: 'sub ' + cls }, el('td', { colspan: '12' }, el('div', { class: 'subw' }, ...kids)));
     const v = f.verdict || verdict(f);
     rows.push(wide('why', el('span', { text: `Why ${v.v === 'New' ? 'no verdict' : v.v}: ${v.why.join('; ')}.` })));
     rows.push(el('tr', { class: 'sub rk' }, el('td', { class: 'fn', text: 'Its rank' }), ...f.rank.map((x, k) => { const td = el('td', { text: x ? `${x.rank} of ${x.of}` : '–' }); if (x && x.of >= 8 && x.rank > 0.75 * x.of) td.classList.add('neg'); if (k === kk && !steady) td.classList.add('nb'); return td; }), el('td'), el('td'), el('td'), el('td'), el('td', { class: 'dlc' })));
     rows.push(el('tr', { class: 'sub avg' }, el('td', { class: 'fn', text: `${catShort(f.g.cat)} average` }), ...f.med.map((x, k) => cagrCell(x, k, k === kk && !steady)), el('td'), el('td'), el('td'), el('td'), el('td', { class: 'dlc' })));
-    const modeBtn = (m, t) => el('button', { type: 'button', role: 'radio', 'aria-checked': String((STATE.mode || 'steady') === m), class: (STATE.mode || 'steady') === m ? 'on' : '', text: t, onclick: (e) => { e.stopPropagation(); STATE.mode = m; renderTable(); } });
-    rows.push(wide('ctl', el('div', { class: 'seg small', role: 'radiogroup', 'aria-label': 'Which funds to show' }, modeBtn('steady', 'Steady performers'), modeBtn('ret', 'Top 5 by return')),
+    const modeBtn = (m, t) => el('button', { type: 'button', role: 'radio', 'aria-checked': String((STATE.mode || 'ret') === m), class: (STATE.mode || 'ret') === m ? 'on' : '', text: t, onclick: (e) => { e.stopPropagation(); STATE.mode = m; renderTable(); } });
+    rows.push(wide('ctl', el('div', { class: 'seg small', role: 'radiogroup', 'aria-label': 'Which funds to show' }, modeBtn('ret', 'Top 5 by return'), modeBtn('steady', 'Steady performers')),
       steady ? el('span', { class: 'pl', text: `${L.length ? 'Top ' + Math.min(5, L.length) + ' of ' + L.length : 'None of the ' + f.all.length} ${catShort(f.g.cat)} funds${f.plan ? ` (${f.plan} plans)` : ''} pass every check` })
         : el('span', { class: 'pl' }, el('span', { text: `Top 5 of ${f.all.length} ${catShort(f.g.cat)} funds, ranked by ` }),
           el('div', { class: 'seg small', role: 'radiogroup', 'aria-label': 'Rank the top 5 by' }, ...PERIODS.map((p, k) => el('button', { type: 'button', role: 'radio', 'aria-checked': String(k === kk), class: k === kk ? 'on' : '', text: p, onclick: (e) => { e.stopPropagation(); STATE.rankBy = k; renderTable(); } }))))));
@@ -892,8 +892,17 @@
   }
 
   // the grey line under a fund's name: your value · category
+  // the grey line under a fund's name: value now · amount invested · gain (and gain on cost) · category
   function fundLine(h, f) {
-    return el('div', { class: 'hs', text: [rsShort(h.value), catShort(f.g.cat)].join(' · ') });
+    const d = el('div', { class: 'hs' }), add = (t, cls) => d.append(el('span', { class: cls || null, text: t }));
+    add(`Value ${rsShort(h.value)}`);
+    if (h.cost) {
+      const g = h.value - h.cost;
+      add(` · invested ${rsShort(h.cost)} · `);
+      add(`gain ${g < 0 ? '−' : ''}${rsShort(Math.abs(g))} (${pct(g / h.cost)})`, g < 0 ? 'neg' : 'gpos');
+    }
+    add(` · ${catShort(f.g.cat)}`);
+    return d;
   }
   function renderTable() {
     const C = STATE.C, X = STATE.X;
@@ -901,7 +910,7 @@
       el('th', { text: 'Verdict' }), el('th', { text: 'Rating' }), el('th', { text: 'Fund size' }), el('th', { class: 'dlc', title: 'PDF report' }));
     const mix = el('tbody', { class: 'mixgrp' }, ...[["Today's mix", X.mix, true], ['Same mix of category averages', X.cat], ['Nifty 50 index fund', X.nifty]].map(([lab, vs, b]) =>
       el('tr', null, el('td', { class: b ? 'f' : '', text: lab }), ...vs.map((v, k) => cagrCell(v, k, b)), el('td'), el('td'), el('td'), el('td'), el('td', { class: 'dlc' }))));
-    const tb = el('tbody', null, el('tr', { class: 'grp' }, el('td', { colspan: '12' }, el('span', { text: 'Each fund · click one to see the reason and the steady performers in its category · ⤓ downloads its full report' }))));
+    const tb = el('tbody', null, el('tr', { class: 'grp' }, el('td', { colspan: '12' }, el('span', { text: 'Each fund · click one to see the reason and the top funds in its category · ⤓ downloads its full report' }))));
     const mixed = new Set(C.live.map((h) => h.plan)).size > 1;
     for (const h of C.live.slice().sort((a, b) => b.value - a.value)) {
       const f = X.cmp.get(keyOf(h)), key = keyOf(h), open = STATE.open === key;
@@ -988,7 +997,7 @@
     for (const h of hs) {
       const f = X.cmp.get(keyOf(h)); if (!f) continue;
       r++;
-      const st = STATE.mode !== 'ret', SL = st ? steadyList(f).list : f.lists[kk];
+      const st = STATE.mode === 'steady', SL = st ? steadyList(f).list : f.lists[kk];
       row([[`${h.s.name} against ${st ? 'the steady performers' : 'the top 5'} in ${catShort(f.g.cat)}${f.plan ? ` (${f.plan} plans)` : ''}${st ? '' : `, ranked by ${PLONG[kk]}`}`, S.title]], 20);
       row(['', ...PERIODS].map((t, j) => [t, j === 0 ? S.head : S.headN]), 20);
       row([[h.s.name + ' (this fund)', S.btext], ...rets(f.r[11], true)]);
@@ -1032,7 +1041,7 @@
       if (kind === 'summary') parsed = parseSummary(lines, ocr);
       else { parsed = parseCAS(lines, ocr); parsed.kind = 'detailed'; parsed.ocr = ocr; if (ocr) parsed.repaired = repairFromBalances(parsed); }
       if (!parsed.schemes.length) { msg('No mutual fund holdings were found. Please use a CAMS or KFintech Consolidated Account Summary or Statement PDF.', 'warn'); return; }
-      STATE = { parsed, rankBy: 4, open: null, mode: 'steady' };
+      STATE = { parsed, rankBy: 4, open: null, mode: 'ret' };
       STATE.C = build(parsed);
       render(STATE.C);
       $('pcclear').hidden = false; $('pcup').classList.add('done');
