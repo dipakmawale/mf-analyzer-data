@@ -1,6 +1,6 @@
 """Builds the 'India MF Analyzer - Simple' workbook from the pipeline results (v4.2 layout: fund size, managers,
 rating, 10-year History table and chart, and Risk measures, as on the page)."""
-import math, datetime as dt
+import math, re, datetime as dt
 import numpy as np, pandas as pd
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
@@ -822,6 +822,37 @@ def build_excel(ctx, out):
     for l_ in labels: hdr += [f'{l_} Return', f'{l_} Rank', f'{l_} Stars', f'{l_} NAV (year end)', f'{l_} Fund Size (₹ Cr)', f'{l_} Lead Manager']
     sheet('Year_History', f"Calendar-year history to {nav_day}: return, rank among Growth funds of the same category and plan, rating at the year end, year-end NAV, fund size (October–December quarter; this year: latest) and lead manager.",
           hdr, rows, widths={'Fund': 40, 'Plan / Option': 44, 'Category': 24, '*': 10}, fmts={**{h: '0.0%' for h in hdr if h.endswith(' Return')}, **{h: '#,##0.00' for h in hdr if 'NAV' in h}, **{h: '#,##0' for h in hdr if 'Fund Size' in h}}, freeze='C3')
+    # v4.7: new funds (the Explore funds tab's lists, which this sheet replaces): open offers and launches in the last 90 days
+    NEWDAYS = 90
+    nfo, nfo_day = ctx.get('nfo'), ctx.get('nfo_day')
+    def nfo_type(t): t = t or ''; return 'Close-ended' if re.search('close', t, re.I) else 'Interval' if re.search('interval', t, re.I) else 'Open-ended' if re.search('open', t, re.I) else (t or None)
+    def nfo_min(m):
+        x = re.search(r'(?:rs\.?|inr|₹)\s*([\d,]+)', m or '', re.I)
+        return int(x.group(1).replace(',', '')) if x else None
+    rows = []
+    for f in nfo or []:
+        rows.append(['NFO open', f.get('name'), f.get('house'), f.get('cat'), nfo_type(f.get('type')), D_(f.get('open')), D_(f.get('close')), f.get('plans'), None, None, None,
+                     nfo_min(f.get('min')), f.get('min') if nfo_min(f.get('min')) is None else None])
+    T_ = pd.Timestamp(T).normalize()
+    nw = M[M.slaunch.map(lambda x: isinstance(x, str)) & M.nav_T.notna() & ~M.segregated].copy()
+    nw = nw[(T_ - pd.to_datetime(nw.slaunch)).dt.days <= NEWDAYS]
+    STRUCT_ = {'Open Ended': 'Open-ended', 'Interval Fund': 'Interval', 'Close Ended': 'Close-ended'}
+    pref = lambda r: 0 if (r.plan, r.option) == ('Direct', 'Growth') else 1 if (r.plan, r.option) == ('Regular', 'Growth') else 2 if r.option == 'ETF units' else 3
+    launched = []
+    for sid_, g in nw.groupby('sidn'):
+        g = g.assign(_p=[pref(r) for r in g.itertuples()]).sort_values(['_p', 'code'])
+        r = g.iloc[0]
+        launched.append(['Launched', r.scheme, r.fund_house, r.hsub, STRUCT_.get(r.structure, r.structure), D_(r.slaunch), None, len(g), r.plan_disp,
+                         nz(r.SL), nz(r.nav_T), None, None])
+    # newest first; ties by name A-Z
+    launched.sort(key=lambda x: x[1]); launched.sort(key=lambda x: x[5], reverse=True)
+    rows += launched
+    if not rows: rows = [[None, 'No open offers and no launches in the last 90 days.']]
+    nfo_txt = f"new fund offers open on {pd.Timestamp(nfo_day):%d %b %Y} (AMFI's scheme list)" if nfo is not None and nfo_day else 'new fund offers (AMFI scheme list not available tonight)'
+    sheet('New_Funds', f"New funds: {nfo_txt}, then funds whose first NAV came in the {NEWDAYS} days to {nav_day}, newest first. One row per scheme; 'Plan Shown' is the plan whose return and NAV are given. Since Launch is a plain return.",
+          ['Status', 'Fund', 'Fund House', 'Category', 'Type', 'Opened / Launched', 'NFO Closes', 'Plans', 'Plan Shown', 'Since Launch', 'NAV', 'Minimum (₹)', 'Minimum (as filed)'], rows,
+          widths={'Status': 11, 'Fund': 46, 'Fund House': 26, 'Category': 26, 'Type': 12, 'Plan Shown': 40, 'Minimum (as filed)': 30, '*': 12},
+          fmts={'Opened / Launched': 'dd mmm yyyy', 'NFO Closes': 'dd mmm yyyy', 'Since Launch': '0.0%', 'NAV': '#,##0.0000', 'Minimum (₹)': '#,##0'})
     # About: what each sheet holds and how current it is
     ab = wb.create_sheet('About', 0)
     ab['B2'] = 'India MF Analyzer · master workbook'; ab['B2'].font = F(bold=True, size=16, color=NAVY)
@@ -836,6 +867,7 @@ def build_excel(ctx, out):
             ('Fund_Size_History', 'Every fund: average assets in each of the last 21 quarters.', _qlab(q[-1]) if q else '–'),
             ('Risk_Measures', 'Every Growth plan: standard deviation, Sharpe, Sortino, beta, R-squared and alpha, with the index and the category.', f"3 years to {pd.Timestamp(R['asof']):%d %b %Y}" if R else '–'),
             ('Year_History', 'Every Growth plan: each calendar year\'s return, rank, rating, year-end NAV, fund size and lead manager.', f'to {nav_day}'),
+            ('New_Funds', 'New fund offers open on the day, then funds launched in the last 90 days: house, category, type, dates, plans, return since launch, NAV, minimum.', (f"NFOs {pd.Timestamp(nfo_day):%d %b %Y}" if nfo_day else 'NFOs –') + f' · NAV {nav_day}'),
             ('NAV_History', 'Month-end NAVs over 10 years.', f'NAV {nav_day}')]
     ab.append([]); ab.append([None, 'Sheet', 'What it holds', 'As of'])
     for c_ in ab[5][1:4]: c_.font = F(bold=True, size=10, color='FFFFFF'); c_.fill = HFb

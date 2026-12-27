@@ -706,7 +706,7 @@
     const all = peers(g.key, plan, D);
     if (!all.some((x) => x[0] === r[0] || (r[26] != null && x[26] === r[26]))) all.push(r);   // AMFI doesn't always label the plan
     const lists = PERIODS.map((_, k) => rankList(all, k));
-    // rank, quartile and category average come from the pipeline, so they match Fund Analyzer, Explore and the PDF exactly
+    // rank, quartile and category average come from the pipeline, so they match Fund Analyzer and the PDF exactly
     const own = (k) => { const i = lists[k].findIndex((x) => x[0] === r[0]); return i >= 0 ? { rank: i + 1, of: lists[k].length } : null; };
     // (a plan AMFI doesn't label as Growth is not ranked by the pipeline: it is ranked here against the same peers)
     const pipe = r[9] === 1 && !!r[14], OR = !pipe && window.MFF ? window.MFF.ownRank(r) : null;
