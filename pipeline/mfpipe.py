@@ -1095,7 +1095,7 @@ def app_data(ctx):
     return dict(asof=f"{T:%Y-%m-%d}", generated=dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 months=[f"{d:%Y-%m-%d}" for d in mdates], cy=ctx["cy_labels"], hist=hist, risk=risk, idx=idx,
                 dict={"house": dicts["fund_house"], "cat": dicts["hsub"], "group": dicts["group"], "plan": dicts["plan"], "option": dicts["option"]},
-                rows=rows, series=series, catpath=cat, nfo=ctx.get("nfo"), nfo_day=ctx.get("nfo_day"),
+                rows=rows, series=series, catpath=cat,
                 size=ctx.get("size"), mgr=mg)
 
 EXCEL_NAME = "India-MF-Analyzer-Simple.xlsx"
@@ -1109,17 +1109,15 @@ def app_version():
         return dict(v="dev", date="")
 
 def render_page(tpl, lib, js):
-    """The single page: Fund Analyzer, Explore funds and Portfolio Check, with every library and the data inside."""
+    """The single page: Fund Analyzer and Portfolio Check, with every library and the data inside."""
     html = (tpl.replace("/*__D3__*/", lib("d3.v7.min.js"))
                .replace("/*__PDFJS__*/", lib(os.path.join("vendor", "pdf.v3.11.174.min.js")))
-               .replace("/*__JSZIP__*/", lib(os.path.join("vendor", "jszip.v3.10.1.min.js")))
                .replace("/*__JSPDF__*/", lib(os.path.join("vendor", "jspdf.v2.5.2.umd.min.js")))
                .replace("/*__JSPDFAT__*/", lib(os.path.join("vendor", "jspdf.autotable.v3.8.4.min.js")))
                .replace("/*__PDFFONTS__*/", lib(os.path.join("vendor", "pdf-fonts.dejavu-condensed.js")))
                .replace("/*__REPORT__*/", lib("report.js"))
                .replace("/*__TESSERACT__*/", lib(os.path.join("vendor", "ocr", "tesseract.v5.1.1.min.js")))
-               .replace("/*__CHECK__*/", lib("check.js"))
-               .replace("/*__EXPLORE__*/", lib("explore.js")))
+               .replace("/*__CHECK__*/", lib("check.js")))
     def as_js_string(path):
         return json.dumps(open(os.path.join(HERE, path), encoding="utf-8").read()).replace("</", "<\\/").replace("<!--", "<\\!--")
     worker = as_js_string(os.path.join("vendor", "pdf.worker.v3.11.174.min.js"))
@@ -1127,12 +1125,7 @@ def render_page(tpl, lib, js):
     BUG = 'return"string"==typeof t?t:t.data}))'   # tesseract.js 5.1.1 initialises with a language object's data instead of its code
     assert ocrw_src.count(BUG) == 1, "tesseract worker changed: recheck the language-code patch"
     ocrw = json.dumps(ocrw_src.replace(BUG, 'return"string"==typeof t?t:t.code}))')).replace("</", "<\\/").replace("<!--", "<\\!--")
-    import base64   # one small Excel template serves both Explore funds and Portfolio Check
-    sys.path.insert(0, HERE)
-    from excel_explore import build_template as explore_template
-    exl = json.dumps(base64.b64encode(explore_template()).decode("ascii"))
     return (html.replace("/*__PDFWORKER__*/null", worker).replace("/*__OCRWORKER__*/null", ocrw)
-                .replace("/*__EXXLSX__*/null", exl)
                 .replace("/*__VERSION__*/null", json.dumps(app_version())).replace("/*__DATA__*/null", js))
 
 
