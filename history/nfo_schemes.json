@@ -1,5 +1,5 @@
 {
-"day": "2026-12-18",
+"day": "2026-12-28",
 "rows": [
 {
 "amc": "Abakkus Investment Managers Private Limited",
@@ -384,6 +384,50 @@
 "minamt": "During NFO Period  Rs. 500 per application",
 "name": "HDFC BSE CAPITAL MARKETS ETF",
 "navname": "HDFC BSE CAPITAL MARKETS ETF-GROWTH OPTION",
+"type": "Open Ended"
+},
+{
+"amc": "Nippon Life India Asset Management Limited",
+"cat": "Income/Debt Oriented Schemes - Banking and PSU Debt Fund",
+"close": "2027-01-04",
+"code": 155074,
+"launch": "2027-01-04",
+"minamt": "Rs.1000 & in multiples of Re. 1",
+"name": "Nippon India Financial Services Debt Fund",
+"navname": "Nippon India Financial Services Debt Fund-",
+"type": "Open Ended"
+},
+{
+"amc": "Nippon Life India Asset Management Limited",
+"cat": "Income/Debt Oriented Schemes - Banking and PSU Debt Fund",
+"close": "2027-01-04",
+"code": 155075,
+"launch": "2027-01-04",
+"minamt": "Rs.1000 & in multiples of Re. 1",
+"name": "Nippon India Financial Services Debt Fund",
+"navname": "Nippon India Financial Services Debt Fund....",
+"type": "Open Ended"
+},
+{
+"amc": "Nippon Life India Asset Management Limited",
+"cat": "Income/Debt Oriented Schemes - Banking and PSU Debt Fund",
+"close": "2027-01-04",
+"code": 155076,
+"launch": "2027-01-04",
+"minamt": "Rs.1000 & in multiples of Re. 1",
+"name": "Nippon India Financial Services Debt Fund",
+"navname": "Nippon India Financial Services.Debt Fund--",
+"type": "Open Ended"
+},
+{
+"amc": "Nippon Life India Asset Management Limited",
+"cat": "Income/Debt Oriented Schemes - Banking and PSU Debt Fund",
+"close": "2027-01-04",
+"code": 155077,
+"launch": "2027-01-04",
+"minamt": "Rs.1000 & in multiples of Re. 1",
+"name": "Nippon India Financial Services Debt Fund",
+"navname": "Nippon India Financial Services Debt Fund-..",
 "type": "Open Ended"
 }
 ]
