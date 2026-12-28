@@ -39,7 +39,7 @@ The master Excel's **New_Funds** sheet lists new fund offers open on the day and
 
 The page has two views, switched at the top: **Fund Analyzer** and **Portfolio Check**. Portfolio Check reads a CAMS or KFintech CAS PDF (Summary or Detailed, with or without a password, including Microsoft "Print to PDF" copies). It shows value, invested and gain, a short summary, and a Returns table from 1 month to 5 years for today's mix, the same mix of category averages, the Nifty 50 and each fund, all as CAGR. Clicking a fund opens a comparison with the top 5 funds of its category (ranked by 1 year by default, or any other period), with the fund's rank in every period. It can download the same view, and a report for every fund, as a PDF.
 
-The statement is read only inside the browser. Nothing is uploaded, saved or sent anywhere. Statements that contain only pictures of the pages are read with text recognition, whose files the page fetches from `ocr/` on this site. The ISIN columns in the data match holdings to funds. Code: `pipeline/check.js`; the PDF reports: `pipeline/report.js`.
+The statement is read only inside the browser and nothing is uploaded. Since v4.8 the holdings read from the last statement are kept in that browser (IndexedDB), so the page opens with them next time, valued at the latest NAVs; **Remove statement** deletes them. The PDF and its password are never kept. Statements that contain only pictures of the pages are read with text recognition, whose files the page fetches from `ocr/` on this site. The ISIN columns in the data match holdings to funds. Code: `pipeline/check.js`; the PDF reports: `pipeline/report.js`.
 
 An earlier My Portfolio tab, removed on 16 Dec 2026, is kept on the branch `archive/my-portfolio-v1`.
 
