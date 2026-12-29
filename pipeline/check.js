@@ -1,6 +1,7 @@
 /* MF Portfolio Check: reads a CAMS / KFintech CAS (Summary or Detailed) entirely in the browser, then shows a short summary,
    the Returns table (mix, category averages, Nifty 50, each fund; 1M-1Y plain, 3Y-5Y CAGR) and, under any fund, its category's top 5.
-   Nothing is uploaded or stored: the PDF, password and results live only in this page's memory.
+   Nothing is uploaded. Since v4.8 the holdings read from the last statement are kept in this browser (IndexedDB), so the page
+   opens with them next time; 'Remove statement' deletes them. The PDF and its password are never kept.
    The reading, OCR and Detailed-statement parts come from the earlier My Portfolio tab (branch archive/my-portfolio-v1). */
 (function () {
   'use strict';
@@ -8,7 +9,7 @@
   const $ = (id) => document.getElementById(id);
   const MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
   const DAY = 86400000;
-  let STATE = null;   // the only place statement data lives; cleared on close
+  let STATE = null;   // the statement on screen; a copy of what was read is kept in this browser (SAVE below)
   const REMOTE_OCR = 'https://dipakmawale.github.io/mf-analyzer-data/ocr/';
 
   // ---------------------------------------------------------------- small helpers
@@ -937,15 +938,39 @@
       STATE.C = build(parsed);
       render(STATE.C);
       $('pcclear').hidden = false; $('pcup').classList.add('done');
-      $('pcfileline').textContent = `${f.name} · ${parsed.kind === 'summary' ? 'Summary' : 'Detailed statement'}${parsed.ocr ? ' · read from page pictures' : ''}`;
+      $('pcfileline').textContent = `${f.name} · ${kindTxt(parsed)} · kept in this browser`;
+      SAVE.set({ v: 1, parsed, file: f.name, at: new Date().toISOString() }).then((ok) => { if (!ok) $('pcfileline').textContent = `${f.name} · ${kindTxt(parsed)} · could not be kept in this browser`; });
       msg('');
     } catch (e) {
       msg('Something went wrong while reading the file (' + (e && e.message ? e.message : e) + ').', 'warn');
     } finally { btn.disabled = false; $('pcpw').value = ''; }
   }
+  // v4.8: the last statement read stays in this browser (same IndexedDB store as the market data), so reopening the page
+  // shows it again with the latest NAVs. Only what was read from the PDF is kept: never the PDF itself or its password.
+  const SAVE = {
+    db() { return new Promise((res, rej) => { try { const r = indexedDB.open('mf-analyzer', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); },
+    async op(mode, fn) { const db = await this.db(); return new Promise((res) => { const tx = db.transaction('kv', mode), q = fn(tx.objectStore('kv')); tx.oncomplete = () => res(mode === 'readonly' ? q.result : true); tx.onerror = tx.onabort = () => res(null); }); },
+    get() { return this.op('readonly', (st) => st.get('cas')).catch(() => null); },
+    set(v) { return this.op('readwrite', (st) => st.put(v, 'cas')).catch(() => null); },
+    del() { return this.op('readwrite', (st) => st.delete('cas')).catch(() => null); },
+  };
+  const fWhen = (s) => { const d = new Date(s); return isNaN(d) ? '' : d.toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); };
+  const kindTxt = (parsed) => (parsed.kind === 'summary' ? 'Summary' : 'Detailed statement') + (parsed.ocr ? ' · read from page pictures' : '');
+  function reopen(saved) {
+    STATE = { parsed: saved.parsed, rankBy: 4, open: null, mode: 'ret' };
+    STATE.C = build(saved.parsed);
+    render(STATE.C);
+    $('pcclear').hidden = false; $('pcup').classList.add('done');
+    $('pcfileline').textContent = `${saved.file} · ${kindTxt(saved.parsed)} · kept in this browser since ${fWhen(saved.at)}`;
+  }
+  SAVE.get().then((saved) => {
+    if (!saved || saved.v !== 1 || !saved.parsed || STATE) return;
+    try { reopen(saved); } catch (e) { STATE = null; SAVE.del(); msg('The statement kept in this browser could not be opened, so it was removed. Please choose the file again.', 'warn'); }
+  });
   function clear() {
+    SAVE.del();
     STATE = null; $('pc').hidden = true; $('pcclear').hidden = true; $('pcup').classList.remove('done');
-    $('pcfile').value = ''; $('pcpw').value = ''; $('pcdrop-t').textContent = 'Choose or drop your CAS PDF'; msg('Statement closed and cleared from this page.');
+    $('pcfile').value = ''; $('pcpw').value = ''; $('pcdrop-t').textContent = 'Choose or drop your CAS PDF'; msg('Statement removed from this page and from this browser.');
     ['pc-head', 'pc-recon', 'pc-tiles', 'pc-line', 'pc-glance'].forEach((id) => $(id).replaceChildren()); $('pc-note').textContent = '';
   }
   $('pcgo').addEventListener('click', run);
