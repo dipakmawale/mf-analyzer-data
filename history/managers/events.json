@@ -86102,5 +86102,181 @@ null
 "Dhawal Joshi",
 "Primary",
 "Anuj Kapil"
+],
+[
+"2027-01-01",
+1688,
+"joined",
+"Dhaval Patel",
+"Primary",
+null
+],
+[
+"2027-01-01",
+1688,
+"joined",
+"Jaimin Ilavia",
+"Primary",
+null
+],
+[
+"2027-01-01",
+1691,
+"joined",
+"Kenneth Joseph Andrade",
+"Primary",
+null
+],
+[
+"2027-01-01",
+1691,
+"left",
+"Puneet Pal",
+"Debt",
+null
+],
+[
+"2027-01-01",
+1691,
+"left",
+"Vinay Paharia",
+"Equity",
+null
+],
+[
+"2027-01-01",
+1691,
+"left",
+"Vivek Sharma",
+"Primary",
+null
+],
+[
+"2027-01-01",
+1691,
+"left",
+"Utsav Mehta",
+"Equity",
+null
+],
+[
+"2027-01-01",
+1691,
+"new lead",
+"Kenneth Joseph Andrade",
+"Primary",
+"Vivek Sharma"
+],
+[
+"2027-01-01",
+1689,
+"joined",
+"Kenneth Joseph Andrade",
+"Primary",
+null
+],
+[
+"2027-01-01",
+1689,
+"left",
+"Vinay Paharia",
+"Primary",
+null
+],
+[
+"2027-01-01",
+1689,
+"left",
+"Puneet Pal",
+"Debt",
+null
+],
+[
+"2027-01-01",
+1689,
+"left",
+"Utsav Mehta",
+"Equity",
+null
+],
+[
+"2027-01-01",
+1689,
+"left",
+"Anandha Padmanabhan Anjeneyan",
+"Equity",
+null
+],
+[
+"2027-01-01",
+1689,
+"new lead",
+"Kenneth Joseph Andrade",
+"Primary",
+"Vinay Paharia"
+],
+[
+"2027-01-01",
+1063,
+"joined",
+"Vikas Garg",
+"Primary",
+null
+],
+[
+"2027-01-01",
+1063,
+"left",
+"Amey Sathe",
+"Primary",
+null
+],
+[
+"2027-01-01",
+1063,
+"left",
+"Hiten Jain",
+"Co-manager",
+null
+],
+[
+"2027-01-01",
+1063,
+"new lead",
+"Vikas Garg",
+"Primary",
+"Amey Sathe"
+],
+[
+"2027-01-01",
+1083,
+"joined",
+"Abhisek Bahinipati",
+"Primary",
+null
+],
+[
+"2027-01-01",
+1083,
+"left",
+"Vikas Garg",
+"Debt",
+null
+],
+[
+"2027-01-01",
+1083,
+"left",
+"Deepak Gupta",
+"Arbitrage",
+null
+],
+[
+"2027-01-01",
+1083,
+"new lead",
+"Abhisek Bahinipati",
+"Primary",
+"Vikas Garg"
 ]
 ]
