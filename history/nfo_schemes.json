@@ -1,5 +1,5 @@
 {
-"day": "2026-12-31",
+"day": "2027-01-01",
 "rows": [
 {
 "amc": "Abakkus Investment Managers Private Limited",
@@ -285,6 +285,50 @@
 "minamt": "Rs.1000 & in multiples of Re. 1",
 "name": "Nippon India Financial Services Debt Fund",
 "navname": "Nippon India Financial Services Debt Fund-..",
+"type": "Open Ended"
+},
+{
+"amc": "HDFC Asset Management Company Limited",
+"cat": "Fund of Funds Scheme (Domestic) - Fund of Funds Scheme (Domestic)",
+"close": "2027-01-22",
+"code": 155101,
+"launch": "2027-01-08",
+"minamt": "100",
+"name": "HDFC Aggressive Hybrid Active FOF",
+"navname": "HDFC Aggressive Hybrid Active FOF-Direct Plan-Growth Option",
+"type": "Open Ended"
+},
+{
+"amc": "HDFC Asset Management Company Limited",
+"cat": "Fund of Funds Scheme (Domestic) - Fund of Funds Scheme (Domestic)",
+"close": "2027-01-22",
+"code": 155102,
+"launch": "2027-01-08",
+"minamt": "100",
+"name": "HDFC Aggressive Hybrid Active FOF",
+"navname": "HDFC Aggressive Hybrid Active FOF-Growth Option",
+"type": "Open Ended"
+},
+{
+"amc": "HDFC Asset Management Company Limited",
+"cat": "Fund of Funds Scheme (Domestic) - Fund of Funds Scheme (Domestic)",
+"close": "2027-01-22",
+"code": 155103,
+"launch": "2027-01-08",
+"minamt": "100",
+"name": "HDFC Aggressive Hybrid Active FOF",
+"navname": "HDFC Aggressive Hybrid Active FOF-Direct Plan-IDCW Option",
+"type": "Open Ended"
+},
+{
+"amc": "HDFC Asset Management Company Limited",
+"cat": "Fund of Funds Scheme (Domestic) - Fund of Funds Scheme (Domestic)",
+"close": "2027-01-22",
+"code": 155104,
+"launch": "2027-01-08",
+"minamt": "100",
+"name": "HDFC Aggressive Hybrid Active FOF",
+"navname": "HDFC Aggressive Hybrid Active FOF-IDCW Option",
 "type": "Open Ended"
 }
 ]
